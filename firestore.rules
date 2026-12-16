@@ -1,0 +1,71 @@
+rules_version = '2';
+// 運動訓練中心：Firestore 安全規則
+// 原則：每個人只能讀寫自己的資料；球隊資料只有教練能改；球員只能寫自己的成績摘要。
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function team(teamId) { return get(/databases/$(database)/documents/teams/$(teamId)).data; }
+    function isCoach(teamId) { return signedIn() && team(teamId).coachUid == request.auth.uid; }
+    function isMember(teamId) { return signedIn() && exists(/databases/$(database)/documents/teams/$(teamId)/members/$(request.auth.uid)); }
+
+    // 個人資料與各練習頁的進度：只有本人
+    match /users/{uid} {
+      allow read, write: if isMe(uid);
+      match /{document=**} {
+        allow read, write: if isMe(uid);
+      }
+    }
+
+    // 加入碼 → 球隊：登入者可用「完整的碼」查詢單筆，但不能列出全部
+    match /joinCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.coachUid == request.auth.uid
+        && team(request.resource.data.teamId).coachUid == request.auth.uid
+        && team(request.resource.data.teamId).joinCode == code;
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.coachUid == request.auth.uid;
+    }
+
+    // 球隊
+    match /teams/{teamId} {
+      // 單筆讀取：教練或隊員；列表查詢：只能查自己當教練的球隊
+      allow get: if signedIn() && (resource.data.coachUid == request.auth.uid || isMember(teamId));
+      allow list: if signedIn() && resource.data.coachUid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.coachUid == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.joinCode is string && request.resource.data.joinCode.size() == 6;
+      allow update: if signedIn() && resource.data.coachUid == request.auth.uid
+        && request.resource.data.coachUid == resource.data.coachUid;
+      allow delete: if signedIn() && resource.data.coachUid == request.auth.uid;
+
+      // 隊員：本人加入（要帶正確的加入碼）、更新自己的成績摘要；教練可讀全部、可移出
+      match /members/{uid} {
+        allow read: if isMe(uid) || isCoach(teamId);
+        allow create: if isMe(uid)
+          && request.resource.data.code == team(teamId).joinCode
+          && request.resource.data.keys().hasOnly(['displayName', 'code', 'joinedAt', 'lastAt', 'apps']);
+        allow update: if isMe(uid)
+          && request.resource.data.code == resource.data.code
+          && request.resource.data.keys().hasOnly(['displayName', 'code', 'joinedAt', 'lastAt', 'apps']);
+        allow delete: if isMe(uid) || isCoach(teamId);
+      }
+
+      // 教練發布的戰術：隊員可讀，只有教練能寫
+      match /plays/{playId} {
+        allow read: if isCoach(teamId) || isMember(teamId);
+        allow write: if isCoach(teamId)
+          && (request.resource == null || request.resource.data.tac.size() < 200000);
+      }
+    }
+
+    // 其他路徑一律拒絕
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

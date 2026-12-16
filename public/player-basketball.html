@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>籃球球員訓練（戰術・術語・規則）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110f; --panel:#1e1a17; --panel2:#27221e; --line:#3a332d;
+  --ink:#f3ece4; --mute:#a99d90; --orange:#f07c2a; --orange2:#ffb070;
+  --good:#4cc38a; --bad:#ef5a5a; --wood:#c98a4b; --on:#1a0f06;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+button,select,input{font-family:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:46px;height:46px;flex:none}.logo svg{width:46px;height:46px}
+h1{font-size:1.45rem;margin:0;font-weight:900;letter-spacing:.02em}
+.sub{color:var(--mute);font-size:.88rem;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mode{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.15s;display:block}
+.mode:hover,.mode:focus-visible{border-color:var(--orange);transform:translateY(-2px)}
+.mode h3{margin:6px 0 4px;font-size:1.08rem}
+.mode p{margin:0;color:var(--mute);font-size:.88rem}
+.mode .ic{font-size:1.6rem}
+.mode .new{font-size:.7rem;background:var(--orange);color:var(--on);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:700;vertical-align:middle}
+.best{margin-top:8px;font-size:.78rem;color:var(--orange2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;color:var(--mute)}
+.chip.on{background:var(--orange);border-color:var(--orange);color:var(--on);font-weight:700}
+.label{font-size:.8rem;color:var(--mute);margin:14px 0 6px;letter-spacing:.05em}
+.btn{all:unset;cursor:pointer;background:var(--orange);color:var(--on);font-weight:700;padding:11px 20px;border-radius:12px;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 14px;font-size:.9rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.prog{flex:1;height:6px;background:var(--panel2);border-radius:9px;overflow:hidden;min-width:120px}
+.prog i{display:block;height:100%;background:var(--orange);transition:width .3s}
+.tag{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--orange2);border:1px solid var(--line)}
+.q{font-size:1.12rem;font-weight:500;margin:12px 0 16px}
+.opts{display:grid;gap:9px}
+.opt{all:unset;cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not([disabled]){border-color:var(--orange)}
+.opt .k{font-family:Oswald;color:var(--mute);min-width:16px}
+.opt.right{border-color:var(--good);background:rgba(76,195,138,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(239,90,90,.12)}
+.opt[disabled]{cursor:default}
+.exp{margin-top:14px;padding:14px;border-radius:12px;background:var(--panel2);border-left:4px solid var(--orange);font-size:.93rem}
+.exp b.ok{color:var(--good)} .exp b.no{color:var(--bad)}
+.shotclock{display:flex;justify-content:center;margin:6px 0 4px}
+.led{font-family:Oswald;font-weight:700;font-size:3.6rem;line-height:1;color:#ff3b30;background:#0b0b0b;border:3px solid #333;border-radius:12px;padding:8px 22px;text-shadow:0 0 14px rgba(255,59,48,.65);letter-spacing:.06em;min-width:120px;text-align:center}
+.timer{font-family:Oswald;font-size:1.3rem;color:var(--orange2)}
+.timer.low{color:var(--bad)}
+.court{width:100%;height:auto;display:block;margin:8px 0 6px;border-radius:12px;background:#1a1613}
+.media{margin-top:8px}
+.media svg{width:100%;height:auto;display:block;border-radius:12px;background:#1a1613;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.media svg.fig{max-width:340px;margin:0 auto;background:#1a1613}
+.bdform{display:grid;grid-template-columns:1fr auto;gap:8px}.bdform .wide{grid-column:1/-1}
+.mine{font-size:.72rem;background:var(--orange);color:var(--on);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.cap{min-height:1.7em;text-align:center;color:var(--orange2);font-weight:700;margin:6px 0 4px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.hint{font-size:.88rem;color:var(--mute);text-align:center;padding:10px;border:1px dashed var(--line);border-radius:12px}
+.score{font-family:Oswald;font-size:3rem;color:var(--orange);margin:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:500}
+.review{margin-top:14px}
+.review details{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.review summary{cursor:pointer}
+.note{font-size:.8rem;color:var(--mute);margin-top:22px}
+.note a{color:var(--orange2)}
+.gl-cat{font-weight:700;color:var(--orange2);margin:14px 0 6px}
+.gl{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.gl b{font-size:1.02rem}.gl .en{color:var(--mute);font-size:.82rem;margin-left:6px}.gl p{margin:4px 0 0;font-size:.92rem}
+.tac{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.tac h4{margin:0 0 4px;font-size:1.05rem}.tac ol{margin:6px 0 0;padding-left:20px;font-size:.92rem}
+.tac svg{width:100%;max-width:560px;display:block;height:auto;border-radius:10px;background:#1a1613;margin-top:8px}
+.hidden{display:none!important}
+.rules{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.rules .rh{font-weight:700;color:var(--orange2);margin-bottom:6px}
+.rules details,.rcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px}
+.rules summary,.rcard summary{cursor:pointer}
+.rules ul,.rcard ul{margin:8px 0 2px;padding-left:20px}
+.rules li,.rcard li{margin-bottom:4px}
+.rules a{color:var(--orange2)}
+.docs{margin-bottom:16px}
+.docs .rh{font-weight:700;color:var(--orange2);margin-bottom:8px}
+.doc{display:block;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.doc:hover{border-color:var(--orange)}
+.doc b{display:block}
+.doc span{font-size:.84rem;color:var(--mute)}
+.kbd{font-size:.75rem;color:var(--mute)}
+select,textarea,input[type=text]{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.92rem}
+input[type=file]{color:var(--mute);font-size:.9rem}
+video{width:100%;border-radius:12px;margin-top:10px;background:#000}
+.mk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.mk .t{all:unset;cursor:pointer;font-family:Oswald;color:var(--orange2);min-width:62px}
+.mk .x{all:unset;cursor:pointer;color:var(--mute);margin-left:auto;padding:0 6px}
+</style>
+<style>:root{--bg:#fbf3e8;--panel:#fffdf9;--panel2:#f5e8d6;--line:#e8d4bb;--ink:#2b1d10;--mute:#7d6650;--orange:#e0661a;--orange2:#a8490a;--on:#fff;}body{background-image:repeating-linear-gradient(90deg,rgba(201,138,75,.10) 0 70px,rgba(201,138,75,.04) 70px 140px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f07c2a"/><path d="M2 24h44M24 2v44M9 9c8 6 8 24 0 30M39 9c-8 6-8 24 0 30" stroke="#1a0f06" stroke-width="2.4" fill="none"/></svg></div>
+    <div style="flex:1">
+      <h1>籃球球員訓練（戰術・術語・規則）</h1>
+      <p class="sub">給球員的術語、戰術動畫與實戰規則；規則依 FIBA 2026</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">球員版：術語與戰術說明為一般常見的講法與打法，不同教練、球隊的叫法和細節可能不同；規則題依 FIBA 2026 年版規則，國內各聯賽與賽會採用新版的時間可能不同。本工具為自學練習用，非官方原文。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入代碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="貼上隊友傳來的戰術代碼（TAC1: 開頭）" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">FIBA Official Basketball Rules 2026 條文重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf"><b>Official Basketball Rules 2026</b><span>規則條文（OBR）全文 PDF，2026/10/1 起生效</span></a><a class="doc" href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-interpretations-v1-0.pdf"><b>Official Basketball Rules Interpretations 2026</b><span>規則解釋（OBRI）全文 PDF：依條文編號排列的官方判例</span></a><a class="doc" href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-rule-changes-v10a.pdf"><b>Rules Changes 2026</b><span>2026 年版規則變更摘要 PDF</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script>
+/* ===================== 共用：工具與圖形引擎 ===================== */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const H=(x,y)=>[[0,x,y]];
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd166"/></marker><pattern id="st" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="8" fill="#151515"/><rect x="4" width="4" height="8" fill="#eee"/></pattern></defs>`;
+function pos(p,t){
+  if(t<=p[0][0])return [p[0][1],p[0][2]];
+  for(let i=1;i<p.length;i++){ if(t<=p[i][0]){const a=p[i-1],b=p[i],f=(t-a[0])/((b[0]-a[0])||1);return [a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]} }
+  const l=p[p.length-1];return [l[1],l[2]];
+}
+const txt=(x,y,s,sz=11,c="#fff")=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#14110f" stroke-width="3">${s}</text>`;
+function star(x,y,r){let d="";for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;d+=(i?"L":"M")+(x+rr*Math.cos(a)).toFixed(1)+","+(y+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#ffd166" stroke="#14110f"/>`}
+
+/* 場景：SPORT.bg[名稱] = {vb, svg, pr(球員半徑), br(球半徑), ball(球顏色)}；SPORT.overlays 為可開關的標示 */
+function drawScene(c,t){
+  const B=SPORT.bg[c.bg]; let s=DEFS+B.svg;
+  Object.entries(SPORT.overlays||{}).forEach(([k,v])=>{if(c[k])s+=v});
+  (c.m||[]).forEach(m=>{
+    if(t<m.t||(m.te!=null&&t>m.te))return;
+    if(m.k==="foot") s+=`<ellipse cx="${m.x}" cy="${m.y}" rx="7" ry="4" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.4"/>`+txt(m.x,m.y-8,m.s,10,"#ffd166");
+    else if(m.k==="star") s+=star(m.x,m.y,m.r||10);
+    else if(m.k==="txt") s+=txt(m.x,m.y,m.s,m.sz||11,m.c||"#fff");
+    else if(m.k==="arrow") s+=`<line x1="${m.x}" y1="${m.y}" x2="${m.x2}" y2="${m.y2}" stroke="${m.c||"#ffd166"}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>`;
+    else if(m.k==="line") s+=`<line x1="${m.x}" y1="${m.y}" x2="${m.x2}" y2="${m.y2}" stroke="${m.c||"#ffd166"}" stroke-width="${m.w||2}" ${m.dash?'stroke-dasharray="5 4"':""}/>`;
+    else if(m.k==="num") s+=`<circle cx="${m.x}" cy="${m.y}" r="9" fill="#ffd166"/><text x="${m.x}" y="${m.y+4}" font-size="11" text-anchor="middle" font-weight="900" fill="#1a0f06">${m.s}</text>`;
+    else if(m.k==="raw") s+=m.s;
+  });
+  (c.e||[]).forEach(e=>{
+    if(e.vis&&(t<e.vis[0]||t>e.vis[1]))return;
+    const [x,y]=pos(e.p,t);
+    if(e.air!=null&&t>=e.air&&(e.airEnd==null||t<=e.airEnd)) s+=`<circle cx="${x}" cy="${y}" r="${(B.pr||9)+5}" fill="none" stroke="#fff" stroke-dasharray="3 3"/>`+txt(x,y-(B.pr||9)-9,"騰空",9);
+    if(e.k==="ball") s+=`<circle cx="${x}" cy="${y}" r="${e.r||B.br||5}" fill="${B.ball||"#e0782a"}" stroke="#3a1a05" stroke-width="1.5"/>`;
+    else{
+      const col=e.c||(e.k==="A"?"#f07c2a":e.k==="R"?"#ffd166":"#3b82f6"), r=e.r||(e.k==="hand"?8:(B.pr||9));
+      s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#14110f" stroke-width="1.5"/><text x="${x}" y="${y+r*.37}" font-size="${r*.95}" font-weight="700" text-anchor="middle" fill="${e.k==="R"?"#1a0f06":"#fff"}">${e.lab||""}</text>`;
+    }
+  });
+  if(c.tm&&t>=c.tm.t0){
+    const v=(Math.min(t,c.tm.t1)-c.tm.t0).toFixed(1), lim=c.tm.lim||3;
+    s+=`<rect x="${c.tm.x-66}" y="${c.tm.y-15}" width="132" height="22" rx="6" fill="#0b0b0b" stroke="#444"/>`+txt(c.tm.x,c.tm.y+1,`${c.tm.lab}：${v} 秒`,11,+v>=lim?"#ff6b6b":"#ffd166");
+  }
+  if(c.sc){
+    let k=c.sc.k[0];for(const kk of c.sc.k)if(t>=kk[0])k=kk;
+    const v=k[2]?Math.max(0,k[1]-(t-k[0])):k[1];
+    s+=`<rect x="${c.sc.x}" y="${c.sc.y}" width="58" height="30" rx="5" fill="#0b0b0b" stroke="#444"/><text x="${c.sc.x+29}" y="${c.sc.y+23}" font-size="20" font-family="Oswald" font-weight="700" fill="#ff3b30" text-anchor="middle">${v<5?v.toFixed(1):Math.ceil(v)}</text><text x="${c.sc.x+29}" y="${c.sc.y+42}" font-size="8.5" fill="#a99d90" text-anchor="middle">${c.sc.lab||"計時器"}</text>`;
+  }
+  return s;
+}
+const sceneSVG=(c,t=99)=>`<svg viewBox="${SPORT.bg[c.bg].vb}" xmlns="http://www.w3.org/2000/svg">${drawScene(c,t)}</svg>`;
+
+/* 特寫圖用 */
+function shoe(x1,x2,yc,dash){return `<rect x="${x1}" y="${yc-14}" width="${x2-x1}" height="28" rx="14" fill="${dash?"none":"#3a332d"}" stroke="#fff" stroke-width="2" ${dash?'stroke-dasharray="5 4"':""}/>`}
+const floorBg=(c="#c98a4b",o=.35)=>`<rect width="400" height="200" fill="#1a1613"/><rect x="6" y="6" width="388" height="188" rx="8" fill="${c}" opacity="${o}"/>`;
+
+/* ===================== 裁判人形（手指逐一繪製） ===================== */
+const SKIN="#e6b48a", SKD="#c98f63", OUT="#6e4329";
+const deg=a=>a*Math.PI/180;
+function finger(x,y,len,a,w=4.6){
+  const ex=x+Math.sin(deg(a))*len, ey=y-Math.cos(deg(a))*len;
+  const nx=x+Math.sin(deg(a))*(len-2.2), ny=y-Math.cos(deg(a))*(len-2.2);
+  return `<line x1="${x}" y1="${y}" x2="${ex.toFixed(2)}" y2="${ey.toFixed(2)}" stroke="${OUT}" stroke-width="${w+1.3}" stroke-linecap="round"/>`+
+         `<line x1="${x}" y1="${y}" x2="${ex.toFixed(2)}" y2="${ey.toFixed(2)}" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round"/>`+
+         `<ellipse cx="${nx.toFixed(2)}" cy="${ny.toFixed(2)}" rx="1.3" ry="1.7" transform="rotate(${a} ${nx.toFixed(2)} ${ny.toFixed(2)})" fill="#f3d2b5" opacity=".9"/>`;
+}
+/* 手：腕在原點、手指朝 -y；拇指在 +x 側。pose：open flat fist thumb point n2 n3 n4 n5 card:#色 */
+function handLocal(pose){
+  const FX=[6.6,2.2,-2.2,-6.6], FL=[15,16.5,15,12], FA=[5,1,-2,-6];
+  const palm=`<path d="M-7,0 L-9,-17 Q-9.5,-21 -6,-21 L6,-21 Q9.5,-21 9,-17 L7.5,0 Z" fill="${SKIN}" stroke="${OUT}" stroke-width="1.1"/>`+
+             `<path d="M-4,-6 Q0,-3 5,-8" stroke="${SKD}" stroke-width=".9" fill="none"/>`;
+  const thumbOut=finger(7.5,-6,13,52,5.2), thumbFlat=finger(8,-5,13,20,5.2), thumbUp=finger(7,-15,14,4,5.4);
+  const thumbFold=`<line x1="8" y1="-5" x2="-3" y2="-12" stroke="${OUT}" stroke-width="6.4" stroke-linecap="round"/><line x1="8" y1="-5" x2="-3" y2="-12" stroke="${SKIN}" stroke-width="5" stroke-linecap="round"/>`;
+  const curl=i=>`<rect x="${FX[i]-2.4}" y="-25" width="4.8" height="9" rx="2.4" fill="${SKIN}" stroke="${OUT}" stroke-width="1"/>`;
+  const fistFront=`<path d="M-9,-13 L9,-13 M-9,-8 L8,-8" stroke="${SKD}" stroke-width="1"/>`+FX.map(x=>`<line x1="${x+2.2}" y1="-24" x2="${x+2.2}" y2="-14" stroke="${OUT}" stroke-width=".7"/>`).join("");
+  const ext=n=>[0,1,2,3].map(i=>i<n?finger(FX[i],-19,FL[i],FA[i]):curl(i)).join("");
+  if(pose.startsWith("card")){const col=pose.split(":")[1]||"#ffd400";
+    return `<rect x="-11" y="-52" width="22" height="30" rx="2" fill="${col}" stroke="#333"/>`+palm+[0,1,2,3].map(curl).join("")+fistFront+thumbFold;}
+  switch(pose){
+    case "open": return [0,1,2,3].map(i=>finger(FX[i],-19,FL[i],FA[i]*1.6)).join("")+palm+thumbOut;
+    case "flat": return [0,1,2,3].map(i=>finger(FX[i],-19,FL[i],0)).join("")+palm+thumbFlat;
+    case "fist": return palm+[0,1,2,3].map(curl).join("")+fistFront+thumbFold;
+    case "thumb": return palm+[0,1,2,3].map(curl).join("")+fistFront+thumbUp;
+    case "point": return ext(1)+palm+thumbFold;
+    case "n2": return ext(2)+palm+thumbFold;
+    case "n3": return ext(3)+palm+thumbFold;
+    case "n4": return ext(4)+palm+thumbFold;
+    case "n5": return [0,1,2,3].map(i=>finger(FX[i],-19,FL[i],FA[i]*1.6)).join("")+palm+thumbOut;
+  }
+}
+function hand(w,ang,pose,k=1.18){
+  const m=w[0]>120?-1:1;
+  return `<g transform="translate(${w[0]} ${w[1]}) rotate(${ang}) scale(${m*k} ${k})">${handLocal(pose)}</g>`;
+}
+function seg(a,b,c,w){return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${OUT}" stroke-width="${w+2}" stroke-linecap="round"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}
+function armDraw(a){
+  const U=SPORT.uniform, s=a.s,e=a.e,w=a.w;
+  const ang=a.ang!=null?a.ang:Math.atan2(w[0]-e[0],-(w[1]-e[1]))*180/Math.PI;
+  const mid=[s[0]+(e[0]-s[0])*(U.sleeve||.5),s[1]+(e[1]-s[1])*(U.sleeve||.5)];
+  const extra=a.flag?`<line x1="${w[0]}" y1="${w[1]}" x2="${a.flag[0]}" y2="${a.flag[1]}" stroke="#555" stroke-width="3"/><path d="M${a.flag[0]},${a.flag[1]} l${a.flag[2]||26},4 l-4,16 l-${(a.flag[2]||26)-4},-4 Z" fill="#ffd400" stroke="#b30000" stroke-width="2"/>`:"";
+  return seg(s,e,SKIN,13)+seg(e,w,SKIN,11)+seg(s,mid,U.shirt,19)+extra+hand(w,ang,a.p);
+}
+const L0=[95,94], R0=[145,94];
+const LD={s:L0,e:[89,140],w:[88,182],p:"flat",ang:178}, RD={s:R0,e:[151,140],w:[152,182],p:"flat",ang:182};
+function ref(arms,extra="",vb="0 -44 240 342"){
+  const U=SPORT.uniform;
+  const legs=U.shorts
+   ?`<path d="M96,168 L119,168 L118,206 L100,206 Z" fill="${U.pants}" stroke="#000"/><path d="M121,168 L144,168 L140,206 L122,206 Z" fill="${U.pants}" stroke="#000"/>
+     <rect x="102" y="206" width="14" height="38" fill="${SKIN}" stroke="${OUT}" stroke-width=".8"/><rect x="124" y="206" width="14" height="38" fill="${SKIN}" stroke="${OUT}" stroke-width=".8"/>
+     <rect x="101" y="238" width="16" height="48" rx="3" fill="${U.socks||"#111"}"/><rect x="123" y="238" width="16" height="48" rx="3" fill="${U.socks||"#111"}"/>`
+   :`<path d="M96,168 L119,168 L117,284 L102,284 Z" fill="${U.pants}" stroke="#000"/><path d="M121,168 L144,168 L138,284 L123,284 Z" fill="${U.pants}" stroke="#000"/>`;
+  return `<svg class="fig" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${DEFS}
+  <defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="${U.shirtD}"/><stop offset=".25" stop-color="${U.shirt}"/><stop offset=".75" stop-color="${U.shirt}"/><stop offset="1" stop-color="${U.shirtD}"/></linearGradient>
+  <radialGradient id="fc" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f0c39b"/><stop offset="1" stop-color="${SKD}"/></radialGradient>
+  <linearGradient id="bgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a433c"/><stop offset=".82" stop-color="#3a342e"/><stop offset=".82" stop-color="${U.floor||"#6b4a2c"}"/><stop offset="1" stop-color="${U.floor2||"#5a3d24"}"/></linearGradient></defs>
+  <rect x="-60" y="-44" width="360" height="342" fill="url(#bgf)"/>
+  <ellipse cx="120" cy="292" rx="44" ry="5" fill="#000" opacity=".35"/>
+  ${legs}
+  <ellipse cx="106" cy="288" rx="13" ry="5.5" fill="${U.shoes||"#0c0c0c"}"/><ellipse cx="134" cy="288" rx="13" ry="5.5" fill="${U.shoes||"#0c0c0c"}"/>
+  <rect x="112" y="58" width="16" height="26" rx="5" fill="${SKD}"/>
+  <path d="M94,88 Q120,80 146,88 L151,100 L146,172 L94,172 L89,100 Z" fill="url(#sh)" stroke="#3d4247"/>
+  <path d="M110,84 L120,98 L130,84" fill="none" stroke="${U.collar||"#222"}" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="93" y="164" width="54" height="8" fill="#111"/><rect x="117" y="164" width="7" height="8" fill="#888"/>
+  <rect x="99" y="106" width="13" height="9" rx="2" fill="${U.badge||"#2b2f33"}"/><text x="105.5" y="113" font-size="5.5" fill="#ddd" text-anchor="middle" font-family="Oswald">REF</text>
+  <ellipse cx="102" cy="48" rx="3.5" ry="6" fill="${SKD}"/><ellipse cx="138" cy="48" rx="3.5" ry="6" fill="${SKD}"/>
+  <ellipse cx="120" cy="46" rx="17" ry="20.5" fill="url(#fc)" stroke="${OUT}" stroke-width=".8"/>
+  ${U.cap?`<path d="M102,34 Q102,17 120,17 Q138,17 138,34 Z" fill="${U.cap}" stroke="#000"/><path d="M101,34 Q120,37 150,31 L149,35 Q120,41 101,38 Z" fill="${U.cap}" stroke="#000"/>`
+         :`<path d="M102,46 Q99,22 120,21 Q141,22 138,46 Q137,33 128,31 Q121,35 110,32 Q104,35 102,46 Z" fill="#2a1c12" stroke="#120b06" stroke-width=".8"/><path d="M110,25 Q120,22 130,26" stroke="#5a3b24" stroke-width="1.2" fill="none"/>`}
+  <path d="M109,40 Q112,38 115,40 M125,40 Q128,38 131,40" stroke="#2a1d14" stroke-width="1.4" fill="none"/>
+  <ellipse cx="112.5" cy="45" rx="1.6" ry="1.9" fill="#1a1a1a"/><ellipse cx="127.5" cy="45" rx="1.6" ry="1.9" fill="#1a1a1a"/>
+  <path d="M120,46 L118,54 L121,55" stroke="${OUT}" stroke-width="1" fill="none"/>
+  <path d="M114,59 Q120,62 126,59" stroke="#8a3f2c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  ${arms.map(armDraw).join("")}${extra}</svg>`;
+}
+
+/* ===================== 籃球內容包 ===================== */
+const OBRI_URL="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-interpretations-v1-0.pdf";
+const SPORT={
+  id:"basketball", name:"籃球", storeKey:"refTrainer:",
+  title:"籃球裁判判決訓練器", sub:"依 FIBA《Official Basketball Rules 2026》（2026/10/1 起生效）設計",
+  uniform:{shirt:"#8e959c",shirtD:"#5f666d",pants:"#1d1d1f"},
+  artLabel:a=>a==="A"?"附錄 A":a.length===1?"附錄 "+a:"第 "+a+" 條",
+  sigArt:["A"],
+  cats:["違例","犯規","比賽管理","2026 新規","規則解釋判例"],
+  calls:["不吹（合法）","走步","非法運球（兩次運球）","攜帶球","3 秒違例","5 秒違例","8 秒違例","24 秒違例","回場違例","腳踢球","出界","干擾投籃／干擾籃球","阻擋犯規","帶球撞人","拉人","推人","非法用手","投籃犯規","擾亂犯規","惡意犯規","技術犯規（第 1 類）","技術犯規（第 2 類）","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，選出正確判決與罰則"},
+   {id:"new26",kind:"cat",cats:["2026 新規"],ic:"🆕",name:"2026 新規則",desc:"投籃動作、新犯規、記錄表、重播等今年的變更"},
+   {id:"obri",kind:"cat",cats:["規則解釋判例"],ic:"📘",name:"規則解釋判例",desc:"依官方 OBRI 2026 判例改寫的 70 題"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖、地板特寫與手勢圖做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"clock",kind:"cat",cats:["進攻計時器"],ic:"⏱️",name:"進攻計時器",desc:"24／14 秒該重置還是繼續？"},
+   {id:"sig",kind:"sig",ic:"✋",name:"裁判手勢",desc:"看手勢描述，說出代表的判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文編號整理的 FIBA 2026 規則重點"},
+  ],
+  overlays:{
+   ra:`<rect x="432" y="104.5" width="108" height="91" fill="#f07c2a" opacity=".3"/>`,
+   nc:`<path d="M510.8,127 A23 23 0 0 0 510.8,173 Z" fill="#ffd166" opacity=".3"/>`,
+  },
+  logo:`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f07c2a"/><path d="M2 24h44M24 2v44M9 9c8 6 8 24 0 30M39 9c-8 6-8 24 0 30" stroke="#1a0f06" stroke-width="2.4" fill="none"/></svg>`,
+  note:`本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則書與規則解釋（OBRI）。圖片與動畫為示意圖，非真實比賽畫面。國內各聯賽與賽會採用新版規則的時間可能不同，正式執法前請以中華民國籃球協會及賽會公告為準。`,
+  rulesub:"FIBA Official Basketball Rules 2026 條文重點",
+  docs:[
+   ["Official Basketball Rules 2026","規則條文（OBR）全文 PDF，2026/10/1 起生效","https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf"],
+   ["Official Basketball Rules Interpretations 2026","規則解釋（OBRI）全文 PDF：依條文編號排列的官方判例",OBRI_URL],
+   ["Rules Changes 2026","2026 年版規則變更摘要 PDF","https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-rule-changes-v10a.pdf"],
+  ],
+  docsInline:`完整條文請見 <a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf">規則書 OBR 2026（PDF）</a>；判例請查 <a href="${OBRI_URL}">規則解釋 OBRI 2026（PDF）</a> 同一條文編號的部分。`,
+  bg:{},
+};
+/* ===================== 題庫 ===================== */
+/* 每題的 opts[0] 為正確答案，出題時會隨機排序 */
+const SCEN = [
+ // ---- 違例 ----
+ {cat:"違例",q:"A1 接球後雙腳著地並以左腳為中樞腳。A1 開始運球時，球離手之前左腳已離開地面。",opts:["走步違例，B 隊於最近違例處擲界外球","合法，運球前中樞腳可以抬起","兩次運球違例","不吹，屬於收球的「零步」"],exp:"開始運球時，中樞腳必須在球離手之後才能離地。球離手前抬起中樞腳就是走步。"},
+ {cat:"違例",q:"A1 運球切入，在收球的瞬間右腳正好踩在地上，接著左、右各再踏一步後起跳上籃。",opts:["合法：收球時著地的那一步是「零步」，之後可再走兩步","走步：收球後共踏了三步","走步：上籃只能走一步","兩次運球違例"],exp:"FIBA 規則中，行進間或運球結束時收球，收球時著地的那隻腳為「零步」，不計入兩步；之後還可以踏兩步來停止、傳球或投籃。"},
+ {cat:"違例",q:"A1 運球結束後雙手持球，接著又開始運球（期間球未觸及其他球員、籃框或籃板）。",opts:["兩次運球（非法運球）違例","走步違例","合法，只要沒有移動腳步","攜帶球違例"],exp:"運球結束後，在失去對活球的控制之前不得再次運球，否則為非法運球（俗稱兩次運球）。"},
+ {cat:"違例",q:"A 隊在前場控球、比賽計時鐘運行中，A4 站在對方限制區內已超過 3 秒，並未試圖離開。",opts:["3 秒違例","不吹，只有持球者才算 3 秒","5 秒違例","不吹，3 秒只在最後 2 分鐘適用"],exp:"球隊在前場控制活球且比賽計時鐘運行時，進攻球員不得在對方限制區內停留超過連續 3 秒。"},
+ {cat:"違例",q:"A1 在前場持球，被 B1 在 1 公尺內積極防守，A1 持球 5 秒既不傳、不投也不運球。",opts:["5 秒違例（被嚴密防守）","8 秒違例","不吹，前場沒有時間限制","3 秒違例"],exp:"被嚴密防守的球員（防守者在 1 公尺內積極防守）持球時，必須在 5 秒內傳、投、滾或運球。"},
+ {cat:"違例",q:"A 隊在後場獲得球權後，8 秒內未能將球推進到前場。",opts:["8 秒違例","24 秒違例","5 秒違例","不吹，只要 24 秒內出手即可"],exp:"球隊在後場控球時，必須在 8 秒內使球進入前場。"},
+ {cat:"違例",q:"A 隊已在前場控球。A1 在前場傳球，球越過中線，由在後場的 A2 首先觸及。",opts:["回場違例（球回後場）","合法，球是用傳的","8 秒重新起算，不吹","只有運球回後場才算違例"],exp:"在前場控球的球隊，若球由其隊員最後在前場觸及，又由其隊員在後場首先觸及，即為回場違例。"},
+ {cat:"違例",q:"A 隊在前場控球，B1 把球拍回 A 隊後場，A2 在後場撿到球。",opts:["沒有違例，比賽繼續","回場違例","A 隊必須重新擲界外球","爭球情況"],exp:"回場違例的條件之一是「球最後由同隊在前場觸及」。這裡最後觸球的是防守方 B1，所以不構成違例。"},
+ {cat:"違例",q:"A1 投籃，球在下降過程中、完全高於籃框水平，B1 在籃框上方觸球把球拍掉。",opts:["干擾投籃違例：A 隊得分（依投籃位置判 2 或 3 分）","合法封阻","干擾投籃違例：A 隊重新擲界外球","爭球情況"],exp:"投籃的球在下降時且完全高於籃框水平，任何球員都不得觸球。防守方違例時判進攻方得分。"},
+ {cat:"違例",q:"A1 運球，B1 用腳故意踢到球，球滾出界。",opts:["B1 腳踢球違例，A 隊保有球權擲界外","不吹，球出界由 A 隊擲界外，與踢球無關","A 隊違例，B 隊球權","爭球情況"],exp:"故意以腳或腿任何部位踢擊或阻擋球是違例。違例的是防守方，所以由 A 隊在最近處擲界外球（進攻計時器處理見計時器練習）。"},
+ {cat:"違例",q:"A1 擲界外球，裁判給球後 A1 拿著球超過 5 秒仍未傳出。",opts:["擲界外球 5 秒違例，B 隊球權","不吹，擲界外球沒有時間限制","A 隊被判技術犯規","8 秒違例"],exp:"擲界外球球員必須在 5 秒內將球擲出。"},
+ {cat:"違例",q:"A1 罰球，裁判將球交給他後已過 5 秒，A1 仍未出手。",opts:["罰球違例","不吹，罰球員有 10 秒","技術犯規","重罰一次"],exp:"罰球員必須在裁判交球後 5 秒內出手。"},
+ // ---- 犯規 ----
+ {cat:"犯規",q:"B1 在無撞人半圓區外，面向 A1、雙腳著地，並在 A1 起跳前就已站定位置。A1 運球直接撞上 B1 的軀幹。",opts:["A1 帶球撞人（進攻犯規），B 隊擲界外，不罰球","B1 阻擋犯規","雙方犯規","不吹，屬於正常身體接觸"],exp:"B1 已建立合法防守位置（面向對手、雙腳著地），A1 造成的身體接觸由 A1 負責，判帶球撞人。進攻方的控球隊犯規不判罰球。"},
+ {cat:"犯規",q:"A1 已經騰空準備上籃，B1 此時才橫移到 A1 的落地路線上，雙方發生接觸。",opts:["B1 阻擋犯規","A1 帶球撞人","不吹","雙方犯規"],exp:"對空中的球員，防守者必須在對手起跳前就建立合法位置。對手騰空後才移入，屬阻擋犯規。"},
+ {cat:"犯規",q:"A1 切入騰空上籃，B1 雙腳都站在無撞人半圓區內，且已站定。A1 撞上 B1 的軀幹。",opts:["不能判 A1 帶球撞人，此接觸由 B1 負責","A1 帶球撞人，因為 B1 已站定","雙方犯規","爭球"],exp:"無撞人半圓區規則：空中進攻球員切入時，若防守者站在半圓區內，不得判進攻者帶球撞人（進攻者違法使用手、臂、腿或身體的情況除外）。"},
+ {cat:"犯規",q:"A1 在三分線外投籃，球未進，投籃過程中被 B1 打手犯規。",opts:["A1 罰球 3 次","A1 罰球 2 次","A1 罰球 1 次","A 隊擲界外，不罰球"],exp:"投籃中被犯規、球未中：投 2 分球罰 2 次，投 3 分球罰 3 次。"},
+ {cat:"犯規",q:"A1 投兩分球，被 B1 犯規，球仍然進籃。",opts:["得分有效，再罰 1 次","得分有效，再罰 2 次","不計分，罰 2 次","得分有效，A 隊擲界外"],exp:"投籃中被犯規且球中籃：得分有效，再加罰 1 次。"},
+ {cat:"犯規",q:"B 隊在本節已累積 4 次球隊犯規。B2 對正在運球（非投籃）的 A2 犯規。",opts:["A2 罰球 2 次","A 隊擲界外，不罰球","A2 罰球 1 次","A2 罰球 3 次"],exp:"一節中球隊犯規已達 4 次後，之後的球員犯規（非投籃）判罰球 2 次。"},
+ {cat:"犯規",q:"B 隊在本節僅有 2 次球隊犯規。B2 對正在運球（非投籃）的 A2 犯規。",opts:["A 隊在最近處擲界外，不罰球","A2 罰球 2 次","A2 罰球 1 次","A 隊在前場擲界外線擲球"],exp:"未達球隊犯規罰則（4 次）時，非投籃犯規由被犯規方在最近處擲界外球。"},
+ {cat:"犯規",q:"A 隊控球中，A3 做違法掩護撞倒 B3。A 隊本節已有 5 次球隊犯規。",opts:["A3 犯規，B 隊擲界外，不罰球","B3 罰球 2 次","B3 罰球 1 次","雙方犯規"],exp:"控球隊（或擲界外球權隊）隊員的犯規，即使已達球隊犯規罰則，也不判罰球，由對方擲界外。"},
+ {cat:"犯規",q:"A1 快攻持球推進，前方已無任何防守者。B1 從後方拉住 A1 的手臂以阻止快攻（尚未開始投籃動作）。",opts:["B1 擾亂犯規（Disruptive foul）：A1 罰球 2 次，之後 A 隊於前場擲界外線擲球","一般個人犯規：A 隊擲界外","B1 惡意犯規（Flagrant foul），取消比賽資格","技術犯規，罰 1 次"],exp:"2026 新規（第 37 條）：從後方或側面對前進中的對手造成違法接觸，且該對手與球籃之間沒有防守者，判擾亂犯規。罰則為罰球 2 次（非投籃時），之後在前場擲界外線擲界外球。擾亂犯規計入球隊犯規，但不列入取消比賽資格的計算。"},
+ {cat:"犯規",q:"第二節剩 3 秒，B2 不是為了搶球，而是刻意對 A2 製造接觸，想讓比賽計時鐘停止。",opts:["擾亂犯規（Disruptive foul）","一般個人犯規","技術犯規","不吹，屬戰術犯規允許範圍"],exp:"2026 新規：防守者在節末為了使比賽計時鐘或進攻計時器停止，而做出非合法搶球的不必要接觸，判擾亂犯規。"},
+ {cat:"犯規",q:"爭搶籃板時，A4 揮肘打中 B4 頭部，動作猛烈，可能造成受傷，並非合法的籃球動作。",opts:["惡意犯規（Flagrant foul），列入取消比賽資格的計算","擾亂犯規","一般個人犯規","第 2 類技術犯規"],exp:"2026 新規（第 38 條）：非合法籃球動作，或魯莽、暴力、危險而可能造成對手受傷的接觸，判惡意犯規。惡意犯規列入取消比賽資格的計算。"},
+ {cat:"犯規",q:"A5 本場已被判 1 次第 1 類技術犯規，之後又被判 1 次惡意犯規。",opts:["A5 取消比賽資格","A5 可繼續比賽，因為兩種犯規類別不同","A5 再被判 1 次犯規才取消資格","由教練決定是否換下"],exp:"2026 新規：2 次第 1 類技術犯規、2 次惡意犯規，或 1 次第 1 類技術犯規加 1 次惡意犯規，球員即取消該場比賽資格。"},
+ {cat:"犯規",q:"A3 本場已有 2 次擾亂犯規，現在又被判 1 次第 1 類技術犯規。",opts:["A3 不會因此取消比賽資格（擾亂犯規不列入計算）","A3 取消比賽資格","A3 須停賽下一場","A3 犯滿離場"],exp:"擾亂犯規不列入取消比賽資格的計算；第 1 類技術犯規目前只有 1 次。但仍要注意：所有犯規都計入個人犯規次數，滿 5 次一樣要離場。"},
+ {cat:"犯規",q:"B3 對裁判比出不雅手勢。這次技術犯規屬於哪一類？",opts:["第 1 類技術犯規（列入取消資格計算）","第 2 類技術犯規（不列入取消資格計算）","擾亂犯規","不是犯規，只需口頭警告"],exp:"2026 新規：對裁判不敬、使用冒犯性言語或手勢、挑釁對手、遮擋視線等行為類技術犯規屬第 1 類，列入取消比賽資格計算。"},
+ {cat:"犯規",q:"A2 灌籃後吊在籃框上（並非為了避免受傷）。這次技術犯規屬於哪一類？",opts:["第 2 類技術犯規（不列入取消資格計算）","第 1 類技術犯規（列入取消資格計算）","惡意犯規","不吹"],exp:"2026 新規：延誤比賽、吊框、最後一次罰球時干擾投籃等非接觸的行為或行政性違規，屬第 2 類技術犯規，不列入取消比賽資格計算。"},
+ {cat:"犯規",q:"A1 罰最後一次球，球在下降時，B4 觸球干擾。",opts:["A 隊得 1 分，並判 B4 第 2 類技術犯規","重罰一次","只判 A 隊得 1 分，沒有其他罰則","判 B4 惡意犯規"],exp:"2026 新規：最後一次罰球被防守方干擾投籃，進攻方得 1 分，並判該防守者第 2 類技術犯規。"},
+ {cat:"犯規",q:"B5 本場已有 4 次個人犯規，現在又被判 1 次防守犯規。",opts:["B5 犯滿 5 次，必須離場","B5 取消比賽資格並記 D","B5 可繼續比賽到第 6 次","由裁判長決定"],exp:"FIBA 規則中，球員累積 5 次犯規即須離場（犯滿離場），這與「取消比賽資格」不同。"},
+ // ---- 比賽管理 ----
+ {cat:"比賽管理",q:"A1 罰最後一球命中。B 隊應如何恢復比賽？",opts:["B 隊在端線後擲界外，可沿端線移動或傳給同樣在端線後的隊友","B 隊在中線擲界外","B 隊在前場擲界外線擲界外","跳球"],exp:"投籃或最後一次罰球得分後，由對方在端線後任何位置擲界外球，擲球者可沿端線移動或傳給在端線後的隊友。"},
+ {cat:"比賽管理",q:"第四節最後 2 分鐘內，A 隊投籃得分。比賽計時鐘應該？",opts:["停止","繼續運行","只有罰球得分才停止","只有在延長賽才停止"],exp:"第四節及每個延長賽的最後 2 分鐘，投籃得分後比賽計時鐘停止。"},
+ {cat:"比賽管理",q:"依 FIBA 規則，每隊在下半場最多可請幾次暫停？",opts:["3 次（第四節最後 2 分鐘內最多 2 次）","2 次","3 次，且最後 2 分鐘不限","4 次"],exp:"上半場 2 次、下半場 3 次（第四節最後 2 分鐘內最多 2 次）、每個延長賽 1 次。未使用的暫停不能留到下一個半場或延長賽。"},
+ {cat:"比賽管理",q:"A2 與 B2 雙手同時緊握球，誰也無法取得控制。",opts:["爭球情況：依交替擁有箭頭決定擲界外球權","在中圈跳球","由最後控球的隊擁有球權","由防守隊擁有球權"],exp:"除了比賽開始時的跳球之外，所有爭球情況都依交替擁有程序（箭頭方向）判給擲界外球權。"},
+ {cat:"比賽管理",q:"比賽開始時，第一節的球權如何決定？",opts:["中圈跳球","擲硬幣","主隊先攻","客隊先攻"],exp:"第一節以中圈跳球開始；跳球後未取得球權的隊伍，在下一次爭球情況時取得第一次交替擁有球權。"},
+];
+
+const CLOCK = [
+ {sc:"17",q:"A1 投籃，球碰到籃框後彈出，由進攻的 A4 搶到籃板。",opts:["重置為 14 秒","重置為 24 秒","繼續計時（17）","24 秒違例"],exp:"球碰籃框後由原進攻隊取得控制：重置為 14 秒。"},
+ {sc:"9",q:"A1 投籃碰框未進，由防守的 B3 搶到籃板。B 隊的進攻計時器應該？",opts:["重置為 24 秒","重置為 14 秒","繼續計時（9）","關閉計時器"],exp:"球碰框後由對方取得控制，屬於新的控球：24 秒。"},
+ {sc:"18",q:"A 隊在前場控球，B2 一般防守犯規（B 隊未達球隊犯規罰則），A 隊在前場擲界外。",opts:["繼續計時（18）","重置為 14 秒","重置為 24 秒","重置為 8 秒"],exp:"前場擲界外，且剩餘 14 秒或以上：不重置，繼續計時。"},
+ {sc:"9",q:"A 隊在前場控球，B2 一般防守犯規（未達罰則），A 隊在前場擲界外。",opts:["重置為 14 秒","繼續計時（9）","重置為 24 秒","24 秒違例"],exp:"前場擲界外，且剩餘不足 14 秒：重置為 14 秒。"},
+ {sc:"20",q:"A 隊仍在後場運球推進時，B1 防守犯規（未達罰則），A 隊在後場擲界外。",opts:["重置為 24 秒","繼續計時（20）","重置為 14 秒","重置為 8 秒"],exp:"防守方犯規或違例而在後場擲界外：重置為 24 秒（8 秒也重新計算）。"},
+ {sc:"6",q:"A 隊在前場控球，B3 把球拍出界，A 隊擲界外。",opts:["繼續計時（6）","重置為 14 秒","重置為 24 秒","24 秒違例"],exp:"球出界不屬於「因犯規或違例停止比賽」，原控球隊擲界外時進攻計時器繼續，不重置。"},
+ {sc:"10",q:"A 隊在前場控球，B1 故意踢球，A 隊擲界外。",opts:["重置為 14 秒","繼續計時（10）","重置為 24 秒","24 秒違例"],exp:"前場因防守方違例擲界外，剩餘不足 14 秒：重置為 14 秒。"},
+ {sc:"—",q:"B 隊被判擾亂犯規。罰球後，A 隊在前場擲界外線擲界外球。",opts:["重置為 14 秒","重置為 24 秒","延續原本剩餘秒數","8 秒"],exp:"在前場擲界外線擲界外球的罰則（擾亂犯規、惡意犯規）：進攻計時器設為 14 秒。"},
+ {sc:"—",q:"A 隊投籃得分後，B 隊在端線擲界外。",opts:["重置為 24 秒","重置為 14 秒","延續 A 隊原本剩餘秒數","8 秒"],exp:"對方得分後的新控球：24 秒。"},
+ {sc:"0",q:"A1 投籃時球已出手，球在空中時 24 秒訊號響起，球完全沒有碰到籃框，落地後由 A2 撿到。",opts:["24 秒違例","不吹，球已出手","重置為 14 秒","重置為 24 秒"],exp:"球已出手但未碰籃框（也未中籃），即為 24 秒違例（除非防守方立即且明確取得控球，則忽略訊號）。"},
+ {sc:"0",q:"A1 投籃出手後 24 秒訊號響，球碰籃框沒進，由 A3 搶到籃板。",opts:["沒有違例，重置為 14 秒","24 秒違例","重置為 24 秒","爭球"],exp:"訊號響前球已出手，之後球碰框：不構成 24 秒違例。進攻方搶到籃板則重置為 14 秒。"},
+ {sc:"11",q:"A 隊前場控球中發生爭球情況，箭頭指向 A 隊（A 隊保有球權）。",opts:["繼續計時（11）","重置為 14 秒","重置為 24 秒","24 秒違例"],exp:"爭球情況後，若由原控球隊擲界外，進攻計時器延續剩餘時間。"},
+ {sc:"12",q:"A 隊在前場控球時，A5 受傷，裁判停止比賽，之後由 A 隊擲界外繼續。",opts:["繼續計時（12）","重置為 14 秒","重置為 24 秒","重置為 8 秒"],exp:"因控球隊（A 隊）球員受傷而停止比賽，A 隊恢復比賽時進攻計時器延續，不重置。注意：若受傷的是防守方球員，則比照防守方犯規處理，前場不足 14 秒要重置為 14 秒（OBRI 2026 例 29/51-16）。"},
+ {sc:"12",q:"A 隊在前場控球時，B5 受傷，裁判停止比賽，之後由 A 隊擲界外繼續。",opts:["重置為 14 秒","繼續計時（12）","重置為 24 秒","重置為 8 秒"],exp:"因與防守方有關的原因（防守球員受傷）停止比賽，比照防守方犯規處理：前場擲界外、剩餘不足 14 秒，重置為 14 秒（OBRI 2026 例 29/51-16）。"},
+ {sc:"16",q:"第四節最後 2 分鐘，A 隊在後場控球時請暫停，教練選擇在前場擲界外線擲界外。",opts:["重置為 14 秒","繼續計時（16）","重置為 24 秒","重置為 8 秒"],exp:"最後 2 分鐘暫停後選擇在前場擲界外線擲球：剩餘 14 秒或以上設為 14 秒；13 秒或以下則延續。"},
+ {sc:"8",q:"第四節最後 2 分鐘，A 隊在後場控球時請暫停，教練選擇在前場擲界外線擲界外。",opts:["繼續計時（8）","重置為 14 秒","重置為 24 秒","24 秒違例"],exp:"剩餘 13 秒或以下，選擇前場擲界外線擲球時延續剩餘秒數。"},
+];
+
+const SIGNALS = [
+ ["雙拳在身前上下繞圈轉動","走步"],
+ ["雙手在身前做出拍球的動作","非法運球（兩次運球）"],
+ ["手掌做出半圈翻轉的動作","攜帶球（翻腕）"],
+ ["手臂向前伸出，比出 3 根手指","3 秒違例"],
+ ["比出 5 根手指","5 秒違例"],
+ ["比出 8 根手指","8 秒違例"],
+ ["手指輕觸肩膀","24 秒（進攻計時器）違例"],
+ ["用手指指向自己的腳","腳踢球違例"],
+ ["手臂在身前揮動、食指指向後場","回場違例"],
+ ["雙手叉腰","阻擋犯規"],
+ ["握拳撞擊另一手的掌心","帶球撞人"],
+ ["一手往下抓住另一手的手腕","拉人"],
+ ["雙手做出往前推的動作","推人"],
+ ["雙手比出 T 字","技術犯規"],
+ ["高舉雙手、大拇指朝上","爭球情況"],
+ ["雙手前臂在胸前交叉","替補"],
+ ["手掌與食指比出 T 字","暫停"],
+ ["單手舉起比出 3 根手指","3 分球試投"],
+ ["雙手高舉比出 3 根手指","3 分球得分"],
+ ["張開手掌高舉","停錶"],
+ ["握拳高舉","犯規停錶"],
+ ["手掌由上往下劈","開錶"],
+ ["伸出食指，手掌在頭上方繞圈","進攻計時器重置"],
+ ["雙臂在身前快速交叉揮動","取消得分／取消比賽動作"],
+];
+
+
+
+/* ===================== 2026 新規題（依 FIBA Rules Changes 2026 摘要自行改寫） ===================== */
+const N26="2026 新規";
+SCEN.push(
+ {cat:N26,art:["15"],q:"第二節還剩 6 分鐘，進攻計時器剩 15 秒。A1 還在後場，就開始把球往上舉、朝前場的球籃做出投籃動作，此時被 B1 犯規。",opts:["不算投籃動作，依非投籃犯規處理","算投籃動作，罰球 3 次","算投籃動作，罰球 2 次","A1 違例"],exp:"2026 年版規定，球員必須在前場才可能處於投籃動作。只有在節末、延長賽末比賽計時鐘結束前，或進攻計時器結束前的最後一個動作才例外。"},
+ {cat:N26,art:["15"],q:"第一節剩 1.2 秒，A1 在後場收球，球已停在手中準備出手投遠，就被 B1 犯規。",opts:["可視為投籃動作","不可能是投籃動作，因為在後場","一律判擾亂犯規","只判 A 隊擲界外"],exp:"節末計時鐘結束前的最後一個動作是例外，球員在全場任何地方都可能處於投籃動作。這種情況下，投籃動作從收球、球停在手中時開始。"},
+ {cat:N26,art:["15"],q:"A1 切入，收球後在連續的投籃動作中只踏了第一步，就被 B2 犯規。B2 主張「他還沒踏完兩步，不算投籃」。",opts:["B2 的說法錯誤：步數多寡與是否屬於投籃動作無關","B2 說得對：踏完兩步才算投籃動作","要看 A1 有沒有起跳","要看球是否已離手"],exp:"2026 年版明文規定，合法步數的多寡與投籃動作無關。切入時，從收球、球停在手中、接著連續做投籃動作開始，就算投籃動作。"},
+ {cat:N26,art:["15"],q:"A1 跳投時被 B1 打手犯規。A1 被打到之後，在空中改把球傳給 A2。",opts:["A1 不再被視為處於投籃動作，依非投籃犯規處理","仍是投籃犯規，罰 2 次","仍是投籃犯規，罰 3 次","雙方都不判"],exp:"跳投或移動中投籃被犯規後，若把球傳出，就不再算投籃動作。此外，被犯規後把球往遠離球籃的方向舉起，或舉球時沒有面向球籃，也同樣不算投籃動作。"},
+ {cat:N26,art:["15"],q:"A1 正要投籃，B1 抓住 A1 的手臂讓他無法出手，球始終沒有離開 A1 的手。",opts:["仍屬投籃動作中的犯規，依投籃犯規判罰球","球沒出手，不算投籃，A 隊擲界外","A1 走步","爭球情況"],exp:"投籃動作中手臂被對手抓住而無法得分時，球不必離手，仍視為投籃動作。"},
+ {cat:N26,art:["24"],q:"A1 運球結束、雙手持球後漏接，球掉到地上，沒有碰到任何其他球員。A1 撿起球後又開始運球。",opts:["非法運球（兩次運球）違例","合法，漏接後可以再運球","走步違例","不吹，只要球沒出界"],exp:"2026 年版第 24.2 條明列：運球結束後，只有在投籃、球被對手碰到，或傳球、漏接時球碰到其他球員，這三種情況下失去控球，才可以再運球。"},
+ {cat:N26,art:["24"],q:"A1 運球結束、雙手持球，B1 伸手把球拍掉。A1 搶回球後又開始運球。",opts:["合法，球被對手碰到後可以再運球","兩次運球違例","走步違例","爭球情況"],exp:"球被對手碰到，屬於允許再次運球的三種情況之一。"},
+ {cat:N26,art:["36"],q:"A 隊投籃得分後，B 隊準備快速擲界外，A3 故意碰球，延誤比賽。若判技術犯規，屬於哪一類？",opts:["第 2 類（不列入取消比賽資格計算）","第 1 類（列入取消比賽資格計算）","擾亂犯規","惡意犯規"],exp:"球穿過球籃後故意觸球、阻礙擲界外或罰球順利進行等延誤比賽行為，屬第 2 類技術犯規。"},
+ {cat:N26,art:["36"],q:"A 隊助理教練（坐在板凳區）對裁判出言不遜，被判技術犯規。這次犯規如何登記？",opts:["第 1 類技術犯規，登記在總教練名下（B），不計入球隊犯規","登記在助理教練名下，計入球隊犯規","第 2 類技術犯規，不登記","登記為擾亂犯規"],exp:"板凳區人員的第 1 類技術犯規，登記在總教練名下，不計入球隊犯規。"},
+ {cat:N26,art:["36","41"],q:"A 隊總教練已有 2 次因板凳人員引起的技術犯規（B），現在又因自己的行為被判 1 次技術犯規（C）。",opts:["總教練取消比賽資格","還不會，因為 C 只有 1 次","還不會，B 不算總教練的犯規","由技術代表決定"],exp:"總教練累計 3 次第 1 類技術犯規即取消比賽資格，可以全是 B（或 BD），也可以其中 1 次是 C。"},
+ {cat:N26,art:["36"],q:"B4 已有 1 次第 1 類技術犯規，現在因挑釁對手又被判第 1 類技術犯規，因此取消比賽資格。罰則怎麼執行？",opts:["只執行這次技術犯規的罰則，不再加取消比賽資格的罰則","技術犯規罰 1 次，再加取消資格罰 2 次","罰 2 次並在前場擲界外","不罰球，只請他離場"],exp:"因技術犯規累計而取消比賽資格時，只罰該次技術犯規，不再額外執行取消比賽資格的罰則。惡意犯規累計的情況也一樣。"},
+ {cat:N26,art:["37"],q:"A 隊抄截後，A2 往前場球籃快跑，A1 的長傳已經出手、正飛向 A2，A2 前方沒有任何防守者。B3 從側面撞倒 A2。",opts:["B3 擾亂犯規","一般個人犯規，因為 A2 還沒拿到球","不吹，球不在 A2 手上","B3 技術犯規"],exp:"從後方或側面對前進中的球員造成違法接觸，且前方沒有防守者時，不只是持球者，傳給他的球已出手、或他正要搶球，也都適用擾亂犯規。"},
+ {cat:N26,art:["37","42"],q:"B 隊本節已有 2 次球隊犯規，B1 被判 1 次擾亂犯規。B 隊的球隊犯規變成幾次？",opts:["3 次","2 次（擾亂犯規不計球隊犯規）","4 次（擾亂犯規算 2 次）","依裁判判斷"],exp:"擾亂犯規要登記給犯規球員，並計入球隊犯規。惡意犯規也一樣。"},
+ {cat:N26,art:["B"],q:"記錄台要在記錄表上登記一次擾亂犯規和一次惡意犯規，分別用什麼代號？",opts:["DI 和 FL","U 和 D","D 和 F","T 和 U"],exp:"2026 年版記錄表：擾亂犯規 DI、惡意犯規 FL，球員技術犯規兩類都記 T，總教練 C、板凳 B；凡列入取消比賽資格計算的犯規，都要加圈。"},
+ {cat:N26,art:["B"],q:"記錄表上，哪些犯規代號要加圈？",opts:["列入取消比賽資格計算的犯規","所有有罰球的犯規","所有技術犯規","第 5 次個人犯規"],exp:"2026 年版的新原則：凡是列入取消比賽資格計算的犯規，在記錄表上都加圈，例如惡意犯規和第 1 類技術犯規。有罰球的犯規照舊在旁邊註明罰球次數。"},
+ {cat:N26,art:["F"],q:"第四節最後 1 分鐘，A1 擲界外時，B2 犯規。裁判不確定犯規當下球是否還在 A1 手中。",opts:["可以用即時重播系統檢視","不能重播，以裁判當下判決為準","只有在延長賽才能重播","只有總教練挑戰才能看"],exp:"2026 年版附錄 F 新增：第四節及延長賽最後 2 分鐘內，擲界外時防守方犯規，可以重播確認當時球是否還在擲球者手中。"},
+ {cat:N26,art:["F","31"],q:"裁判判 A4 進攻方干擾投籃（不計分），之後重播發現判錯，而判決後球是合法進籃的。比賽如何恢復？",opts:["得分有效，B 隊在端線擲界外","仍不計分，B 隊擲界外","重新跳球","A 隊重新擲界外"],exp:"重播確認干擾投籃判錯時：判決後球合法進籃，得分有效，由防守方在端線擲界外；若有一方立即且明確取得控球，由該隊在最近處擲界外；雙方都沒有，則為爭球情況。"},
+ {cat:N26,art:["F"],q:"第二節，A1 投籃未中時被犯規，裁判判罰 2 次，但 A 隊認為是三分出手。裁判能用重播確認嗎？",opts:["可以，任何時間都能重播確認該罰 2 次還是 3 次","不行，只有最後 2 分鐘才能重播","不行，只有得分的投籃才能確認 2 或 3 分","只能在中場休息時確認"],exp:"附錄 F 列出比賽任何時間都可以重播的情況，其中包括：投籃未中被犯規後，該罰 2 次還是 3 次。"},
+ {cat:N26,art:["4"],q:"A5 穿的短襪幾乎被球鞋蓋住，從外面看不太到，但全隊襪子的主要顏色相同。",opts:["可以上場","不能上場，襪子必須看得到","要換成長襪才能上場","由對方教練決定"],exp:"2026 年版刪除了襪子必須看得到的規定，只要求全隊襪子的主要顏色相同。"},
+ {cat:N26,art:["2"],q:"某賽會的中線和中圈，顏色和邊線、端線都不一樣。這樣符合 2026 年版規則嗎？",opts:["符合，中線與中圈可以使用不同顏色","不符合，所有線都要同一顏色","不符合，只有三分線可以不同色","只有國際賽才可以"],exp:"2026 年版放寬線條顏色：所有界線須同色；成對的場地標線（限制區、三分線、無撞人半圓等）兩個半場要一致；中線和中圈可以與其他線不同色。所有線仍須寬 5 公分、清楚且對比明顯。"}
+);
+SIGNALS.push(["手臂伸直於身體側邊，在胸前水平來回揮動兩次","延誤比賽"],["握拳高舉後放下，在肩前比出 2 根手指","擾亂犯規"],["雙手高舉過頭，一手握住另一手的手腕","惡意犯規"]);
+
+
+/* ===================== 規則解釋判例題（依 FIBA OBRI 2026 判例自行改寫，非原文） ===================== */
+const OB="規則解釋判例";
+const ob=(art,ref,q,opts,exp)=>({cat:OB,art,q,opts,exp:exp+"（OBRI 2026 例 "+ref+"）"});
+SCEN.push(
+ ob(["4"],"4-10",`A 隊 12 名球員中，10 人穿白襪、2 人穿黑襪。`,["不允許，全隊襪子主要顏色須相同","允許，襪子顏色不限","允許，只要襪子看不到","只要有一半人同色即可"],`襪子不必露出來，但全隊襪子的主要顏色必須一致。`),
+ ob(["5"],"5-2",`A1 疑似扭傷腳踝倒地，隊醫進場治療，A1 很快就說自己可以繼續。`,["A1 必須被替換下場","A1 可以直接繼續比賽","A 隊必須請暫停才能留下 A1","由對方教練同意即可留下"],`球員只要在場上接受了治療或協助，就必須被替換。`),
+ ob(["9"],"9-2",`下半場開始時，A 隊因犯滿、受傷，可上場的球員只剩 4 人。`,["A 隊可以 4 人繼續比賽","A 隊判比賽棄權","B 隊也必須減為 4 人","A 隊須暫停直到湊滿 5 人"],`「5 人才能比賽」只適用於比賽開始時；之後人數不足可以繼續比賽。`),
+ ob(["25","12"],"12-13",`A1 持球跳起，被 B1 合法封阻。兩人落地時，只剩 A1 還拿著球，B1 已經放手。`,["A1 走步違例","爭球情況","合法，比賽繼續","B1 犯規"],`持球跳起後，若落地時只有自己握著球，等同持球落地，判走步；若兩人落地時都緊握著球，才是爭球情況。`),
+ ob(["12","23"],"12-14",`A1 與 B1 在空中同時緊握球，落地時 A1 一腳踩在邊線上。`,["爭球情況","A1 出界，B 隊球權","B1 犯規","A 隊球權"],`雙方都緊握著球時，判爭球情況，而不是出界。`),
+ ob(["13"],"13-5",`A1 在籃下把隊友 A2 抱起來，A2 趁勢灌籃。`,["A 隊違例，不計分，B 隊在後場罰球線延長線擲界外","合法，得分有效","A2 技術犯規","干擾籃球"],`不得以抬舉隊友的方式來玩球，屬違例。`),
+ ob(["15"],"15-5",`快攻中，A1 在前場、中線到三分線之間收球，還沒有向上舉球就被 B1 犯規。`,["不算投籃動作","算投籃動作，罰 2 次","算投籃動作，罰 3 次","一律判擾亂犯規"],`切入投籃的原則，一般從三分線到球籃之間才開始；這裡還沒向上舉球，不算投籃動作。`),
+ ob(["15"],"15-24",`A1 背對球籃接球，背對著球籃就開始向上舉球，轉身前被 B1 犯規。`,["不算投籃動作","算投籃動作","視球是否進籃而定","A1 走步"],`向上舉球時沒有面向球籃，不算投籃動作。`),
+ ob(["15"],"15-25",`A1 在籃下搶到籃板，抬頭看了一眼球籃後做反手上籃，向上舉球時被 B1 推人。`,["投籃動作中的犯規","不算投籃動作，因為是反手","不算投籃動作，因為背對球籃","雙方都不判"],`抬頭看球籃就視為面向球籃，所以反手上籃仍屬投籃動作。`),
+ ob(["15","34"],"15-21",`A1 切入投兩分球時被犯規，之後在球進籃前又走步。`,["不計分，A1 罰 2 次","得分有效，加罰 1 次","只判走步，B 隊球權","雙方抵消，跳球"],`犯規發生後的走步使得分無效，但投籃犯規的罰則照樣執行。`),
+ ob(["15","33"],"15-9",`A1 切入時，一手持球、另一手推開 B1，然後把球放進籃。`,["A1 控球隊犯規，不計分，B 隊在後場罰球線延長線擲界外","得分有效，加罰 1 次","B1 阻擋犯規","合法，屬正常身體接觸"],`持球進攻者推人屬控球隊犯規，得分不算。`),
+ ob(["16"],"16-2",`A1 在三分線外投籃，球在上升時，在兩分區的隊友 A2 合法碰到球，之後球進籃。`,["3 分","2 分","不計分","1 分"],`得分依出手位置決定；球在上升時被合法觸碰，不改變分值。`),
+ ob(["16"],"16-3",`A1 在兩分區投籃，B1 從 A 隊的三分區起跳把球碰了一下，球仍進籃。`,["2 分","3 分","不計分","1 分"],`分值依投籃者出手的位置決定，與觸球者站在哪裡無關。`),
+ ob(["16"],"16-10",`A1 擲界外，傳球被站在前場三分區的 A2 碰了一下後進籃。`,["2 分","3 分","不計分","1 分"],`擲界外的球被觸碰後進籃，一律 2 分。`),
+ ob(["16"],"16-12",`節末剩 0.2 秒，A 隊擲界外。下列哪一種得分方式仍有可能算分？`,["點撥或直接灌籃","接球後轉身跳投","接球後運一下再投","都不可能算分"],`剩 0.3 秒時，才可能接球後投籃；剩 0.2 或 0.1 秒時，只有點撥或直接灌籃可能算分，且計時鐘歸零時手須已離球。`),
+ ob(["16","50"],"16-15",`第四節剩 2:02 時，A 隊投籃得分。比賽計時鐘應該？`,["繼續運行","停止","改用每球停錶","由裁判決定"],`投籃得分後停錶，只適用於第四節及延長賽計時鐘顯示 2:00 以下時。`),
+ ob(["17","23"],"17-35",`A2 接 A1 的擲界外傳球時，一隻腳踩在邊線上。`,["A2 出界違例，B 隊在最近處擲界外","合法，擲界外時線不算出界","重新擲界外","A1 擲界外違例"],`接球時腳碰到界線就是出界，不論是不是擲界外。`),
+ ob(["17"],"17-40",`B 隊得分後，A1 在端線後擲界外。A2 從端線後起跳接住球，落地時踩在場內。`,["A2 違例","合法","A1 違例","重新擲界外"],`端線後的隊友在空中接球後，可以再傳回界外、傳進場內或落回界外；但持球落在場內就是違例。`),
+ ob(["17","13"],"17-39",`B 隊得分後，A 隊擲界外，球已傳進場內，B2 在端線附近故意踢球。`,["B2 腳踢球違例；A 隊在端線後擲界外，但不能再沿端線移動","A 隊重新擲界外，仍可沿端線移動","B 隊球權","不吹"],`違例後重新擲界外，就不再是「得分後的擲界外」，擲球者失去沿端線移動的權利。`),
+ ob(["17","36"],"17-2",`第三節，A1 在後場擲界外，B1 把手伸過界線去攔傳球（本場 B 隊第一次）。`,["延誤比賽警告，全隊適用；重新擲界外，A 隊 24 秒","直接判 B1 第 2 類技術犯規","直接判 B1 第 1 類技術犯規","不吹"],`第一次給延誤比賽警告，並告知 B 隊教練，此後全隊適用；再犯判第 2 類技術犯規。`),
+ ob(["23"],"23-2",`B1 一腳踩在界外，A1 用身體碰到 B1（球沒有碰到 B1）。`,["合法，比賽繼續","B1 出界違例","A1 出界違例","A1 犯規"],`球員出界，是指碰到界線、界外地面或球員以外的物體；碰到其他球員不算。`),
+ ob(["23"],"23-3",`B1 一腳踩在界外，A1 運球時，球碰到 B1。`,["B1 出界違例，A 隊擲界外","A1 出界違例","合法","爭球"],`踩在界外的球員被球碰到，該球員使球出界。`),
+ ob(["24"],"24-2",`A1 還沒運球，就把球丟向籃板，在其他人碰到之前自己接住。`,["合法，A1 可以投籃、傳球或開始運球","兩次運球違例","走步","A1 只能投籃或傳球"],`還沒運過球，丟籃板再接住不算運球，之後仍可開始運球。`),
+ ob(["24"],"24-3",`A1 運球結束後，把球丟向籃板，球落地彈起後，A1 再開始運球。`,["兩次運球違例","合法","走步","干擾籃球"],`運球結束後丟籃板，不屬於可再次運球的三種情況。如果是在球落地前自己接住則合法，但仍不能再運球。`),
+ ob(["24"],"24-8",`A1 運球結束後，故意把球丟到 B1 的腿上彈回，接住後再運球。`,["兩次運球違例","合法，球碰到對手","走步","B1 腳踢球"],`「球被對手碰到」才是例外；這裡是 A1 用球去碰 B1，不符合。`),
+ ob(["24"],"24-11",`A1 運球結束、雙手持球，B1 伸手碰到球，但 A1 始終握著球。`,["A1 不能再運球","A1 可以再運球，因為球被對手碰到","爭球情況","B1 犯規"],`A1 一直保有控球，沒有「失去控制」，所以不能再運球。`),
+ ob(["25"],"25-5",`A1 結束運球，用左腳起跳，落地時左腳先著地、右腳隨後，接著投籃。`,["走步違例","合法","兩次運球","合法，只要在兩步內"],`同一隻腳起跳又先落地，屬於同一腳連續觸地，是走步。`),
+ ob(["25"],"25-3",`A1 躺在地上時取得球，接著持球站起來。`,["走步違例","合法","兩次運球","爭球"],`躺在地上取得球後，可以傳球或開始運球（運球中站起來合法），但持球站起來是走步。`),
+ ob(["26"],"26-2",`A1 為了避開 3 秒違例，從端線走出界外，再走回限制區。`,["3 秒違例","合法，已經離開過限制區","出界違例","技術犯規"],`離開場地去避開 3 秒再回來，仍判 3 秒違例。`),
+ ob(["26"],"26-5",`A1 在前場擲界外，還沒傳球，A2 已在限制區內停留超過 3 秒。`,["合法，比賽計時鐘還沒開始","3 秒違例","5 秒違例","延誤比賽"],`3 秒規則只在比賽計時鐘運行時計算。`),
+ ob(["27"],"27-2",`A1 被嚴密防守 4 秒後漏接，又撿回球。`,["5 秒繼續計算，到 5 秒即違例","漏接後 5 秒重新計算","漏接算運球，不再計算 5 秒","兩次運球"],`漏接不是運球，所以 5 秒不會重新起算。`),
+ ob(["28","12"],"28-2",`A1 在後場運球 5 秒時發生爭球情況，箭頭指向 A 隊，A 隊在後場擲界外。`,["A 隊只剩 3 秒推進前場","8 秒重新計算","A 隊有 24 秒","改在前場擲界外"],`原控球隊在後場擲界外時，8 秒延續剩餘時間。`),
+ ob(["28"],"28-5",`A1 在後場運球，雙腳已踏進前場，但球仍在後場彈地。`,["仍在後場，8 秒繼續計算","已進入前場","回場違例","騎線，8 秒暫停"],`雙腳和球都要接觸前場，才算進入前場。`),
+ ob(["29"],"29/51-4",`進攻計時器快到時，A1 出手被 B1 合法封阻，接著 B1 對 A1 犯規，此時訊號響起，球沒碰到籃框。`,["24 秒違例；B1 的犯規不予理會（惡意或取消資格犯規除外）","B1 犯規，罰球","雙方抵消，跳球","A 隊重新擁有 14 秒"],`球沒碰到籃框而計時器到時，判 24 秒違例；之後的一般犯規不予理會。`),
+ ob(["29"],"29/51-16",`A 隊在前場控球，進攻計時器剩 4 秒，裁判因 B1 受傷停止比賽。A 隊擲界外，進攻計時器應為？`,["14 秒","4 秒","24 秒","8 秒"],`因與防守方有關的原因停止比賽，比照防守方犯規處理，前場不足 14 秒就重置為 14 秒。若受傷的是 A 隊球員，則延續 4 秒。`),
+ ob(["29"],"29/51-28",`進攻計時器剩 10 秒，A1 投籃球在空中，B2 在後場對 A2 犯規（B 隊本節第 2 次），之後球碰框沒進。`,["A 隊在前場擲界外，14 秒","A 隊擲界外，10 秒","A 隊擲界外，24 秒","A2 罰 2 次"],`犯規時球在空中，球沒進就由 A 隊在前場擲界外，不足 14 秒則設為 14 秒。`),
+ ob(["29"],"29/51-39",`A1 投籃碰框後，B1 碰到球，球出界。A 隊擲界外，進攻計時器應為？`,["14 秒（不論在前場或後場）","24 秒","延續原本秒數","依擲界外位置而定"],`球碰框後由原進攻隊擲界外，一律 14 秒。`),
+ ob(["29"],"29/51-45",`A1 投籃碰框，B1 搶到籃板並落地，A2 從 B1 手中把球拍掉，A3 接到球。`,["24 秒","14 秒","延續原本秒數","B 隊球權"],`B1 已明確取得控球，A 隊再拿回球就是新的控球，24 秒。`),
+ ob(["29","30"],"29/51-44",`A1 在前場傳空中接力，A2 沒接到，球碰到籃框後彈到 A 隊後場，A3 在後場拿到球。`,["回場違例","合法，14 秒","合法，24 秒","爭球"],`A 隊從未失去球隊控球，傳球碰框不改變這一點，所以在後場拿球是回場違例。`),
+ ob(["29"],"29/51-53",`第四節比賽計時鐘剩 12 秒時，A 隊取得新的控球。進攻計時器應該？`,["關閉，不顯示","顯示 24 秒","顯示 14 秒","顯示 12 秒"],`比賽計時鐘剩餘時間少於進攻計時器時間時，進攻計時器關閉。`),
+ ob(["30"],"30-4",`A1 擲界外傳給前場的 A2，A2 跳起在空中接球，落地在後場。`,["回場違例","合法，空中接球不算","合法，擲界外不適用回場","8 秒重新計算"],`擲界外時球隊已在前場取得控球，空中接球後落在後場就是回場違例。`),
+ ob(["30"],"30-2",`A1 傳給前場的 A2，B1 從 A 隊前場起跳，在空中抄到球，落地在 B 隊的前場（A 隊後場）。`,["沒有違例，B 隊取得新的控球","B 隊回場違例","A 隊回場違例","爭球"],`B1 在空中才取得控球，不構成 B 隊的回場違例。`),
+ ob(["30"],"30-17",`A1 在後場傳給中線附近的 A2，A2 一腳踩在前場時接球，另一腳隨後踏進後場。`,["合法","回場違例","8 秒違例","走步"],`A2 並沒有雙腳都接觸前場，A 隊還沒進入前場，所以不是回場。`),
+ ob(["30"],"30-9",`A1 在後場傳給同在後場的 A2，球先在前場彈地一下，再由 A2 在後場接住。`,["沒有違例","回場違例","8 秒違例","出界"],`球隊還沒在前場取得控球，不構成回場違例；8 秒會在 A2 觸球時重新開始計算。`),
+ ob(["31"],"31-16",`A1 投籃，球在最高點、高於籃框時，B2 碰到球。`,["合法","干擾投籃，判得分","干擾籃球，判得分","B2 技術犯規"],`只有球開始下降後才不能觸碰。`),
+ ob(["31"],"31-21",`A1 投籃，球在下降且高於籃框時，A2 和 B2 同時碰到球。`,["雙方都違例，不計分，依交替擁有擲界外","判 A 隊得分","B 隊擲界外","重新投籃"],`雙方同時干擾投籃，無論球是否進籃都不計分，以交替擁有恢復比賽。`),
+ ob(["31"],"31-23",`A1 投籃彈框後，B2 抓住籃框，把球撥開。`,["干擾籃球，判 A1 得分（2 或 3 分）","合法搶籃板","B2 技術犯規","爭球"],`防守方抓籃框並觸球，屬干擾籃球，判進攻方得分。`),
+ ob(["33"],"33-5",`A1 沿端線運球繞到籃板後方，再從籃板前方衝撞站在無撞人半圓區內的 B1。`,["A1 控球隊犯規（不適用無撞人半圓區規則）","B1 阻擋犯規","合法","雙方犯規"],`從籃板正後方進入的情況，不適用無撞人半圓區規則。`),
+ ob(["33"],"33-6",`A2 搶到 A1 的投籃籃板後，立刻衝撞站在無撞人半圓區內的 B1。`,["A2 控球隊犯規","B1 阻擋犯規","合法","雙方犯規"],`搶籃板後的動作，不適用無撞人半圓區規則。`),
+ ob(["33"],"33-8",`A1 切入，在空中把球傳給底角的 A2，接著撞上站在無撞人半圓區內的 B1。`,["合法，適用無撞人半圓區規則","A1 控球隊犯規","B1 阻擋犯規","雙方犯規"],`空中切入後把球傳出，仍適用無撞人半圓區規則。`),
+ ob(["33"],"33-7",`A1 切入，把球交給跟在後面的 A2，然後撞上無撞人半圓區內的 B1，替 A2 開路。`,["A1 控球隊犯規","合法，適用半圓區規則","B1 阻擋犯規","不吹"],`為持球隊友開路的衝撞，不受無撞人半圓區規則保護。`),
+ ob(["34"],"34-2",`第四節剩 1:31，A1 還沒擲出界外球，B2 就對 A2 違法接觸。`,["擲界外犯規：A2 罰 1 次（不排位），A 隊在最近處擲界外","一般個人犯規，A 隊擲界外","擾亂犯規，罰 2 次","技術犯規，罰 1 次"],`第四節及延長賽最後 2 分鐘，球離手前防守方的犯規屬擲界外犯規。`),
+ ob(["35"],"35-3",`A1 運球時，A1 與 B1 幾乎同時對彼此犯規，B 隊本節已達 5 次球隊犯規。`,["雙方犯規：不罰球，A 隊在最近處擲界外","A1 罰 2 次","雙方各罰 2 次","跳球"],`兩個都是個人犯規即構成雙方犯規，罰則互相抵消，由原控球隊擲界外。`),
+ ob(["35","38"],"35-7",`B1 對運球的 A1 個人犯規，A1 幾乎同時以手肘惡意犯規 B1。`,["不是雙方犯規，兩個犯規依序處理","雙方犯規，互相抵消","只處理 A1 的惡意犯規","只處理 B1 的犯規"],`犯規類型不同，就不構成雙方犯規。`),
+ ob(["36"],"36-3",`A1 先因延誤比賽被判第 2 類技術犯規，後來又因挑釁被判第 1 類技術犯規。`,["A1 不會取消比賽資格","A1 取消比賽資格","A1 犯滿離場","由技術代表決定"],`只有第 1 類技術犯規與惡意犯規列入取消比賽資格計算。`),
+ ob(["36"],"36-10",`A1 投籃時，B1 在 A1 眼前揮手干擾，A1 的投籃沒進。`,["B1 第 1 類技術犯規","只給 B1 警告","B1 擾亂犯規","不吹"],`若投籃命中，只給警告；若沒進，判第 1 類技術犯規。若已警告過，命中也直接判技術犯規。`),
+ ob(["36"],"36-12",`比賽進行中，發現 A 隊場上有 6 名球員。`,["立即停止比賽，移除 1 人，判 A 隊總教練第 1 類技術犯規（B）","重新比賽","判 A 隊棄權","只要移除 1 人即可"],`場上多一人，除了移除球員，也判總教練技術犯規。`),
+ ob(["36"],"36-19",`A1 假裝被犯規倒地（A 隊本場第一次假摔）。`,["給 A 隊假摔警告；再犯才判第 1 類技術犯規","直接判第 1 類技術犯規","直接判第 2 類技術犯規","不吹"],`假摔第一次給警告（全隊適用），第二次起判第 1 類技術犯規。`),
+ ob(["36"],"36-24",`A1 搶到籃板被嚴密防守，過度揮動手肘，但沒有碰到人。`,["A1 第 1 類技術犯規","合法，沒有接觸","A1 惡意犯規","A1 第 2 類技術犯規"],`無接觸的過度揮肘，屬第 1 類技術犯規。`),
+ ob(["36","41"],"36-36",`A1 第 5 次犯規犯滿後，走回板凳區的路上辱罵裁判。`,["第 1 類技術犯規，登記在 A 隊總教練名下（B）","登記在 A1 名下，A1 取消資格","只給警告","不罰，A1 已經不是球員"],`犯滿離場後就不再是球員，技術犯規改登記在總教練名下。`),
+ ob(["37"],"37-4",`快攻中，A1 已經開始投籃動作，B1 做出不必要的接觸。`,["不適用擾亂犯規的轉換進攻標準，依程度判個人或惡意犯規","擾亂犯規","技術犯規","不吹"],`擾亂犯規的轉換進攻標準只適用到對手開始投籃動作為止。`),
+ ob(["37"],"37-5",`快攻中，B1 正當地去搶球，但打到 A1 的前臂。`,["個人犯規（非惡意時）","擾亂犯規","惡意犯規","不吹"],`擾亂犯規要件是「沒有正當搶球」，正當搶球造成的接觸是一般個人犯規。`),
+ ob(["37"],"37-14",`A1 在後場持球，A2 在前場往球籃快跑。A1 還沒傳球，B1 就從後方犯規 A2。`,["一般個人犯規（非擾亂犯規）","擾亂犯規","惡意犯規","技術犯規"],`沒有持球、沒有在搶球，傳球也還沒出手，不符合擾亂犯規的第三項標準。`),
+ ob(["37"],"37-13",`B1 在 B 隊後場抄到球往前衝，前方沒有 A 隊球員，A2 從後方犯規 B1。`,["A2 擾亂犯規","一般個人犯規","不吹","技術犯規"],`擾亂犯規不限防守隊：任何球員從後方或側面阻止這類快攻，都適用。`),
+ ob(["38"],"38-4",`A1 騰空灌籃，B1 移到 A1 下方，使 A1 重重摔落。`,["B1 惡意犯規","B1 一般阻擋犯規","A1 帶球撞人","擾亂犯規"],`魯莽、危險、可能造成受傷的動作，判惡意犯規。`),
+ ob(["38"],"38-3",`A1 跳投三分，B1 魯莽補防踏進 A1 的圓柱體，A1 落在 B1 腳上受傷。`,["B1 惡意犯規","B1 一般個人犯規","不吹，屬意外","B1 擾亂犯規"],`踏入空中投籃者落地空間的魯莽補防，屬惡意犯規。`),
+ ob(["43"],"43-3",`B1 對投籃中的 A1 犯規，A1 仍在投籃動作中時，B2 又對 A1 犯規。`,["B2 的犯規不予理會（惡意或取消資格犯規除外）","兩個犯規都罰","只處理 B2 的犯規","雙方犯規"],`第一個犯規發生後球即成死球，之後的一般犯規不予理會。`),
+ ob(["43"],"43-5",`B1 對 A1 投籃犯規且球進籃，接著 A1 被判技術犯規。`,["得分有效，雙方罰則抵消，依得分後的方式恢復比賽","得分有效，A1 加罰 1 次，B 隊罰 1 次","不計分","A1 取消比賽資格"],`罰則相同者互相抵消。`),
+ ob(["F"],"F-4.4",`第三節 A1 切入得分，B 隊總教練認為 A1 走步，申請教練挑戰。`,["不准，走步不在可挑戰範圍內","准許，任何判決都可挑戰","准許，但要用掉暫停","只有最後 2 分鐘才能挑戰"],`教練挑戰只限附錄 F 列出的可重播情況，走步不在其中。`),
+ ob(["F"],"F-4.22",`B 隊助理教練申請教練挑戰，主張 A 隊出手前 24 秒已響。`,["不准，只有總教練可以申請","准許","准許，但算總教練的挑戰","由技術代表決定"],`教練挑戰只能由總教練提出。`)
+);
+
+const COURT=(()=>{
+  const ln='stroke="#f3ece4" stroke-width="1.6" fill="none" opacity=".85"';
+  return `<rect x="0" y="0" width="560" height="300" fill="#1a1613"/>
+  <rect x="20" y="20" width="520" height="260" fill="#c98a4b" opacity=".3"/>
+  <g ${ln}>
+   <rect x="20" y="20" width="520" height="260"/>
+   <line x1="280" y1="20" x2="280" y2="280"/><circle cx="280" cy="150" r="33"/>
+   <rect x="432" y="104.5" width="108" height="91"/><rect x="20" y="104.5" width="108" height="91"/>
+   <circle cx="432" cy="150" r="33"/><circle cx="128" cy="150" r="33"/>
+   <path d="M540,36.7 L458,36.7 A125 125 0 0 0 458,263.3 L540,263.3"/>
+   <path d="M20,36.7 L102,36.7 A125 125 0 0 1 102,263.3 L20,263.3"/>
+   <path d="M510.8,127 A23 23 0 0 0 510.8,173"/><path d="M49.2,127 A23 23 0 0 1 49.2,173"/>
+   <line x1="385.4" y1="20" x2="385.4" y2="12"/><line x1="174.6" y1="20" x2="174.6" y2="12"/>
+  </g>
+  <line x1="517.7" y1="133" x2="517.7" y2="167" stroke="#fff" stroke-width="3"/><circle cx="510.8" cy="150" r="4.2" fill="none" stroke="#f07c2a" stroke-width="2"/>
+  <line x1="42.3" y1="133" x2="42.3" y2="167" stroke="#fff" stroke-width="3"/><circle cx="49.2" cy="150" r="4.2" fill="none" stroke="#f07c2a" stroke-width="2"/>
+  <rect x="268" y="286" width="56" height="12" rx="3" fill="#3a332d"/><text x="296" y="295.5" font-size="8.5" fill="#a99d90" text-anchor="middle">記錄台</text>`;
+})();
+const SIDE=`<rect width="400" height="260" fill="#1a1613"/><line x1="0" y1="245" x2="400" y2="245" stroke="#c98a4b" stroke-width="4"/>
+ <rect x="380" y="95" width="8" height="150" fill="#555"/><rect x="346" y="95" width="36" height="5" fill="#777"/>
+ <rect x="340" y="40" width="6" height="75" fill="#ddd"/>
+ <path d="M298,100 L306,128 L330,128 L338,100" fill="none" stroke="#ddd" stroke-dasharray="3 3"/>
+ <line x1="0" y1="100" x2="290" y2="100" stroke="#fff" stroke-dasharray="4 6" opacity=".35"/>
+ <text x="8" y="94" fill="#a99d90" font-size="11">籃框高度</text>
+ <line x1="296" y1="100" x2="340" y2="100" stroke="#f07c2a" stroke-width="4"/>`;
+
+
+SPORT.bg={
+  full:{vb:"0 0 560 300",svg:COURT,pr:11,br:6},
+  half:{vb:"250 4 312 296",svg:COURT,pr:9,br:5},
+  side:{vb:"0 0 400 260",svg:SIDE,pr:9,br:9},
+};
+const CLOSE={
+  foot3on:`<svg viewBox="0 0 400 200">${floorBg()}<rect x="200" y="6" width="10" height="188" fill="#f3ece4"/>${txt(100,34,"三分線外",13)}${txt(300,34,"三分線內（籃框方向 →）",13)}${shoe(140,206,110)}${txt(173,150,"起跳瞬間的右腳",11,"#ffd166")}${txt(205,186,"腳尖踩在三分線上",12,"#ffd166")}</svg>`,
+  foot3off:`<svg viewBox="0 0 400 200">${floorBg()}<rect x="200" y="6" width="10" height="188" fill="#f3ece4"/>${txt(100,34,"三分線外",13)}${txt(300,34,"三分線內（籃框方向 →）",13)}${shoe(120,188,90)}${txt(154,126,"起跳（未碰線）",11,"#ffd166")}${shoe(232,300,150,true)}${txt(266,186,"落地（在線內）",11,"#ffd166")}<line x1="190" y1="96" x2="228" y2="142" stroke="#ffd166" stroke-dasharray="4 4" marker-end="url(#ah)"/>${DEFS}</svg>`,
+  center:`<svg viewBox="0 0 400 200">${DEFS}${floorBg()}<rect x="195" y="6" width="10" height="188" fill="#f3ece4"/>${txt(100,34,"後場",14)}${txt(300,34,"前場",14)}${shoe(120,182,90)}${shoe(218,280,140)}${txt(150,126,"左腳",11,"#ffd166")}${txt(249,176,"右腳",11,"#ffd166")}<circle cx="325" cy="88" r="13" fill="#e0782a" stroke="#3a1a05" stroke-width="2"/>${txt(325,70,"運球中的球",11,"#ffd166")}<line x1="300" y1="182" x2="380" y2="182" stroke="#ffd166" stroke-width="2" marker-end="url(#ah)"/>${txt(330,174,"進攻方向",10)}</svg>`,
+  side:`<svg viewBox="0 0 400 200">${floorBg()}<rect x="6" y="120" width="388" height="10" fill="#f3ece4"/>${txt(50,40,"場內",14)}${txt(50,172,"界外",14)}${txt(350,113,"邊線",12)}<rect x="186" y="62" width="28" height="64" rx="14" fill="#3a332d" stroke="#fff" stroke-width="2"/>${txt(250,150,"腳跟碰到邊線",11,"#ffd166")}<circle cx="240" cy="70" r="14" fill="#e0782a" stroke="#3a1a05" stroke-width="2"/>${txt(240,50,"A1 持球",11,"#ffd166")}</svg>`,
+};
+
+const FIGS={
+  "阻擋犯規":ref([{s:L0,e:[70,124],w:[92,150],p:"flat",ang:160},{s:R0,e:[170,124],w:[148,150],p:"flat",ang:200}]),
+  "技術犯規":ref([{s:L0,e:[82,142],w:[114,138],p:"flat",ang:0},{s:R0,e:[168,128],w:[152,84],p:"flat",ang:-90}]),
+  "暫停":ref([{s:L0,e:[82,142],w:[114,136],p:"point",ang:0},{s:R0,e:[168,128],w:[152,82],p:"flat",ang:-90}]),
+  "停錶":ref([LD,{s:R0,e:[152,48],w:[157,6],p:"open",ang:3}]),
+  "犯規停錶":ref([LD,{s:R0,e:[152,48],w:[157,6],p:"fist",ang:3}]),
+  "開錶":ref([LD,{s:R0,e:[152,48],w:[157,6],p:"flat",ang:3}],`<line x1="196" y1="-30" x2="196" y2="50" stroke="#ffd166" stroke-width="3" marker-end="url(#ah)"/>`),
+  "替補":ref([{s:L0,e:[90,142],w:[140,126],p:"flat"},{s:R0,e:[150,142],w:[100,126],p:"flat"}]),
+  "爭球情況":ref([{s:L0,e:[83,50],w:[79,8],p:"thumb",ang:0},{s:R0,e:[157,50],w:[161,8],p:"thumb",ang:0}]),
+  "帶球撞人":ref([{s:L0,e:[84,142],w:[104,138],p:"flat",ang:4},{s:R0,e:[170,136],w:[150,118],p:"fist",ang:-90}]),
+  "24 秒（進攻計時器）違例":ref([LD,{s:R0,e:[172,140],w:[172,112],p:"flat",ang:-48}]),
+  "3 分球試投":ref([LD,{s:R0,e:[178,64],w:[206,34],p:"n3",ang:40}]),
+  "8 秒違例":ref([{s:L0,e:[80,56],w:[73,14],p:"n5",ang:-6},{s:R0,e:[160,56],w:[167,14],p:"n3",ang:6}]),
+  "走步":ref([{s:L0,e:[86,142],w:[112,140],p:"fist",ang:90},{s:R0,e:[154,136],w:[130,120],p:"fist",ang:-90}],`<circle cx="121" cy="130" r="30" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-dasharray="7 5"/><path d="M151,124 l-6,-10 l10,2 z" fill="#ffd166"/>`),
+  "延誤比賽":ref([{s:L0,e:[52,95],w:[12,97],p:"flat",ang:-90},RD],`<path d="M10,76 Q75,58 140,74" fill="none" stroke="#ffd166" stroke-width="2.4" marker-end="url(#ah)" marker-start="url(#ah)"/>`+`<text x="75" y="58" font-size="12" font-weight="700" fill="#ffd166" text-anchor="middle">來回 2 次</text>`,"-40 -44 300 342"),
+  "擾亂犯規":ref([LD,{s:R0,e:[171,124],w:[160,86],p:"n2",ang:-6}],`<g opacity=".35">${armDraw({s:R0,e:[152,48],w:[157,6],p:"fist",ang:3})}</g><line x1="196" y1="-20" x2="196" y2="70" stroke="#ffd166" stroke-width="3" marker-end="url(#ah)"/><text x="206" y="-14" font-size="11" fill="#ffd166">1</text><text x="206" y="74" font-size="11" fill="#ffd166">2</text>`),
+  "惡意犯規":ref([{s:L0,e:[86,50],w:[116,10],p:"fist",ang:25},{s:R0,e:[156,50],w:[130,14],p:"fist",ang:-70}]),
+  "腳踢球違例":ref([LD,{s:R0,e:[161,140],w:[158,184],p:"point",ang:192}],`<circle cx="134" cy="284" r="13" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 3"/>`),
+};
+
+/* ===================== 圖片題 ===================== */
+const IMGQ=[
+ {key:"img:3s",svg:sceneSVG({bg:"half",ra:true,e:[{k:"A",lab:"A1",p:H(330,150)},{k:"ball",p:H(340,154)},{k:"A",lab:"A4",p:H(470,175)},{k:"B",lab:"B4",p:H(486,140)},{k:"B",lab:"B1",p:H(352,134)},{k:"A",lab:"A2",p:H(400,60)}],m:[{t:0,k:"txt",x:470,y:202,s:"已在區內 3.4 秒"}]}),
+  q:"A 隊在前場控球、比賽計時鐘運行中。A4 站在著色區域內，沒有試圖離開，也沒有參與投籃。判決？",opts:["A4 3 秒違例","不吹，A4 沒有持球","不吹，球不在 A4 附近","A4 5 秒違例"],exp:"著色區域是限制區。球隊在前場控球且計時鐘運行時，任何進攻球員都不能在限制區內連續停留超過 3 秒，與是否持球無關。"},
+ {key:"img:nc",svg:sceneSVG({bg:"half",nc:true,e:[{k:"B",lab:"B1",p:H(500,163)},{k:"A",lab:"A1",p:H(484,154),air:0},{k:"ball",p:H(478,146)}],m:[{t:0,k:"arrow",x:400,y:112,x2:470,y2:146},{t:0,k:"star",x:492,y:159},{t:0,k:"txt",x:470,y:200,s:"B1 已站定"},{t:0,k:"txt",x:470,y:214,s:"雙腳在黃色半圓區內"}]}),
+  q:"A1 騰空切入上籃，撞上已站定的 B1。B1 的位置如圖（黃色區域）。判決？",opts:["不能判 A1 帶球撞人，接觸由 B1 負責","A1 帶球撞人","雙方犯規","不吹"],exp:"黃色區域是無撞人半圓區。防守者站在區內時，不得因空中切入的進攻球員造成的接觸而判帶球撞人（進攻者違法使用手、臂、腿或身體除外）。"},
+ {key:"img:charge",svg:sceneSVG({bg:"half",nc:true,e:[{k:"B",lab:"B1",p:H(452,150)},{k:"A",lab:"A1",p:H(436,144)},{k:"ball",p:H(430,154)}],m:[{t:0,k:"arrow",x:340,y:96,x2:424,y2:138},{t:0,k:"star",x:444,y:147},{t:0,k:"txt",x:452,y:182,s:"B1 早已站定、面向 A1"},{t:0,k:"txt",x:452,y:196,s:"雙腳在半圓區外"}]}),
+  q:"A1 運球切入（未騰空），撞上 B1 的軀幹。B1 的位置與狀態如圖。判決？",opts:["A1 帶球撞人（進攻犯規）","B1 阻擋犯規","不吹，屬正常身體接觸","雙方犯規"],exp:"B1 在半圓區外、面向對手且雙腳著地，已建立合法防守位置。A1 撞上他，由 A1 負責，判帶球撞人。"},
+ {key:"img:foot3on",svg:CLOSE.foot3on,q:"A1 起跳投籃時，腳的位置如圖（腳尖踩到三分線）。球中籃，應判幾分？",opts:["2 分","3 分","1 分","不計分，踩線違例"],exp:"三分線本身屬於兩分區。起跳時踩到線，就是在兩分區出手，命中判 2 分。"},
+ {key:"img:foot3off",svg:CLOSE.foot3off,q:"A1 起跳時腳完全在三分線外、沒碰到線，在空中投出球後落在線內。球中籃，應判幾分？",opts:["3 分","2 分","不計分","由裁判長決定"],exp:"投籃區域依出手前最後接觸地面的位置判斷。在三分線外起跳就算三分出手，落在哪裡不影響。"},
+ {key:"img:center",svg:CLOSE.center,q:"A1 從後場運球推進。此刻雙腳與球的位置如圖。A 隊的球進入前場了嗎？",opts:["還沒有，雙腳和球都要接觸前場才算","已經進入，因為球在前場","已經進入，因為右腳在前場","算騎線，視為在中線上"],exp:"運球者從後場進入前場時，必須雙腳和球都接觸前場，才算進入前場。圖中左腳還在後場，所以仍在後場，8 秒繼續計算。"},
+ {key:"img:sideline",svg:CLOSE.side,q:"A1 持球時，腳跟碰到邊線，如圖。判決？",opts:["A1 出界，B 隊擲界外","不吹，邊線屬於場內","不吹，只有整隻腳出界才算","A 隊擲界外"],exp:"界線本身不屬於場內。持球球員碰到界線或界外地面就是出界，由對方擲界外。"},
+ {key:"img:interf",svg:sceneSVG({bg:"side",e:[{k:"ball",p:H(314,90)},{k:"hand",lab:"B4",p:H(328,76)},{k:"A",lab:"A1",p:H(40,232)}],m:[{t:0,k:"txt",x:250,y:70,s:"球在籃框上滾動",c:"#ffd166"},{t:0,k:"star",x:322,y:84}]}),
+  q:"A1 的投籃碰框後，球在籃框上滾動時，B4 伸手碰到球。判決？",opts:["B4 干擾籃球違例，判 A 隊得分","合法，球已碰過籃框可以搶","B4 干擾投籃，A 隊重新擲界外","爭球情況"],exp:"球在籃框上時，任何球員都不得觸及球籃或球。防守方違例，判進攻方得分（依出手位置判 2 或 3 分）。"},
+ {key:"img:throwin",svg:sceneSVG({bg:"half",e:[],m:[{t:0,k:"num",x:385.4,y:12,s:"1"},{t:0,k:"num",x:385.4,y:288,s:"2"},{t:0,k:"num",x:551,y:70,s:"3"},{t:0,k:"txt",x:400,y:150,s:"A 隊進攻這一側的籃",sz:10}]}),
+  q:"B 隊被判擾亂犯規，A 隊罰球之後要擲界外。記錄台在圖的下方。哪個位置正確？",opts:["①：記錄台對面的前場擲界外線","②：記錄台同側","③：端線","中線延長線"],exp:"擾亂犯規與惡意犯規的罰則：罰球後，在記錄台對面的前場擲界外線擲界外球（進攻計時器 14 秒）。"},
+];
+/* ===================== 動畫片段題 ===================== */
+const drib=(x0,v,t1,dy=6)=>{const r=[];for(let t=0;t<=t1+1e-9;t+=0.25)r.push([+t.toFixed(2),x0+6+v*t,150+(Math.round(t*4)%2?-dy:dy)]);return r};
+const CLIPS=[
+ {key:"clip:travel3",q:"A1 運球切入後收球上籃。腳印上的數字是收球後腳著地的順序。判決？",
+  opts:["走步違例","合法上籃","兩次運球違例","攜帶球違例"],
+  exp:"收球瞬間著地的那一步是「零步」（0），之後最多只能再踏兩步。片段中零步之後踏了 1、2、3 三步才起跳，是走步。",
+  c:{bg:"half",dur:3.4,e:[{k:"B",lab:"B5",p:H(500,205)},{k:"A",lab:"A1",p:[[0,300,150],[1.5,420,150],[2.4,478,150],[2.7,492,150]],air:2.5},
+   {k:"ball",p:[...drib(300,80,1.25),[1.5,426,152],[2.4,484,150],[2.6,494,146],[3.0,510,150]]}],
+   m:[{t:1.5,k:"foot",x:420,y:158,s:"0"},{t:1.8,k:"foot",x:440,y:143,s:"1"},{t:2.1,k:"foot",x:460,y:158,s:"2"},{t:2.4,k:"foot",x:478,y:143,s:"3"}],
+   caps:[[0,1.4,"A1 運球切入"],[1.5,2.0,"收球（球停在手中），同時左腳著地"],[2.5,3.4,"起跳上籃"]]}},
+ {key:"clip:travel2",q:"A1 運球切入後收球上籃。腳印上的數字是收球後腳著地的順序。判決？",
+  opts:["合法，不吹","走步違例","兩次運球違例","攜帶球違例"],
+  exp:"收球瞬間著地的是零步（0），之後踏兩步（1、2）起跳，符合規則。",
+  c:{bg:"half",dur:3.2,e:[{k:"B",lab:"B5",p:H(500,205)},{k:"A",lab:"A1",p:[[0,300,150],[1.5,420,150],[2.3,474,150],[2.6,490,150]],air:2.4},
+   {k:"ball",p:[...drib(300,80,1.25),[1.5,426,152],[2.3,480,150],[2.5,492,146],[2.9,510,150]]}],
+   m:[{t:1.5,k:"foot",x:420,y:158,s:"0"},{t:1.9,k:"foot",x:447,y:143,s:"1"},{t:2.3,k:"foot",x:474,y:158,s:"2"}],
+   caps:[[0,1.4,"A1 運球切入"],[1.5,2.0,"收球（球停在手中），同時左腳著地"],[2.4,3.2,"起跳上籃"]]}},
+ {key:"clip:charge",q:"注意 B1 何時站定、A1 何時起跳。判決？",
+  opts:["A1 帶球撞人","B1 阻擋犯規","雙方犯規","不吹"],
+  exp:"B1 在 A1 起跳之前就已到位、雙腳著地並面向 A1，而且不在無撞人半圓區內，已建立合法防守位置。接觸由 A1 負責。",
+  c:{bg:"half",dur:3.0,e:[{k:"A",lab:"A1",p:[[0,330,80],[1.8,438,132],[2.0,448,140],[3,448,140]],air:1.8},{k:"ball",p:[[0,336,86],[0.5,365,96],[1.0,396,106],[1.5,424,124],[1.8,442,128],[2.0,452,136],[3,452,136]]},
+   {k:"B",lab:"B1",p:[[0,452,212],[1.0,465,145],[3,465,145]]}],
+   m:[{t:2.0,k:"star",x:456,y:143}],
+   caps:[[0,0.9,"A1 切入，B1 補位"],[1.0,1.8,"B1 到位：雙腳著地、面向 A1"],[1.8,2.0,"A1 起跳"],[2.0,3.0,"接觸"]]}},
+ {key:"clip:block",q:"注意 B1 何時到位、A1 何時起跳。判決？",
+  opts:["B1 阻擋犯規","A1 帶球撞人","雙方犯規","不吹"],
+  exp:"A1 起跳時 B1 還在移動，起跳後才移入落地路線。對空中球員，防守者必須在對手起跳前就建立位置，所以判阻擋犯規。",
+  c:{bg:"half",dur:3.0,e:[{k:"A",lab:"A1",p:[[0,330,80],[1.6,432,126],[2.0,448,140],[3,448,140]],air:1.6},{k:"ball",p:[[0,336,86],[0.5,365,96],[1.0,396,106],[1.6,436,120],[2.0,452,136],[3,452,136]]},
+   {k:"B",lab:"B1",p:[[0,452,225],[1.6,455,192],[2.0,465,146],[3,465,146]]}],
+   m:[{t:2.0,k:"star",x:456,y:143}],
+   caps:[[0,1.5,"A1 切入，B1 補位"],[1.6,2.0,"A1 起跳，B1 仍在移動"],[2.0,3.0,"接觸"]]}},
+ {key:"clip:backcourt",q:"A 隊往右邊的籃進攻。判決？",
+  opts:["回場違例，B 隊球權","合法，球是用傳的","8 秒重新計算，不吹","爭球情況"],
+  exp:"A 隊已在前場控球，球最後由 A1 在前場觸及，又由在後場的 A2 首先觸及，構成回場違例。",
+  c:{bg:"full",dur:3.0,e:[{k:"A",lab:"A1",p:H(360,110)},{k:"A",lab:"A2",p:[[0,330,220],[1.0,262,220],[3,262,220]]},{k:"A",lab:"A3",p:H(470,220)},{k:"B",lab:"B1",p:H(388,135)},{k:"B",lab:"B2",p:H(340,190)},{k:"B",lab:"B3",p:H(480,190)},
+   {k:"ball",p:[[0,368,114],[1.4,368,114],[2.0,268,216],[3,268,216]]}],
+   caps:[[0,1.3,"A 隊在前場控球"],[1.4,2.0,"A1 傳球"],[2.0,3.0,"A2 在後場接到球"]]}},
+ {key:"clip:deflect",q:"A 隊往右邊的籃進攻。判決？",
+  opts:["沒有違例，比賽繼續","回場違例","B 隊球權","爭球情況"],
+  exp:"把球打回後場的是防守方 B1，不符合「球最後由同隊在前場觸及」的條件，所以不是回場違例。",
+  c:{bg:"full",dur:3.6,e:[{k:"A",lab:"A1",p:H(360,110)},{k:"A",lab:"A3",p:H(440,230)},{k:"A",lab:"A2",p:[[0,330,80],[2.4,248,238],[3.6,240,246]]},{k:"B",lab:"B1",p:[[0,392,175],[1.6,398,172],[3.6,398,172]]},{k:"B",lab:"B3",p:H(470,200)},
+   {k:"ball",p:[[0,368,114],[1.3,368,114],[1.6,396,164],[2.5,246,246],[3.6,244,250]]}],
+   m:[{t:1.6,k:"star",x:396,y:164}],
+   caps:[[1.3,1.6,"A1 傳給 A3"],[1.6,2.4,"B1 把球拍向後場"],[2.5,3.6,"A2 在後場撿到球"]]}},
+ {key:"clip:3s",q:"A 隊在前場控球，計時鐘運行中。判決？",
+  opts:["A4 3 秒違例","不吹，A4 沒有持球","不吹，球一直在外線傳導","A1 5 秒違例"],
+  exp:"A4 在限制區內連續停留超過 3 秒，也沒有試圖離開或參與投籃，判 3 秒違例。是否持球不影響。",
+  c:{bg:"half",ra:true,dur:4.6,tm:{t0:0.6,t1:99,x:320,y:30,lab:"A4 在限制區內"},e:[{k:"A",lab:"A4",p:[[0,425,232],[0.6,445,182],[4.6,445,182]]},{k:"A",lab:"A1",p:H(330,150)},{k:"A",lab:"A2",p:H(388,60)},{k:"B",lab:"B4",p:H(470,170)},{k:"B",lab:"B1",p:H(352,140)},
+   {k:"ball",p:[[0,338,152],[1.2,338,152],[1.8,386,68],[3.0,386,68],[3.6,338,148],[4.6,338,148]]}],
+   caps:[[0,0.6,"A4 進入限制區"],[0.7,3.9,"外線傳導中…"]]}},
+ {key:"clip:3sx",q:"A 隊在前場控球，計時鐘運行中。判決？",
+  opts:["合法，不吹","A4 3 秒違例","A4 走步","A1 5 秒違例"],
+  exp:"規則允許：球員在限制區內不滿 3 秒時，於區內運球去投籃。A4 接球時才 2.4 秒，接著立刻運球切入出手，不判 3 秒。",
+  c:{bg:"half",ra:true,dur:4.4,tm:{t0:0.3,t1:3.6,x:320,y:30,lab:"A4 在限制區內"},e:[{k:"A",lab:"A4",p:[[0,425,232],[0.3,445,182],[2.7,445,182],[3.4,488,162],[4.4,488,162]]},{k:"A",lab:"A1",p:H(400,120)},{k:"B",lab:"B4",p:H(500,190)},{k:"B",lab:"B1",p:H(412,100)},
+   {k:"ball",p:[[0,406,124],[2.5,406,124],[2.7,440,178],[2.9,452,184],[3.1,466,172],[3.4,494,160],[3.8,510,150],[4.4,510,150]]}],
+   caps:[[0,0.4,"A4 進入限制區"],[2.5,2.8,"A1 傳給 A4"],[2.8,3.4,"A4 接球後立刻運球切入"],[3.4,4.4,"A4 投籃"]]}},
+ {key:"clip:sc14",q:"注意出手、計時器歸零與球碰框的順序。判決與進攻計時器？",
+  opts:["沒有違例，A 隊搶到籃板，進攻計時器 14 秒","24 秒違例","沒有違例，進攻計時器 24 秒","沒有違例，延續 0 秒"],
+  exp:"訊號響之前球已出手，之後球碰到籃框，不構成 24 秒違例。進攻方搶到籃板，重置為 14 秒。",
+  c:{bg:"half",dur:4.2,sc:{x:262,y:10,lab:"進攻計時器",k:[[0,2.5,true],[2.5,0,false]]},e:[{k:"A",lab:"A1",p:H(390,70)},{k:"A",lab:"A4",p:[[0,440,222],[3.5,452,198],[4.2,452,198]]},{k:"B",lab:"B4",p:H(478,200)},{k:"B",lab:"B1",p:H(400,92)},
+   {k:"ball",p:[[0,396,74],[1.0,396,74],[2.7,508,148],[3.1,470,176],[3.5,452,190],[4.2,452,190]]}],
+   m:[{t:2.7,k:"star",x:508,y:148}],
+   caps:[[1.0,1.6,"A1 出手"],[2.5,2.7,"計時器歸零，球仍在空中"],[2.7,3.2,"球碰到籃框彈出"],[3.4,4.2,"A4 搶到籃板"]]}},
+ {key:"clip:scair",q:"注意球有沒有碰到籃框。判決？",
+  opts:["24 秒違例，B 隊球權","沒有違例，進攻計時器 14 秒","沒有違例，進攻計時器 24 秒","爭球情況"],
+  exp:"球雖然在訊號響前出手，但沒有碰到籃框，又被進攻方 A2 接到，判 24 秒違例。",
+  c:{bg:"half",dur:4.0,sc:{x:262,y:10,lab:"進攻計時器",k:[[0,2.5,true],[2.5,0,false]]},e:[{k:"A",lab:"A1",p:H(390,70)},{k:"A",lab:"A2",p:[[0,500,228],[3.2,528,190],[4,528,190]]},{k:"B",lab:"B4",p:H(478,200)},{k:"B",lab:"B1",p:H(400,92)},
+   {k:"ball",p:[[0,396,74],[1.0,396,74],[2.7,524,158],[3.2,530,184],[4,530,184]]}],
+   caps:[[1.0,1.6,"A1 出手"],[2.5,2.7,"計時器歸零，球仍在空中"],[2.7,3.1,"球沒有碰到籃框"],[3.2,4.0,"A2 接到球"]]}},
+ {key:"clip:disrupt",q:"A 隊快攻。判決？",
+  opts:["B1 擾亂犯規：罰 2 球，再於前場擲界外線擲界外","一般個人犯規，A 隊擲界外","B1 惡意犯規，取消比賽資格","不吹"],
+  exp:"A1 前方沒有任何防守者，B1 從後方拉人阻止快攻，符合 2026 年版擾亂犯規的條件。",
+  c:{bg:"full",dur:3.0,e:[{k:"A",lab:"A1",p:[[0,180,150],[2.0,400,150],[3,404,150]]},{k:"ball",p:[...drib(180,110,1.75).map(k=>[k[0],k[1],k[2]]),[2.0,410,156],[3,410,156]]},
+   {k:"B",lab:"B1",p:[[0,150,170],[2.0,386,160],[3,390,160]]},{k:"B",lab:"B2",p:H(110,110)},{k:"B",lab:"B3",p:H(80,200)},{k:"A",lab:"A2",p:H(140,230)}],
+   m:[{t:2.0,k:"star",x:394,y:154}],
+   caps:[[0,1.7,"A1 快攻推進，前方沒有防守者"],[1.9,3.0,"B1 從後方拉住 A1 的手臂"]]}},
+ {key:"clip:goaltend",q:"側面視角，虛線是籃框高度。判決？",
+  opts:["干擾投籃違例，A 隊得分","合法封阻","B 隊球權","爭球情況"],
+  exp:"球已過最高點、正在下降，而且完全高於籃框水平，此時防守方觸球是干擾投籃，判進攻方得分。",
+  c:{bg:"side",dur:2.8,e:[{k:"A",lab:"A1",p:H(40,232)},{k:"hand",lab:"B",p:[[0,300,232],[1.4,300,150],[1.8,304,80],[2.8,304,200]]},
+   {k:"ball",p:[[0,48,212],[0.5,120,90],[0.9,180,44],[1.3,250,40],[1.8,296,68],[2.3,210,150],[2.8,160,236]]}],
+   m:[{t:1.8,k:"star",x:300,y:72}],
+   caps:[[0,1.2,"A1 投籃"],[1.3,1.8,"球過了最高點，正在下降"],[1.8,2.8,"B 觸球"]]}},
+ {key:"clip:block",q:"側面視角，虛線是籃框高度。判決？",
+  opts:["合法封阻，比賽繼續","干擾投籃違例，A 隊得分","B 阻擋犯規","爭球情況"],
+  exp:"球還在上升階段就被封阻，不構成干擾投籃。只要沒有對投籃者造成非法接觸，就是合法封阻。",
+  c:{bg:"side",dur:2.0,e:[{k:"A",lab:"A1",p:H(40,232)},{k:"hand",lab:"B",p:[[0,150,232],[0.5,118,124],[0.6,114,112],[1.2,124,232],[2,124,232]]},
+   {k:"ball",p:[[0,48,212],[0.6,108,104],[1.2,64,236],[2,40,240]]}],
+   m:[{t:0.6,k:"star",x:110,y:104}],
+   caps:[[0,0.6,"A1 投籃"],[0.6,1.2,"球仍在上升時被 B 碰到"]]}},
+];
+
+
+/* ===================== 規則依據（條文重點為自行整理，非官方原文） ===================== */
+const OBR_URL="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf";
+const RULES={
+ "9":{t:"節、延長賽或比賽的開始與結束",s:["第一節以中圈跳球開始。","每節、每個延長賽在比賽計時鐘訊號響起時結束。"]},
+ "12":{t:"跳球與交替擁有",s:["只有第一節開始時在中圈跳球；之後的爭球情況都改用交替擁有，以擲界外恢復比賽。","跳球後沒有取得球權的隊伍，先獲得第一次交替擁有。","交替擁有的擲界外結束後，箭頭立即轉向對方。"]},
+ "13":{t:"球的玩法",s:["球只能用手來玩。","故意以腳或腿的任何部位踢擊或阻擋球是違例；意外碰到則不是違例。"]},
+ "15":{t:"投籃動作（2026 年修訂）",s:["跳投或移動中投籃：從肩膀與球開始向上、朝球籃移動時算起，到球離手為止。","切入投籃：從運球後或空中接球後球停在手中、開始投籃動作時算起。","原則上須在前場；節末或進攻計時器即將結束前的最後一個動作例外。","合法步數的多寡，與是否屬於投籃動作無關。","被犯規後若把球傳出，就不再算投籃動作。"]},
+ "16":{t:"得分與分值",s:["罰球中籃 1 分；兩分區投籃 2 分；三分區投籃 3 分。","三分線本身屬於兩分區。","投籃區域以出手前最後接觸地面的位置判斷，落地在哪裡不影響。"]},
+ "17":{t:"擲界外",s:["擲界外球員須在 5 秒內擲出。","投籃或最後一次罰球得分後，對方在端線後擲界外，可沿端線移動或傳給同樣在端線後的隊友。","擾亂犯規、惡意犯規罰球後，在記錄台對面的前場擲界外線擲界外。"]},
+ "18":{t:"暫停",s:["上半場 2 次；下半場 3 次，其中第四節最後 2 分鐘內最多 2 次；每個延長賽 1 次。","未使用的暫停不能留到下一個半場或延長賽。","第四節及延長賽最後 2 分鐘內，獲得後場球權的球隊請暫停後，教練可選擇在前場擲界外線擲界外。"]},
+ "23":{t:"球員出界與球出界",s:["球員碰觸界線或界線外的地面（球員以外的任何物體），就是出界。","界線本身不屬於場內。","球出界時，由最後觸球或被球碰到的球員的對方擲界外。"]},
+ "24":{t:"運球",s:["運球結束後，不得再次運球；除非是因為以下三種情況之一而失去對活球的控制（2026 年版明列）：投籃；球被對手碰到；傳球或漏接時球碰到其他球員。"]},
+ "25":{t:"走步",s:["中樞腳確立後，開始運球時，中樞腳必須在球離手之後才能離地。","傳球或投籃時，中樞腳可以抬起，但必須在球離手之前不再落地。","行進間接球或結束運球時收球，可以再踏兩步，用來停止、傳球或投籃。收球瞬間已著地的那隻腳不算在這兩步內，通稱「零步」。"]},
+ "26":{t:"3 秒",s:["球隊在前場控制活球、且比賽計時鐘運行時，球員不得在對方限制區內連續停留超過 3 秒。","例外：試圖離開限制區；自己或隊友正在投籃，球正要離手或剛離手；在區內不滿 3 秒時運球進去投籃。","球員必須雙腳都踏在限制區外的地面，才算離開。"]},
+ "27":{t:"被嚴密防守的球員",s:["持球球員被對手在 1 公尺內積極防守，就是被嚴密防守。","被嚴密防守的球員持球時，必須在 5 秒內傳、投、滾或運球。"]},
+ "28":{t:"8 秒",s:["在後場獲得控球的球隊，必須在 8 秒內使球進入前場。","運球者由後場進入前場時，必須雙腳與球都接觸前場，才算進入前場。","因球出界、受傷等情況，由原控球隊在後場擲界外時，8 秒延續剩餘時間。"]},
+ "29":{t:"進攻計時器（24／14 秒）",s:["控球隊必須在 24 秒內投籃出手。出手後球必須碰到籃框或中籃，否則為違例（除非對方立即且明確取得控球）。","球碰到籃框後：進攻方取得控球重置為 14 秒；防守方取得控球重置為 24 秒。","因防守方犯規或違例停止比賽（不包括球出界）：在後場擲界外，重置為 24 秒；在前場擲界外，剩 14 秒以上就延續，不足 14 秒則重置為 14 秒。","因與防守方有關的原因停止比賽（例如防守球員受傷、防守方技術犯規），比照上一點處理；因控球隊球員受傷而停止，則延續剩餘時間。","第四節或延長賽比賽計時鐘剩餘時間少於進攻計時器時，進攻計時器關閉。","球出界，由原控球隊擲界外：延續剩餘時間，不重置。","在前場擲界外線擲界外（擾亂犯規、惡意犯規的罰則）：14 秒。","最後 2 分鐘暫停後選擇在前場擲界外線擲界外：剩 14 秒以上設為 14 秒，13 秒以下延續。"]},
+ "30":{t:"回場",s:["在前場控制活球的球隊，不得使球非法回到後場。","違例條件：球最後由該隊球員在前場觸及，又由該隊球員在後場首先觸及。","由防守方觸球使球回到後場，不構成回場違例。"]},
+ "31":{t:"干擾投籃與干擾籃球",s:["投籃的球在下降過程中、完全高於籃框水平時，任何球員都不得觸球（干擾投籃）。","球在籃框上時，任何球員都不得觸及球籃或球（干擾籃球）。","防守方違例：判進攻方得分。進攻方違例：不計分，由對方擲界外。","2026 年版：干擾投籃或干擾籃球在犯規後的任何時間，都可以用即時重播系統檢視。"]},
+ "33":{t:"身體接觸的一般原則",s:["圓柱體原則：每位球員都有權佔據自己的圓柱體空間。","合法防守位置：面向對手、雙腳著地。","對空中的球員，防守者必須在對手起跳之前就到位。","無撞人半圓區（第 33.10 條）：空中切入的進攻球員撞上站在區內的防守者，不判帶球撞人（進攻者違法使用手、臂、腿或身體除外）。"]},
+ "34":{t:"個人犯規",s:["非投籃時被犯規：在最近處擲界外；若已達球隊犯規罰則，改為罰球 2 次。","投籃中被犯規，球未中：兩分球罰 2 次、三分球罰 3 次。","投籃中被犯規，球中籃：得分有效，再加罰 1 次。"]},
+ "36":{t:"技術犯規（2026 年修訂）",s:["板凳區人員的第 1 類技術犯規，登記在總教練名下，不計入球隊犯規。","因技術犯規累計而取消比賽資格時，只罰該次技術犯規，不另加取消比賽資格的罰則。","第 1 類：行為類，例如對裁判不敬、冒犯性言語或手勢、挑釁對手、遮擋視線、無接觸的過度揮肘、假裝被犯規。列入取消比賽資格的計算。","第 2 類：非接觸的行為或行政性違規，例如延誤比賽、吊框、最後一次罰球時干擾投籃。不列入取消比賽資格的計算。","球員的技術犯規（兩類皆是）計為球員犯規，也計入球隊犯規。","最後一次罰球被防守方干擾投籃：判進攻方得 1 分，並判該防守者第 2 類技術犯規。"]},
+ "37":{t:"擾亂犯規（2026 年新增）",s:["程度未達惡意犯規的違法接觸，用來戰術性地阻止比賽。","情形一：防守者沒有合法搶球，以不必要的接觸阻止轉換進攻（在對手開始投籃動作之前）。","情形二：防守者沒有合法搶球，在節末或延長賽末以不必要的接觸讓比賽計時鐘或進攻計時器停止。","情形三：從後方或側面，對前進中的對手造成違法接觸，且該對手與球籃之間沒有防守者。","罰則：計入球隊犯規。非投籃時罰 2 次；投籃中未中罰 2 或 3 次；命中得分有效並加罰 1 次。之後在前場擲界外線擲界外。","不列入取消比賽資格的計算。"]},
+ "38":{t:"惡意犯規（2026 年新增）",s:["違反運動精神與公平競賽、超出個人犯規或擾亂犯規範圍的違法接觸。","情形：不是合法的籃球動作；魯莽、暴力或危險，可能造成對手受傷；為搶球或對人造成過度、猛烈的接觸。","罰則：罰球次數與擾亂犯規相同，之後在前場擲界外。","列入取消比賽資格的計算。"]},
+ "5":{t:"球員：受傷與協助",s:["球員在場上接受隊醫、防護員或板凳人員的治療或協助後，就必須被替換。","在板凳區於約 15 秒內完成的簡單協助（例如遞毛巾、喝水），不一定需要替換，依情況而定。"]},
+ "35":{t:"雙方犯規",s:["雙方球員幾乎同時互相犯規，且犯規類型相同（例如都是個人犯規、都是惡意犯規），才構成雙方犯規。","雙方犯規不罰球，罰則互相抵消；由原控球隊在最近處擲界外，沒有控球隊時依交替擁有。","類型不同（例如一方個人犯規、一方惡意犯規）就不是雙方犯規，依發生順序分別處理。"]},
+ "43":{t:"特殊情況",s:["同一個停錶期間發生多個罰則時，依發生順序處理；相同的罰則互相抵消。","第一個犯規使球成死球後，之後發生的一般犯規不予理會；惡意犯規或取消資格犯規例外。"]},
+ "41":{t:"犯規上限與取消比賽資格",s:["球員累積 5 次犯規，即不得再上場（犯滿離場）。","球員取消比賽資格：2 次第 1 類技術犯規、2 次惡意犯規，或 1 次第 1 類技術犯規加 1 次惡意犯規。","總教練取消比賽資格：本人行為的第 1 類技術犯規 2 次，或由板凳人員引起的第 1 類技術犯規累計 3 次。"]},
+ "42":{t:"球隊犯規罰則",s:["一節中球隊犯規已達 4 次後，之後的球員犯規判罰球 2 次，不再擲界外。","控球隊（或擁有擲界外球權的球隊）球員的犯規，不判罰球，由對方擲界外。","延長賽的球隊犯規，視為第四節的延續。"]},
+ "44":{t:"罰球",s:["罰球員須在裁判交球後 5 秒內出手。","罰球員出手前，不得觸及罰球線或越線進入限制區。"]},
+ "50":{t:"計時員職責",s:["第四節及每個延長賽最後 2 分鐘內，投籃得分後比賽計時鐘停止。"]},
+ "A":{t:"附錄 A：裁判手勢",s:["裁判使用的各種手勢，包括計分、計時、違例、犯規類型、罰則執行等。","2026 年版新增 3 個手勢：延誤比賽（手臂伸直在身前水平來回揮動兩次）、擾亂犯規（握拳高舉後放下，比出 2 根手指）、惡意犯規（雙手高舉過頭，一手握住另一手的手腕）。"]},
+ "2":{t:"球場（2026 年修訂：線條顏色）",s:["所有線條寬 5 公分、清楚且與場地顏色對比明顯。","所有界線（邊線、端線、擲界外線、球隊席區線）須同一顏色。","成對的場地標線（限制區、罰球半圓、罰球線、三分線、無撞人半圓）在兩個半場須同色。","中線和中圈可以與其他線不同色，兩者之間也可以不同色。"]},
+ "4":{t:"球隊（2026 年修訂：服裝）",s:["上衣與短褲前後主要顏色相同；有袖須在手肘以上，不准長袖；上衣須紮進褲子。","全隊襪子主要顏色相同；不再要求襪子必須看得到。"]},
+ "B":{t:"附錄 B：記錄表（2026 年修訂）",s:["新代號：擾亂犯規 DI、惡意犯規 FL；球員技術犯規兩類都記 T；總教練 C、板凳 B；對隨隊人員的取消比賽資格犯規 BD。","凡列入取消比賽資格計算的犯規，都要加圈。","有罰球的犯規，照舊在旁邊註明罰球次數（1、2 或 3）。"]},
+ "F":{t:"附錄 F：即時重播系統（2026 年修訂）",s:["第四節及延長賽最後 2 分鐘：新增可檢視擲界外時防守方犯規，當下球是否還在擲球者手中。","比賽任何時間：新增可檢視犯規之後是否發生干擾投籃或干擾籃球，以及該判決是否正確。","重播確認干擾判錯時：判決後球合法進籃則得分有效、由防守方在端線擲界外；有一方立即且明確取得控球，該隊在最近處擲界外；都沒有則為爭球情況。","任何時間也可檢視：得分是 2 分還是 3 分、投籃未中被犯規該罰 2 次還是 3 次、犯規等級是否應升降。","以上兩項新增，總教練挑戰時不受時間限制。"]},
+};
+const ART_SCEN=[["25"],["25"],["24"],["26"],["27"],["28"],["30"],["30"],["31"],["13"],["17"],["44"],
+ ["33"],["33"],["33"],["34"],["34"],["42"],["34","42"],["42"],["37"],["37"],["38"],["41"],["37","41"],["36"],["36"],["36","31"],["41"],
+ ["17"],["50"],["18"],["12"],["9","12"]];
+const ART_KEY={"img:3s":["26"],"img:nc":["33"],"img:charge":["33"],"img:foot3on":["16"],"img:foot3off":["16"],"img:center":["28","30"],"img:sideline":["23"],"img:interf":["31"],"img:throwin":["37","17"],
+ "clip:travel3":["25"],"clip:travel2":["25"],"clip:charge":["33"],"clip:block":["33"],"clip:backcourt":["30"],"clip:deflect":["30"],"clip:3s":["26"],"clip:3sx":["26"],"clip:sc14":["29"],"clip:scair":["29"],"clip:disrupt":["37"],"clip:goaltend":["31"]};
+
+/* 題目對應條文 */
+SCEN.forEach((q,i)=>{if(!q.art&&ART_SCEN[i])q.art=ART_SCEN[i]});
+CLOCK.forEach(q=>{q.cat="進攻計時器";q.scLab="事件發生時的進攻計時器";q.art=/擾亂/.test(q.q)?["29","37"]:/暫停/.test(q.q)?["29","18"]:["29"];SCEN.push(q)});
+SPORT.artKey=ART_KEY;
+
+/* ===================== 籃球球員版（覆蓋在裁判版內容包之上） ===================== */
+Object.assign(SPORT,{
+  id:"player-basketball", storeKey:"refTrainer:player-basketball:",
+  title:"籃球球員訓練（戰術・術語・規則）", sub:"給球員的術語、戰術動畫與實戰規則；規則依 FIBA 2026",
+  cats:["這樣可以嗎？","戰術情境"],
+  calls:["好的傳球選擇","錯過空檔","擋拆","空切","突破分球","快攻","卡位","換防","協防","輪轉","失誤","犯規","違例","其他"],
+  modes:[
+   {id:"learn",kind:"learn",tab:"gl",ic:"📚",name:"術語與戰術學習",desc:"瀏覽術語卡，播放戰術動畫，先學再考"},
+   {id:"board",kind:"board",ic:"✏️",name:"自訂戰術板",desc:"自己擺位、拖曳跑位做成動畫，會加入學習頁與測驗；可匯出代碼給隊友"},
+   {id:"gloss",kind:"gloss",ic:"🔤",name:"術語測驗",desc:"術語↔意思，雙向出題"},
+   {id:"tac",kind:"tac",ic:"🧠",name:"戰術動畫",desc:"看動畫說出是什麼戰術或打法"},
+   {id:"tsit",kind:"cat",cats:["戰術情境"],ic:"🎯",name:"戰術情境",desc:"比賽中該怎麼選？與規則有關的臨場判斷"},
+   {id:"canI",kind:"cat",cats:["這樣可以嗎？"],ic:"🙋",name:"這樣可以嗎？",desc:"從球員角度問規則：會不會被吹？"},
+   {id:"img",kind:"img",ic:"🖼️",name:"看圖判斷",desc:"站位、空檔、位置名稱與裁判手勢圖"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動作判斷動畫",desc:"走步、撞人、3 秒、回場：看完判斷會不會被吹"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"術語、規則、圖片混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，標記好球、失誤與戰術執行"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文編號整理的 FIBA 2026 規則重點"},
+  ],
+  note:`球員版：術語與戰術說明為一般常見的講法與打法，不同教練、球隊的叫法和細節可能不同；規則題依 FIBA 2026 年版規則，國內各聯賽與賽會採用新版的時間可能不同。本工具為自學練習用，非官方原文。`,
+});
+
+SPORT.board={bgs:[["half","半場"],["full","全場"]],goal:[510,150],
+  init:[["A","1",372,150],["A","2",430,62],["A","3",430,238],["A","4",486,96],["A","5",492,196],["ball","",379,156]]};
+/* ---------- 術語 ---------- */
+const GLOSSARY=[
+ {cat:"位置",t:"控球後衛",en:"PG / 1 號",d:"主要負責帶球過半場、組織進攻、分配球的後衛。",x:"常被稱為場上的指揮官。"},
+ {cat:"位置",t:"得分後衛",en:"SG / 2 號",d:"以外線投射和切入得分為主要任務的後衛。"},
+ {cat:"位置",t:"小前鋒",en:"SF / 3 號",d:"兼具外線與切入能力、常在側翼活動的鋒線球員。"},
+ {cat:"位置",t:"大前鋒",en:"PF / 4 號",d:"負責禁區附近卡位、籃板與中距離的鋒線長人。"},
+ {cat:"位置",t:"中鋒",en:"C / 5 號",d:"通常是隊上最高的球員，負責籃下防守、籃板與低位進攻。"},
+ {cat:"位置",t:"搖擺人",en:"Swingman",d:"可以在得分後衛與小前鋒兩個位置之間轉換的球員。"},
+ {cat:"位置",t:"第六人",en:"Sixth man",d:"不先發、但通常第一個替補上場的關鍵球員。"},
+ {cat:"場地",t:"禁區（限制區）",en:"Paint / Restricted area",d:"籃框前方的長方形區域；進攻方不能在裡面連續停留超過 3 秒。"},
+ {cat:"場地",t:"高位",en:"High post",d:"罰球線附近的位置。"},
+ {cat:"場地",t:"低位",en:"Low post / Block",d:"籃框兩側、靠近禁區邊的位置，長人常在這裡要球單打。"},
+ {cat:"場地",t:"側翼",en:"Wing",d:"三分線兩側、介於弧頂和底角之間的位置。"},
+ {cat:"場地",t:"弧頂",en:"Top of the key",d:"三分線正中央、正對籃框的位置。"},
+ {cat:"場地",t:"底角",en:"Corner",d:"三分線與端線交會的角落，三分線距離最短。"},
+ {cat:"場地",t:"強邊／弱邊",en:"Strong side / Weak side",d:"以球場中線（籃框到籃框的假想線）分左右，球所在的一側叫強邊，另一側叫弱邊。"},
+ {cat:"場地",t:"無撞人半圓區",en:"No-charge semi-circle",d:"籃框下方的半圓弧；防守者站在裡面時，不能造成對方空中切入的帶球撞人。"},
+ {cat:"進攻",t:"擋拆",en:"Pick and roll",d:"隊友替持球者掩護，持球者利用掩護突破，掩護者再轉身往籃下切入接球。"},
+ {cat:"進攻",t:"擋拆外彈",en:"Pick and pop",d:"掩護後掩護者不往籃下切，而是退到外線準備接球投籃。"},
+ {cat:"進攻",t:"掩護",en:"Screen / Pick",d:"用合法的身體位置擋住隊友的防守者，替隊友製造空間。"},
+ {cat:"進攻",t:"無球掩護",en:"Off-ball screen",d:"替沒有持球的隊友做掩護，讓他擺脫防守接球。"},
+ {cat:"進攻",t:"手遞手",en:"Handoff",d:"持球者把球直接遞給從身邊經過的隊友，同時順勢替他擋住防守者。"},
+ {cat:"進攻",t:"空切（背切）",en:"Backdoor cut",d:"防守者貼身阻絕傳球時，進攻者突然從他身後切向籃框接球。"},
+ {cat:"進攻",t:"突破分球",en:"Drive and kick",d:"持球者切入吸引防守收縮，再把球傳給外線空檔的隊友投籃。"},
+ {cat:"進攻",t:"拉開空間",en:"Spacing",d:"進攻球員彼此保持距離、分散站位，讓一個防守者無法同時顧兩個人。"},
+ {cat:"進攻",t:"單打",en:"Isolation",d:"隊友拉開空間，讓一名球員一對一進攻。"},
+ {cat:"進攻",t:"背框單打",en:"Post-up",d:"在低位背對籃框要球，再以轉身、勾射等動作進攻。"},
+ {cat:"進攻",t:"錯位",en:"Mismatch",d:"換防等原因造成身材或速度差距很大的對位，例如中鋒被小個子防守。"},
+ {cat:"進攻",t:"快攻",en:"Fast break",d:"取得球權後趁防守還沒回防，快速推進以多打少。"},
+ {cat:"進攻",t:"二次進攻",en:"Second-chance points",d:"搶到進攻籃板後再次出手得分。"},
+ {cat:"進攻",t:"空中接力",en:"Alley-oop",d:"把球傳到籃框附近空中，由隊友在空中接球直接灌籃或放進。"},
+ {cat:"進攻",t:"補籃",en:"Put-back / Tip-in",d:"搶到籃板或在空中直接把沒進的球補進。"},
+ {cat:"進攻",t:"零步",en:"Gather step",d:"運球中收球時剛好著地的那一步，不算在可走的兩步之內。"},
+ {cat:"防守",t:"人盯人防守",en:"Man-to-man",d:"每位防守者負責盯防一名特定的進攻球員。"},
+ {cat:"防守",t:"區域防守",en:"Zone defense",d:"每位防守者負責一塊區域，例如 2-3、3-2、1-3-1，陣型跟著球移動。"},
+ {cat:"防守",t:"2-3 區域防守",en:"2-3 zone",d:"兩人站在前排、三人站在籃下附近的區域防守，擅長保護禁區，外線和罰球線一帶較容易有空檔。"},
+ {cat:"防守",t:"全場緊逼",en:"Full-court press",d:"從對方後場就開始施壓防守，逼迫對方失誤或違例（例如 8 秒）。"},
+ {cat:"防守",t:"包夾",en:"Double team / Trap",d:"兩名防守者同時去防一名持球者。"},
+ {cat:"防守",t:"換防",en:"Switch",d:"對方掩護時，兩名防守者交換盯防對象。"},
+ {cat:"防守",t:"協防",en:"Help defense",d:"隊友被突破時，離球較遠的防守者上前幫忙堵住切入路線。"},
+ {cat:"防守",t:"輪轉",en:"Rotation",d:"協防後其他防守者依序移動補位，填補被讓出的空檔。"},
+ {cat:"防守",t:"補防（撲防）",en:"Closeout",d:"快速衝向剛接到球的進攻者，在他出手前縮短距離、舉手干擾。"},
+ {cat:"防守",t:"阻絕傳球",en:"Deny",d:"站在傳球路線上，不讓對手輕鬆接到球。"},
+ {cat:"防守",t:"卡位",en:"Box out",d:"出手後先用身體擋住對手、把他擋在身後，再去搶籃板。"},
+ {cat:"防守",t:"造進攻犯規",en:"Take a charge",d:"在對手衝來之前就站好合法防守位置，讓對方撞上被判帶球撞人。"},
+ {cat:"數據與比賽",t:"助攻",en:"Assist",d:"傳球直接促成隊友得分。"},
+ {cat:"數據與比賽",t:"抄截",en:"Steal",d:"合法地從對手手中或傳球路線上把球搶走。"},
+ {cat:"數據與比賽",t:"火鍋（封阻）",en:"Block",d:"合法地把對方的投籃在上升階段打掉。"},
+ {cat:"數據與比賽",t:"失誤",en:"Turnover",d:"在沒有出手的情況下失去球權，例如傳球被抄、違例。"},
+ {cat:"數據與比賽",t:"進攻籃板／防守籃板",en:"Offensive / Defensive rebound",d:"搶到自己隊投籃沒進的球是進攻籃板，搶到對手沒進的球是防守籃板。"},
+ {cat:"數據與比賽",t:"加罰（And-one）",en:"And-one",d:"投籃被犯規但球仍進，得分算數並再罰一球。"},
+ {cat:"數據與比賽",t:"犯規麻煩",en:"Foul trouble",d:"球員個人犯規次數多（例如已經 3、4 犯），教練必須考慮讓他休息以免犯滿離場。"},
+ {cat:"數據與比賽",t:"加罰狀態（Bonus）",en:"Bonus / Penalty",d:"對手一節已有 4 次球隊犯規後，我方之後被犯規都可以罰 2 球。"},
+];
+
+/* ---------- 戰術動畫（半場，進攻方往右邊籃框） ---------- */
+const TACTICS=[
+ {name:"擋拆",en:"Pick and roll",desc:"中鋒替持球的控衛做掩護，控衛利用掩護往籃下突破；中鋒擋完後轉身往籃框切入接球。",
+  steps:["5 號從高位上來，站在 1 號的防守者身邊做掩護","1 號貼著掩護往右側運球突破","1 號的防守者被擋住，防守 5 號的人必須補上來","5 號轉身往籃下切（roll），1 號傳球給他上籃"],
+  key:"掩護者必須站定，移動中撞人是進攻犯規；持球者要貼著掩護走，不留縫。",
+  c:{bg:"half",dur:3.8,e:[{k:"A",lab:"1",p:[[0,368,150],[1.0,370,152],[2.0,430,192],[2.6,450,196],[3.8,452,196]]},{k:"B",lab:"x1",p:[[0,384,150],[1.0,386,150],[2.0,392,160],[3.8,398,166]]},
+   {k:"A",lab:"5",p:[[0,440,112],[1.0,392,140],[1.9,392,140],[2.6,470,150],[3.2,494,152],[3.8,496,152]]},{k:"B",lab:"x5",p:[[0,456,118],[1.6,440,170],[2.4,446,184],[3.8,452,186]]},
+   {k:"A",lab:"2",p:H(430,62)},{k:"B",lab:"x2",p:H(440,74)},{k:"A",lab:"3",p:H(522,262)},{k:"B",lab:"x3",p:H(505,248)},
+   {k:"ball",p:[[0,376,156],[1.0,378,158],[2.0,438,198],[2.6,458,200],[3.0,488,156],[3.5,508,150],[3.8,510,150]]}],
+   caps:[[0,1.0,"5 號上來做掩護"],[1.0,2.0,"1 號貼著掩護突破"],[2.0,2.6,"x5 補防 1 號"],[2.6,3.2,"5 號轉身切入，1 號傳球"],[3.2,3.8,"5 號上籃"]]}},
+ {name:"空切",en:"Backdoor cut",desc:"防守者貼身阻絕側翼的傳球時，進攻者突然從防守者身後切向籃框，持球者以擊地傳球送到籃下。",
+  steps:["2 號在側翼要球，x2 貼身擋在傳球路線上","2 號先往外踏一步引誘 x2","2 號突然轉身從 x2 背後往籃下切","1 號擊地傳球，2 號上籃"],
+  key:"防守者越用力阻絕，背後的空間越大；傳球時機在切入者轉身的那一刻。",
+  c:{bg:"half",dur:3.4,e:[{k:"A",lab:"1",p:H(372,150)},{k:"B",lab:"x1",p:H(386,152)},{k:"A",lab:"2",p:[[0,434,70],[0.8,420,52],[1.2,424,56],[2.2,492,120],[2.8,500,140],[3.4,502,144]]},{k:"B",lab:"x2",p:[[0,420,80],[0.8,410,64],[1.4,414,66],[2.4,450,96],[3.4,456,104]]},
+   {k:"A",lab:"5",p:H(440,230)},{k:"B",lab:"x5",p:H(452,218)},
+   {k:"ball",p:[[0,380,156],[1.6,380,156],[1.95,440,140],[2.2,488,124],[2.8,506,146],[3.4,510,150]]}],
+   caps:[[0,0.8,"x2 貼身阻絕傳球"],[0.8,1.3,"2 號往外踏一步"],[1.3,2.2,"2 號從 x2 背後切入，1 號擊地傳球"],[2.4,3.4,"2 號上籃"]]}},
+ {name:"突破分球",en:"Drive and kick",desc:"持球者切入禁區，吸引底角的防守者過來協防，再把球傳到被放空的底角隊友。",
+  steps:["1 號從弧頂往籃下切入","底角的 x3 往禁區收縮協防","1 號在禁區前把球傳到底角","3 號接球投三分"],
+  key:"外線隊友要站在對方必須做選擇的位置（例如底角），切入者要抬頭看防守是誰收縮。",
+  c:{bg:"half",dur:3.4,e:[{k:"A",lab:"1",p:[[0,372,150],[1.4,466,164],[3.4,468,166]]},{k:"B",lab:"x1",p:[[0,386,150],[1.4,450,170],[3.4,452,170]]},{k:"A",lab:"3",p:H(526,262)},{k:"B",lab:"x3",p:[[0,508,246],[1.2,486,192],[2.0,500,226],[3.4,512,240]]},
+   {k:"A",lab:"2",p:H(430,62)},{k:"B",lab:"x2",p:H(440,76)},{k:"A",lab:"5",p:H(492,112)},{k:"B",lab:"x5",p:H(500,124)},
+   {k:"ball",p:[[0,380,156],[1.4,474,170],[1.8,522,256],[2.2,524,258],[3.0,510,150],[3.4,510,150]]}],
+   caps:[[0,1.2,"1 號切入"],[1.0,1.5,"x3 收縮協防"],[1.5,2.2,"傳到底角空檔"],[2.2,3.4,"3 號投三分"]]}},
+ {name:"三線快攻",en:"Three-lane fast break",desc:"搶到籃板後立刻傳給控衛，控衛從中路推進，兩名隊友沿兩側邊線快跑，形成三打二。",
+  steps:["5 號搶下防守籃板，第一時間傳給 1 號（outlet）","1 號從中路運球推進","2、3 號沿兩側跑到底","1 號在罰球線附近決定自己上或分給兩側"],
+  key:"兩側要跑寬、跑到底，中路持球者在罰球線附近做決定，不要太早停球。",
+  c:{bg:"full",dur:4.4,e:[{k:"A",lab:"5",p:H(70,150)},{k:"A",lab:"1",p:[[0,120,80],[0.6,122,84],[3.0,410,150],[4.4,420,150]]},{k:"A",lab:"2",p:[[0,150,40],[3.2,470,56],[4.0,500,120],[4.4,504,130]]},{k:"A",lab:"3",p:[[0,150,260],[3.2,470,244],[4.4,486,232]]},
+   {k:"B",lab:"x",p:[[0,200,150],[3.0,470,140],[4.4,470,140]]},{k:"B",lab:"x",p:[[0,220,190],[3.0,460,190],[4.4,466,196]]},
+   {k:"ball",p:[[0,66,146],[0.6,126,86],[1.0,150,96],[3.0,416,156],[3.6,498,116],[4.0,506,128],[4.4,510,150]]}],
+   caps:[[0,0.6,"5 號籃板後立刻傳球"],[0.6,3.0,"1 號中路推進，2、3 號兩側快跑"],[3.0,3.6,"罰球線附近，分給切入的 2 號"],[3.6,4.4,"2 號上籃"]]}},
+ {name:"2-3 區域防守",en:"2-3 zone",desc:"防守方兩人站前排、三人站籃下，每人負責一塊區域；球移動時，整個陣型跟著球的位置滑動。",
+  steps:["前排兩人負責弧頂與兩側上方","後排三人負責籃下與兩側底線","球傳到側翼，靠近的前排者上前，中間的人往球的一側移動","弱邊的人往禁區中間收"],
+  key:"區域防守的弱點常在罰球線一帶（高位）與底角；進攻方可以多傳導、把球送進高位。",
+  c:{bg:"half",dur:3.4,e:[{k:"B",lab:"x",p:[[0,412,112],[1.6,428,84],[3.4,430,82]]},{k:"B",lab:"x",p:[[0,412,188],[1.6,420,150],[3.4,420,148]]},{k:"B",lab:"x",p:[[0,486,82],[1.6,474,66],[3.4,472,64]]},{k:"B",lab:"x",p:[[0,496,150],[1.6,494,124],[3.4,494,122]]},{k:"B",lab:"x",p:[[0,486,218],[1.6,494,186],[3.4,494,184]]},
+   {k:"A",lab:"1",p:H(372,150)},{k:"A",lab:"2",p:H(440,56)},{k:"A",lab:"3",p:H(440,244)},{k:"A",lab:"4",p:H(522,40)},{k:"A",lab:"5",p:H(522,262)},
+   {k:"ball",p:[[0,380,156],[1.0,380,156],[1.6,446,62],[3.4,446,62]]}],
+   caps:[[0,1.0,"2-3 區域：前排兩人、後排三人"],[1.0,1.6,"球傳到側翼"],[1.6,3.4,"整個陣型往球的一側滑動，弱邊往中間收"]]}},
+ {name:"底角包夾",en:"Corner trap",desc:"持球者運到底角時，兩名防守者同時上前夾擊，利用邊線和端線當作「第三個防守者」。",
+  steps:["1 號往底角運球","x1 擋住他回中路的路線","x2 放掉自己的人，從另一側夾上來","1 號被困在角落，只能高吊傳球或失誤"],
+  key:"包夾時要有其他隊友輪轉補位；被包夾的一方要提早傳球、找中路的空檔隊友。",
+  c:{bg:"half",dur:3.0,e:[{k:"A",lab:"1",p:[[0,420,200],[1.4,500,256],[3.0,506,260]]},{k:"B",lab:"x1",p:[[0,410,186],[1.4,486,240],[3.0,488,244]]},{k:"A",lab:"2",p:H(430,64)},{k:"B",lab:"x2",p:[[0,440,78],[1.2,476,190],[2.0,512,240],[3.0,514,242]]},
+   {k:"ball",p:[[0,428,206],[1.4,506,262],[3.0,510,266]]}],
+   caps:[[0,1.2,"1 號往底角運球"],[1.2,2.0,"x2 夾上來"],[2.0,3.0,"兩人加上邊線、端線把 1 號困住"]]}},
+ {name:"換防",en:"Switch",desc:"對方掩護時，兩名防守者直接交換盯防對象，不讓持球者因掩護而得到空檔。",
+  steps:["5 號替 1 號做掩護","x1 被擋住","x5 直接換去防 1 號，x1 改防 5 號","換防後可能出現錯位（小防大、大防小）"],
+  key:"換防要大聲喊出來；換完後要注意錯位，對方可能把球送給被小個子防守的長人。",
+  c:{bg:"half",dur:3.0,e:[{k:"A",lab:"1",p:[[0,368,150],[1.0,370,152],[2.0,428,190],[3.0,430,192]]},{k:"B",lab:"x1",p:[[0,384,150],[1.2,388,150],[2.2,440,150],[3.0,470,152]]},
+   {k:"A",lab:"5",p:[[0,440,112],[1.0,392,140],[1.8,400,142],[2.6,480,150],[3.0,486,150]]},{k:"B",lab:"x5",p:[[0,456,118],[1.4,412,170],[2.0,420,184],[3.0,422,186]]},
+   {k:"ball",p:[[0,376,156],[1.0,378,158],[2.0,436,196],[3.0,438,198]]}],
+   m:[{t:1.4,k:"txt",x:400,y:220,s:"換！",c:"#ffd166",sz:13}],
+   caps:[[0,1.0,"5 號上來掩護"],[1.0,2.0,"x5 換去防 1 號"],[2.0,3.0,"x1 去防 5 號（小防大的錯位）"]]}},
+ {name:"卡位搶籃板",en:"Box out",desc:"對方出手後，防守者先轉身用背部和臀部頂住對手，把他擋在身後，再去搶籃板。",
+  steps:["球出手，x5 先找到自己要擋的 5 號","轉身用背部頂住 5 號，雙手張開","把 5 號擋在身後，不讓他往籃下衝","球彈下來，x5 搶到籃板"],
+  key:"先接觸、再找球；卡位時不可用手推或拉，否則是防守犯規。",
+  c:{bg:"half",dur:3.2,e:[{k:"A",lab:"2",p:H(430,64)},{k:"A",lab:"5",p:[[0,470,120],[1.4,478,128],[3.2,480,130]]},{k:"B",lab:"x5",p:[[0,486,140],[1.0,490,138],[1.4,494,142],[3.2,494,146]]},
+   {k:"ball",p:[[0,436,70],[1.0,508,146],[1.6,500,170],[2.4,494,152],[3.2,494,150]]}],
+   caps:[[0,1.0,"2 號出手"],[1.0,1.6,"x5 轉身頂住 5 號"],[1.6,3.2,"球彈下來，x5 搶到籃板"]]}},
+];
+
+/* ---------- 球員角度的規則題與戰術情境題 ---------- */
+SCEN.length=0;
+const pq=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+SCEN.push(
+ pq("這樣可以嗎？",["25"],"我運球切入，收球時右腳剛好著地，接著再踏左、右兩步上籃。會被吹走步嗎？",["不會：收球那一步是零步，之後可以再走兩步","會，總共踏了三步","會，上籃只能走一步","要看裁判心情"],"收球時著地的那一步是「零步」，不算在兩步之內。"),
+ pq("這樣可以嗎？",["25"],"我接球後先確定中樞腳，開始運球時中樞腳比球先離地。",["會被吹走步","不會，只要有運球","不會，這是零步","會被吹兩次運球"],"開始運球時，球必須在中樞腳離地前離手。"),
+ pq("這樣可以嗎？",["24"],"我運球停下來雙手抱球，看沒人可傳，又再運球一次。",["會被吹兩次運球（非法運球）","可以，只要沒移動腳","可以，只要在 5 秒內","不會被吹"],"運球結束後，除非投籃、球被對手碰到或傳球碰到別人，否則不能再運。"),
+ pq("這樣可以嗎？",["24"],"我停球後，對手伸手把球拍掉，我撿回來後再運球。",["可以","不行，兩次運球","不行，要先傳球","要看有沒有走步"],"球被對手碰到後失去控制，屬於可以再運球的情況。"),
+ pq("這樣可以嗎？",["26"],"我是中鋒，在禁區裡等球等了 4 秒都沒離開。",["會被吹 3 秒違例","不會，我沒拿球","不會，只有後衛才算","不會，比賽計時鐘停著"],"球隊在前場控球、計時鐘運行時，任何進攻球員都不能在禁區連續停留超過 3 秒。"),
+ pq("這樣可以嗎？",["26"],"我在禁區裡 2 秒時接到球，馬上運球往籃下投籃，最後在禁區裡待了將近 4 秒。",["可以：不滿 3 秒時運球進攻投籃是例外","會被吹 3 秒","會被吹走步","要先出來再進去"],"在禁區內不滿 3 秒時接球、運球去投籃，規則允許。"),
+ pq("這樣可以嗎？",["27"],"我在前場被防守者貼身防守，抱著球 5 秒沒有傳、投、運。",["會被吹 5 秒違例","不會，前場沒有時間限制","不會，24 秒還沒到","會被吹 3 秒"],"被嚴密防守（1 公尺內）時，持球須在 5 秒內傳、投、滾或運球。"),
+ pq("這樣可以嗎？",["28"],"對方全場緊逼，我們在後場傳了好幾次，已經過了 8 秒還沒過半場。",["會被吹 8 秒違例","不會，24 秒內就好","不會，只要有傳球","會被吹回場"],"後場控球須在 8 秒內把球推進前場；全場緊逼常就是要逼出這個違例。"),
+ pq("這樣可以嗎？",["30"],"我們已經在前場，我傳給隊友，球被我自己隊友在中線後的後場接到。",["會被吹回場違例","不會，球是傳的","不會，8 秒重新算","不會，有過半場就好"],"在前場控球的球隊，球最後由己方在前場觸及、又由己方在後場先觸及，就是回場違例。"),
+ pq("這樣可以嗎？",["30"],"對手把我們的球拍回後場，我在後場撿到球。",["可以，不是回場","會被吹回場","要重新擲界外","要給對方球權"],"最後碰球的是對手，不構成回場違例。"),
+ pq("這樣可以嗎？",["33"],"對手已經騰空上籃，我這時才跑到他落地的位置站好，他撞到我。",["會被吹阻擋犯規（防守犯規）","對方帶球撞人","不吹","雙方犯規"],"對空中的球員，必須在他起跳前就站好；起跳後才移進去是阻擋犯規。"),
+ pq("這樣可以嗎？",["33"],"我站在籃下的無撞人半圓區裡、已經站定，對手空中切入撞上我。",["不會被吹帶球撞人，這個接觸算我的","對方帶球撞人","雙方犯規","不吹"],"站在無撞人半圓區內，無法造成對方空中切入的帶球撞人。想造進攻犯規要站到半圓外。"),
+ pq("這樣可以嗎？",["33"],"我替隊友做掩護時，身體還在移動就撞到對方防守者。",["會被吹進攻犯規（非法掩護）","不會，掩護本來就會碰撞","不會，只要沒用手","會被吹技術犯規"],"掩護者必須站定；移動中撞人屬非法掩護，是進攻犯規。"),
+ pq("這樣可以嗎？",["37"],"對手快攻，前面已經沒有我們的人，我從後面拉住他的手臂阻止他。",["2026 新規：擾亂犯規，對方罰 2 球並在前場擲界外","只是一般犯規，對方發邊線球","惡意犯規，我被趕出場","不吹，這是戰術犯規"],"2026 年起，從後方或側面阻止前方無人的快攻，是擾亂犯規：罰 2 球加球權。這種「戰術犯規」的代價變大了。"),
+ pq("這樣可以嗎？",["36"],"我灌籃後吊在籃框上晃了一下。",["會被吹技術犯規（第 2 類）","不會，灌籃本來就可以","只會被警告","會被趕出場"],"吊框屬第 2 類技術犯規，對方罰 1 球；但它不列入取消比賽資格的計算。"),
+ pq("這樣可以嗎？",["36","41"],"我已經吃了一次「對裁判不禮貌」的技術犯規，又因為挑釁對手再吃一次。",["會被取消比賽資格（2 次第 1 類技術犯規）","還可以繼續打","只有 5 犯才離場","要看教練決定"],"2 次第 1 類技術犯規、2 次惡意犯規，或各 1 次，都會被取消比賽資格。"),
+ pq("這樣可以嗎？",["41"],"我這場已經 4 犯，再犯一次會怎樣？",["第 5 次犯規就犯滿離場","還可以犯到 6 次","只是被警告","會被禁賽下一場"],"FIBA 規則中，累積 5 次犯規就必須離場。"),
+ pq("戰術情境",["42"],"這一節對手已經有 4 次球隊犯規。我持球切入被犯規（不是投籃動作）。會怎樣？",["我罰 2 球","我們發邊線球","我罰 1 球","對方發球"],"對手一節球隊犯規滿 4 次後，之後的防守犯規都罰 2 球。這時切入找犯規很划算。"),
+ pq("戰術情境",["42"],"我方這一節已經 4 次球隊犯規，對手持球進攻。防守時要注意什麼？",["再犯規對方就罰 2 球，防守要避免不必要的犯規","沒影響","再犯規我們就得換人","要改打區域防守"],"一節 4 次球隊犯規後再犯就是罰球，防守要更有紀律；球隊犯規每節重新計算。"),
+ pq("戰術情境",["18","29"],"第四節最後 1 分鐘，我們在後場搶到籃板，教練請暫停。暫停後有什麼好處？",["可以選擇在前場擲界外線發球（進攻計時器 14 秒或延續）","可以重新拿到 24 秒並在後場發球","可以直接罰球","沒有任何差別"],"第四節及延長賽最後 2 分鐘，後場取得球權後請暫停，可以把球推到前場擲界外，省下推進時間。"),
+ pq("戰術情境",["29"],"進攻時間剩 4 秒，我在三分線外接到球，前方防守者撲過來。最好的選擇是？",["快速出手或做一次假動作後出手，避免 24 秒違例","慢慢運球找機會","傳回後場重整","先叫暫停"],"進攻時間快到時，優先考慮在時限內出手；球出手後碰到籃框才不會是 24 秒違例。"),
+ pq("戰術情境",["29"],"我投籃沒進，球碰到籃框後被隊友搶到進攻籃板。進攻時間重新算幾秒？",["14 秒","24 秒","延續原本的秒數","8 秒"],"球碰框後由原進攻隊搶到，進攻計時器重置為 14 秒，所以二次進攻的時間比較短。"),
+ pq("戰術情境",[],"對手打 2-3 區域防守，我們的球一直在外圍傳，找不到機會。比較好的打法是？",["把球傳進罰球線一帶（高位）的隊友，再往底角或籃下分球","一直單打","全部站到禁區裡","只投中距離"],"2-3 區域的弱點常在高位和底角；球進到高位，防守陣型會被迫收縮，外線和籃下就會出現空檔。"),
+ pq("戰術情境",[],"隊友做擋拆，對方兩個防守者直接換防，結果我們的中鋒被對方後衛防守。接下來比較好的選擇是？",["把球送給被小個子防守的中鋒在低位單打（利用錯位）","繼續讓後衛單打","重新再做一次擋拆","直接遠投三分"],"換防常製造錯位；利用身材優勢把球送進低位，是常見的打法。"),
+ pq("戰術情境",[],"我在弱邊底角，隊友從弧頂切入，防守我的人收縮過去協防。我應該？",["留在底角準備接球投籃，或沿底線空手切","往球的方向靠過去","回後場防守","站到禁區裡"],"突破分球時，被放空的外線隊友要隨時準備接球；擠過去反而會壓縮空間。"),
+ pq("戰術情境",[],"兩個隊友都站在同一個側翼，彼此只隔一步。這樣站位有什麼問題？",["空間被壓縮，一個防守者就能同時防兩個人","沒問題，比較好傳球","會被吹 3 秒","比較容易卡位"],"拉開空間是進攻基本原則；站太近會讓防守省力，切入路線也被堵住。"),
+ pq("戰術情境",["37"],"比賽剩最後幾秒，我們落後 3 分，對手持球。過去常用「故意犯規讓對手罰球」來搶時間。2026 新規要注意什麼？",["若不是正當搶球、只為了停錶而做的不必要接觸，可能被判擾亂犯規（罰 2 球加球權）","沒有任何改變","故意犯規一律是技術犯規","只有最後 2 分鐘以外才會被判"],"2026 年起，節末為停錶而沒有正當搶球的接觸，可能被判擾亂犯規。想犯規也要做出正當搶球的動作。"),
+ pq("戰術情境",["33"],"對方的明星後衛很會切入。我想造他的進攻犯規，該怎麼做？",["在他起跳前，雙腳著地、面向他站好，而且不要站在無撞人半圓區內","等他起跳後再移過去","站在籃框正下方","用手推他"],"合法防守位置：面向對手、雙腳著地，在對手起跳前到位，並且在半圓區外。"),
+);
+
+/* ---------- 看圖判斷 ---------- */
+IMGQ.length=0;
+IMGQ.push(
+ {key:"p:pos",svg:sceneSVG({bg:"half",e:[{k:"A",lab:"1",p:H(372,150)},{k:"A",lab:"2",p:H(430,62)},{k:"A",lab:"3",p:H(430,238)},{k:"A",lab:"4",p:H(486,96)},{k:"A",lab:"5",p:H(492,196)}],m:[{t:0,k:"txt",x:400,y:24,s:"常見的五人站位（往右邊籃框進攻）",sz:11}]}),q:"圖中站在弧頂、號碼 1 的球員，通常是哪個位置？",opts:["控球後衛","中鋒","大前鋒","小前鋒"],exp:"1 號通常是控球後衛，負責在弧頂組織進攻；5 號是中鋒。"},
+ {key:"p:zone",svg:sceneSVG({bg:"half",e:[{k:"B",lab:"x",p:H(412,112)},{k:"B",lab:"x",p:H(412,188)},{k:"B",lab:"x",p:H(486,82)},{k:"B",lab:"x",p:H(496,150)},{k:"B",lab:"x",p:H(486,218)}],m:[{t:0,k:"num",x:440,y:150,s:"1"},{t:0,k:"num",x:396,y:92,s:"2"},{t:0,k:"num",x:532,y:150,s:"3"},{t:0,k:"num",x:300,y:280,s:"4"},{t:0,k:"txt",x:400,y:24,s:"對手的 2-3 區域防守",sz:11}]}),q:"對手排出 2-3 區域防守（藍色）。圖中哪個位置最適合接球，讓防守陣型被迫收縮？",opts:["① 罰球線一帶（高位）","② 前排防守者正前方","③ 籃框正下方","④ 遠離籃框的中場邊線"],exp:"2-3 區域前後排之間的罰球線一帶是常見的弱點；球進到這裡，防守者必須收縮，外線和籃下就會出現空檔。"},
+ {key:"p:space",svg:sceneSVG({bg:"half",e:[{k:"A",lab:"1",p:H(372,150)},{k:"A",lab:"2",p:H(430,62)},{k:"A",lab:"3",p:H(452,80)},{k:"A",lab:"4",p:H(486,96)},{k:"A",lab:"5",p:H(492,196)},{k:"B",lab:"x",p:H(442,84)}],m:[{t:0,k:"txt",x:470,y:44,s:"2 號、3 號擠在一起",sz:10,c:"#ffd166"}]}),q:"這個進攻站位有什麼問題？",opts:["2 號和 3 號站太近，一個防守者就能同時顧兩人，弱邊也空了","沒有問題","5 號應該站到弧頂","1 號應該站到底角"],exp:"拉開空間：進攻者彼此保持距離，讓防守者難以兼顧；也要讓弱邊有人，切入時才有分球選擇。"},
+);
+/* 動作判斷動畫：沿用裁判版中與球員最相關的片段 */
+const KEEP=["clip:travel3","clip:travel2","clip:charge","clip:block","clip:3s","clip:3sx","clip:backcourt","clip:deflect"];
+const _keep=CLIPS.filter(c=>KEEP.includes(c.key)); CLIPS.length=0; _keep.forEach(c=>CLIPS.push(c));
+
+/* ===================== 進階內容 ===================== */
+SPORT.cats.push("進階：讀防守");
+SPORT.modes.splice(SPORT.modes.findIndex(m=>m.id==="canI"),0,
+  {id:"pass",kind:"pass",ic:"👀",name:"讀防守・下一步",desc:"動畫停在傳球前一刻，判斷球該傳給誰；答完播完整戰術（含你自訂的戰術）"},
+  {id:"adv",kind:"cat",cats:["進階：讀防守"],ic:"🧩",name:"進階：讀防守",desc:"對方沉退、延阻、包夾、Ice、換防時，該怎麼打？"});
+
+GLOSSARY.push(
+ {cat:"進階進攻",t:"牛角",en:"Horns",d:"兩名長人站在罰球線兩側肘區、兩名射手站底角，控衛在弧頂，可以選左或右邊的長人做擋拆。",x:"很多套路的起手式，變化多。"},
+ {cat:"進階進攻",t:"西班牙擋拆",en:"Spain pick and roll",d:"正常擋拆時，第三名球員替「防守掩護者的人」做背掩護，讓順下的長人更空，背掩護者再彈出外線。"},
+ {cat:"進階進攻",t:"錯位掩護（連續掩護）",en:"Stagger screen",d:"兩個掩護者一前一後排開，讓射手連續繞過兩道掩護接球。"},
+ {cat:"進階進攻",t:"電梯門掩護",en:"Elevator screen",d:"兩名掩護者並排站開，射手從中間穿過後兩人立刻靠攏，像電梯門關上一樣把防守者擋在後面。"},
+ {cat:"進階進攻",t:"Hammer 背掩護",en:"Hammer screen",d:"持球者從一側沿底線切入時，弱邊有人替底角射手的防守者做背掩護，持球者再跨場傳給射手。"},
+ {cat:"進階進攻",t:"拉鍊切",en:"Zipper cut",d:"球員從低位沿著禁區邊直直往上跑到弧頂接球，途中由隊友在肘區替他掩護。",x:"常用來讓後衛重新在弧頂接球、啟動下一波戰術。"},
+ {cat:"進階進攻",t:"溜掩護",en:"Slip screen",d:"掩護者還沒真正擋到人就提早往籃下切，常用來對付準備換防或包夾的防守。"},
+ {cat:"進階進攻",t:"短順下",en:"Short roll",d:"掩護者擋完後只順下到罰球線一帶接球，再傳給底角或往籃下進攻；對付包夾特別有效。"},
+ {cat:"進階進攻",t:"拒絕掩護",en:"Reject the screen",d:"持球者不走隊友做好的掩護，而是往反方向突破，趁防守者已經為掩護預先移動。"},
+ {cat:"進階進攻",t:"背掩護",en:"Back screen",d:"在防守者背後（靠籃框那一側）做掩護，讓隊友往籃下切。"},
+ {cat:"進階進攻",t:"下掩護",en:"Down screen",d:"掩護者面向底線往下替低位的隊友掩護，讓隊友往外線跑出來接球。"},
+ {cat:"進階進攻",t:"側掩護（Flare）",en:"Flare screen",d:"替無球隊友在他與球之間做掩護，讓他往遠離球的方向退出去接球投籃。"},
+ {cat:"進階防守",t:"沉退",en:"Drop coverage",d:"防擋拆時，防守掩護者的長人退到罰球線下方保護籃下，防持球者的人從掩護上方追。",x:"弱點是中距離急停和外彈的三分。"},
+ {cat:"進階防守",t:"高位延阻",en:"Hedge / Show",d:"防擋拆時，長人在掩護瞬間上前擋住持球者的路線，等隊友追回來再退回去找自己的人。"},
+ {cat:"進階防守",t:"包夾擋拆",en:"Blitz / Trap the PnR",d:"擋拆時兩名防守者同時夾住持球者，逼他把球傳出去。",x:"代價是後方會短暫 4 打 3，需要輪轉。"},
+ {cat:"進階防守",t:"逼底線（Ice）",en:"Ice / Blue",d:"防側翼擋拆時，防持球者的人搶先站到掩護那一側，逼持球者往底線走，長人在底線那邊等。"},
+ {cat:"進階防守",t:"擠過掩護",en:"Go over",d:"防守者從掩護者的上方（靠持球者那一側）貼著穿過去，防止對方直接投三分。"},
+ {cat:"進階防守",t:"從下方繞過",en:"Go under",d:"防守者從掩護者後方（靠籃框那一側）繞過去，對付投籃差、切入強的持球者。"},
+ {cat:"進階防守",t:"撞順下",en:"Tag the roller",d:"長人去協防持球者時，弱邊的防守者先擋一下往籃下順下的掩護者，再回到自己的位置或輪轉。"},
+ {cat:"進階防守",t:"釘子位",en:"Nail",d:"罰球線中間的點；弱邊的防守者常站在這附近，同時能協防切入又能回防外線。"},
+ {cat:"進階防守",t:"補救換防",en:"Scram switch",d:"換防造成錯位後，趁球還沒傳到時由隊友再換一次，把錯位換回來。"},
+);
+
+const pq2=(q,opts,exp)=>({cat:"進階：讀防守",art:[],q,opts,exp});
+SCEN.push(
+ pq2("你持球打擋拆，防守掩護者的長人退到罰球線下方（沉退），你的防守者在背後追。最好的選擇通常是？",["繞過掩護後在罰球線附近急停跳投，或讓掩護者外彈接球投籃","硬往籃下衝","把球傳回後場","停下來等防守者回來"],"沉退保護的是籃下，讓出來的是中距離和外彈的三分。"),
+ pq2("擋拆時，對方長人高位延阻（Hedge），跨出來擋在你正前方。最好的選擇？",["往後拉開一步，快速傳給往籃下順下的掩護者","硬從長人和邊線之間擠過去","原地運球等他走","直接投籃"],"延阻的長人必須回去找自己的人，回位的那一刻順下的掩護者會短暫沒人防。"),
+ pq2("擋拆時，對方兩人直接包夾你（Blitz）。最好的選擇？",["趁包夾形成前把球傳給短順下到罰球線的掩護者，形成 4 打 3","往邊線運球突圍","背對包夾、停球保護","叫暫停"],"包夾時後方少一個人，短順下接球的掩護者面對的是 4 打 3，可以找底角或籃下。"),
+ pq2("你在右側翼打擋拆，防守者搶先站到掩護那一側、要逼你往底線走（Ice），對方長人在底線那邊等。做掩護的隊友最好怎麼應對？",["改成溜掩護直接往籃下切，或彈到弧頂接球","繼續站著做掩護","跑去底角","回後場"],"Ice 的防守者已經站在掩護那一側，掩護擋不到人；改變掩護的角度或提早切入就能找到空檔。"),
+ pq2("隊友上來替你做掩護，你看到兩名防守者已經在喊「換！」準備換防。掩護的隊友最好？",["提早溜掩護往籃下切","照原本的方式把掩護做完","往外線跑","停下來等"],"對方準備換防時，兩個防守者都在注意持球者，提早溜向籃下常常會空出來。"),
+ pq2("擋拆時，你的防守者從掩護者後方（靠籃框那邊）繞過去。這時你最好？",["在掩護後方直接投籃","往籃下切","把球傳回去","等他繞回來"],"防守者從下方繞過，你和他之間有掩護者隔著，正好可以直接出手。"),
+ pq2("擋拆時，你的防守者擠過掩護、緊貼在你背後追。這時你最好？",["往籃下攻，讓防守掩護者的長人一個人面對你和順下的隊友","停下來投三分","往後退","把球傳到底角"],"防守者在你背後，你和掩護者對上一個長人，形成 2 打 1。"),
+ pq2("你在防守。對方用擋拆，隊友的長人上前去協防持球者，對方掩護者往籃下順下沒人跟。你是站在弱邊的防守者，應該？",["先往禁區靠，擋一下順下的人（撞順下），再回位或輪轉","留在原地守住自己的人","去包夾持球者","大喊叫暫停"],"這就是「撞順下」；弱邊先處理籃下的威脅，隊友再輪轉補外線。"),
+ pq2("你在防守。對方打西班牙擋拆，防守順下長人的隊友被背掩護擋住。最理想的處理？",["事先溝通，被背掩護時由防背掩護者的人先換去顧籃下的長人，再由其他人撲向外彈的射手","大家都去追持球者","不管順下的長人","全部退回籃下"],"西班牙擋拆讓防守在籃下和外線都要處理，換防與溝通是常見的應對。"),
+ pq2("你在防守。對方後衛從低位沿禁區邊直直往上跑要到弧頂接球（拉鍊切），途中有隊友在肘區替他掩護。你最好？",["搶在掩護前卡住他的路線、上線阻絕，不讓他舒服地接球","退到禁區等他","去包夾持球者","站在原地"],"拉鍊切是要讓後衛重新在弧頂接球啟動戰術，提前阻絕能打亂對方的節奏。"),
+);
+
+/* 進階戰術動畫：每一步只寫有移動的人；"b":"2" 表示球在 2 號手上；沒寫的防守者自動跟著自己的人 */
+const D5={"1":[372,150],"2":[522,40],"3":[522,262],"4":[436,106],"5":[436,194],"x1":[388,150],"x2":[510,52],"x3":[510,250],"x4":[452,112],"x5":[452,188],"b":"1"};
+const TACTICS_ADV=[
+ {name:"牛角擋拆",en:"Horns",desc:"兩名長人站雙肘區、兩名射手站底角，控衛在弧頂；其中一名長人上來擋拆，另一名長人拉出外線接應。",key:"兩個底角射手把空間拉開，長人可以選左邊或右邊做掩護，防守很難預判。",
+  frames:[{cap:"牛角站位：4、5 號在雙肘區，2、3 號在底角",p:{...D5}},
+   {cap:"5 號上來替 1 號掩護",p:{"5":[392,168]},scr:["5"]},
+   {cap:"1 號往右側突破，x5 退後保護",p:{"1":[436,212],"x1":[418,196],"x5":[466,192],"5":[404,174]}},
+   {cap:"5 號轉身往籃下切，4 號拉到弧頂接應",p:{"5":[488,166],"4":[380,104],"x5":[470,196]}},
+   {cap:"1 號傳給切到籃下的 5 號",p:{"5":[496,160],"b":"5","x5":[480,182]}}]},
+ {name:"西班牙擋拆",en:"Spain pick and roll",desc:"一般擋拆的同時，2 號替防守 5 號的人做背掩護，讓 5 號順下更空，2 號再彈出弧頂。",key:"背掩護的時機要在 5 號擋完、轉身之前；防守收縮到籃下時，弧頂的 2 號就是空檔。",
+  frames:[{cap:"5 號在高位，2 號在籃下附近",p:{...D5,"2":[488,150],"x2":[476,150],"5":[436,150],"x5":[452,150],"4":[522,40],"x4":[510,52]}},
+   {cap:"5 號上來替 1 號掩護",p:{"5":[392,166],"x5":[408,170]},scr:["5"]},
+   {cap:"2 號往上替防 5 號的人做背掩護，1 號開始突破",p:{"2":[418,178],"x2":[440,176],"1":[420,206],"x1":[404,196],"x5":[410,184]},scr:["2"]},
+   {cap:"5 號往籃下切，2 號彈出到弧頂；防守都往籃下收縮",p:{"5":[488,160],"2":[370,150],"x5":[426,186],"x2":[478,170],"x1":[426,214]}},
+   {cap:"1 號回傳弧頂空檔的 2 號投三分",p:{"b":"2","x2":[470,166]}}]},
+ {name:"錯位掩護（連續掩護）",en:"Stagger screen",desc:"4、5 號在右側排成兩道掩護，2 號從底線連續繞過兩道掩護到右側翼接球投籃。",key:"射手要貼著掩護跑，每過一道掩護就把防守者甩開一點；掩護者要等射手到了再站定。",
+  frames:[{cap:"2 號在籃下，4、5 號準備做掩護",p:{...D5,"2":[492,150],"x2":[480,150],"4":[470,206],"x4":[476,190],"5":[438,226],"x5":[446,212],"3":[522,40],"x3":[510,52]}},
+   {cap:"4、5 號站定，排成兩道掩護",p:{},scr:["4","5"]},
+   {cap:"2 號繞過第一道掩護",p:{"2":[478,232],"x2":[484,212]},scr:["4","5"]},
+   {cap:"2 號繞過第二道掩護跑到右側翼，x2 被卡在後面",p:{"2":[412,248],"x2":[460,226]}},
+   {cap:"1 號傳給右側翼的 2 號接球投籃",p:{"b":"2","x2":[440,234]}}]},
+ {name:"電梯門掩護",en:"Elevator screen",desc:"4、5 號在罰球線兩側站開，2 號從籃下往上穿過兩人中間，兩人立刻靠攏把防守者關在後面，2 號在弧頂接球投三分。",key:"兩名掩護者靠攏的時機要剛好在射手穿過之後，不能太早（擋到自己人）也不能移動中撞人。",
+  frames:[{cap:"4、5 號站在罰球線兩側，中間留一扇「門」",p:{...D5,"1":[430,62],"x1":[444,74],"2":[490,150],"x2":[478,150],"4":[438,126],"x4":[454,126],"5":[438,174],"x5":[454,174],"3":[522,262],"x3":[510,250]}},
+   {cap:"2 號從籃下往罰球線中間跑",p:{"2":[454,150]}},
+   {cap:"2 號穿過中間，4、5 號立刻靠攏把門關上",p:{"2":[380,150],"x2":[462,150],"4":[432,141],"5":[432,159],"x4":[448,128],"x5":[448,172]},scr:["4","5"]},
+   {cap:"1 號傳給弧頂的 2 號投三分",p:{"b":"2"}}]},
+ {name:"Hammer 背掩護",en:"Hammer action",desc:"1 號從右側沿底線突破，弱邊的 4 號替防守 3 號的人做背掩護，3 號退到左側底角，1 號跨場傳球。",key:"弱邊防守者通常會往禁區收縮協防，背掩護就趁這時把他擋住；傳球要越過禁區、高過防守者的手。",
+  frames:[{cap:"1 號在右側翼，3 號在左側靠籃下的位置",p:{...D5,"1":[430,238],"x1":[444,226],"2":[372,150],"x2":[388,150],"3":[498,60],"x3":[486,70],"4":[466,96],"x4":[476,104],"5":[436,170],"x5":[452,170]}},
+   {cap:"1 號沿右側底線突破，x3 往禁區收縮協防",p:{"1":[498,234],"x1":[488,222],"x3":[480,110]}},
+   {cap:"4 號替 x3 做背掩護，3 號退到左側底角",p:{"4":[478,100],"3":[522,40],"x3":[486,116]},scr:["4"]},
+   {cap:"1 號跨場傳給左側底角的 3 號投三分",p:{"b":"3"}}]},
+ {name:"拉鍊切",en:"Zipper cut",desc:"2 號從右側低位沿禁區邊直直往上跑，5 號在肘區替他掩護，2 號到弧頂接 1 號的回傳，重新啟動進攻。",key:"切的人要先往下壓一下再爆發往上跑；掩護者面向底線、站定。",
+  frames:[{cap:"1 號往右側運球，2 號在右側低位",p:{...D5,"2":[488,204],"x2":[476,196],"3":[522,40],"x3":[510,52]}},
+   {cap:"1 號運到右側翼",p:{"1":[426,236],"x1":[436,222]}},
+   {cap:"2 號沿禁區邊往上跑，5 號在肘區替他掩護",p:{"2":[420,176],"x2":[450,198]},scr:["5"]},
+   {cap:"2 號跑到弧頂，1 號回傳",p:{"2":[374,152],"b":"2","x2":[430,180]}}]},
+ {name:"防擋拆：沉退（Drop）",en:"Drop coverage",noPass:true,desc:"防守方：x5 退到罰球線下方保護籃下，x1 從掩護上方追持球者。",key:"讓出來的是中距離；x1 要盡快從後面追上干擾投籃。",
+  frames:[{cap:"5 號上來替 1 號掩護",p:{...D5,"5":[392,166],"x5":[408,172]},scr:["5"]},
+   {cap:"1 號利用掩護突破，x1 從上方擠過掩護追",p:{"1":[426,196],"x1":[404,184],"x5":[456,176]}},
+   {cap:"x5 退在罰球線下方，同時擋住切入與順下的 5 號",p:{"1":[436,204],"5":[476,170],"x5":[462,182],"x1":[422,196]}},
+   {cap:"空檔在罰球線附近：1 號可急停跳投",p:{}}]},
+ {name:"防擋拆：高位延阻（Hedge）",en:"Hedge / Show",desc:"防守方：x5 在掩護瞬間跨出去擋住 1 號，等 x1 追回來，x5 再退回去找 5 號。",key:"延阻要快去快回；回位那一刻，順下的 5 號最危險，弱邊要準備撞順下。",
+  frames:[{cap:"5 號上來替 1 號掩護",p:{...D5,"5":[392,166],"x5":[408,172]},scr:["5"]},
+   {cap:"x5 跨出去擋在 1 號前面，1 號被迫往外拉",p:{"1":[398,196],"x5":[414,198],"x1":[384,176]}},
+   {cap:"x1 追回來，x5 立刻退回去找往籃下順下的 5 號",p:{"x1":[408,206],"5":[470,170],"x5":[452,178]}},
+   {cap:"x5 回到 5 號身邊，防守歸位",p:{"5":[490,162],"x5":[478,164]}}]},
+ {name:"防擋拆：包夾（Blitz）",en:"Blitz the pick and roll",desc:"防守方：x1、x5 同時夾住 1 號；進攻方的解法是讓 5 號短順下到罰球線接球，打 4 打 3。",key:"包夾要逼出高吊傳球；進攻方要提早傳、找短順下的人。",
+  frames:[{cap:"5 號上來替 1 號掩護",p:{...D5,"5":[392,166],"x5":[408,172]},scr:["5"]},
+   {cap:"x1、x5 一起夾住 1 號",p:{"1":[396,196],"x1":[384,206],"x5":[410,206]}},
+   {cap:"5 號短順下到罰球線，1 號在被包夾前傳出",p:{"5":[440,160],"x5":[404,200]}},
+   {cap:"5 號在罰球線接球，前面 4 打 3",p:{"b":"5","x4":[450,130]}},
+   {cap:"x3 收縮去擋 5 號，5 號分給底角的 3 號",p:{"x3":[468,186],"b":"3","x5":[420,190]}}]},
+ {name:"防擋拆：逼底線（Ice）",en:"Ice / Blue",noPass:true,desc:"防守方：側翼擋拆時，x1 搶先站到掩護那一側，把 1 號逼往底線；x5 在底線那邊等著。",key:"不讓持球者走到中路；底線那一側有邊線、端線幫忙，加上 x5 形成夾擊。",
+  frames:[{cap:"1 號在右側翼，5 號從上方來掩護",p:{...D5,"1":[430,238],"x1":[444,226],"5":[400,200],"x5":[416,196],"2":[372,150],"x2":[388,150]}},
+   {cap:"x1 搶到掩護那一側，擋住往中路的路線",p:{"5":[418,226],"x1":[424,222],"x5":[460,228]},scr:["5"]},
+   {cap:"1 號只能往底線走，x5 在前面等著",p:{"1":[478,262],"x1":[464,250],"x5":[488,244]}},
+   {cap:"x1、x5 加上邊線和端線把 1 號困住",p:{"1":[494,272],"x1":[480,262],"x5":[500,256]}}]},
+ {name:"溜掩護",en:"Slip screen",desc:"5 號上去做掩護，看到防守者準備換防或包夾，還沒擋到人就提早往籃下切，1 號直接傳球。",key:"時機看防守者的動作：兩個防守者都往持球者靠時就是溜的時機。",
+  frames:[{cap:"5 號從肘區上來準備掩護",p:{...D5}},
+   {cap:"5 號往 1 號靠，兩個防守者都在注意持球者",p:{"5":[402,170],"x5":[400,176],"x1":[390,160]}},
+   {cap:"5 號沒擋到人就提早往籃下切",p:{"5":[470,160],"x5":[404,180]}},
+   {cap:"1 號傳給籃下的 5 號",p:{"5":[494,154],"b":"5","x5":[428,178]}}]},
+];
+
+/* ===================== 共用：訓練器邏輯 ===================== */
+/* 各運動內容包須提供：SPORT、SCEN、SIGNALS、FIGS、IMGQ、CLIPS、RULES */
+const S=SPORT;
+const GL=(typeof GLOSSARY!=="undefined")?GLOSSARY:[];
+const TAC=(typeof TACTICS!=="undefined")?TACTICS:[];
+let selCats=new Set(S.cats), qCount=10;
+let deck=[], idx=0, correct=0, answered=false, log=[], mode=null, tId=null, tLeft=0;
+const store={
+  get(k,d){try{const v=localStorage.getItem(S.storeKey+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(S.storeKey+k,JSON.stringify(v));localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}}
+};
+let mem={best:store.get("best",{}),wrong:store.get("wrong",[])};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+
+/* 圖片題中的手勢圖：每個 FIGS 自動成為一題 */
+Object.entries(FIGS).forEach(([name,svg])=>{
+  const others=shuffle(SIGNALS.map(s=>s[1]).filter(n=>n!==name)).slice(0,3);
+  IMGQ.push({key:"fig:"+name,svg,q:"圖中裁判的手勢代表什麼？",opts:[name,...others],exp:"這是「"+name+"」的手勢："+((SIGNALS.find(s=>s[1]===name)||["",""])[0])+"。",art:S.sigArt});
+});
+function sigQ(){
+  return SIGNALS.map(([d,m])=>{
+    const others=shuffle(SIGNALS.filter(s=>s[1]!==m)).slice(0,3).map(s=>s[1]);
+    return {cat:"手勢",q:"裁判做出這個手勢：「"+d+"」。代表什麼？",opts:[m,...others],exp:"「"+d+"」＝"+m+"。",key:"sig:"+m,art:S.sigArt};
+  });
+}
+const keyOf=q=>q.key||q.q;
+const scenPool=cats=>SCEN.filter(q=>!cats||cats.includes(q.cat)).map(q=>({...q,key:q.q}));
+const imgPool=()=>IMGQ.map(q=>({...q,cat:"圖片判讀"}));
+const clipPool=()=>CLIPS.map(q=>({...q,cat:"動畫片段"}));
+function glossQ(){
+  const out=[];
+  GL.forEach(g=>{
+    const same=GL.filter(x=>x!==g&&x.cat===g.cat), other=GL.filter(x=>x!==g&&x.cat!==g.cat);
+    const pick=n=>shuffle(same).concat(shuffle(other)).slice(0,n);
+    out.push({cat:"術語",key:"gl:"+g.t,q:"「"+g.t+(g.en?"（"+g.en+"）":"")+"」是什麼意思？",opts:[g.d,...pick(3).map(x=>x.d)],exp:"「"+g.t+"」："+g.d+(g.x?"<br>"+g.x:"")});
+    out.push({cat:"術語",key:"glr:"+g.t,q:"下面描述的是哪一個術語？\n"+g.d,opts:[g.t,...pick(3).map(x=>x.t)],exp:"這是「"+g.t+(g.en?"（"+g.en+"）":"")+"」。"+(g.x?"<br>"+g.x:"")});
+  });
+  return out;
+}
+function tacQ(){
+  return TAC.filter(t=>t.c).map(t=>({cat:"戰術動畫",key:"tac:"+t.name,c:t.c,q:"看完這段動畫，這是哪一種戰術或打法？",
+    opts:[t.name,...shuffle(TAC.filter(x=>x!==t)).slice(0,3).map(x=>x.name)],exp:"<b>"+t.name+(t.en?"（"+t.en+"）":"")+"</b>："+t.desc+(t.key?"<br>重點："+t.key:""),art:t.art}));
+}
+const allPool=()=>[...scenPool(),...sigQ(),...imgPool(),...clipPool(),...glossQ(),...tacQ(),...(typeof passQ==="function"?passQ():[])];
+
+/* 規則依據 */
+function artsOf(q){return q.art||(S.artKey&&S.artKey[q.key])||[]}
+function ruleBlock(q){
+  const arts=artsOf(q); if(!arts.length)return "";
+  return `<div class="rules"><div class="rh">📖 規則依據</div>`+arts.map(a=>{const r=RULES[a];return r?`<details><summary>${S.artLabel(a)}　${r.t}</summary><ul>${r.s.map(x=>`<li>${x}</li>`).join("")}</ul></details>`:""}).join("")+
+  `<div class="kbd">以上為條文重點整理，非官方原文。${S.docsInline}</div></div>`;
+}
+function renderRules(filter=""){
+  const f=filter.trim();
+  const list=Object.entries(RULES).filter(([a,r])=>!f||(S.artLabel(a)+r.t+r.s.join("")).includes(f));
+  $("#ruleList").innerHTML=list.length?list.map(([a,r])=>`<details class="rcard"${f?" open":""}><summary><b>${S.artLabel(a)}</b>　${r.t}</summary><ul>${r.s.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join(""):`<p class="kbd">找不到符合的條文。</p>`;
+}
+
+/* ===================== 學習頁（術語與戰術） ===================== */
+let LT="gl",LV="全部"; const MINI=[];
+function stopMini(){MINI.forEach(m=>cancelAnimationFrame(m.raf));MINI.length=0}
+function playMini(i){
+  const t=TAC[i]; if(!t||!t.c)return; const svg=document.getElementById("tsvg"+i), cap=document.getElementById("tcap"+i);
+  const st={t:0,last:performance.now(),raf:0}; MINI.push(st);
+  const step=now=>{st.t=Math.min(t.c.dur,st.t+(now-st.last)/1000);st.last=now;svg.innerHTML=drawScene(t.c,st.t);
+    const c=(t.c.caps||[]).filter(k=>st.t>=k[0]&&st.t<=k[1]).pop();cap.textContent=c?c[2]:"";
+    if(st.t<t.c.dur)st.raf=requestAnimationFrame(step)};
+  st.raf=requestAnimationFrame(step);
+}
+function renderLearn(){
+  stopMini();
+  const f=$("#learnSearch").value.trim();
+  const tabs=[["gl","📚 術語"],["tac","🧠 戰術"]].filter(([k])=>k==="gl"?GL.length:TAC.length);
+  $("#learnTabs").innerHTML=tabs.map(([k,n])=>`<button class="chip ${k===LT?"on":""}" data-t="${k}">${n}</button>`).join("");
+  document.querySelectorAll("#learnTabs .chip").forEach(b=>b.onclick=()=>{LT=b.dataset.t;renderLearn()});
+  if(LT==="gl"){
+    const list=GL.filter(g=>!f||(g.t+(g.en||"")+g.d+(g.x||"")).toLowerCase().includes(f.toLowerCase()));
+    const cats=[...new Set(list.map(g=>g.cat))];
+    $("#learnList").innerHTML=list.length?cats.map(c=>`<div class="gl-cat">${c}</div>`+list.filter(g=>g.cat===c).map(g=>`<div class="gl"><b>${g.t}</b>${g.en?`<span class="en">${g.en}</span>`:""}<p>${g.d}</p>${g.x?`<p class="kbd">${g.x}</p>`:""}</div>`).join("")).join(""):`<p class="kbd">找不到符合的術語。</p>`;
+  }else{
+    const lvOf=t=>t.mine?"我的":(t.lv||"基礎"), lvs=["全部",...["基礎","進階","我的"].filter(l=>TAC.some(t=>lvOf(t)===l))];
+    const idxs=TAC.map((t,i)=>i).filter(i=>(LV==="全部"||lvOf(TAC[i])===LV)&&(!f||(TAC[i].name+(TAC[i].en||"")+TAC[i].desc).includes(f)));
+    $("#learnList").innerHTML=(lvs.length>2?`<div class="row" style="margin-bottom:10px">${lvs.map(l=>`<button class="chip ${l===LV?"on":""}" data-lv="${l}">${l}</button>`).join("")}</div>`:"")+(idxs.length?idxs.map(i=>{const t=TAC[i];return `<div class="tac"><h4>${t.name}${t.mine?`<span class="mine">我的</span>`:t.lv==="進階"?`<span class="mine" style="background:#7c3aed">進階</span>`:""}${t.en?` <span class="kbd">${t.en}</span>`:""}</h4><p style="margin:0">${t.desc}</p>${t.steps?`<ol>${t.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}${t.key?`<p class="kbd" style="margin:6px 0 0">重點：${t.key}</p>`:""}${t.c?`<svg id="tsvg${i}" viewBox="${S.bg[t.c.bg].vb}">${drawScene(t.c,0)}</svg><div class="cap" id="tcap${i}"></div><button class="btn sm" data-p="${i}">▶ 播放動畫</button>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的戰術。</p>`);
+    document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{LV=b.dataset.lv;renderLearn()});
+    document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>playMini(+b.dataset.p));
+  }
+}
+$("#learnSearch").oninput=renderLearn;
+$("#learnBack").onclick=()=>{stopMini();renderHome();show("home")};
+
+/* ===================== 首頁 ===================== */
+function renderHome(){
+  $("#modeList").innerHTML=S.modes.map(m=>{
+    const b=mem.best[m.id];
+    return `<button class="mode" data-m="${m.id}"><div class="ic">${m.ic}</div><h3>${m.name}${m.nw?'<span class="new">新</span>':""}</h3><p>${m.desc}</p>${b!=null&&!["vid","rules","learn"].includes(m.kind)?`<div class="best">最佳正確率 ${b}%</div>`:""}</button>`;
+  }).join("");
+  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));
+  $("#countChips").innerHTML=[10,20,"全部"].map(n=>`<button class="chip ${n===qCount?"on":""}" data-n="${n}">${n}${n==="全部"?"":" 題"}</button>`).join("");
+  document.querySelectorAll("#countChips .chip").forEach(c=>c.onclick=()=>{qCount=c.dataset.n==="全部"?"全部":+c.dataset.n;renderHome()});
+  $("#catChips").innerHTML=S.cats.map(c=>`<button class="chip ${selCats.has(c)?"on":""}" data-c="${c}">${c}</button>`).join("");
+  document.querySelectorAll("#catChips .chip").forEach(c=>c.onclick=()=>{
+    const k=c.dataset.c; if(selCats.has(k)){if(selCats.size>1)selCats.delete(k)}else selCats.add(k); renderHome();});
+  $("#wrongCount").textContent=`目前有 ${mem.wrong.length} 題錯題`;
+  $("#reviewBtn").style.opacity=mem.wrong.length?1:.4;
+}
+$("#reviewBtn").onclick=()=>{if(mem.wrong.length)start("review")};
+$("#clearWrong").onclick=()=>{mem.wrong=[];store.set("wrong",[]);renderHome()};
+
+/* ===================== 出題 ===================== */
+function start(id){
+  mode=id;
+  const m=S.modes.find(x=>x.id===id)||{kind:"review"};
+  if(m.kind==="vid"){show("vid");return}
+  if(m.kind==="rules"){$("#ruleSearch").value="";renderRules();show("rules");return}
+  if(m.kind==="board"){openBoard();return}
+  if(m.kind==="learn"){LT=m.tab||"gl";$("#learnSearch").value="";renderLearn();show("learn");return}
+  let pool;
+  if(m.kind==="scen") pool=scenPool([...selCats]);
+  else if(m.kind==="cat") pool=scenPool(m.cats);
+  else if(m.kind==="sig") pool=sigQ();
+  else if(m.kind==="img") pool=imgPool();
+  else if(m.kind==="clip") pool=clipPool();
+  else if(m.kind==="gloss") pool=glossQ();
+  else if(m.kind==="tac") pool=tacQ();
+  else if(m.kind==="pass") pool=passQ();
+  else if(m.kind==="blitz") pool=allPool().filter(q=>!q.c);
+  else pool=allPool().filter(q=>mem.wrong.includes(keyOf(q)));
+  pool=shuffle(pool);
+  const n=(qCount==="全部"||m.kind==="review")?pool.length:Math.min(qCount,pool.length);
+  deck=pool.slice(0,n).map(q=>({...q,order:shuffle(q.opts.map((t,i)=>({t,ok:i===0})))}));
+  idx=0;correct=0;log=[];
+  show("quiz"); renderQ();
+}
+function show(id){
+  stopClip(); clearInterval(tId); if(id!=="learn"&&typeof stopMini==="function")stopMini();if(id!=="board"&&typeof bdStop==="function")bdStop();
+  if(id!=="vid"){const v=$("#vidEl");if(v)v.pause()}
+  ["home","quiz","result","vid","rules","learn","board"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);
+}
+
+/* 動畫播放器 */
+const P={c:null,t:0,playing:false,speed:1,last:0,raf:0,done:false};
+function stopClip(){P.playing=false;cancelAnimationFrame(P.raf);P.c=null}
+function clipFrame(){
+  if(!P.c)return;
+  $("#clipSvg").innerHTML=drawScene(P.c,P.t);
+  const cap=(P.c.caps||[]).filter(k=>P.t>=k[0]&&P.t<=k[1]).pop();
+  $("#cap").textContent=cap?cap[2]:"";
+  $("#scrub").value=P.t;
+  $("#tlab").textContent=P.t.toFixed(1)+" / "+P.c.dur.toFixed(1)+" 秒";
+  $("#playBtn").textContent=P.playing?"❚❚ 暫停":(P.t>=P.c.dur?"↺ 重播":"▶ 播放");
+}
+function clipStep(now){
+  if(!P.playing)return;
+  P.t=Math.min(P.c.dur,P.t+(now-P.last)/1000*P.speed);P.last=now;
+  if(P.t>=P.c.dur){P.playing=false;if(!P.done){P.done=true;revealOpts()}}
+  clipFrame(); if(P.playing)P.raf=requestAnimationFrame(clipStep);
+}
+function togglePlay(){
+  if(!P.c)return;
+  if(P.playing){P.playing=false;clipFrame();return}
+  if(P.t>=P.c.dur)P.t=0;
+  P.playing=true;P.last=performance.now();P.raf=requestAnimationFrame(clipStep);
+}
+function revealOpts(){$("#opts").classList.remove("hidden");$("#clipHint").classList.add("hidden")}
+function mountClip(c){
+  P.c=c;P.t=0;P.done=false;P.playing=false;
+  $("#visual").innerHTML=`<svg id="clipSvg" viewBox="${S.bg[c.bg].vb}" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="cap" id="cap"></div>
+  <div class="ctrl"><button class="btn sm" id="playBtn">▶ 播放</button>
+   <input type="range" id="scrub" min="0" max="${c.dur}" step="0.01" value="0">
+   <span class="kbd" id="tlab"></span></div>
+  <div class="row" style="margin-top:8px" id="spd">${[1,0.5,0.25].map(s=>`<button class="chip ${s===P.speed?"on":""}" data-s="${s}">${s===1?"正常":s+"×"}</button>`).join("")}</div>`;
+  $("#playBtn").onclick=togglePlay;
+  $("#scrub").oninput=e=>{P.playing=false;P.t=+e.target.value;clipFrame()};
+  document.querySelectorAll("#spd .chip").forEach(b=>b.onclick=()=>{P.speed=+b.dataset.s;document.querySelectorAll("#spd .chip").forEach(x=>x.classList.toggle("on",x===b))});
+  clipFrame(); setTimeout(togglePlay,400);
+}
+function renderQ(){
+  answered=false; clearInterval(tId); stopClip();
+  const q=deck[idx];
+  $("#progBar").style.width=(idx/deck.length*100)+"%";
+  $("#progTxt").textContent=`${idx+1} / ${deck.length}　答對 ${correct}`;
+  $("#qTag").textContent=q.cat;
+  $("#opts").classList.remove("hidden"); $("#clipHint").classList.add("hidden");
+  if(q.c){ mountClip(q.c); $("#opts").classList.add("hidden"); $("#clipHint").classList.remove("hidden"); }
+  else if(q.svg) $("#visual").innerHTML=q.svg;
+  else if(q.sc!==undefined) $("#visual").innerHTML=`<div class="shotclock"><div class="led">${q.sc}</div></div><div class="kbd" style="text-align:center">${q.scLab||"事件發生時的計時器"}</div>`;
+  else $("#visual").innerHTML="";
+  $("#qText").innerHTML=esc(q.q).replace(/\n/g,"<br>");
+  $("#opts").innerHTML=q.order.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${o.t}</span></button>`).join("");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  $("#exp").classList.add("hidden"); $("#nextBtn").classList.add("hidden");
+  const m=S.modes.find(x=>x.id===mode)||{};
+  if(m.kind==="blitz"){
+    tLeft=10; $("#timer").classList.remove("hidden"); tick();
+    tId=setInterval(()=>{tLeft--;tick();if(tLeft<=0){clearInterval(tId);answer(-1)}},1000);
+  } else $("#timer").classList.add("hidden");
+}
+function tick(){const t=$("#timer");t.textContent=tLeft+"s";t.classList.toggle("low",tLeft<=3)}
+function answer(i){
+  if(answered)return; answered=true; clearInterval(tId);
+  const q=deck[idx], ok=i>=0&&q.order[i].ok;
+  if(ok)correct++;
+  revealOpts(); if(q.after){mountClip(q.after)}
+  document.querySelectorAll(".opt").forEach((b,j)=>{
+    b.disabled=true;
+    if(q.order[j].ok)b.classList.add("right"); else if(j===i)b.classList.add("wrong");
+  });
+  const right=q.order.find(o=>o.ok).t;
+  $("#exp").innerHTML=(ok?`<b class="ok">正確！</b> `:`<b class="no">${i<0?"時間到。":"不對。"}</b> 正確答案：${right}<br>`)+q.exp+(q.after?`<br><span class="kbd">上方正在播放完整戰術。</span>`:q.c?`<br><span class="kbd">可以拖動上方時間軸再看一次關鍵瞬間。</span>`:"")+ruleBlock(q);
+  $("#exp").classList.remove("hidden"); $("#nextBtn").classList.remove("hidden");
+  $("#nextBtn").textContent=idx===deck.length-1?"看結果 →":"下一題 →";
+  log.push({q,ok,picked:i>=0?q.order[i].t:"（逾時）",right});
+  const k=keyOf(q);
+  if(!ok&&!mem.wrong.includes(k))mem.wrong.push(k);
+  if(ok&&mode==="review")mem.wrong=mem.wrong.filter(x=>x!==k);
+  store.set("wrong",mem.wrong);
+}
+$("#nextBtn").onclick=next;
+function next(){ if(idx<deck.length-1){idx++;renderQ()} else finish() }
+function finish(){
+  const pct=Math.round(correct/deck.length*100);
+  if(mode!=="review"&&(mem.best[mode]==null||pct>mem.best[mode])){mem.best[mode]=pct;store.set("best",mem.best)}
+  $("#resMode").textContent=(S.modes.find(m=>m.id===mode)||{name:"錯題複習"}).name+"　結果";
+  $("#resScore").textContent=pct+"%";
+  $("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+(pct>=90?"判得很穩，可以挑戰限時模式！":pct>=70?"不錯，再複習錯題就更扎實了。":"先看下面的解說，再練一次。");
+  const by={};
+  log.forEach(l=>{by[l.q.cat]=by[l.q.cat]||[0,0];by[l.q.cat][1]++;if(l.ok)by[l.q.cat][0]++});
+  $("#resTable").innerHTML="<tr><th>類別</th><th>答對</th><th>正確率</th></tr>"+Object.entries(by).map(([c,[a,n]])=>`<tr><td>${c}</td><td>${a}/${n}</td><td>${Math.round(a/n*100)}%</td></tr>`).join("");
+  const wrong=log.filter(l=>!l.ok);
+  $("#resReview").innerHTML=wrong.length?`<div class="label">答錯的題目</div>`+wrong.map(l=>`<details><summary>${l.q.q}</summary>${l.q.svg?`<div class="media">${l.q.svg}</div>`:""}<p>你的答案：${l.picked}<br>正確答案：<b>${l.right}</b></p><p class="kbd">${l.q.exp}</p>${ruleBlock(l.q)}</details>`).join(""):"";
+  show("result");
+}
+$("#againBtn").onclick=()=>start(mode==="review"&&!mem.wrong.length?S.modes[0].id:mode);
+$("#homeBtn").onclick=()=>{renderHome();show("home")};
+$("#quitBtn").onclick=()=>{renderHome();show("home")};
+$("#rulesBack").onclick=()=>{renderHome();show("home")};
+$("#ruleSearch").oninput=e=>renderRules(e.target.value);
+document.addEventListener("keydown",e=>{
+  if(e.target.matches&&e.target.matches("input,select,textarea"))return;
+  if(!$("#quiz").classList.contains("hidden")){
+    if(e.key===" "&&P.c){e.preventDefault();togglePlay();return}
+    const optsOpen=!$("#opts").classList.contains("hidden");
+    if(!answered&&optsOpen&&/^[1-4]$/.test(e.key))answer(+e.key-1);
+    else if(answered&&e.key==="Enter")next();
+  }
+});
+
+/* ===================== 我的比賽影片 ===================== */
+const V={key:null,marks:[]};
+const fmt=s=>{const m=Math.floor(s/60),r=(s%60).toFixed(1);return m+":"+(r<10?"0":"")+r};
+$("#callSel").innerHTML=S.calls.map(c=>`<option>${c}</option>`).join("");
+$("#rateChips").innerHTML=[1,0.5,0.25].map(r=>`<button class="chip ${r===1?"on":""}" data-r="${r}">${r===1?"正常":r+"×"}</button>`).join("");
+document.querySelectorAll("#rateChips .chip").forEach(b=>b.onclick=()=>{$("#vidEl").playbackRate=+b.dataset.r;document.querySelectorAll("#rateChips .chip").forEach(x=>x.classList.toggle("on",x===b))});
+document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{const v=$("#vidEl");v.pause();v.currentTime=Math.max(0,Math.min(v.duration||0,v.currentTime+ +b.dataset.step))});
+$("#vidFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const v=$("#vidEl"); try{URL.revokeObjectURL(v.src)}catch(_){}
+  v.src=URL.createObjectURL(f); v.classList.remove("hidden"); $("#vidTools").classList.remove("hidden");
+  const r=document.querySelector("#rateChips .chip.on"); v.playbackRate=r?+r.dataset.r:1;
+  V.key="vid:"+f.name+":"+f.size; V.marks=store.get(V.key,[]); renderMarks();
+};
+$("#markBtn").onclick=()=>{
+  const v=$("#vidEl"); if(!V.key)return; v.pause();
+  V.marks.push({t:v.currentTime,c:$("#callSel").value,n:$("#callNote").value.trim()});
+  V.marks.sort((a,b)=>a.t-b.t); store.set(V.key,V.marks); $("#callNote").value=""; renderMarks();
+};
+function renderMarks(){
+  $("#markList").innerHTML=V.marks.length?V.marks.map((m,i)=>`<div class="mk"><button class="t" data-i="${i}">${fmt(m.t)}</button><span><b>${esc(m.c)}</b>${m.n?"　"+esc(m.n):""}</span><button class="x" data-d="${i}" aria-label="刪除">✕</button></div>`).join(""):`<p class="kbd">還沒有紀錄。看到要判的瞬間，選好判決後按「記錄」。</p>`;
+  document.querySelectorAll(".mk .t").forEach(b=>b.onclick=()=>{const v=$("#vidEl");v.currentTime=V.marks[+b.dataset.i].t;v.pause()});
+  document.querySelectorAll(".mk .x").forEach(b=>b.onclick=()=>{V.marks.splice(+b.dataset.d,1);store.set(V.key,V.marks);renderMarks()});
+}
+$("#copyMarks").onclick=async()=>{
+  const s=V.marks.map(m=>`${fmt(m.t)}\t${m.c}${m.n?"\t"+m.n:""}`).join("\n");
+  try{await navigator.clipboard.writeText(s);$("#copyMsg").textContent="已複製"}catch(e){$("#copyMsg").textContent="瀏覽器不允許複製，請手動選取上方紀錄"}
+};
+$("#clearMarks").onclick=()=>{if(!V.key)return;V.marks=[];store.set(V.key,[]);renderMarks()};
+$("#vidBack").onclick=()=>{renderHome();show("home")};
+
+/* 入口頁會讀取的進度摘要 */
+try{localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}
+const _fin=finish;
+renderHome();
+
+
+/* ===================== 自訂戰術板（SPORT.board 有設定才啟用） ===================== */
+const BDC=S.board||null;
+const BD={list:store.get("myTac",[]),cur:null,f:0,sel:null,drag:null,raf:0};
+const BUILTIN_TAC=TAC.slice();
+const STEP=1.3, LEAD=0.8;
+/* 誰持球：離球最近、距離 18 以內的進攻球員 */
+function bdHolder(t,fr){const b=t.ents.find(e=>e.k==="ball");const bp=b&&fr.p[b.id];if(!bp)return null;let h=null,bd=18;
+  t.ents.forEach(e=>{if(e.k!=="A")return;const q=fr.p[e.id];if(!q)return;const d=Math.hypot(q[0]-bp[0],q[1]-bp[1]);if(d<bd){bd=d;h=e.id}});return h}
+function bdScr(t,i,id){const fr=t.frames[i],pv=t.frames[i-1]||fr,c=fr.p[id],a=pv.p[id]||c;let dx=c[0]-a[0],dy=c[1]-a[1];
+  if(Math.hypot(dx,dy)<4){const g=BDC?BDC.goal:[510,150];dx=g[0]-c[0];dy=g[1]-c[1]}
+  const d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,cx=c[0]-ux*11,cy=c[1]-uy*11;
+  return {x:Math.round(cx-uy*10),y:Math.round(cy+ux*10),x2:Math.round(cx+uy*10),y2:Math.round(cy-ux*10)}}
+function bdConv(t){
+  const n=t.frames.length, T=i=>i===0?0:LEAD+i*STEP;
+  const e=t.ents.map(en=>{
+    const p=[];t.frames.forEach((fr,i)=>{const q=fr.p[en.id]||t.frames[0].p[en.id];if(i===0){p.push([0,...q]);if(n>1)p.push([LEAD,...q])}else p.push([T(i),...q])});
+    if(p.length===1)p.push([1,...p[0].slice(1)]);
+    return {k:en.k,lab:en.lab,p};
+  });
+  const m=[], bid=(t.ents.find(x=>x.k==="ball")||{}).id, H=t.frames.map(fr=>bdHolder(t,fr));
+  t.frames.forEach((fr,i)=>{
+    const s0=i===0?0:LEAD+(i-1)*STEP, s1=i===0?LEAD:T(i);
+    (fr.scr||[]).forEach(id=>{if(fr.p[id])m.push({t:i===0?0:s0+STEP*.35,te:s1+STEP*.6,k:"line",w:3.5,c:"#ffd166",...bdScr(t,i,id)})});
+    if(i===0)return; const pv=t.frames[i-1];
+    t.ents.forEach(en=>{const a=pv.p[en.id],b=fr.p[en.id];if(!a||!b||Math.hypot(a[0]-b[0],a[1]-b[1])<7)return;
+      if(en.k==="ball"){if(H[i]&&H[i]===H[i-1])return;m.push({t:s0,te:s1+.4,k:"arrow",x:a[0],y:a[1],x2:b[0],y2:b[1],c:"#ffd166"});return}
+      const dr=en.k==="A"&&en.id===H[i-1]&&en.id===H[i];
+      m.push({t:s0,te:s1+.4,k:"arrow",x:a[0],y:a[1],x2:b[0],y2:b[1],c:dr?"#ffb066":en.k==="A"?"#ffffff":"#9cc3ff"})});
+  });
+  const dur=(n>1?T(n-1):1)+0.6;
+  const caps=t.frames.map((fr,i)=>i===0?[0,LEAD,fr.cap||""]:[LEAD+(i-1)*STEP,T(i),fr.cap||""]).filter(c=>c[2]);
+  return {name:t.mine===false?t.name:esc(t.name),en:t.en||"",desc:t.mine===false?t.desc:esc(t.desc||"（自訂戰術）"),key:t.mine===false?(t.key||""):esc(t.key||""),
+    mine:t.mine!==false,lv:t.lv,id:t.id,steps:t.frames.map(f=>f.cap).filter(Boolean).map(x=>t.mine===false?x:esc(x)),c:{bg:t.bg,dur,e,caps,m}};
+}
+/* 內建進階戰術的簡寫格式 → 戰術板格式：每一步只寫有變動的人；"b":"2" 表示球在 2 號手上；防守者沒寫時自動跟著自己的人 */
+function bdNorm(a){
+  const f0=a.frames[0].p, ents=[];
+  Object.keys(f0).forEach(k=>ents.push(k==="b"?{id:"b",k:"ball",lab:""}:k[0]==="x"?{id:k,k:"B",lab:k,g:k.slice(1)}:{id:k,k:"A",lab:k}));
+  const goal=BDC.goal, frames=[]; let hold=null;
+  a.frames.forEach((fr,i)=>{
+    const prev=i?frames[i-1].p:{}, p={};
+    ents.forEach(e=>{if(e.k!=="ball")p[e.id]=(fr.p[e.id]||prev[e.id]).slice()});
+    ents.forEach(e=>{if(e.k==="B"&&!fr.p[e.id]&&a.follow!==false&&p[e.g]&&i>0&&fr.p[e.g]){const q=p[e.g],dx=goal[0]-q[0],dy=goal[1]-q[1],d=Math.hypot(dx,dy)||1;p[e.id]=[Math.round(q[0]+dx/d*16),Math.round(q[1]+dy/d*16)]}});
+    const b=fr.p.b; if(typeof b==="string")hold=b; else if(b){hold=null;p.b=b.slice()}
+    if(hold)p.b=[p[hold][0]+7,p[hold][1]+6]; else if(!p.b)p.b=prev.b.slice();
+    frames.push({cap:fr.cap||"",p,scr:fr.scr||[]});
+  });
+  return {id:"adv:"+a.name,name:a.name,en:a.en,desc:a.desc,key:a.key,lv:"進階",mine:false,bg:a.bg||"half",ents,frames,noPass:a.noPass};
+}
+const ADV_N=(BDC&&typeof TACTICS_ADV!=="undefined")?TACTICS_ADV.map(bdNorm):[];
+if(ADV_N.length)BUILTIN_TAC.push(...ADV_N.map(bdConv));
+/* 讀防守：動畫停在傳球前一刻，問球該傳給誰 */
+function passQ(){
+  const out=[];
+  [...ADV_N.filter(t=>!t.noPass),...BD.list].forEach(t=>{
+    const H=t.frames.map(fr=>bdHolder(t,fr)), lab=id=>(t.ents.find(e=>e.id===id)||{}).lab;
+    const full=bdConv(t);
+    for(let i=1;i<t.frames.length;i++){
+      if(!H[i-1]||!H[i]||H[i]===H[i-1])continue;
+      const others=t.ents.filter(e=>e.k==="A"&&e.id!==H[i]&&e.id!==H[i-1]).map(e=>"傳給 "+esc(e.lab)+" 號");
+      if(others.length<1)continue;
+      const sub=bdConv({...t,frames:t.frames.slice(0,i)}).c;
+      out.push({cat:"讀防守・傳球",key:"pass:"+t.id+":"+i,c:sub,after:full.c,
+        q:`【${t.name}】動畫停在傳球前一刻。依照這套戰術，${lab(H[i-1])} 號接下來應該把球傳給誰？`,
+        opts:["傳給 "+esc(lab(H[i]))+" 號",...shuffle(others).slice(0,3)],
+        exp:`<b>${full.name}</b>${t.frames[i].cap?"："+(t.mine===false?t.frames[i].cap:esc(t.frames[i].cap)):""}${full.key?"<br>重點："+full.key:""}`});
+    }
+  });
+  return out;
+}
+function syncTac(){TAC.length=0;TAC.push(...BUILTIN_TAC,...BD.list.map(bdConv))}
+if(BDC)syncTac();
+function bdSave(){store.set("myTac",BD.list);syncTac()}
+const bdNew=()=>{
+  const ents=[],p={};
+  BDC.init.forEach(([k,lab,x,y],i)=>{const id="e"+i;ents.push({id,k,lab});p[id]=[x,y]});
+  return {id:"t"+Date.now(),name:"",desc:"",key:"",bg:BDC.bgs[0][0],ents,frames:[{cap:"",p}]};
+};
+const bdCode=t=>"TAC1:"+btoa(unescape(encodeURIComponent(JSON.stringify(t))));
+function bdDecode(s){
+  s=s.trim(); if(!s.startsWith("TAC1:"))throw 0;
+  const t=JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
+  if(!t.ents||!t.frames||!t.frames.length||!BDC.bgs.some(b=>b[0]===t.bg))throw 0;
+  const num=v=>typeof v==="number"&&isFinite(v), str=v=>typeof v==="string"?v.slice(0,200):"";
+  t.ents=t.ents.filter(e=>["A","B","ball"].includes(e.k)&&/^[A-Za-z0-9_]{1,40}$/.test(e.id)).map(e=>({id:e.id,k:e.k,lab:/^x?\d{1,2}$/.test(e.lab)?e.lab:"",...(typeof e.g==="string"&&/^[A-Za-z0-9_]{1,40}$/.test(e.g)?{g:e.g}:{})}));
+  t.frames=t.frames.slice(0,30).map(f=>{const p={};t.ents.forEach(e=>{const q=f.p&&f.p[e.id];if(Array.isArray(q)&&num(q[0])&&num(q[1]))p[e.id]=[q[0],q[1]]});return {cap:str(f.cap),p,scr:Array.isArray(f.scr)?f.scr.filter(x=>p[x]):[]}});
+  t.ents=t.ents.filter(e=>t.frames[0].p[e.id]);
+  t.follow=t.follow!==false; t.name=str(t.name)||"匯入的戰術"; t.desc=str(t.desc); t.key=str(t.key);
+  t.id="t"+Date.now(); return t;
+}
+function openBoard(){BD.cur=null;bdStop();renderBoard();show("board")}
+function renderBoard(){
+  const L=$("#bdList"),E=$("#bdEdit");
+  L.classList.toggle("hidden",!!BD.cur); E.classList.toggle("hidden",!BD.cur);
+  if(!BD.cur){
+    $("#bdItems").innerHTML=BD.list.length?BD.list.map((t,i)=>`<div class="tac"><h4>${esc(t.name)} <span class="kbd">${t.frames.length} 個步驟</span></h4>${t.desc?`<p style="margin:0">${esc(t.desc)}</p>`:""}
+      <div class="row" style="margin-top:8px"><button class="btn sm" data-ed="${i}">✏️ 編輯</button><button class="btn sm ghost" data-ex="${i}">📤 匯出代碼</button><button class="btn sm ghost" data-dl="${i}">🗑 刪除</button></div><div id="bdx${i}"></div></div>`).join("")
+      :`<p class="kbd">還沒有自訂戰術。按「＋ 新增戰術」開始：先擺好起始站位，再按「＋ 下一步」把球員拖到新位置，一步一步做成動畫。</p>`;
+    document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{BD.cur=JSON.parse(JSON.stringify(BD.list[+b.dataset.ed]));BD.f=0;BD.sel=null;renderBoard()});
+    document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dl;
+      if(b.dataset.sure){BD.list.splice(i,1);bdSave();renderBoard()}else{b.dataset.sure=1;b.textContent="再按一次確認刪除"}});
+    document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ex,c=bdCode(BD.list[i]);
+      $("#bdx"+i).innerHTML=`<p class="kbd" style="margin:8px 0 4px">把這段代碼傳給隊友，對方在「匯入代碼」貼上即可：</p><textarea readonly rows="3" style="width:100%">${c}</textarea>`;
+      try{navigator.clipboard.writeText(c).then(()=>{b.textContent="✅ 已複製"}).catch(()=>{})}catch(e){}});
+    return;
+  }
+  const t=BD.cur;
+  $("#bdName").value=t.name;$("#bdDesc").value=t.desc;$("#bdKey").value=t.key;
+  $("#bdBg").innerHTML=BDC.bgs.map(([k,n])=>`<option value="${k}" ${k===t.bg?"selected":""}>${n}</option>`).join("");
+  $("#bdFrames").innerHTML=t.frames.map((f,i)=>`<button class="chip ${i===BD.f?"on":""}" data-f="${i}">${i===0?"起始站位":"第 "+i+" 步"}</button>`).join("");
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{bdStop();BD.f=+b.dataset.f;renderBoard()});
+  $("#bdCap").value=t.frames[BD.f].cap||"";
+  $("#bdCapLab").textContent=BD.f===0?"起始站位說明（可空白）":`第 ${BD.f} 步說明：這一步發生什麼事`;
+  $("#bdDelF").disabled=BD.f===0; $("#bdDelF").style.opacity=BD.f===0?.4:1;
+  const se=t.ents.find(e=>e.id===BD.sel);
+  $("#bdSelInfo").innerHTML=se?`已選取：<b>${se.k==="ball"?"球":esc(se.lab)}</b>　<button class="chip" id="bdDelE">移除</button>`:"點一下球員可選取；拖曳可移動。持球者移動時球會跟著走；選取球員後可標記「這一步做掩護」。";
+  if(se&&se.k!=="ball"){const on=(t.frames[BD.f].scr||[]).includes(se.id);$("#bdSelInfo").innerHTML+=` <button class="chip ${on?"on":""}" id="bdScrE">🧱 ${on?"取消掩護":"這一步做掩護"}</button>`;
+    $("#bdScrE").onclick=()=>{const fr=t.frames[BD.f];fr.scr=fr.scr||[];fr.scr=on?fr.scr.filter(x=>x!==se.id):[...fr.scr,se.id];renderBoard()}}
+  $("#bdFollow").checked=t.follow!==false;
+  if(se)$("#bdDelE").onclick=()=>{t.ents=t.ents.filter(e=>e.id!==se.id);t.frames.forEach(f=>delete f.p[se.id]);BD.sel=null;renderBoard()};
+  bdDraw();
+}
+function bdDraw(){
+  const t=BD.cur,B=S.bg[t.bg],svg=$("#bdSvg"); svg.setAttribute("viewBox",B.vb);
+  const fr=t.frames[BD.f],pv=BD.f>0?t.frames[BD.f-1]:null; let m="";
+  if(pv)t.ents.forEach(en=>{const a=pv.p[en.id],b=fr.p[en.id];if(!a||!b)return;
+    const r=en.k==="ball"?(B.br||5):(B.pr||9);
+    m+=`<circle cx="${a[0]}" cy="${a[1]}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="2 2"/>`;
+    if(Math.hypot(a[0]-b[0],a[1]-b[1])>4)m+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${en.k==="ball"?"#ffd166":"#fff"}" stroke-width="1.6" stroke-dasharray="${en.k==="ball"?"2 3":"5 4"}" marker-end="url(#ah)" opacity=".8"/>`;});
+  (fr.scr||[]).forEach(id=>{if(fr.p[id]){const l=bdScr(t,BD.f,id);m+=`<line x1="${l.x}" y1="${l.y}" x2="${l.x2}" y2="${l.y2}" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>`}});
+  const se=BD.sel&&fr.p[BD.sel]; if(se)m+=`<circle cx="${se[0]}" cy="${se[1]}" r="${(B.pr||9)+6}" fill="none" stroke="#ffd166" stroke-width="2.5"/>`;
+  const e=t.ents.filter(en=>fr.p[en.id]).map(en=>({k:en.k,lab:en.lab,p:[[0,...fr.p[en.id]],[1,...fr.p[en.id]]]}));
+  e.sort((a,b)=>(a.k==="ball")-(b.k==="ball"));
+  svg.innerHTML=drawScene({bg:t.bg,e,m:[{t:0,k:"raw",s:m}]},0);
+}
+function bdPt(ev){const svg=$("#bdSvg"),p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+  const [x0,y0,w,h]=svg.getAttribute("viewBox").split(" ").map(Number);return [Math.round(Math.max(x0+6,Math.min(x0+w-6,q.x))),Math.round(Math.max(y0+6,Math.min(y0+h-6,q.y)))]}
+function bdHit(x,y){const fr=BD.cur.frames[BD.f];let best=null,bd=16;
+  BD.cur.ents.forEach(en=>{const p=fr.p[en.id];if(!p)return;const d=Math.hypot(p[0]-x,p[1]-y)-(en.k==="ball"?3:0);if(d<bd){bd=d;best=en}});return best}
+function bdBallId(){const b=BD.cur.ents.find(e=>e.k==="ball");return b&&b.id}
+function bdStop(){cancelAnimationFrame(BD.raf);BD.raf=0;const c=$("#bdPlayCap");if(c)c.textContent=""}
+function bdPlay(){
+  bdStop(); const t=BD.cur; if(t.frames.length<2){$("#bdPlayCap").textContent="至少要有「＋ 下一步」做出一步，才有動畫可播。";return}
+  const c=bdConv(t).c,svg=$("#bdSvg"),t0=performance.now();
+  const tick=()=>{const tt=Math.min((performance.now()-t0)/1000,c.dur);svg.innerHTML=drawScene(c,tt);
+    const cp=c.caps.find(k=>tt>=k[0]&&tt<k[1]);$("#bdPlayCap").textContent=cp?cp[2]:"";
+    if(tt<c.dur)BD.raf=requestAnimationFrame(tick);else{BD.raf=0;setTimeout(()=>{if(!BD.raf&&BD.cur)bdDraw()},900)}};
+  tick();
+}
+function bdAdd(k){
+  const t=BD.cur,B=S.bg[t.bg];
+  if(k==="ball"&&bdBallId())return;
+  const n=t.ents.filter(e=>e.k===k).length+1, id="e"+Date.now()+n;
+  const lab=k==="A"?String(n):k==="B"?"x"+n:"";
+  const [x0,y0,w,h]=B.vb.split(" ").map(Number), pt=[Math.round(x0+w/2+(n%3)*14),Math.round(y0+h-24)];
+  t.ents.push({id,k,lab}); t.frames.forEach(f=>f.p[id]=pt.slice()); BD.sel=id; renderBoard();
+}
+function bdAddDef(){
+  const t=BD.cur,fr=t.frames[BD.f]; const att=t.ents.filter(e=>e.k==="A"); const goal=BDC.goal;
+  att.forEach(a=>{const lab="x"+a.lab; if(t.ents.some(e=>e.k==="B"&&e.lab===lab))return;
+    const id="e"+Date.now()+lab; t.ents.push({id,k:"B",lab,g:a.id});
+    t.frames.forEach(f=>{const p=f.p[a.id]||fr.p[a.id];const dx=goal[0]-p[0],dy=goal[1]-p[1],d=Math.hypot(dx,dy)||1;f.p[id]=[Math.round(p[0]+dx/d*16),Math.round(p[1]+dy/d*16)]});});
+  renderBoard();
+}
+if(BDC){
+  const svg=$("#bdSvg");
+  svg.addEventListener("pointerdown",ev=>{if(!BD.cur)return;bdStop();const [x,y]=bdPt(ev),en=bdHit(x,y);BD.sel=en?en.id:null;
+    if(en){const fr=BD.cur.frames[BD.f],bid=bdBallId(),bp=bid&&fr.p[bid],ep=fr.p[en.id];
+      const carry=en.k!=="ball"&&bp&&Math.hypot(bp[0]-ep[0],bp[1]-ep[1])<15;
+      BD.drag={id:en.id,carry:carry?bid:null,off:carry?[bp[0]-ep[0],bp[1]-ep[1]]:null};svg.setPointerCapture(ev.pointerId)}
+    renderBoard();ev.preventDefault()});
+  svg.addEventListener("pointermove",ev=>{if(!BD.drag)return;const [x,y]=bdPt(ev),fr=BD.cur.frames[BD.f];fr.p[BD.drag.id]=[x,y];
+    if(BD.drag.carry)fr.p[BD.drag.carry]=[x+BD.drag.off[0],y+BD.drag.off[1]];
+    if(BD.cur.follow!==false&&BD.f>0)BD.cur.ents.forEach(e=>{if(e.k==="B"&&e.g===BD.drag.id&&fr.p[e.id]){const g=BDC.goal,dx=g[0]-x,dy=g[1]-y,d=Math.hypot(dx,dy)||1;fr.p[e.id]=[Math.round(x+dx/d*16),Math.round(y+dy/d*16)]}});
+    bdDraw()});
+  const up=()=>{if(!BD.drag)return;const t=BD.cur,fr=t.frames[BD.f],en=t.ents.find(e=>e.id===BD.drag.id);
+    if(en&&en.k==="ball"){const p=fr.p[en.id];const h=t.ents.filter(e=>e.k!=="ball"&&fr.p[e.id]).map(e=>[e,Math.hypot(fr.p[e.id][0]-p[0],fr.p[e.id][1]-p[1])]).sort((a,b)=>a[1]-b[1])[0];
+      if(h&&h[1]<18){const q=fr.p[h[0].id];fr.p[en.id]=[q[0]+7,q[1]+6]}}
+    BD.drag=null;bdDraw()};
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+  $("#bdBack").onclick=()=>{bdStop();if(BD.cur){BD.cur=null;renderBoard()}else{renderHome();show("home")}};
+  $("#bdNewBtn").onclick=()=>{BD.cur=bdNew();BD.f=0;BD.sel=null;renderBoard()};
+  $("#bdImpBtn").onclick=()=>$("#bdImp").classList.toggle("hidden");
+  $("#bdImpGo").onclick=()=>{try{const t=bdDecode($("#bdImpTxt").value);BD.list.push(t);bdSave();$("#bdImpTxt").value="";$("#bdImp").classList.add("hidden");$("#bdImpMsg").textContent="✅ 已匯入「"+t.name+"」";renderBoard()}catch(e){$("#bdImpMsg").textContent="❌ 代碼看起來不完整或不是這個運動的戰術，請確認整段都有貼上。"}};
+  $("#bdName").oninput=e=>BD.cur.name=e.target.value;
+  $("#bdDesc").oninput=e=>BD.cur.desc=e.target.value;
+  $("#bdKey").oninput=e=>BD.cur.key=e.target.value;
+  $("#bdCap").oninput=e=>BD.cur.frames[BD.f].cap=e.target.value;
+  $("#bdFollow").onchange=e=>{BD.cur.follow=e.target.checked};
+  $("#bdBg").onchange=e=>{BD.cur.bg=e.target.value;bdStop();bdDraw()};
+  $("#bdAddA").onclick=()=>bdAdd("A");$("#bdAddB").onclick=()=>bdAdd("B");$("#bdAddBall").onclick=()=>bdAdd("ball");$("#bdAddDef").onclick=bdAddDef;
+  $("#bdNext").onclick=()=>{bdStop();const t=BD.cur,f=t.frames[BD.f];t.frames.splice(BD.f+1,0,{cap:"",p:JSON.parse(JSON.stringify(f.p))});BD.f++;renderBoard();$("#bdCap").focus()};
+  $("#bdDelF").onclick=()=>{if(BD.f===0)return;BD.cur.frames.splice(BD.f,1);BD.f--;renderBoard()};
+  $("#bdPlay").onclick=bdPlay;
+  $("#bdCancel").onclick=()=>{bdStop();BD.cur=null;renderBoard()};
+  $("#bdSaveBtn").onclick=()=>{const t=BD.cur;t.name=t.name.trim();
+    if(!t.name){$("#bdMsg").textContent="請先幫戰術取個名字。";$("#bdName").focus();return}
+    if(BUILTIN_TAC.some(x=>x.name===t.name))t.name+="（自訂）";
+    const i=BD.list.findIndex(x=>x.id===t.id); if(i>=0)BD.list[i]=t; else BD.list.push(t);
+    bdSave(); bdStop(); BD.cur=null; $("#bdMsg").textContent=""; $("#bdImpMsg").textContent="✅ 已儲存「"+t.name+"」，也會出現在學習頁和戰術動畫測驗裡。"; renderBoard()};
+}
+
+</script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

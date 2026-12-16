@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棒球裁判判決訓練器（國內版）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110f; --panel:#1e1a17; --panel2:#27221e; --line:#3a332d;
+  --ink:#f3ece4; --mute:#a99d90; --orange:#f07c2a; --orange2:#ffb070;
+  --good:#4cc38a; --bad:#ef5a5a; --wood:#c98a4b; --on:#1a0f06;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+button,select,input{font-family:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:46px;height:46px;flex:none}.logo svg{width:46px;height:46px}
+h1{font-size:1.45rem;margin:0;font-weight:900;letter-spacing:.02em}
+.sub{color:var(--mute);font-size:.88rem;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mode{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.15s;display:block}
+.mode:hover,.mode:focus-visible{border-color:var(--orange);transform:translateY(-2px)}
+.mode h3{margin:6px 0 4px;font-size:1.08rem}
+.mode p{margin:0;color:var(--mute);font-size:.88rem}
+.mode .ic{font-size:1.6rem}
+.mode .new{font-size:.7rem;background:var(--orange);color:var(--on);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:700;vertical-align:middle}
+.best{margin-top:8px;font-size:.78rem;color:var(--orange2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;color:var(--mute)}
+.chip.on{background:var(--orange);border-color:var(--orange);color:var(--on);font-weight:700}
+.label{font-size:.8rem;color:var(--mute);margin:14px 0 6px;letter-spacing:.05em}
+.btn{all:unset;cursor:pointer;background:var(--orange);color:var(--on);font-weight:700;padding:11px 20px;border-radius:12px;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 14px;font-size:.9rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.prog{flex:1;height:6px;background:var(--panel2);border-radius:9px;overflow:hidden;min-width:120px}
+.prog i{display:block;height:100%;background:var(--orange);transition:width .3s}
+.tag{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--orange2);border:1px solid var(--line)}
+.q{font-size:1.12rem;font-weight:500;margin:12px 0 16px}
+.opts{display:grid;gap:9px}
+.opt{all:unset;cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not([disabled]){border-color:var(--orange)}
+.opt .k{font-family:Oswald;color:var(--mute);min-width:16px}
+.opt.right{border-color:var(--good);background:rgba(76,195,138,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(239,90,90,.12)}
+.opt[disabled]{cursor:default}
+.exp{margin-top:14px;padding:14px;border-radius:12px;background:var(--panel2);border-left:4px solid var(--orange);font-size:.93rem}
+.exp b.ok{color:var(--good)} .exp b.no{color:var(--bad)}
+.shotclock{display:flex;justify-content:center;margin:6px 0 4px}
+.led{font-family:Oswald;font-weight:700;font-size:3.6rem;line-height:1;color:#ff3b30;background:#0b0b0b;border:3px solid #333;border-radius:12px;padding:8px 22px;text-shadow:0 0 14px rgba(255,59,48,.65);letter-spacing:.06em;min-width:120px;text-align:center}
+.timer{font-family:Oswald;font-size:1.3rem;color:var(--orange2)}
+.timer.low{color:var(--bad)}
+.court{width:100%;height:auto;display:block;margin:8px 0 6px;border-radius:12px;background:#1a1613}
+.media{margin-top:8px}
+.media svg{width:100%;height:auto;display:block;border-radius:12px;background:#1a1613;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.media svg.fig{max-width:340px;margin:0 auto;background:#1a1613}
+.bdform{display:grid;grid-template-columns:1fr auto;gap:8px}.bdform .wide{grid-column:1/-1}
+.mine{font-size:.72rem;background:var(--orange);color:var(--on);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.cap{min-height:1.7em;text-align:center;color:var(--orange2);font-weight:700;margin:6px 0 4px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.hint{font-size:.88rem;color:var(--mute);text-align:center;padding:10px;border:1px dashed var(--line);border-radius:12px}
+.score{font-family:Oswald;font-size:3rem;color:var(--orange);margin:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:500}
+.review{margin-top:14px}
+.review details{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.review summary{cursor:pointer}
+.note{font-size:.8rem;color:var(--mute);margin-top:22px}
+.note a{color:var(--orange2)}
+.gl-cat{font-weight:700;color:var(--orange2);margin:14px 0 6px}
+.gl{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.gl b{font-size:1.02rem}.gl .en{color:var(--mute);font-size:.82rem;margin-left:6px}.gl p{margin:4px 0 0;font-size:.92rem}
+.tac{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.tac h4{margin:0 0 4px;font-size:1.05rem}.tac ol{margin:6px 0 0;padding-left:20px;font-size:.92rem}
+.tac svg{width:100%;max-width:560px;display:block;height:auto;border-radius:10px;background:#1a1613;margin-top:8px}
+.hidden{display:none!important}
+.rules{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.rules .rh{font-weight:700;color:var(--orange2);margin-bottom:6px}
+.rules details,.rcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px}
+.rules summary,.rcard summary{cursor:pointer}
+.rules ul,.rcard ul{margin:8px 0 2px;padding-left:20px}
+.rules li,.rcard li{margin-bottom:4px}
+.rules a{color:var(--orange2)}
+.docs{margin-bottom:16px}
+.docs .rh{font-weight:700;color:var(--orange2);margin-bottom:8px}
+.doc{display:block;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.doc:hover{border-color:var(--orange)}
+.doc b{display:block}
+.doc span{font-size:.84rem;color:var(--mute)}
+.kbd{font-size:.75rem;color:var(--mute)}
+select,textarea,input[type=text]{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.92rem}
+input[type=file]{color:var(--mute);font-size:.9rem}
+video{width:100%;border-radius:12px;margin-top:10px;background:#000}
+.mk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.mk .t{all:unset;cursor:pointer;font-family:Oswald;color:var(--orange2);min-width:62px}
+.mk .x{all:unset;cursor:pointer;color:var(--mute);margin-left:auto;padding:0 6px}
+</style>
+<style>:root{--bg:#f7f3ea;--panel:#fffdf8;--panel2:#efe7d6;--line:#ddd1b8;--ink:#1c2540;--mute:#6b665e;--orange:#c0392b;--orange2:#93281e;--on:#fff;}body{background-image:radial-gradient(circle at 50% 120%,rgba(192,57,43,.08),transparent 55%);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f6f2e8"/><path d="M10 8c6 8 6 24 0 32M38 8c-6 8-6 24 0 32" stroke="#c0392b" stroke-width="2" fill="none" stroke-dasharray="3 2"/></svg></div>
+    <div style="flex:1">
+      <h1>棒球裁判判決訓練器（國內版）</h1>
+      <p class="sub">依中華民國棒球規則，並收錄 2026 黑豹旗競賽規程與中華職棒 2026 規則修訂</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">國內版：基本規則依中華民國棒球規則（與國際通行的棒球規則相同架構）；「業餘賽事規程」以 2026 黑豹旗全國高中棒球大賽為例，各賽事規程可能不同；「中華職棒 2026」依聯盟 2026 年比賽辦法修定的新聞報導整理。本工具為自學練習用，非官方原文，正式執法前請以中華民國棒球協會、中華職棒及賽會公告為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入代碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="貼上隊友傳來的戰術代碼（TAC1: 開頭）" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">國內版規則重點（棒球規則＋賽事規程＋中職修訂）</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.kfcivs.hlc.edu.tw/wp-content/uploads/sites/113/2026/08/1150022607A_attach07.pdf"><b>2026 黑豹旗全國高中棒球大賽競賽規程</b><span>中華民國棒球協會；本工具業餘賽事題的出處</span></a><a class="doc" href="https://www.nownews.com/news/6799558"><b>中華職棒 2026 比賽辦法修定（新聞整理）</b><span>投球計時、牽制、暫停、三呎線等修訂</span></a><a class="doc" href="https://static.wbsc.org/uploads/federations/282/documents/9cecec45-9da5-3be3-729e-c00ea2e42244.pdf"><b>WBSC Official Rules of Baseball 2025–2026</b><span>國際規則英文版，可對照中文規則</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script>
+/* ===================== 共用：工具與圖形引擎 ===================== */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const H=(x,y)=>[[0,x,y]];
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd166"/></marker><pattern id="st" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="8" fill="#151515"/><rect x="4" width="4" height="8" fill="#eee"/></pattern></defs>`;
+function pos(p,t){
+  if(t<=p[0][0])return [p[0][1],p[0][2]];
+  for(let i=1;i<p.length;i++){ if(t<=p[i][0]){const a=p[i-1],b=p[i],f=(t-a[0])/((b[0]-a[0])||1);return [a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]} }
+  const l=p[p.length-1];return [l[1],l[2]];
+}
+const txt=(x,y,s,sz=11,c="#fff")=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#14110f" stroke-width="3">${s}</text>`;
+function star(x,y,r){let d="";for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;d+=(i?"L":"M")+(x+rr*Math.cos(a)).toFixed(1)+","+(y+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#ffd166" stroke="#14110f"/>`}
+
+/* 場景：SPORT.bg[名稱] = {vb, svg, pr(球員半徑), br(球半徑), ball(球顏色)}；SPORT.overlays 為可開關的標示 */
+function drawScene(c,t){
+  const B=SPORT.bg[c.bg]; let s=DEFS+B.svg;
+  Object.entries(SPORT.overlays||{}).forEach(([k,v])=>{if(c[k])s+=v});
+  (c.m||[]).forEach(m=>{
+    if(t<m.t||(m.te!=null&&t>m.te))return;
+    if(m.k==="foot") s+=`<ellipse cx="${m.x}" cy="${m.y}" rx="7" ry="4" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.4"/>`+txt(m.x,m.y-8,m.s,10,"#ffd166");
+    else if(m.k==="star") s+=star(m.x,m.y,m.r||10);
+    else if(m.k==="txt") s+=txt(m.x,m.y,m.s,m.sz||11,m.c||"#fff");
+    else if(m.k==="arrow") s+=`<line x1="${m.x}" y1="${m.y}" x2="${m.x2}" y2="${m.y2}" stroke="${m.c||"#ffd166"}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>`;
+    else if(m.k==="line") s+=`<line x1="${m.x}" y1="${m.y}" x2="${m.x2}" y2="${m.y2}" stroke="${m.c||"#ffd166"}" stroke-width="${m.w||2}" ${m.dash?'stroke-dasharray="5 4"':""}/>`;
+    else if(m.k==="num") s+=`<circle cx="${m.x}" cy="${m.y}" r="9" fill="#ffd166"/><text x="${m.x}" y="${m.y+4}" font-size="11" text-anchor="middle" font-weight="900" fill="#1a0f06">${m.s}</text>`;
+    else if(m.k==="raw") s+=m.s;
+  });
+  (c.e||[]).forEach(e=>{
+    if(e.vis&&(t<e.vis[0]||t>e.vis[1]))return;
+    const [x,y]=pos(e.p,t);
+    if(e.air!=null&&t>=e.air&&(e.airEnd==null||t<=e.airEnd)) s+=`<circle cx="${x}" cy="${y}" r="${(B.pr||9)+5}" fill="none" stroke="#fff" stroke-dasharray="3 3"/>`+txt(x,y-(B.pr||9)-9,"騰空",9);
+    if(e.k==="ball") s+=`<circle cx="${x}" cy="${y}" r="${e.r||B.br||5}" fill="${B.ball||"#e0782a"}" stroke="#3a1a05" stroke-width="1.5"/>`;
+    else{
+      const col=e.c||(e.k==="A"?"#f07c2a":e.k==="R"?"#ffd166":"#3b82f6"), r=e.r||(e.k==="hand"?8:(B.pr||9));
+      s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#14110f" stroke-width="1.5"/><text x="${x}" y="${y+r*.37}" font-size="${r*.95}" font-weight="700" text-anchor="middle" fill="${e.k==="R"?"#1a0f06":"#fff"}">${e.lab||""}</text>`;
+    }
+  });
+  if(c.tm&&t>=c.tm.t0){
+    const v=(Math.min(t,c.tm.t1)-c.tm.t0).toFixed(1), lim=c.tm.lim||3;
+    s+=`<rect x="${c.tm.x-66}" y="${c.tm.y-15}" width="132" height="22" rx="6" fill="#0b0b0b" stroke="#444"/>`+txt(c.tm.x,c.tm.y+1,`${c.tm.lab}：${v} 秒`,11,+v>=lim?"#ff6b6b":"#ffd166");
+  }
+  if(c.sc){
+    let k=c.sc.k[0];for(const kk of c.sc.k)if(t>=kk[0])k=kk;
+    const v=k[2]?Math.max(0,k[1]-(t-k[0])):k[1];
+    s+=`<rect x="${c.sc.x}" y="${c.sc.y}" width="58" height="30" rx="5" fill="#0b0b0b" stroke="#444"/><text x="${c.sc.x+29}" y="${c.sc.y+23}" font-size="20" font-family="Oswald" font-weight="700" fill="#ff3b30" text-anchor="middle">${v<5?v.toFixed(1):Math.ceil(v)}</text><text x="${c.sc.x+29}" y="${c.sc.y+42}" font-size="8.5" fill="#a99d90" text-anchor="middle">${c.sc.lab||"計時器"}</text>`;
+  }
+  return s;
+}
+const sceneSVG=(c,t=99)=>`<svg viewBox="${SPORT.bg[c.bg].vb}" xmlns="http://www.w3.org/2000/svg">${drawScene(c,t)}</svg>`;
+
+/* 特寫圖用 */
+function shoe(x1,x2,yc,dash){return `<rect x="${x1}" y="${yc-14}" width="${x2-x1}" height="28" rx="14" fill="${dash?"none":"#3a332d"}" stroke="#fff" stroke-width="2" ${dash?'stroke-dasharray="5 4"':""}/>`}
+const floorBg=(c="#c98a4b",o=.35)=>`<rect width="400" height="200" fill="#1a1613"/><rect x="6" y="6" width="388" height="188" rx="8" fill="${c}" opacity="${o}"/>`;
+
+/* ===================== 裁判人形（手指逐一繪製） ===================== */
+const SKIN="#e6b48a", SKD="#c98f63", OUT="#6e4329";
+const deg=a=>a*Math.PI/180;
+function finger(x,y,len,a,w=4.6){
+  const ex=x+Math.sin(deg(a))*len, ey=y-Math.cos(deg(a))*len;
+  const nx=x+Math.sin(deg(a))*(len-2.2), ny=y-Math.cos(deg(a))*(len-2.2);
+  return `<line x1="${x}" y1="${y}" x2="${ex.toFixed(2)}" y2="${ey.toFixed(2)}" stroke="${OUT}" stroke-width="${w+1.3}" stroke-linecap="round"/>`+
+         `<line x1="${x}" y1="${y}" x2="${ex.toFixed(2)}" y2="${ey.toFixed(2)}" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round"/>`+
+         `<ellipse cx="${nx.toFixed(2)}" cy="${ny.toFixed(2)}" rx="1.3" ry="1.7" transform="rotate(${a} ${nx.toFixed(2)} ${ny.toFixed(2)})" fill="#f3d2b5" opacity=".9"/>`;
+}
+/* 手：腕在原點、手指朝 -y；拇指在 +x 側。pose：open flat fist thumb point n2 n3 n4 n5 card:#色 */
+function handLocal(pose){
+  const FX=[6.6,2.2,-2.2,-6.6], FL=[15,16.5,15,12], FA=[5,1,-2,-6];
+  const palm=`<path d="M-7,0 L-9,-17 Q-9.5,-21 -6,-21 L6,-21 Q9.5,-21 9,-17 L7.5,0 Z" fill="${SKIN}" stroke="${OUT}" stroke-width="1.1"/>`+
+             `<path d="M-4,-6 Q0,-3 5,-8" stroke="${SKD}" stroke-width=".9" fill="none"/>`;
+  const thumbOut=finger(7.5,-6,13,52,5.2), thumbFlat=finger(8,-5,13,20,5.2), thumbUp=finger(7,-15,14,4,5.4);
+  const thumbFold=`<line x1="8" y1="-5" x2="-3" y2="-12" stroke="${OUT}" stroke-width="6.4" stroke-linecap="round"/><line x1="8" y1="-5" x2="-3" y2="-12" stroke="${SKIN}" stroke-width="5" stroke-linecap="round"/>`;
+  const curl=i=>`<rect x="${FX[i]-2.4}" y="-25" width="4.8" height="9" rx="2.4" fill="${SKIN}" stroke="${OUT}" stroke-width="1"/>`;
+  const fistFront=`<path d="M-9,-13 L9,-13 M-9,-8 L8,-8" stroke="${SKD}" stroke-width="1"/>`+FX.map(x=>`<line x1="${x+2.2}" y1="-24" x2="${x+2.2}" y2="-14" stroke="${OUT}" stroke-width=".7"/>`).join("");
+  const ext=n=>[0,1,2,3].map(i=>i<n?finger(FX[i],-19,FL[i],FA[i]):curl(i)).join("");
+  if(pose.startsWith("card")){const col=pose.split(":")[1]||"#ffd400";
+    return `<rect x="-11" y="-52" width="22" height="30" rx="2" fill="${col}" stroke="#333"/>`+palm+[0,1,2,3].map(curl).join("")+fistFront+thumbFold;}
+  switch(pose){
+    case "open": return [0,1,2,3].map(i=>finger(FX[i],-19,FL[i],FA[i]*1.6)).join("")+palm+thumbOut;
+    case "flat": return [0,1,2,3].map(i=>finger(FX[i],-19,FL[i],0)).join("")+palm+thumbFlat;
+    case "fist": return palm+[0,1,2,3].map(curl).join("")+fistFront+thumbFold;
+    case "thumb": return palm+[0,1,2,3].map(curl).join("")+fistFront+thumbUp;
+    case "point": return ext(1)+palm+thumbFold;
+    case "n2": return ext(2)+palm+thumbFold;
+    case "n3": return ext(3)+palm+thumbFold;
+    case "n4": return ext(4)+palm+thumbFold;
+    case "n5": return [0,1,2,3].map(i=>finger(FX[i],-19,FL[i],FA[i]*1.6)).join("")+palm+thumbOut;
+  }
+}
+function hand(w,ang,pose,k=1.18){
+  const m=w[0]>120?-1:1;
+  return `<g transform="translate(${w[0]} ${w[1]}) rotate(${ang}) scale(${m*k} ${k})">${handLocal(pose)}</g>`;
+}
+function seg(a,b,c,w){return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${OUT}" stroke-width="${w+2}" stroke-linecap="round"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}
+function armDraw(a){
+  const U=SPORT.uniform, s=a.s,e=a.e,w=a.w;
+  const ang=a.ang!=null?a.ang:Math.atan2(w[0]-e[0],-(w[1]-e[1]))*180/Math.PI;
+  const mid=[s[0]+(e[0]-s[0])*(U.sleeve||.5),s[1]+(e[1]-s[1])*(U.sleeve||.5)];
+  const extra=a.flag?`<line x1="${w[0]}" y1="${w[1]}" x2="${a.flag[0]}" y2="${a.flag[1]}" stroke="#555" stroke-width="3"/><path d="M${a.flag[0]},${a.flag[1]} l${a.flag[2]||26},4 l-4,16 l-${(a.flag[2]||26)-4},-4 Z" fill="#ffd400" stroke="#b30000" stroke-width="2"/>`:"";
+  return seg(s,e,SKIN,13)+seg(e,w,SKIN,11)+seg(s,mid,U.shirt,19)+extra+hand(w,ang,a.p);
+}
+const L0=[95,94], R0=[145,94];
+const LD={s:L0,e:[89,140],w:[88,182],p:"flat",ang:178}, RD={s:R0,e:[151,140],w:[152,182],p:"flat",ang:182};
+function ref(arms,extra="",vb="0 -44 240 342"){
+  const U=SPORT.uniform;
+  const legs=U.shorts
+   ?`<path d="M96,168 L119,168 L118,206 L100,206 Z" fill="${U.pants}" stroke="#000"/><path d="M121,168 L144,168 L140,206 L122,206 Z" fill="${U.pants}" stroke="#000"/>
+     <rect x="102" y="206" width="14" height="38" fill="${SKIN}" stroke="${OUT}" stroke-width=".8"/><rect x="124" y="206" width="14" height="38" fill="${SKIN}" stroke="${OUT}" stroke-width=".8"/>
+     <rect x="101" y="238" width="16" height="48" rx="3" fill="${U.socks||"#111"}"/><rect x="123" y="238" width="16" height="48" rx="3" fill="${U.socks||"#111"}"/>`
+   :`<path d="M96,168 L119,168 L117,284 L102,284 Z" fill="${U.pants}" stroke="#000"/><path d="M121,168 L144,168 L138,284 L123,284 Z" fill="${U.pants}" stroke="#000"/>`;
+  return `<svg class="fig" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${DEFS}
+  <defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="${U.shirtD}"/><stop offset=".25" stop-color="${U.shirt}"/><stop offset=".75" stop-color="${U.shirt}"/><stop offset="1" stop-color="${U.shirtD}"/></linearGradient>
+  <radialGradient id="fc" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f0c39b"/><stop offset="1" stop-color="${SKD}"/></radialGradient>
+  <linearGradient id="bgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a433c"/><stop offset=".82" stop-color="#3a342e"/><stop offset=".82" stop-color="${U.floor||"#6b4a2c"}"/><stop offset="1" stop-color="${U.floor2||"#5a3d24"}"/></linearGradient></defs>
+  <rect x="-60" y="-44" width="360" height="342" fill="url(#bgf)"/>
+  <ellipse cx="120" cy="292" rx="44" ry="5" fill="#000" opacity=".35"/>
+  ${legs}
+  <ellipse cx="106" cy="288" rx="13" ry="5.5" fill="${U.shoes||"#0c0c0c"}"/><ellipse cx="134" cy="288" rx="13" ry="5.5" fill="${U.shoes||"#0c0c0c"}"/>
+  <rect x="112" y="58" width="16" height="26" rx="5" fill="${SKD}"/>
+  <path d="M94,88 Q120,80 146,88 L151,100 L146,172 L94,172 L89,100 Z" fill="url(#sh)" stroke="#3d4247"/>
+  <path d="M110,84 L120,98 L130,84" fill="none" stroke="${U.collar||"#222"}" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="93" y="164" width="54" height="8" fill="#111"/><rect x="117" y="164" width="7" height="8" fill="#888"/>
+  <rect x="99" y="106" width="13" height="9" rx="2" fill="${U.badge||"#2b2f33"}"/><text x="105.5" y="113" font-size="5.5" fill="#ddd" text-anchor="middle" font-family="Oswald">REF</text>
+  <ellipse cx="102" cy="48" rx="3.5" ry="6" fill="${SKD}"/><ellipse cx="138" cy="48" rx="3.5" ry="6" fill="${SKD}"/>
+  <ellipse cx="120" cy="46" rx="17" ry="20.5" fill="url(#fc)" stroke="${OUT}" stroke-width=".8"/>
+  ${U.cap?`<path d="M102,34 Q102,17 120,17 Q138,17 138,34 Z" fill="${U.cap}" stroke="#000"/><path d="M101,34 Q120,37 150,31 L149,35 Q120,41 101,38 Z" fill="${U.cap}" stroke="#000"/>`
+         :`<path d="M102,46 Q99,22 120,21 Q141,22 138,46 Q137,33 128,31 Q121,35 110,32 Q104,35 102,46 Z" fill="#2a1c12" stroke="#120b06" stroke-width=".8"/><path d="M110,25 Q120,22 130,26" stroke="#5a3b24" stroke-width="1.2" fill="none"/>`}
+  <path d="M109,40 Q112,38 115,40 M125,40 Q128,38 131,40" stroke="#2a1d14" stroke-width="1.4" fill="none"/>
+  <ellipse cx="112.5" cy="45" rx="1.6" ry="1.9" fill="#1a1a1a"/><ellipse cx="127.5" cy="45" rx="1.6" ry="1.9" fill="#1a1a1a"/>
+  <path d="M120,46 L118,54 L121,55" stroke="${OUT}" stroke-width="1" fill="none"/>
+  <path d="M114,59 Q120,62 126,59" stroke="#8a3f2c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  ${arms.map(armDraw).join("")}${extra}</svg>`;
+}
+
+const VARIANT="tw";
+/* ===================== 棒球內容包（國際版／國內版；VARIANT 由建置腳本注入） ===================== */
+const IS_TW=VARIANT==="tw";
+const WBSC_B="https://static.wbsc.org/uploads/federations/282/documents/9cecec45-9da5-3be3-729e-c00ea2e42244.pdf";
+const WBSC_DIFF="https://static.wbsc.org/uploads/federations/0/cms/documents/8e0a06bb-23d4-23c6-fcf0-29f379721497.pdf";
+const BLACK_PANTHER="https://www.kfcivs.hlc.edu.tw/wp-content/uploads/sites/113/2026/08/1150022607A_attach07.pdf";
+const CPBL_NEWS="https://www.nownews.com/news/6799558";
+const SPORT={
+  id:IS_TW?"baseball-tw":"baseball-intl", name:"棒球", storeKey:"refTrainer:baseball-"+VARIANT+":",
+  title:IS_TW?"棒球裁判判決訓練器（國內版）":"棒球裁判判決訓練器（國際版）",
+  sub:IS_TW?"依中華民國棒球規則，並收錄 2026 黑豹旗競賽規程與中華職棒 2026 規則修訂":"依 WBSC《Official Rules of Baseball 2025–2026》設計",
+  uniform:{shirt:"#22304d",shirtD:"#121a2c",pants:"#7a7d84",collar:"#0d1322",badge:"#0d1322",cap:"#141c30",floor:"#8a5a34",floor2:"#6e4628"},
+  artLabel:a=>(RULES[a]&&RULES[a].src)||a,
+  sigArt:["sig"],
+  cats:IS_TW?["好壞球與打擊","跑壘與出局","投手犯規","妨礙與阻擋","比賽進行","業餘賽事規程","中華職棒 2026"]:["好壞球與打擊","跑壘與出局","投手犯規","妨礙與阻擋","比賽進行","WBSC 國際規定"],
+  calls:["好球","壞球","界內","界外","出局","安全上壘","內野飛球","投手犯規（Balk）","觸身球","妨礙（打者／跑者）","阻擋（守備員）","捕手妨礙","申訴出局","暫停／死球","全壘打","場地規則二壘安打","投球計時違規","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，選出判決與跑者處置"},
+   IS_TW?{id:"tw",kind:"cat",cats:["業餘賽事規程","中華職棒 2026"],ic:"🇹🇼",name:"國內規定",desc:"黑豹旗規程與中華職棒 2026 修訂"}
+        :{id:"wbsc",kind:"cat",cats:["WBSC 國際規定"],ic:"🌏",name:"WBSC 國際規定",desc:"突破僵局、投球計時、集會次數等國際規定"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看好球帶、球場圖與手勢圖做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"sig",kind:"sig",ic:"✋",name:"裁判手勢",desc:"看手勢描述，說出代表的判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依主題整理的規則重點"},
+  ],
+  logo:`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f6f2e8"/><path d="M10 8c6 8 6 24 0 32M38 8c-6 8-6 24 0 32" stroke="#c0392b" stroke-width="2" fill="none" stroke-dasharray="3 2"/></svg>`,
+  note:IS_TW
+   ?`國內版：基本規則依中華民國棒球規則（與國際通行的棒球規則相同架構）；「業餘賽事規程」以 2026 黑豹旗全國高中棒球大賽為例，各賽事規程可能不同；「中華職棒 2026」依聯盟 2026 年比賽辦法修定的新聞報導整理。本工具為自學練習用，非官方原文，正式執法前請以中華民國棒球協會、中華職棒及賽會公告為準。`
+   :`國際版：依 WBSC 官方棒球規則 2025–2026 年版及 WBSC 公布的規則差異對照整理。WBSC 賽事另有大會規程，正式執法前請以 WBSC 公告為準。本工具為自學練習用，非官方原文。`,
+  rulesub:IS_TW?"國內版規則重點（棒球規則＋賽事規程＋中職修訂）":"WBSC 棒球規則重點",
+  docs:IS_TW?[
+   ["2026 黑豹旗全國高中棒球大賽競賽規程","中華民國棒球協會；本工具業餘賽事題的出處",BLACK_PANTHER],
+   ["中華職棒 2026 比賽辦法修定（新聞整理）","投球計時、牽制、暫停、三呎線等修訂",CPBL_NEWS],
+   ["WBSC Official Rules of Baseball 2025–2026","國際規則英文版，可對照中文規則",WBSC_B],
+  ]:[
+   ["WBSC Official Rules of Baseball 2025–2026","WBSC 官方棒球規則英文版 PDF",WBSC_B],
+   ["WBSC 與 MLB 規則差異對照","Rule Differences from Official Baseball Rules",WBSC_DIFF],
+  ],
+  docsInline:IS_TW?`完整規定請見 <a href="${BLACK_PANTHER}">黑豹旗競賽規程</a>，國際規則可對照 <a href="${WBSC_B}">WBSC 棒球規則（PDF）</a>。`:`完整條文請見 <a href="${WBSC_B}">WBSC 棒球規則 2025–2026（PDF）</a>。`,
+  overlays:{lane:`<path d="M282,318 L282,236 L296,236 L296,318" fill="#ffd166" opacity=".25"/>`},
+};
+
+/* ---------- 場地 ---------- */
+const DIAMOND=`<rect width="400" height="360" fill="#1a1613"/><path d="M200,330 L-40,90 A340 340 0 0 1 440,90 Z" fill="#3f7d3a"/>
+ <path d="M200,330 L95,225 Q200,95 305,225 Z" fill="#a8774a"/><path d="M200,300 L130,230 L200,160 L270,230 Z" fill="#3f7d3a"/>
+ <circle cx="200" cy="238" r="12" fill="#a8774a"/><rect x="195" y="236" width="10" height="2.5" fill="#fff"/>
+ <g stroke="#fff" stroke-width="1.6"><line x1="200" y1="330" x2="-40" y2="90"/><line x1="200" y1="330" x2="440" y2="90"/></g>
+ <line x1="282" y1="318" x2="282" y2="236" stroke="#fff" stroke-width="1" opacity=".7"/>
+ <rect x="263" y="226" width="9" height="9" fill="#fff" transform="rotate(45 267.5 230.5)"/><rect x="195.5" y="155.5" width="9" height="9" fill="#fff" transform="rotate(45 200 160)"/><rect x="128" y="226" width="9" height="9" fill="#fff" transform="rotate(45 132.5 230.5)"/>
+ <path d="M195,300 L205,300 L205,305 L200,309 L195,305 Z" fill="#fff"/>
+ <text x="282" y="352" font-size="9" fill="#ddd" text-anchor="middle">一壘方向</text><text x="118" y="352" font-size="9" fill="#ddd" text-anchor="middle">三壘方向</text>`;
+const ZONE_BG=`<rect width="300" height="320" fill="#1a1613"/><rect x="0" y="290" width="300" height="30" fill="#a8774a"/>
+ <path d="M153,296 L223,296 L223,302 L188,312 L153,302 Z" fill="#fff"/>
+ <rect x="150" y="80" width="76" height="140" fill="#ffd166" fill-opacity=".12" stroke="#ffd166" stroke-dasharray="6 4" stroke-width="2.5"/>
+ <line x1="120" y1="80" x2="150" y2="80" stroke="#aaa" stroke-dasharray="2 3"/><text x="116" y="72" font-size="10" fill="#d8cfc4" text-anchor="end">上緣：肩膀頂端與</text><text x="116" y="85" font-size="10" fill="#d8cfc4" text-anchor="end">褲頭上緣的中點</text>
+ <line x1="120" y1="220" x2="150" y2="220" stroke="#aaa" stroke-dasharray="2 3"/><text x="116" y="218" font-size="10" fill="#d8cfc4" text-anchor="end">下緣：膝蓋骨</text><text x="116" y="231" font-size="10" fill="#d8cfc4" text-anchor="end">下方凹處</text>
+ <text x="150" y="268" font-size="10" fill="#a99d90" text-anchor="middle">（從捕手後方看，本壘板正上方）</text>`;
+SPORT.bg={
+  field:{vb:"0 0 400 360",svg:DIAMOND,pr:8,br:3.5,ball:"#fff"},
+  zone:{vb:"0 0 300 320",svg:ZONE_BG,pr:9,br:10,ball:"#f4f1e6"},
+};
+const B1=[267.5,230.5],B2=[200,160],B3=[132.5,230.5],HP=[200,302];
+
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp,v)=>({cat,art,q:qq,opts,exp,v});
+const ALLQ=[
+ q("好壞球與打擊",["zone"],"投球的一部分擦過好球帶的邊緣，打者沒有揮棒。",["好球","壞球","由捕手接球位置決定","重投"],"球的任何部分通過好球帶的任何部分，就是好球。"),
+ q("好壞球與打擊",["zone"],"好球帶的上下緣以什麼為準？",["打者準備揮擊時的姿勢：肩膀頂端與褲頭上緣的中點，到膝蓋骨下方凹處","打者站立時的肩膀到腳踝","固定高度，與打者無關","捕手蹲下的高度"],"好球帶依打者準備揮擊投球時的姿勢決定。"),
+ q("好壞球與打擊",["strike"],"兩好球後，打者觸擊成界外球。",["三振出局","界外球，好球數不變","壞球","重新觸擊"],"兩好球後觸擊成界外，判打者三振出局。"),
+ q("好壞球與打擊",["strike"],"兩好球後，打者擦棒的球直接飛進捕手手套並被合法接住（擦棒被捕）。",["好球，打者三振出局","界外球","死球","重投"],"擦棒被捕是好球、活球；第三個好球是擦棒被捕，打者三振出局。"),
+ q("好壞球與打擊",["strike"],"打者揮棒落空，球打到打者身上。",["好球，死球","觸身球，保送一壘","壞球","打者妨礙"],"打者揮棒時被球打到，判好球並成死球，不是觸身球。"),
+ q("好壞球與打擊",["hbp"],"投球在好球帶內，打到沒有揮棒的打者。",["好球，死球（不是觸身球）","觸身球，保送一壘","壞球","重投"],"球在好球帶內打到打者，判好球；打者不得因此上壘。"),
+ q("好壞球與打擊",["hbp"],"投球在好球帶外，打者沒有揮棒、也沒有閃避的機會，被打到。",["觸身球，打者上一壘","好球","壞球，比賽繼續","重投"],"好球帶外的投球打到未揮棒的打者，判觸身球，打者安全上一壘。"),
+ q("好壞球與打擊",["k3"],"一出局、一壘無人。第三個好球捕手漏接，打者跑向一壘。",["可以跑：打者成為擊跑員，守方須觸殺或封殺","打者自動出局","死球，打者回打擊區","保送一壘"],"不死三振：一壘無人，或兩出局時，第三好球捕手未接住，打者可跑向一壘。"),
+ q("好壞球與打擊",["k3"],"一出局、一壘有人。第三個好球捕手漏接。",["打者三振出局，不能跑","打者可以跑向一壘","死球","保送"],"一壘有人且未滿兩出局時，第三好球掉球，打者仍出局，避免守方故意掉球製造雙殺。"),
+ q("好壞球與打擊",["order"],"A 隊的第 5 棒在輪到第 4 棒時上場打擊，擊出安打；投手對下一位打者投第一球前，守方提出申訴。",["正確打者（第 4 棒）出局，第 5 棒回打擊區重新打擊，安打不算","第 5 棒出局","安打有效，不處理","整局重來"],"打錯棒次：在對下一位打者投球前申訴，判應上場的正確打者出局，錯誤打者的打擊結果取消。"),
+ q("好壞球與打擊",["fair"],"滾地球通過三壘壘包上方後，滾出界外。",["界內球","界外球","由跑者位置決定","死球"],"球在一、三壘壘包上方通過，或碰到壘包，都是界內球。"),
+ q("好壞球與打擊",["fair"],"飛球直接打中外野標竿。",["全壘打（界內）","界外球","二壘安打","重打"],"標竿屬於界內，打中標竿的飛球是全壘打。"),
+ q("好壞球與打擊",["award"],"界內滾地球彈跳越過外野全壘打牆。",["場地規則二壘安打（各跑者進兩個壘）","全壘打","三壘安打","死球，打者一壘"],"界內球落地後彈出場外，所有跑者（含打者）安全進兩個壘。"),
+ q("跑壘與出局",["ifr"],"一出局，一、二壘有人。打者擊出內野高飛球，內野手以普通守備可以接到。",["宣告內野飛球，打者出局，跑者可冒險推進","一般飛球，接到才出局","死球，跑者回原壘","打者妨礙"],"內野飛球：未滿兩出局、一二壘或滿壘有人時，界內的內野高飛球以普通守備可接到，打者出局。"),
+ q("跑壘與出局",["ifr"],"兩出局，滿壘，打者擊出內野高飛球。",["不是內野飛球，接到即三出局","內野飛球","死球","打者自動出局"],"兩出局時不適用內野飛球。"),
+ q("跑壘與出局",["ifr"],"一出局，一壘有人，打者擊出內野高飛球。",["不是內野飛球（一壘有人不適用）","內野飛球，打者出局","死球","跑者自動回壘"],"內野飛球只在一二壘有人或滿壘時適用。"),
+ q("跑壘與出局",["ifr"],"裁判已宣告內野飛球，但球最後落在界外、沒人碰到。",["界外球，內野飛球不成立","打者仍出局","界內球","死球，跑者進一壘"],"宣告內野飛球後，若球成為界外，就視為一般界外球。"),
+ q("跑壘與出局",["tag"],"一出局，三壘有人。外野高飛球，三壘跑者在球被接住前就起跑回本壘，守方在下一球投出前持球踩三壘申訴。",["三壘跑者申訴出局，得分不算","得分有效","死球，重投","跑者回三壘"],"飛球被接住後才能起跑（回踩）；提早離壘，守方合法申訴即判出局。"),
+ q("跑壘與出局",["appeal"],"跑者跑回本壘時漏踩本壘板，守方須怎麼做才能讓他出局？",["在下一球投出前，持球觸及本壘或觸殺跑者並提出申訴","裁判會主動判出局","等到半局結束再申訴","不能讓他出局"],"漏踩壘包屬申訴出局，須在下一次投球或比賽動作前提出。"),
+ q("跑壘與出局",["pass"],"二壘跑者與一壘跑者同時跑向三壘，一壘跑者在壘間超越了前面的二壘跑者。",["超越的一壘跑者出局","前面的跑者出局","兩人都安全","死球"],"後方跑者超越前方跑者（在其出局前），後方跑者出局。"),
+ q("跑壘與出局",["line"],"跑者為了閃避觸殺，跑出自己與壘包連線的 3 呎（約 91 公分）以外。",["跑者出局（跑出跑壘線）","合法閃避","死球","阻擋"],"為閃避觸殺而離開壘線 3 呎以外，判出局。"),
+ q("跑壘與出局",["hitrun"],"一壘跑者在壘間被尚未經過任何內野手的界內滾地球打到。",["跑者出局，死球，打者記安打上一壘","打者出局","比賽繼續","跑者進二壘"],"跑者被尚未經過內野手、也未被觸及的界內球打到，判跑者出局。"),
+ q("跑壘與出局",["timeplay"],"兩出局，二壘跑者衝回本壘的同時，擊跑員在一、二壘間被觸殺成第三出局。跑者比觸殺早踩到本壘。",["得分有效","得分不算","重新比賽","由記錄員決定"],"第三出局不是封殺、也不是擊跑員在到達一壘前出局時，第三出局前踩到本壘的得分有效（時間差得分）。"),
+ q("跑壘與出局",["timeplay"],"兩出局，三壘跑者先踩本壘，但擊跑員在到達一壘前被刺殺成第三出局。",["得分不算","得分有效","重新比賽","申訴後再決定"],"擊跑員在到達一壘前出局成為第三出局時，該局得分都不算。"),
+ q("跑壘與出局",["award"],"內野手傳一壘，球暴傳飛進休息區（這是打球後內野手的第一個傳球）。",["各跑者以投球時的位置，進兩個壘","以傳球時的位置進兩個壘","進一個壘","死球，原地不動"],"內野手對擊球的第一次傳球出界，以投球時跑者所在位置計算進兩個壘；其他情況以傳球離手時的位置計算。"),
+ q("投手犯規",["balk"],"一壘有人，投手在投手板上做出投球動作後中止，沒有投出球。",["投手犯規（Balk）：所有跑者進一個壘","壞球","不吹","警告"],"壘上有人時投手犯規，所有跑者安全進一個壘。"),
+ q("投手犯規",["balk"],"壘上無人，投手做出不合法的投球（例如未在投手板上完成固定姿勢就快投）。",["壞球（不合法投球）","投手犯規，打者上一壘","不吹","好球"],"壘上無人時的不合法投球判一個壞球；壘上有人時則是投手犯規。"),
+ q("投手犯規",["balk"],"一壘有人，投手犯規，但投出的球被打者擊出，打者與所有跑者都至少安全進一個壘。",["投手犯規不計，比賽結果有效","仍判投手犯規，重來","打者出局","死球"],"投手犯規後若投球被擊出，且打者和所有跑者都至少進一個壘，比賽繼續、不處理投手犯規。"),
+ q("投手犯規",["balk"],"一壘有人，投手踩在投手板上，假傳一壘。",["投手犯規","合法牽制","壞球","警告"],"踩在投手板上時不得對一壘或三壘假傳（須先退下投手板）。"),
+ q("妨礙與阻擋",["obs"],"跑者在一、二壘間奔跑，守備員沒有持球、也沒有在處理球，卻擋住跑者路線。當時沒有對該跑者進行傳殺。",["阻擋：延遲死球，裁判判斷跑者應到達的壘","打者妨礙","合法守備","立即死球，跑者進兩個壘"],"非守備中、未持球的守備員擋住跑者是阻擋；未對該跑者傳殺時為延遲死球，比賽結束後依裁判判斷給予應得的壘。"),
+ q("妨礙與阻擋",["obs"],"跑者在夾殺中被沒有持球的守備員擋住而被觸殺。",["阻擋：立即死球，該跑者至少進一個壘","跑者出局","合法","打者妨礙"],"對被阻擋的跑者正進行傳殺時，立即死球，該跑者至少獲進一壘（自阻擋前合法踏到的壘起算）。"),
+ q("妨礙與阻擋",["int"],"捕手準備傳二壘阻殺盜壘時，打者跨出打擊區干擾捕手傳球。",["打者妨礙：打者出局，跑者回原壘","盜壘成功","捕手妨礙","不吹"],"打者妨礙捕手守備或傳球，判打者出局，跑者回原壘（若捕手仍刺殺跑者成功則依情況處理）。"),
+ q("妨礙與阻擋",["int"],"打者揮棒時，球棒碰到捕手伸出的手套。",["捕手妨礙：打者上一壘（攻方可選擇比賽結果）","打者出局","界外球","好球"],"捕手妨礙打者擊球，判打者上一壘；若比賽結果對攻方更有利，總教練可選擇接受比賽結果。"),
+ q("妨礙與阻擋",["lane"],"擊跑員在本壘到一壘的後半段，跑在界內草皮上（三呎線外），被傳往一壘的球打到，影響一壘手接球。",["擊跑員妨礙出局，死球","安全上壘","暴傳，進兩個壘","阻擋"],"在本壘至一壘的後半段，擊跑員應在三呎區內跑壘；在區外影響一壘接球，判妨礙出局。"),
+ q("妨礙與阻擋",["int"],"觀眾伸手到場內，碰到即將被外野手接住的飛球。",["觀眾妨礙：死球，裁判判斷若無妨礙會發生的結果（可判打者出局）","全壘打","二壘安打","重打"],"觀眾妨礙時死球，裁判依判斷處置，包括判飛球接殺。"),
+ q("比賽進行",["sub"],"先發投手被替換下場後，可以改守其他位置或再回來投球嗎？",["不可以，棒球被換下的球員不能再上場","可以，回場一次","可以改守野手","要經對方同意"],"棒球（與壘球不同）被替換下場的球員，不得再上場比賽。"),
+ q("比賽進行",["dead"],"投手投球時，裁判宣告暫停（Time）。",["死球，該球不算","球仍在比賽中","好球","壞球"],"裁判宣告暫停即成死球，直到裁判宣告比賽繼續（Play）。"),
+ q("WBSC 國際規定",["wbsc-tb"],"WBSC 賽事延長賽的突破僵局制怎麼進行？",["無人出局、一二壘有人開始進攻","二壘有人開始","滿壘開始","不採突破僵局制"],"WBSC 規定延長賽以一二壘有跑者開始；MLB 則只有二壘跑者。","intl"),
+ q("WBSC 國際規定",["wbsc-clock"],"WBSC 賽事壘上無人時，投手須在幾秒內投球？",["20 秒","15 秒","18 秒","沒有限制"],"WBSC 規則 13.5：壘上無人時 20 秒。2025–2026 年版起，投手違規不再先給警告，第一次就直接處罰。","intl"),
+ q("WBSC 國際規定",["wbsc-clock"],"WBSC 賽事中，投手第一次違反投球計時規定。",["直接處罰，不先警告","先口頭警告","先警告一次，再犯判壞球","不處理"],"2025–2026 年版：投手違反計時規定不再給警告，第一次違規即處罰。","intl"),
+ q("WBSC 國際規定",["wbsc-trip"],"WBSC 規則中，守方每場有幾次免費的投手丘集會？",["3 次","5 次","1 次","不限"],"WBSC 規則 13.11：3 次免費集會；MLB 為每場 5 次。","intl"),
+ q("WBSC 國際規定",["wbsc-min"],"WBSC 賽事中，新上場的救援投手至少要面對幾位打者？",["1 位","3 位","不須面對","2 位"],"WBSC 規則 7.6.2：投手至少面對一位打者；MLB 的救援投手須面對三位打者。","intl"),
+ q("WBSC 國際規定",["wbsc-col"],"WBSC 賽事中，跑者在本壘故意衝撞捕手。",["判出局，並可驅逐出場","只判出局","不處理","判安全上壘"],"WBSC 規則 12.8 的衝撞規定設有驅逐出場的罰則，比 MLB 更嚴格。","intl"),
+ q("WBSC 國際規定",["wbsc-appeal"],"WBSC 賽事中，跑者漏踩壘包後，攻方先發動了比賽動作（例如跑者盜壘）。守方還能申訴漏踩嗎？",["可以，攻方發動比賽動作不影響守方申訴權","不行，申訴權已失效","只有在半局結束後才能","由主審決定"],"WBSC 規則 11.1.10：攻方發動比賽動作，守方不喪失申訴權；MLB 則會喪失。","intl"),
+ q("WBSC 國際規定",["wbsc-vr"],"WBSC 賽事中，內野滾地球被判界內，但疑似先打到打者的腳。可以用影像輔助判決檢視嗎？",["可以，檢視是否打到打者並改判界外","不行，內野界內外不能檢視","只能由裁判協商","只有全壘打能檢視"],"WBSC 附錄 B2.3：被判界內的擊球，可檢視是否打到打者並改判界外；MLB 的內野判決不可檢視。","intl"),
+ q("業餘賽事規程",["tw-tb"],"黑豹旗正規 7 局打完仍平手，第 8 局起怎麼進行？",["突破僵局制：無人出局、一二壘有人，打序延續上一局","二壘有人開始","加賽一局一般比賽","抽籤決定"],"2026 黑豹旗規程：第 8 局起採突破僵局制，無人出局、一二壘有人，打序延續；兩名起始跑者不計入個人得失分。","tw"),
+ q("業餘賽事規程",["tw-tb"],"黑豹旗第 7 局最後一位打者是第 4 棒。第 8 局突破僵局制，二壘、一壘跑者與打者分別是誰？",["二壘第 3 棒、一壘第 4 棒，由第 5 棒打擊","二壘第 4 棒、一壘第 5 棒，由第 6 棒打擊","由教練指定","二壘第 1 棒、一壘第 2 棒，由第 3 棒打擊"],"規程範例：打序延續，由第 5 棒打擊，前兩棒（第 3、4 棒）依序站二壘、一壘。","tw"),
+ q("業餘賽事規程",["tw-mercy"],"黑豹旗比賽打完 4 局，比數相差 16 分。",["提前結束比賽（4 局差 15 分以上）","繼續比賽","打完 5 局才能結束","由裁判決定"],"2026 黑豹旗規程：3 局差 20 分、4 局差 15 分、5 局差 10 分，提前結束比賽。","tw"),
+ q("業餘賽事規程",["tw-pitch"],"黑豹旗某投手當天已投 103 球，正在對打者投第 105 球時打者還沒結束打席。",["可投完這個打席，之後必須下場","第 105 球後立即下場","可投到局結束","不受限制"],"單日上限 105 球；達上限時可投至該打席結束或半局結束，之後強制下場。","tw"),
+ q("業餘賽事規程",["tw-pitch"],"黑豹旗某投手單日投了 70 球。依規程，他要休息幾個曆日？",["3 個曆日","4 個曆日","2 個曆日","1 個曆日"],"61–80 球休息 3 曆日；81 球以上休息 4 曆日。","tw"),
+ q("業餘賽事規程",["tw-clock"],"黑豹旗壘上無人時，投手第一次超過 20 秒才投球。",["警告；之後再犯判壞球","直接判壞球","判投手犯規","不處理"],"規程：壘上無人 20 秒、有人 15 秒；首次違規警告，之後判壞球；打者延誤則判好球。","tw"),
+ q("業餘賽事規程",["tw-conf"],"黑豹旗某局守方已有一次野手集會，同局又集會一次。",["第二次計為教練技術暫停一次","合法，不限次數","須更換投手","警告"],"規程：野手集會每局 1 次、每次 45 秒，逾時或第二次起計為教練技術暫停。","tw"),
+ q("業餘賽事規程",["tw-vr"],"黑豹旗總教練對「是否揮棒過半」的判決有疑慮，要求電視輔助判決。",["不受理：好壞球、投手犯規、半揮棒不適用","受理","由賽事技術委員決定","要先抗議"],"規程：電視輔助判決不適用於好壞球、投手犯規及是否揮棒過半；每隊每場一次，判決改變可保留。","tw"),
+ q("中華職棒 2026",["cpbl-clock"],"中華職棒 2026 年，壘上有人時投手須在幾秒內啟動投球？",["23 秒","25 秒","20 秒","18 秒"],"2026 年起：壘上無人 18 秒（原 20 秒），壘上有人 23 秒（原 25 秒）。","tw"),
+ q("中華職棒 2026",["cpbl-pick"],"中華職棒 2026 年，同一打席中投手已牽制（含退板）2 次，還能再做第 3 次嗎？",["不行，2026 年起每打席最多 2 次","可以，上限 3 次","可以，不限次數","只能退板，不能牽制"],"2026 年起壘上有人時，同一打席最多牽制（含退板）2 次，原為 3 次。","tw"),
+ q("中華職棒 2026",["cpbl-time"],"中華職棒 2026 年，教練暫停或野手暫停的時間是多久？",["40 秒","30 秒","45 秒","60 秒"],"2026 年起，無論教練或野手暫停，時間都是 40 秒。","tw"),
+ q("中華職棒 2026",["cpbl-lane"],"中華職棒 2026 年，一壘手接傳球時，擊跑員右腳在三呎區內、左腳在界外線上。",["合法，任一腳在三呎區內或界外線上即可","妨礙出局，必須左腳在區內","妨礙出局，必須雙腳在區內","依裁判判斷"],"2026 年起配合 18 吋大壘包，任一腳在三呎區內或在界外線上即可（原為左腳）。","tw"),
+ q("中華職棒 2026",["cpbl-slide"],"中華職棒 2026 年，兩出局一三壘有人，內野滾地球，一壘跑者為避免被封殺，直接衝過二壘而不滑壘。",["違法跑壘，判一壘跑者出局，得分不算","合法，只要安全","警告","進壘有效"],"2026 年起，兩出局一三壘或滿壘時的內野滾地球，一壘跑者為避免封殺而直接衝過二壘，判違法跑壘出局，即使原本安全，得分也不算。","tw"),
+ q("中華職棒 2026",["cpbl-time"],"中華職棒 2026 年，換投時新投手的熱身時間限制？",["90 秒","2 分鐘","2 分 20 秒","沒有限制"],"2026 年起新投手須在 90 秒內完成熱身（原為 2 分鐘）。","tw"),
+];
+const SCEN=ALLQ.filter(x=>!x.v||x.v===VARIANT);
+
+/* ---------- 裁判手勢 ---------- */
+const SIGNALS=[
+ ["右手握拳由上往下揮（或向側邊伸出）","好球／出局"],
+ ["雙臂向兩側平伸","安全上壘"],
+ ["雙手高舉，掌心朝前","暫停（Time）"],
+ ["指向投手，示意開始","比賽開始（Play）"],
+ ["手臂指向界內方向","界內球"],
+ ["先雙手高舉暫停，再指向界外","界外球"],
+ ["右手食指向上指，喊「內野飛球，打者出局」","內野飛球"],
+ ["右手食指高舉在頭上繞圈","全壘打"],
+ ["高舉兩根手指","場地規則二壘安打"],
+ ["指向投手，喊「Balk」","投手犯規（Balk）"],
+ ["左手握拳伸出指向阻擋處，喊「阻擋」","阻擋（Obstruction）"],
+ ["一手比出好球數、一手比出壞球數","球數"],
+];
+const FIGS={
+  "好球／出局":ref([LD,{s:R0,e:[170,70],w:[160,30],p:"fist",ang:-10}],`<line x1="196" y1="10" x2="196" y2="80" stroke="#ffd166" stroke-width="3" marker-end="url(#ah)"/>`),
+  "安全上壘":ref([{s:L0,e:[50,96],w:[8,98],p:"flat",ang:-90},{s:R0,e:[190,96],w:[232,98],p:"flat",ang:90}],"","-50 -44 340 342"),
+  "暫停（Time）":ref([{s:L0,e:[88,50],w:[86,6],p:"open",ang:0},{s:R0,e:[152,50],w:[154,6],p:"open",ang:0}]),
+  "內野飛球":ref([LD,{s:R0,e:[152,48],w:[157,8],p:"point",ang:3}]),
+  "全壘打":ref([LD,{s:R0,e:[152,48],w:[157,8],p:"point",ang:3}],`<circle cx="160" cy="-26" r="16" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M176,-30 l-4,-9 l9,3 z" fill="#ffd166"/>`),
+  "場地規則二壘安打":ref([LD,{s:R0,e:[152,48],w:[157,6],p:"n2",ang:3}]),
+  "界內球":ref([LD,{s:R0,e:[180,80],w:[222,70],p:"flat",ang:80}],"","-20 -44 280 342"),
+  "比賽開始（Play）":ref([LD,{s:R0,e:[176,112],w:[210,96],p:"point",ang:70}],"","-20 -44 280 342"),
+  "球數":ref([{s:L0,e:[80,56],w:[73,14],p:"n3",ang:-6},{s:R0,e:[160,56],w:[167,14],p:"n2",ang:6}],`<text x="34" y="60" font-size="13" fill="#ffd166" font-weight="700">3 壞</text><text x="186" y="60" font-size="13" fill="#ffd166" font-weight="700">2 好</text>`),
+};
+
+/* ---------- 圖片題 ---------- */
+const zoneQ=(key,x,y,ans,why)=>({key,svg:sceneSVG({bg:"zone",e:[{k:"ball",p:H(x,y)}],m:[]}),q:"球通過本壘板上方時的位置如圖（虛線框為這位打者的好球帶），打者沒有揮棒。判決？",opts:ans==="好球"?["好球","壞球","重投","由捕手接球位置決定"]:["壞球","好球","重投","由捕手接球位置決定"],exp:why,art:["zone"]});
+const IMGQ=[
+ zoneQ("b:z1",230,150,"好球","球的一部分碰到好球帶邊緣，就是好球。"),
+ zoneQ("b:z2",188,62,"壞球","球完全在好球帶上緣以上，是壞球。"),
+ zoneQ("b:z3",188,226,"好球","球的上緣仍碰到好球帶下緣（膝蓋骨下方凹處），是好球。"),
+ {key:"b:ifr",svg:sceneSVG({bg:"field",e:[{k:"A",lab:"R1",p:H(B1[0]-12,B1[1]-8)},{k:"A",lab:"R2",p:H(B2[0]+12,B2[1]+6)},{k:"B",lab:"SS",p:H(160,190)},{k:"ball",p:H(170,175)}],m:[{t:0,k:"txt",x:200,y:30,s:"一出局",sz:12},{t:0,k:"txt",x:170,y:160,s:"內野高飛球",sz:10,c:"#ffd166"}]}),q:"一出局，一二壘有人，打者擊出圖中位置的內野高飛球，游擊手以普通守備可以接到。判決？",opts:["內野飛球，打者出局","一般飛球，接到才算","死球","故意落球"],exp:"未滿兩出局、一二壘有人，界內內野高飛球可普通守備接到，宣告內野飛球，打者出局。",art:["ifr"]},
+ {key:"b:fair3b",svg:sceneSVG({bg:"field",e:[{k:"ball",p:H(126,236)}],m:[{t:0,k:"arrow",x:190,y:290,x2:134,y2:238},{t:0,k:"arrow",x:124,y:236,x2:90,y2:250},{t:0,k:"txt",x:110,y:212,s:"滾過三壘壘包上方後出界",sz:10,c:"#ffd166"}]}),q:"滾地球的路線如圖：從三壘壘包上方通過，之後滾到界外。判決？",opts:["界內球","界外球","死球","重打"],exp:"球從壘包上方通過即為界內球，之後滾出界外不影響。",art:["fair"]},
+ {key:"b:lane",svg:sceneSVG({bg:"field",lane:true,e:[{k:"A",lab:"BR",p:H(272,268)},{k:"B",lab:"1B",p:H(272,226)},{k:"B",lab:"C",p:H(200,312)}],m:[{t:0,k:"arrow",x:206,y:308,x2:268,y2:272},{t:0,k:"star",x:270,y:272,r:8},{t:0,k:"txt",x:240,y:280,s:"BR 跑在三呎區（黃色）外",sz:9,c:"#ffd166"}]}),q:"捕手處理觸擊球後傳一壘，擊跑員跑在黃色三呎區外的界內草地上，被傳球打到，一壘手沒接到。判決？",opts:["擊跑員妨礙，出局","安全上壘","暴傳，進兩個壘","阻擋"],exp:"本壘至一壘後半段，擊跑員應在三呎區內跑壘；在區外影響一壘接球，判妨礙出局。",art:["lane"]},
+];
+
+/* ---------- 動畫片段 ---------- */
+const CLIPS=[
+ {key:"bc:tag",q:"一出局，三壘有人，打者擊出右外野高飛球。注意三壘跑者起跑的時間。防守方隨後持球踩三壘申訴。判決？",opts:["三壘跑者申訴出局，得分不算","得分有效","重打","阻擋"],exp:"跑者在飛球被接住前就離開三壘，守方合法申訴，判出局。",art:["tag","appeal"],
+  c:{bg:"field",dur:4.4,e:[{k:"A",lab:"R3",p:[[0,138,224],[1.2,138,224],[2.6,196,296],[4.4,196,296]]},{k:"B",lab:"RF",p:[[0,330,110],[1.6,320,104],[4.4,320,104]]},{k:"B",lab:"3B",p:[[0,128,218],[3.6,132,228],[4.4,132,228]]},
+   {k:"ball",p:[[0,200,302],[1.6,320,100],[2.0,320,100],[3.6,134,228],[4.4,134,228]]}],
+   m:[{t:1.2,k:"txt",x:120,y:200,s:"R3 起跑",c:"#ffd166"},{t:1.6,k:"txt",x:320,y:84,s:"接殺",c:"#ffd166"}],caps:[[0,1.1,"右外野高飛球"],[1.2,1.6,"R3 起跑"],[1.6,2.2,"右外野手接住球"],[3.6,4.4,"守方踩三壘申訴"]]}},
+ {key:"bc:k3",q:"兩出局、一壘有人。第三個好球捕手漏接，打者跑向一壘。判決？",opts:["可以跑：兩出局時不死三振成立，安全上壘","打者三振出局","死球","打者妨礙"],exp:"兩出局時，不論一壘是否有人，第三好球捕手未接住，打者都可以跑。",art:["k3"],
+  c:{bg:"field",dur:3.6,e:[{k:"A",lab:"BR",p:[[0,206,304],[1.0,206,304],[3.2,268,234],[3.6,272,230]]},{k:"A",lab:"R1",p:[[0,276,222],[3.6,290,210]]},{k:"B",lab:"C",p:[[0,200,318],[1.4,214,334],[3.0,214,334]]},{k:"B",lab:"1B",p:H(282,226)},
+   {k:"ball",p:[[0,200,238],[0.6,200,304],[1.0,214,334],[3.0,216,332],[3.6,240,280]]}],
+   m:[{t:0,k:"txt",x:60,y:30,s:"兩出局",sz:12}],caps:[[0,0.6,"第三個好球"],[0.6,1.2,"捕手漏接"],[1.2,3.6,"打者跑向一壘，捕手撿球太慢"]]}},
+ {key:"bc:pass",q:"一壘跑者 R1 和二壘跑者 R2 同時往前跑。判決？",opts:["R1 超越前方跑者，R1 出局","R2 出局","兩人都安全","死球"],exp:"後方跑者超越前方跑者，判後方跑者出局。",art:["pass"],
+  c:{bg:"field",dur:3.2,e:[{k:"A",lab:"R2",p:[[0,192,168],[1.0,170,190],[1.6,172,188],[2.0,160,200],[3.2,140,222]]},{k:"A",lab:"R1",p:[[0,258,222],[1.6,190,168],[2.2,166,196],[3.2,150,212]]},{k:"B",lab:"CF",p:[[0,200,60],[3.2,206,110]]},{k:"ball",p:[[0,210,90],[3.2,206,112]]}],
+   m:[{t:2.2,k:"txt",x:120,y:180,s:"R1 跑到 R2 前面",c:"#ffd166"}],caps:[[0,1.0,"外野飛球，R2 半途觀望"],[1.0,2.2,"R1 全力衝刺"],[2.2,3.2,"兩人往三壘"]]}},
+ {key:"bc:hit",q:"一壘跑者 R1 往二壘跑，打者擊出滾地球。注意球打到 R1 時，是否已經過內野手。判決？",opts:["R1 出局，死球，打者上一壘","比賽繼續","打者出局","R1 安全"],exp:"跑者被尚未經過內野手的界內滾地球打到，判跑者出局，死球，打者記安打上一壘。",art:["hitrun"],
+  c:{bg:"field",dur:3.0,e:[{k:"A",lab:"R1",p:[[0,262,222],[1.6,230,190],[3,230,190]]},{k:"B",lab:"2B",p:H(222,176)},{k:"B",lab:"SS",p:H(170,180)},{k:"A",lab:"BR",p:[[0,206,304],[1.6,220,286],[3,220,286]]},
+   {k:"ball",p:[[0,200,238],[0.5,200,300],[1.6,232,194],[3,234,196]]}],
+   m:[{t:1.6,k:"star",x:232,y:192}],caps:[[0,0.5,"投球"],[0.5,1.6,"擊出滾地球"],[1.6,3.0,"球打到 R1（二壘手在 R1 後方）"]]}},
+];
+
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ zone:{src:"棒球規則",t:"好球帶",s:["本壘板正上方，上緣為肩膀頂端與褲頭上緣的中點，下緣為膝蓋骨下方凹處；依打者準備揮擊時的姿勢決定。","球的任何部分通過好球帶任何部分，即為好球。"]},
+ strike:{src:"棒球規則",t:"好球",s:["揮棒落空、未揮棒但球通過好球帶、未滿兩好球時的界外球、兩好球後的觸擊界外、擦棒被捕。","揮棒時被球打到，判好球並成死球。"]},
+ hbp:{src:"棒球規則",t:"觸身球",s:["好球帶外的投球打到未揮棒的打者，打者上一壘。","球在好球帶內，或打者揮棒時被打到，判好球。","打者明顯未試圖閃避時，裁判可不給上壘。"]},
+ k3:{src:"棒球規則",t:"不死三振",s:["一壘無人，或兩出局時，第三好球捕手未接住，打者可跑向一壘。","一壘有人且未滿兩出局時，第三好球掉球，打者仍出局。"]},
+ order:{src:"棒球規則",t:"打錯棒次",s:["在對下一位打者投球前申訴，判應上場的正確打者出局，錯誤打者的結果取消。","下一球投出後才發現，錯誤打者的結果有效。"]},
+ fair:{src:"棒球規則",t:"界內球與界外球",s:["內野以停止或經過的位置判斷；球通過或碰到一、三壘壘包為界內。","外野以落地點判斷；標竿屬界內。"]},
+ award:{src:"棒球規則",t:"安全進壘",s:["界內球彈出場外：各跑者進兩個壘（場地規則二壘安打）。","傳球出界：進兩個壘；內野手對擊球的第一次傳球，以投球時位置計算，其他以傳球離手時位置計算。"]},
+ ifr:{src:"棒球規則",t:"內野飛球",s:["未滿兩出局、一二壘或滿壘有人時，界內內野高飛球（非平飛、非觸擊）以普通守備可接到，宣告內野飛球，打者出局。","球仍在比賽中，跑者可冒險推進；若最後成為界外，視為一般界外球。"]},
+ tag:{src:"棒球規則",t:"飛球回踩",s:["飛球被接住後跑者才能離壘推進；提早離壘，守方須申訴才判出局。"]},
+ appeal:{src:"棒球規則",t:"申訴",s:["漏踩壘包、飛球提早離壘、打錯棒次等，須守方申訴，裁判才判出局。","須在下一次投球或比賽動作前提出；半局結束時須在守方全員離開界內區前提出。"]},
+ pass:{src:"棒球規則",t:"超越前位跑者",s:["後方跑者在前方跑者出局前超越他，後方跑者出局。"]},
+ line:{src:"棒球規則",t:"跑出壘線",s:["為閃避觸殺，跑出自己與壘包連線 3 呎以外，判出局。"]},
+ hitrun:{src:"棒球規則",t:"跑者被擊球打到",s:["跑者被尚未經過內野手（投手除外）、也未被觸及的界內球打到，判跑者出局，死球，打者上一壘。"]},
+ timeplay:{src:"棒球規則",t:"第三出局與得分",s:["第三出局為封殺、或擊跑員在到達一壘前出局時，該局得分不算。","其他情況，在第三出局前合法踩到本壘的得分有效。"]},
+ balk:{src:"棒球規則",t:"投手犯規",s:["壘上有人時投手犯規，所有跑者進一個壘。","壘上無人時的不合法投球判一個壞球。","投手犯規後投球被擊出，打者與所有跑者都至少進一個壘時，比賽結果有效。","踩在投手板上時不得對一壘或三壘假傳。"]},
+ obs:{src:"棒球規則",t:"阻擋",s:["未持球、也非在處理擊球的守備員擋住跑者，即為阻擋。","對被阻擋的跑者正進行傳殺：立即死球，該跑者至少進一個壘。","未對其傳殺：延遲死球，比賽結束後由裁判判斷給予應得的壘。"]},
+ int:{src:"棒球規則",t:"妨礙",s:["打者妨礙捕手守備或傳球：打者出局，跑者回原壘。","捕手妨礙打者擊球：打者上一壘；比賽結果較有利時，攻方可選擇接受結果。","觀眾妨礙：死球，裁判判斷若無妨礙會發生的結果。"]},
+ lane:{src:"棒球規則",t:"三呎線",s:["本壘至一壘後半段，擊跑員應在三呎區內跑壘；在區外影響一壘接球，判妨礙出局。"]},
+ sub:{src:"棒球規則",t:"替補",s:["棒球被替換下場的球員，不得再上場。"]},
+ dead:{src:"棒球規則",t:"死球",s:["裁判宣告暫停（Time）即成死球，直到宣告比賽繼續（Play）。"]},
+ sig:{src:"裁判手勢",t:"裁判手勢",s:["好球／出局、安全、暫停、界內、界外、內野飛球、全壘打、場地規則二壘安打、投手犯規等。"]},
+};
+if(!IS_TW) Object.assign(RULES,{
+ "wbsc-tb":{src:"WBSC 附錄 A1.4.2",t:"突破僵局制",s:["延長賽以無人出局、一二壘有跑者開始進攻；MLB 只有二壘跑者。"]},
+ "wbsc-clock":{src:"WBSC 規則 13.5／附錄三",t:"投球計時",s:["壘上無人時，投手須在 20 秒內投球。","2025–2026 年版：投手違反計時規定不再先給警告，第一次違規即處罰。"]},
+ "wbsc-trip":{src:"WBSC 規則 13.11",t:"投手丘集會",s:["每場 3 次免費集會；MLB 為 5 次。"]},
+ "wbsc-min":{src:"WBSC 規則 7.6.2",t:"投手最少打者數",s:["投手至少須面對一位打者；MLB 救援投手須面對三位。"]},
+ "wbsc-col":{src:"WBSC 規則 12.8",t:"衝撞規定",s:["違反衝撞規定設有驅逐出場的罰則；MLB 則無此罰則。"]},
+ "wbsc-appeal":{src:"WBSC 規則 11.1.10",t:"申訴權",s:["攻方發動比賽動作，守方不喪失申訴權；MLB 則喪失。"]},
+ "wbsc-vr":{src:"WBSC 附錄 B2.3",t:"影像輔助判決",s:["被判界內的擊球，可檢視是否打到打者並改判界外；MLB 內野判決不可檢視。"]},
+});
+if(IS_TW) Object.assign(RULES,{
+ "tw-tb":{src:"黑豹旗規程 D8.4–D8.5",t:"突破僵局制（業餘賽事例）",s:["正規 7 局平手，第 8 局起無人出局、一二壘有人開始；打序延續，前兩棒依序站二壘、一壘。","兩名起始跑者不計入個人得失分與球隊失分率。"]},
+ "tw-mercy":{src:"黑豹旗規程 E5.1",t:"提前結束比賽",s:["3 局差 20 分、4 局差 15 分、5 局差 10 分。"]},
+ "tw-pitch":{src:"黑豹旗規程 E4.11",t:"投球數限制",s:["單日上限 105 球；達上限可投至該打席結束或半局結束，之後強制下場。","81 球以上休息 4 曆日；61–80 球 3 曆日；46–60 球 2 曆日；31–45 球 1 曆日；30 球以內不限。","不得連續四日上場；前兩日合計 51 球以上，第三天不得上場。投手犯規或不法投球都計入球數。"]},
+ "tw-clock":{src:"黑豹旗規程 E5.5–E5.13",t:"投球與攻守計時",s:["壘上無人 20 秒、有人 15 秒；首次違規警告，之後判壞球；打者延誤判好球。","攻守交換 90 秒；換投 100 秒，教練暫停後換投 120 秒。"]},
+ "tw-conf":{src:"黑豹旗規程 E5.3–E5.4",t:"暫停次數",s:["野手集會每局 1 次、45 秒，每場 3 次；超過計為教練技術暫停。","投手教練暫停每位投手每局 1 次，第 2 次須換投。","延長賽每 3 局各允許 1 次。"]},
+ "tw-vr":{src:"黑豹旗規程 E4.12",t:"電視輔助判決",s:["不適用於好壞球、投手犯規及是否揮棒過半。","每隊每場 1 次，判決改變可保留；須在暫停後 20 秒內決定是否申請。"]},
+ "cpbl-clock":{src:"中華職棒 2026 修訂",t:"投球計時",s:["壘上無人 18 秒（原 20 秒）、壘上有人 23 秒（原 25 秒）。"]},
+ "cpbl-pick":{src:"中華職棒 2026 修訂",t:"牽制次數",s:["壘上有人時，同一打席最多牽制（含退板）2 次（原 3 次）。"]},
+ "cpbl-time":{src:"中華職棒 2026 修訂",t:"暫停、換投與換局",s:["教練暫停與野手暫停皆 40 秒。","新投手須在 90 秒內完成熱身（原 2 分鐘）。","換局 2 分鐘；捕手為前半局最後的打者或跑者、或新半局首位打者時為 2 分 20 秒。"]},
+ "cpbl-lane":{src:"中華職棒 2026 修訂",t:"三呎區",s:["配合 18 吋大壘包，一壘手接傳球時擊跑員任一腳在三呎區內或界外線上即可（原為左腳）。","從區外起跑並在到達一壘前被傳球打到，或其位置使一壘手閃避或失誤，判妨礙。"]},
+ "cpbl-slide":{src:"中華職棒 2026 修訂",t:"衝過二壘的認定",s:["兩出局、一三壘或滿壘時的內野滾地球，一壘跑者為避免封殺而直接衝過二壘（未滑壘），判違法跑壘出局，得分不算。"]},
+});
+
+/* ===================== 共用：訓練器邏輯 ===================== */
+/* 各運動內容包須提供：SPORT、SCEN、SIGNALS、FIGS、IMGQ、CLIPS、RULES */
+const S=SPORT;
+const GL=(typeof GLOSSARY!=="undefined")?GLOSSARY:[];
+const TAC=(typeof TACTICS!=="undefined")?TACTICS:[];
+let selCats=new Set(S.cats), qCount=10;
+let deck=[], idx=0, correct=0, answered=false, log=[], mode=null, tId=null, tLeft=0;
+const store={
+  get(k,d){try{const v=localStorage.getItem(S.storeKey+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(S.storeKey+k,JSON.stringify(v));localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}}
+};
+let mem={best:store.get("best",{}),wrong:store.get("wrong",[])};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+
+/* 圖片題中的手勢圖：每個 FIGS 自動成為一題 */
+Object.entries(FIGS).forEach(([name,svg])=>{
+  const others=shuffle(SIGNALS.map(s=>s[1]).filter(n=>n!==name)).slice(0,3);
+  IMGQ.push({key:"fig:"+name,svg,q:"圖中裁判的手勢代表什麼？",opts:[name,...others],exp:"這是「"+name+"」的手勢："+((SIGNALS.find(s=>s[1]===name)||["",""])[0])+"。",art:S.sigArt});
+});
+function sigQ(){
+  return SIGNALS.map(([d,m])=>{
+    const others=shuffle(SIGNALS.filter(s=>s[1]!==m)).slice(0,3).map(s=>s[1]);
+    return {cat:"手勢",q:"裁判做出這個手勢：「"+d+"」。代表什麼？",opts:[m,...others],exp:"「"+d+"」＝"+m+"。",key:"sig:"+m,art:S.sigArt};
+  });
+}
+const keyOf=q=>q.key||q.q;
+const scenPool=cats=>SCEN.filter(q=>!cats||cats.includes(q.cat)).map(q=>({...q,key:q.q}));
+const imgPool=()=>IMGQ.map(q=>({...q,cat:"圖片判讀"}));
+const clipPool=()=>CLIPS.map(q=>({...q,cat:"動畫片段"}));
+function glossQ(){
+  const out=[];
+  GL.forEach(g=>{
+    const same=GL.filter(x=>x!==g&&x.cat===g.cat), other=GL.filter(x=>x!==g&&x.cat!==g.cat);
+    const pick=n=>shuffle(same).concat(shuffle(other)).slice(0,n);
+    out.push({cat:"術語",key:"gl:"+g.t,q:"「"+g.t+(g.en?"（"+g.en+"）":"")+"」是什麼意思？",opts:[g.d,...pick(3).map(x=>x.d)],exp:"「"+g.t+"」："+g.d+(g.x?"<br>"+g.x:"")});
+    out.push({cat:"術語",key:"glr:"+g.t,q:"下面描述的是哪一個術語？\n"+g.d,opts:[g.t,...pick(3).map(x=>x.t)],exp:"這是「"+g.t+(g.en?"（"+g.en+"）":"")+"」。"+(g.x?"<br>"+g.x:"")});
+  });
+  return out;
+}
+function tacQ(){
+  return TAC.filter(t=>t.c).map(t=>({cat:"戰術動畫",key:"tac:"+t.name,c:t.c,q:"看完這段動畫，這是哪一種戰術或打法？",
+    opts:[t.name,...shuffle(TAC.filter(x=>x!==t)).slice(0,3).map(x=>x.name)],exp:"<b>"+t.name+(t.en?"（"+t.en+"）":"")+"</b>："+t.desc+(t.key?"<br>重點："+t.key:""),art:t.art}));
+}
+const allPool=()=>[...scenPool(),...sigQ(),...imgPool(),...clipPool(),...glossQ(),...tacQ(),...(typeof passQ==="function"?passQ():[])];
+
+/* 規則依據 */
+function artsOf(q){return q.art||(S.artKey&&S.artKey[q.key])||[]}
+function ruleBlock(q){
+  const arts=artsOf(q); if(!arts.length)return "";
+  return `<div class="rules"><div class="rh">📖 規則依據</div>`+arts.map(a=>{const r=RULES[a];return r?`<details><summary>${S.artLabel(a)}　${r.t}</summary><ul>${r.s.map(x=>`<li>${x}</li>`).join("")}</ul></details>`:""}).join("")+
+  `<div class="kbd">以上為條文重點整理，非官方原文。${S.docsInline}</div></div>`;
+}
+function renderRules(filter=""){
+  const f=filter.trim();
+  const list=Object.entries(RULES).filter(([a,r])=>!f||(S.artLabel(a)+r.t+r.s.join("")).includes(f));
+  $("#ruleList").innerHTML=list.length?list.map(([a,r])=>`<details class="rcard"${f?" open":""}><summary><b>${S.artLabel(a)}</b>　${r.t}</summary><ul>${r.s.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join(""):`<p class="kbd">找不到符合的條文。</p>`;
+}
+
+/* ===================== 學習頁（術語與戰術） ===================== */
+let LT="gl",LV="全部"; const MINI=[];
+function stopMini(){MINI.forEach(m=>cancelAnimationFrame(m.raf));MINI.length=0}
+function playMini(i){
+  const t=TAC[i]; if(!t||!t.c)return; const svg=document.getElementById("tsvg"+i), cap=document.getElementById("tcap"+i);
+  const st={t:0,last:performance.now(),raf:0}; MINI.push(st);
+  const step=now=>{st.t=Math.min(t.c.dur,st.t+(now-st.last)/1000);st.last=now;svg.innerHTML=drawScene(t.c,st.t);
+    const c=(t.c.caps||[]).filter(k=>st.t>=k[0]&&st.t<=k[1]).pop();cap.textContent=c?c[2]:"";
+    if(st.t<t.c.dur)st.raf=requestAnimationFrame(step)};
+  st.raf=requestAnimationFrame(step);
+}
+function renderLearn(){
+  stopMini();
+  const f=$("#learnSearch").value.trim();
+  const tabs=[["gl","📚 術語"],["tac","🧠 戰術"]].filter(([k])=>k==="gl"?GL.length:TAC.length);
+  $("#learnTabs").innerHTML=tabs.map(([k,n])=>`<button class="chip ${k===LT?"on":""}" data-t="${k}">${n}</button>`).join("");
+  document.querySelectorAll("#learnTabs .chip").forEach(b=>b.onclick=()=>{LT=b.dataset.t;renderLearn()});
+  if(LT==="gl"){
+    const list=GL.filter(g=>!f||(g.t+(g.en||"")+g.d+(g.x||"")).toLowerCase().includes(f.toLowerCase()));
+    const cats=[...new Set(list.map(g=>g.cat))];
+    $("#learnList").innerHTML=list.length?cats.map(c=>`<div class="gl-cat">${c}</div>`+list.filter(g=>g.cat===c).map(g=>`<div class="gl"><b>${g.t}</b>${g.en?`<span class="en">${g.en}</span>`:""}<p>${g.d}</p>${g.x?`<p class="kbd">${g.x}</p>`:""}</div>`).join("")).join(""):`<p class="kbd">找不到符合的術語。</p>`;
+  }else{
+    const lvOf=t=>t.mine?"我的":(t.lv||"基礎"), lvs=["全部",...["基礎","進階","我的"].filter(l=>TAC.some(t=>lvOf(t)===l))];
+    const idxs=TAC.map((t,i)=>i).filter(i=>(LV==="全部"||lvOf(TAC[i])===LV)&&(!f||(TAC[i].name+(TAC[i].en||"")+TAC[i].desc).includes(f)));
+    $("#learnList").innerHTML=(lvs.length>2?`<div class="row" style="margin-bottom:10px">${lvs.map(l=>`<button class="chip ${l===LV?"on":""}" data-lv="${l}">${l}</button>`).join("")}</div>`:"")+(idxs.length?idxs.map(i=>{const t=TAC[i];return `<div class="tac"><h4>${t.name}${t.mine?`<span class="mine">我的</span>`:t.lv==="進階"?`<span class="mine" style="background:#7c3aed">進階</span>`:""}${t.en?` <span class="kbd">${t.en}</span>`:""}</h4><p style="margin:0">${t.desc}</p>${t.steps?`<ol>${t.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}${t.key?`<p class="kbd" style="margin:6px 0 0">重點：${t.key}</p>`:""}${t.c?`<svg id="tsvg${i}" viewBox="${S.bg[t.c.bg].vb}">${drawScene(t.c,0)}</svg><div class="cap" id="tcap${i}"></div><button class="btn sm" data-p="${i}">▶ 播放動畫</button>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的戰術。</p>`);
+    document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{LV=b.dataset.lv;renderLearn()});
+    document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>playMini(+b.dataset.p));
+  }
+}
+$("#learnSearch").oninput=renderLearn;
+$("#learnBack").onclick=()=>{stopMini();renderHome();show("home")};
+
+/* ===================== 首頁 ===================== */
+function renderHome(){
+  $("#modeList").innerHTML=S.modes.map(m=>{
+    const b=mem.best[m.id];
+    return `<button class="mode" data-m="${m.id}"><div class="ic">${m.ic}</div><h3>${m.name}${m.nw?'<span class="new">新</span>':""}</h3><p>${m.desc}</p>${b!=null&&!["vid","rules","learn"].includes(m.kind)?`<div class="best">最佳正確率 ${b}%</div>`:""}</button>`;
+  }).join("");
+  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));
+  $("#countChips").innerHTML=[10,20,"全部"].map(n=>`<button class="chip ${n===qCount?"on":""}" data-n="${n}">${n}${n==="全部"?"":" 題"}</button>`).join("");
+  document.querySelectorAll("#countChips .chip").forEach(c=>c.onclick=()=>{qCount=c.dataset.n==="全部"?"全部":+c.dataset.n;renderHome()});
+  $("#catChips").innerHTML=S.cats.map(c=>`<button class="chip ${selCats.has(c)?"on":""}" data-c="${c}">${c}</button>`).join("");
+  document.querySelectorAll("#catChips .chip").forEach(c=>c.onclick=()=>{
+    const k=c.dataset.c; if(selCats.has(k)){if(selCats.size>1)selCats.delete(k)}else selCats.add(k); renderHome();});
+  $("#wrongCount").textContent=`目前有 ${mem.wrong.length} 題錯題`;
+  $("#reviewBtn").style.opacity=mem.wrong.length?1:.4;
+}
+$("#reviewBtn").onclick=()=>{if(mem.wrong.length)start("review")};
+$("#clearWrong").onclick=()=>{mem.wrong=[];store.set("wrong",[]);renderHome()};
+
+/* ===================== 出題 ===================== */
+function start(id){
+  mode=id;
+  const m=S.modes.find(x=>x.id===id)||{kind:"review"};
+  if(m.kind==="vid"){show("vid");return}
+  if(m.kind==="rules"){$("#ruleSearch").value="";renderRules();show("rules");return}
+  if(m.kind==="board"){openBoard();return}
+  if(m.kind==="learn"){LT=m.tab||"gl";$("#learnSearch").value="";renderLearn();show("learn");return}
+  let pool;
+  if(m.kind==="scen") pool=scenPool([...selCats]);
+  else if(m.kind==="cat") pool=scenPool(m.cats);
+  else if(m.kind==="sig") pool=sigQ();
+  else if(m.kind==="img") pool=imgPool();
+  else if(m.kind==="clip") pool=clipPool();
+  else if(m.kind==="gloss") pool=glossQ();
+  else if(m.kind==="tac") pool=tacQ();
+  else if(m.kind==="pass") pool=passQ();
+  else if(m.kind==="blitz") pool=allPool().filter(q=>!q.c);
+  else pool=allPool().filter(q=>mem.wrong.includes(keyOf(q)));
+  pool=shuffle(pool);
+  const n=(qCount==="全部"||m.kind==="review")?pool.length:Math.min(qCount,pool.length);
+  deck=pool.slice(0,n).map(q=>({...q,order:shuffle(q.opts.map((t,i)=>({t,ok:i===0})))}));
+  idx=0;correct=0;log=[];
+  show("quiz"); renderQ();
+}
+function show(id){
+  stopClip(); clearInterval(tId); if(id!=="learn"&&typeof stopMini==="function")stopMini();if(id!=="board"&&typeof bdStop==="function")bdStop();
+  if(id!=="vid"){const v=$("#vidEl");if(v)v.pause()}
+  ["home","quiz","result","vid","rules","learn","board"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);
+}
+
+/* 動畫播放器 */
+const P={c:null,t:0,playing:false,speed:1,last:0,raf:0,done:false};
+function stopClip(){P.playing=false;cancelAnimationFrame(P.raf);P.c=null}
+function clipFrame(){
+  if(!P.c)return;
+  $("#clipSvg").innerHTML=drawScene(P.c,P.t);
+  const cap=(P.c.caps||[]).filter(k=>P.t>=k[0]&&P.t<=k[1]).pop();
+  $("#cap").textContent=cap?cap[2]:"";
+  $("#scrub").value=P.t;
+  $("#tlab").textContent=P.t.toFixed(1)+" / "+P.c.dur.toFixed(1)+" 秒";
+  $("#playBtn").textContent=P.playing?"❚❚ 暫停":(P.t>=P.c.dur?"↺ 重播":"▶ 播放");
+}
+function clipStep(now){
+  if(!P.playing)return;
+  P.t=Math.min(P.c.dur,P.t+(now-P.last)/1000*P.speed);P.last=now;
+  if(P.t>=P.c.dur){P.playing=false;if(!P.done){P.done=true;revealOpts()}}
+  clipFrame(); if(P.playing)P.raf=requestAnimationFrame(clipStep);
+}
+function togglePlay(){
+  if(!P.c)return;
+  if(P.playing){P.playing=false;clipFrame();return}
+  if(P.t>=P.c.dur)P.t=0;
+  P.playing=true;P.last=performance.now();P.raf=requestAnimationFrame(clipStep);
+}
+function revealOpts(){$("#opts").classList.remove("hidden");$("#clipHint").classList.add("hidden")}
+function mountClip(c){
+  P.c=c;P.t=0;P.done=false;P.playing=false;
+  $("#visual").innerHTML=`<svg id="clipSvg" viewBox="${S.bg[c.bg].vb}" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="cap" id="cap"></div>
+  <div class="ctrl"><button class="btn sm" id="playBtn">▶ 播放</button>
+   <input type="range" id="scrub" min="0" max="${c.dur}" step="0.01" value="0">
+   <span class="kbd" id="tlab"></span></div>
+  <div class="row" style="margin-top:8px" id="spd">${[1,0.5,0.25].map(s=>`<button class="chip ${s===P.speed?"on":""}" data-s="${s}">${s===1?"正常":s+"×"}</button>`).join("")}</div>`;
+  $("#playBtn").onclick=togglePlay;
+  $("#scrub").oninput=e=>{P.playing=false;P.t=+e.target.value;clipFrame()};
+  document.querySelectorAll("#spd .chip").forEach(b=>b.onclick=()=>{P.speed=+b.dataset.s;document.querySelectorAll("#spd .chip").forEach(x=>x.classList.toggle("on",x===b))});
+  clipFrame(); setTimeout(togglePlay,400);
+}
+function renderQ(){
+  answered=false; clearInterval(tId); stopClip();
+  const q=deck[idx];
+  $("#progBar").style.width=(idx/deck.length*100)+"%";
+  $("#progTxt").textContent=`${idx+1} / ${deck.length}　答對 ${correct}`;
+  $("#qTag").textContent=q.cat;
+  $("#opts").classList.remove("hidden"); $("#clipHint").classList.add("hidden");
+  if(q.c){ mountClip(q.c); $("#opts").classList.add("hidden"); $("#clipHint").classList.remove("hidden"); }
+  else if(q.svg) $("#visual").innerHTML=q.svg;
+  else if(q.sc!==undefined) $("#visual").innerHTML=`<div class="shotclock"><div class="led">${q.sc}</div></div><div class="kbd" style="text-align:center">${q.scLab||"事件發生時的計時器"}</div>`;
+  else $("#visual").innerHTML="";
+  $("#qText").innerHTML=esc(q.q).replace(/\n/g,"<br>");
+  $("#opts").innerHTML=q.order.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${o.t}</span></button>`).join("");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  $("#exp").classList.add("hidden"); $("#nextBtn").classList.add("hidden");
+  const m=S.modes.find(x=>x.id===mode)||{};
+  if(m.kind==="blitz"){
+    tLeft=10; $("#timer").classList.remove("hidden"); tick();
+    tId=setInterval(()=>{tLeft--;tick();if(tLeft<=0){clearInterval(tId);answer(-1)}},1000);
+  } else $("#timer").classList.add("hidden");
+}
+function tick(){const t=$("#timer");t.textContent=tLeft+"s";t.classList.toggle("low",tLeft<=3)}
+function answer(i){
+  if(answered)return; answered=true; clearInterval(tId);
+  const q=deck[idx], ok=i>=0&&q.order[i].ok;
+  if(ok)correct++;
+  revealOpts(); if(q.after){mountClip(q.after)}
+  document.querySelectorAll(".opt").forEach((b,j)=>{
+    b.disabled=true;
+    if(q.order[j].ok)b.classList.add("right"); else if(j===i)b.classList.add("wrong");
+  });
+  const right=q.order.find(o=>o.ok).t;
+  $("#exp").innerHTML=(ok?`<b class="ok">正確！</b> `:`<b class="no">${i<0?"時間到。":"不對。"}</b> 正確答案：${right}<br>`)+q.exp+(q.after?`<br><span class="kbd">上方正在播放完整戰術。</span>`:q.c?`<br><span class="kbd">可以拖動上方時間軸再看一次關鍵瞬間。</span>`:"")+ruleBlock(q);
+  $("#exp").classList.remove("hidden"); $("#nextBtn").classList.remove("hidden");
+  $("#nextBtn").textContent=idx===deck.length-1?"看結果 →":"下一題 →";
+  log.push({q,ok,picked:i>=0?q.order[i].t:"（逾時）",right});
+  const k=keyOf(q);
+  if(!ok&&!mem.wrong.includes(k))mem.wrong.push(k);
+  if(ok&&mode==="review")mem.wrong=mem.wrong.filter(x=>x!==k);
+  store.set("wrong",mem.wrong);
+}
+$("#nextBtn").onclick=next;
+function next(){ if(idx<deck.length-1){idx++;renderQ()} else finish() }
+function finish(){
+  const pct=Math.round(correct/deck.length*100);
+  if(mode!=="review"&&(mem.best[mode]==null||pct>mem.best[mode])){mem.best[mode]=pct;store.set("best",mem.best)}
+  $("#resMode").textContent=(S.modes.find(m=>m.id===mode)||{name:"錯題複習"}).name+"　結果";
+  $("#resScore").textContent=pct+"%";
+  $("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+(pct>=90?"判得很穩，可以挑戰限時模式！":pct>=70?"不錯，再複習錯題就更扎實了。":"先看下面的解說，再練一次。");
+  const by={};
+  log.forEach(l=>{by[l.q.cat]=by[l.q.cat]||[0,0];by[l.q.cat][1]++;if(l.ok)by[l.q.cat][0]++});
+  $("#resTable").innerHTML="<tr><th>類別</th><th>答對</th><th>正確率</th></tr>"+Object.entries(by).map(([c,[a,n]])=>`<tr><td>${c}</td><td>${a}/${n}</td><td>${Math.round(a/n*100)}%</td></tr>`).join("");
+  const wrong=log.filter(l=>!l.ok);
+  $("#resReview").innerHTML=wrong.length?`<div class="label">答錯的題目</div>`+wrong.map(l=>`<details><summary>${l.q.q}</summary>${l.q.svg?`<div class="media">${l.q.svg}</div>`:""}<p>你的答案：${l.picked}<br>正確答案：<b>${l.right}</b></p><p class="kbd">${l.q.exp}</p>${ruleBlock(l.q)}</details>`).join(""):"";
+  show("result");
+}
+$("#againBtn").onclick=()=>start(mode==="review"&&!mem.wrong.length?S.modes[0].id:mode);
+$("#homeBtn").onclick=()=>{renderHome();show("home")};
+$("#quitBtn").onclick=()=>{renderHome();show("home")};
+$("#rulesBack").onclick=()=>{renderHome();show("home")};
+$("#ruleSearch").oninput=e=>renderRules(e.target.value);
+document.addEventListener("keydown",e=>{
+  if(e.target.matches&&e.target.matches("input,select,textarea"))return;
+  if(!$("#quiz").classList.contains("hidden")){
+    if(e.key===" "&&P.c){e.preventDefault();togglePlay();return}
+    const optsOpen=!$("#opts").classList.contains("hidden");
+    if(!answered&&optsOpen&&/^[1-4]$/.test(e.key))answer(+e.key-1);
+    else if(answered&&e.key==="Enter")next();
+  }
+});
+
+/* ===================== 我的比賽影片 ===================== */
+const V={key:null,marks:[]};
+const fmt=s=>{const m=Math.floor(s/60),r=(s%60).toFixed(1);return m+":"+(r<10?"0":"")+r};
+$("#callSel").innerHTML=S.calls.map(c=>`<option>${c}</option>`).join("");
+$("#rateChips").innerHTML=[1,0.5,0.25].map(r=>`<button class="chip ${r===1?"on":""}" data-r="${r}">${r===1?"正常":r+"×"}</button>`).join("");
+document.querySelectorAll("#rateChips .chip").forEach(b=>b.onclick=()=>{$("#vidEl").playbackRate=+b.dataset.r;document.querySelectorAll("#rateChips .chip").forEach(x=>x.classList.toggle("on",x===b))});
+document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{const v=$("#vidEl");v.pause();v.currentTime=Math.max(0,Math.min(v.duration||0,v.currentTime+ +b.dataset.step))});
+$("#vidFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const v=$("#vidEl"); try{URL.revokeObjectURL(v.src)}catch(_){}
+  v.src=URL.createObjectURL(f); v.classList.remove("hidden"); $("#vidTools").classList.remove("hidden");
+  const r=document.querySelector("#rateChips .chip.on"); v.playbackRate=r?+r.dataset.r:1;
+  V.key="vid:"+f.name+":"+f.size; V.marks=store.get(V.key,[]); renderMarks();
+};
+$("#markBtn").onclick=()=>{
+  const v=$("#vidEl"); if(!V.key)return; v.pause();
+  V.marks.push({t:v.currentTime,c:$("#callSel").value,n:$("#callNote").value.trim()});
+  V.marks.sort((a,b)=>a.t-b.t); store.set(V.key,V.marks); $("#callNote").value=""; renderMarks();
+};
+function renderMarks(){
+  $("#markList").innerHTML=V.marks.length?V.marks.map((m,i)=>`<div class="mk"><button class="t" data-i="${i}">${fmt(m.t)}</button><span><b>${esc(m.c)}</b>${m.n?"　"+esc(m.n):""}</span><button class="x" data-d="${i}" aria-label="刪除">✕</button></div>`).join(""):`<p class="kbd">還沒有紀錄。看到要判的瞬間，選好判決後按「記錄」。</p>`;
+  document.querySelectorAll(".mk .t").forEach(b=>b.onclick=()=>{const v=$("#vidEl");v.currentTime=V.marks[+b.dataset.i].t;v.pause()});
+  document.querySelectorAll(".mk .x").forEach(b=>b.onclick=()=>{V.marks.splice(+b.dataset.d,1);store.set(V.key,V.marks);renderMarks()});
+}
+$("#copyMarks").onclick=async()=>{
+  const s=V.marks.map(m=>`${fmt(m.t)}\t${m.c}${m.n?"\t"+m.n:""}`).join("\n");
+  try{await navigator.clipboard.writeText(s);$("#copyMsg").textContent="已複製"}catch(e){$("#copyMsg").textContent="瀏覽器不允許複製，請手動選取上方紀錄"}
+};
+$("#clearMarks").onclick=()=>{if(!V.key)return;V.marks=[];store.set(V.key,[]);renderMarks()};
+$("#vidBack").onclick=()=>{renderHome();show("home")};
+
+/* 入口頁會讀取的進度摘要 */
+try{localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}
+const _fin=finish;
+renderHome();
+
+
+/* ===================== 自訂戰術板（SPORT.board 有設定才啟用） ===================== */
+const BDC=S.board||null;
+const BD={list:store.get("myTac",[]),cur:null,f:0,sel:null,drag:null,raf:0};
+const BUILTIN_TAC=TAC.slice();
+const STEP=1.3, LEAD=0.8;
+/* 誰持球：離球最近、距離 18 以內的進攻球員 */
+function bdHolder(t,fr){const b=t.ents.find(e=>e.k==="ball");const bp=b&&fr.p[b.id];if(!bp)return null;let h=null,bd=18;
+  t.ents.forEach(e=>{if(e.k!=="A")return;const q=fr.p[e.id];if(!q)return;const d=Math.hypot(q[0]-bp[0],q[1]-bp[1]);if(d<bd){bd=d;h=e.id}});return h}
+function bdScr(t,i,id){const fr=t.frames[i],pv=t.frames[i-1]||fr,c=fr.p[id],a=pv.p[id]||c;let dx=c[0]-a[0],dy=c[1]-a[1];
+  if(Math.hypot(dx,dy)<4){const g=BDC?BDC.goal:[510,150];dx=g[0]-c[0];dy=g[1]-c[1]}
+  const d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,cx=c[0]-ux*11,cy=c[1]-uy*11;
+  return {x:Math.round(cx-uy*10),y:Math.round(cy+ux*10),x2:Math.round(cx+uy*10),y2:Math.round(cy-ux*10)}}
+function bdConv(t){
+  const n=t.frames.length, T=i=>i===0?0:LEAD+i*STEP;
+  const e=t.ents.map(en=>{
+    const p=[];t.frames.forEach((fr,i)=>{const q=fr.p[en.id]||t.frames[0].p[en.id];if(i===0){p.push([0,...q]);if(n>1)p.push([LEAD,...q])}else p.push([T(i),...q])});
+    if(p.length===1)p.push([1,...p[0].slice(1)]);
+    return {k:en.k,lab:en.lab,p};
+  });
+  const m=[], bid=(t.ents.find(x=>x.k==="ball")||{}).id, H=t.frames.map(fr=>bdHolder(t,fr));
+  t.frames.forEach((fr,i)=>{
+    const s0=i===0?0:LEAD+(i-1)*STEP, s1=i===0?LEAD:T(i);
+    (fr.scr||[]).forEach(id=>{if(fr.p[id])m.push({t:i===0?0:s0+STEP*.35,te:s1+STEP*.6,k:"line",w:3.5,c:"#ffd166",...bdScr(t,i,id)})});
+    if(i===0)return; const pv=t.frames[i-1];
+    t.ents.forEach(en=>{const a=pv.p[en.id],b=fr.p[en.id];if(!a||!b||Math.hypot(a[0]-b[0],a[1]-b[1])<7)return;
+      if(en.k==="ball"){if(H[i]&&H[i]===H[i-1])return;m.push({t:s0,te:s1+.4,k:"arrow",x:a[0],y:a[1],x2:b[0],y2:b[1],c:"#ffd166"});return}
+      const dr=en.k==="A"&&en.id===H[i-1]&&en.id===H[i];
+      m.push({t:s0,te:s1+.4,k:"arrow",x:a[0],y:a[1],x2:b[0],y2:b[1],c:dr?"#ffb066":en.k==="A"?"#ffffff":"#9cc3ff"})});
+  });
+  const dur=(n>1?T(n-1):1)+0.6;
+  const caps=t.frames.map((fr,i)=>i===0?[0,LEAD,fr.cap||""]:[LEAD+(i-1)*STEP,T(i),fr.cap||""]).filter(c=>c[2]);
+  return {name:t.mine===false?t.name:esc(t.name),en:t.en||"",desc:t.mine===false?t.desc:esc(t.desc||"（自訂戰術）"),key:t.mine===false?(t.key||""):esc(t.key||""),
+    mine:t.mine!==false,lv:t.lv,id:t.id,steps:t.frames.map(f=>f.cap).filter(Boolean).map(x=>t.mine===false?x:esc(x)),c:{bg:t.bg,dur,e,caps,m}};
+}
+/* 內建進階戰術的簡寫格式 → 戰術板格式：每一步只寫有變動的人；"b":"2" 表示球在 2 號手上；防守者沒寫時自動跟著自己的人 */
+function bdNorm(a){
+  const f0=a.frames[0].p, ents=[];
+  Object.keys(f0).forEach(k=>ents.push(k==="b"?{id:"b",k:"ball",lab:""}:k[0]==="x"?{id:k,k:"B",lab:k,g:k.slice(1)}:{id:k,k:"A",lab:k}));
+  const goal=BDC.goal, frames=[]; let hold=null;
+  a.frames.forEach((fr,i)=>{
+    const prev=i?frames[i-1].p:{}, p={};
+    ents.forEach(e=>{if(e.k!=="ball")p[e.id]=(fr.p[e.id]||prev[e.id]).slice()});
+    ents.forEach(e=>{if(e.k==="B"&&!fr.p[e.id]&&a.follow!==false&&p[e.g]&&i>0&&fr.p[e.g]){const q=p[e.g],dx=goal[0]-q[0],dy=goal[1]-q[1],d=Math.hypot(dx,dy)||1;p[e.id]=[Math.round(q[0]+dx/d*16),Math.round(q[1]+dy/d*16)]}});
+    const b=fr.p.b; if(typeof b==="string")hold=b; else if(b){hold=null;p.b=b.slice()}
+    if(hold)p.b=[p[hold][0]+7,p[hold][1]+6]; else if(!p.b)p.b=prev.b.slice();
+    frames.push({cap:fr.cap||"",p,scr:fr.scr||[]});
+  });
+  return {id:"adv:"+a.name,name:a.name,en:a.en,desc:a.desc,key:a.key,lv:"進階",mine:false,bg:a.bg||"half",ents,frames,noPass:a.noPass};
+}
+const ADV_N=(BDC&&typeof TACTICS_ADV!=="undefined")?TACTICS_ADV.map(bdNorm):[];
+if(ADV_N.length)BUILTIN_TAC.push(...ADV_N.map(bdConv));
+/* 讀防守：動畫停在傳球前一刻，問球該傳給誰 */
+function passQ(){
+  const out=[];
+  [...ADV_N.filter(t=>!t.noPass),...BD.list].forEach(t=>{
+    const H=t.frames.map(fr=>bdHolder(t,fr)), lab=id=>(t.ents.find(e=>e.id===id)||{}).lab;
+    const full=bdConv(t);
+    for(let i=1;i<t.frames.length;i++){
+      if(!H[i-1]||!H[i]||H[i]===H[i-1])continue;
+      const others=t.ents.filter(e=>e.k==="A"&&e.id!==H[i]&&e.id!==H[i-1]).map(e=>"傳給 "+esc(e.lab)+" 號");
+      if(others.length<1)continue;
+      const sub=bdConv({...t,frames:t.frames.slice(0,i)}).c;
+      out.push({cat:"讀防守・傳球",key:"pass:"+t.id+":"+i,c:sub,after:full.c,
+        q:`【${t.name}】動畫停在傳球前一刻。依照這套戰術，${lab(H[i-1])} 號接下來應該把球傳給誰？`,
+        opts:["傳給 "+esc(lab(H[i]))+" 號",...shuffle(others).slice(0,3)],
+        exp:`<b>${full.name}</b>${t.frames[i].cap?"："+(t.mine===false?t.frames[i].cap:esc(t.frames[i].cap)):""}${full.key?"<br>重點："+full.key:""}`});
+    }
+  });
+  return out;
+}
+function syncTac(){TAC.length=0;TAC.push(...BUILTIN_TAC,...BD.list.map(bdConv))}
+if(BDC)syncTac();
+function bdSave(){store.set("myTac",BD.list);syncTac()}
+const bdNew=()=>{
+  const ents=[],p={};
+  BDC.init.forEach(([k,lab,x,y],i)=>{const id="e"+i;ents.push({id,k,lab});p[id]=[x,y]});
+  return {id:"t"+Date.now(),name:"",desc:"",key:"",bg:BDC.bgs[0][0],ents,frames:[{cap:"",p}]};
+};
+const bdCode=t=>"TAC1:"+btoa(unescape(encodeURIComponent(JSON.stringify(t))));
+function bdDecode(s){
+  s=s.trim(); if(!s.startsWith("TAC1:"))throw 0;
+  const t=JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
+  if(!t.ents||!t.frames||!t.frames.length||!BDC.bgs.some(b=>b[0]===t.bg))throw 0;
+  const num=v=>typeof v==="number"&&isFinite(v), str=v=>typeof v==="string"?v.slice(0,200):"";
+  t.ents=t.ents.filter(e=>["A","B","ball"].includes(e.k)&&/^[A-Za-z0-9_]{1,40}$/.test(e.id)).map(e=>({id:e.id,k:e.k,lab:/^x?\d{1,2}$/.test(e.lab)?e.lab:"",...(typeof e.g==="string"&&/^[A-Za-z0-9_]{1,40}$/.test(e.g)?{g:e.g}:{})}));
+  t.frames=t.frames.slice(0,30).map(f=>{const p={};t.ents.forEach(e=>{const q=f.p&&f.p[e.id];if(Array.isArray(q)&&num(q[0])&&num(q[1]))p[e.id]=[q[0],q[1]]});return {cap:str(f.cap),p,scr:Array.isArray(f.scr)?f.scr.filter(x=>p[x]):[]}});
+  t.ents=t.ents.filter(e=>t.frames[0].p[e.id]);
+  t.follow=t.follow!==false; t.name=str(t.name)||"匯入的戰術"; t.desc=str(t.desc); t.key=str(t.key);
+  t.id="t"+Date.now(); return t;
+}
+function openBoard(){BD.cur=null;bdStop();renderBoard();show("board")}
+function renderBoard(){
+  const L=$("#bdList"),E=$("#bdEdit");
+  L.classList.toggle("hidden",!!BD.cur); E.classList.toggle("hidden",!BD.cur);
+  if(!BD.cur){
+    $("#bdItems").innerHTML=BD.list.length?BD.list.map((t,i)=>`<div class="tac"><h4>${esc(t.name)} <span class="kbd">${t.frames.length} 個步驟</span></h4>${t.desc?`<p style="margin:0">${esc(t.desc)}</p>`:""}
+      <div class="row" style="margin-top:8px"><button class="btn sm" data-ed="${i}">✏️ 編輯</button><button class="btn sm ghost" data-ex="${i}">📤 匯出代碼</button><button class="btn sm ghost" data-dl="${i}">🗑 刪除</button></div><div id="bdx${i}"></div></div>`).join("")
+      :`<p class="kbd">還沒有自訂戰術。按「＋ 新增戰術」開始：先擺好起始站位，再按「＋ 下一步」把球員拖到新位置，一步一步做成動畫。</p>`;
+    document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{BD.cur=JSON.parse(JSON.stringify(BD.list[+b.dataset.ed]));BD.f=0;BD.sel=null;renderBoard()});
+    document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dl;
+      if(b.dataset.sure){BD.list.splice(i,1);bdSave();renderBoard()}else{b.dataset.sure=1;b.textContent="再按一次確認刪除"}});
+    document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ex,c=bdCode(BD.list[i]);
+      $("#bdx"+i).innerHTML=`<p class="kbd" style="margin:8px 0 4px">把這段代碼傳給隊友，對方在「匯入代碼」貼上即可：</p><textarea readonly rows="3" style="width:100%">${c}</textarea>`;
+      try{navigator.clipboard.writeText(c).then(()=>{b.textContent="✅ 已複製"}).catch(()=>{})}catch(e){}});
+    return;
+  }
+  const t=BD.cur;
+  $("#bdName").value=t.name;$("#bdDesc").value=t.desc;$("#bdKey").value=t.key;
+  $("#bdBg").innerHTML=BDC.bgs.map(([k,n])=>`<option value="${k}" ${k===t.bg?"selected":""}>${n}</option>`).join("");
+  $("#bdFrames").innerHTML=t.frames.map((f,i)=>`<button class="chip ${i===BD.f?"on":""}" data-f="${i}">${i===0?"起始站位":"第 "+i+" 步"}</button>`).join("");
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{bdStop();BD.f=+b.dataset.f;renderBoard()});
+  $("#bdCap").value=t.frames[BD.f].cap||"";
+  $("#bdCapLab").textContent=BD.f===0?"起始站位說明（可空白）":`第 ${BD.f} 步說明：這一步發生什麼事`;
+  $("#bdDelF").disabled=BD.f===0; $("#bdDelF").style.opacity=BD.f===0?.4:1;
+  const se=t.ents.find(e=>e.id===BD.sel);
+  $("#bdSelInfo").innerHTML=se?`已選取：<b>${se.k==="ball"?"球":esc(se.lab)}</b>　<button class="chip" id="bdDelE">移除</button>`:"點一下球員可選取；拖曳可移動。持球者移動時球會跟著走；選取球員後可標記「這一步做掩護」。";
+  if(se&&se.k!=="ball"){const on=(t.frames[BD.f].scr||[]).includes(se.id);$("#bdSelInfo").innerHTML+=` <button class="chip ${on?"on":""}" id="bdScrE">🧱 ${on?"取消掩護":"這一步做掩護"}</button>`;
+    $("#bdScrE").onclick=()=>{const fr=t.frames[BD.f];fr.scr=fr.scr||[];fr.scr=on?fr.scr.filter(x=>x!==se.id):[...fr.scr,se.id];renderBoard()}}
+  $("#bdFollow").checked=t.follow!==false;
+  if(se)$("#bdDelE").onclick=()=>{t.ents=t.ents.filter(e=>e.id!==se.id);t.frames.forEach(f=>delete f.p[se.id]);BD.sel=null;renderBoard()};
+  bdDraw();
+}
+function bdDraw(){
+  const t=BD.cur,B=S.bg[t.bg],svg=$("#bdSvg"); svg.setAttribute("viewBox",B.vb);
+  const fr=t.frames[BD.f],pv=BD.f>0?t.frames[BD.f-1]:null; let m="";
+  if(pv)t.ents.forEach(en=>{const a=pv.p[en.id],b=fr.p[en.id];if(!a||!b)return;
+    const r=en.k==="ball"?(B.br||5):(B.pr||9);
+    m+=`<circle cx="${a[0]}" cy="${a[1]}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="2 2"/>`;
+    if(Math.hypot(a[0]-b[0],a[1]-b[1])>4)m+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${en.k==="ball"?"#ffd166":"#fff"}" stroke-width="1.6" stroke-dasharray="${en.k==="ball"?"2 3":"5 4"}" marker-end="url(#ah)" opacity=".8"/>`;});
+  (fr.scr||[]).forEach(id=>{if(fr.p[id]){const l=bdScr(t,BD.f,id);m+=`<line x1="${l.x}" y1="${l.y}" x2="${l.x2}" y2="${l.y2}" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>`}});
+  const se=BD.sel&&fr.p[BD.sel]; if(se)m+=`<circle cx="${se[0]}" cy="${se[1]}" r="${(B.pr||9)+6}" fill="none" stroke="#ffd166" stroke-width="2.5"/>`;
+  const e=t.ents.filter(en=>fr.p[en.id]).map(en=>({k:en.k,lab:en.lab,p:[[0,...fr.p[en.id]],[1,...fr.p[en.id]]]}));
+  e.sort((a,b)=>(a.k==="ball")-(b.k==="ball"));
+  svg.innerHTML=drawScene({bg:t.bg,e,m:[{t:0,k:"raw",s:m}]},0);
+}
+function bdPt(ev){const svg=$("#bdSvg"),p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+  const [x0,y0,w,h]=svg.getAttribute("viewBox").split(" ").map(Number);return [Math.round(Math.max(x0+6,Math.min(x0+w-6,q.x))),Math.round(Math.max(y0+6,Math.min(y0+h-6,q.y)))]}
+function bdHit(x,y){const fr=BD.cur.frames[BD.f];let best=null,bd=16;
+  BD.cur.ents.forEach(en=>{const p=fr.p[en.id];if(!p)return;const d=Math.hypot(p[0]-x,p[1]-y)-(en.k==="ball"?3:0);if(d<bd){bd=d;best=en}});return best}
+function bdBallId(){const b=BD.cur.ents.find(e=>e.k==="ball");return b&&b.id}
+function bdStop(){cancelAnimationFrame(BD.raf);BD.raf=0;const c=$("#bdPlayCap");if(c)c.textContent=""}
+function bdPlay(){
+  bdStop(); const t=BD.cur; if(t.frames.length<2){$("#bdPlayCap").textContent="至少要有「＋ 下一步」做出一步，才有動畫可播。";return}
+  const c=bdConv(t).c,svg=$("#bdSvg"),t0=performance.now();
+  const tick=()=>{const tt=Math.min((performance.now()-t0)/1000,c.dur);svg.innerHTML=drawScene(c,tt);
+    const cp=c.caps.find(k=>tt>=k[0]&&tt<k[1]);$("#bdPlayCap").textContent=cp?cp[2]:"";
+    if(tt<c.dur)BD.raf=requestAnimationFrame(tick);else{BD.raf=0;setTimeout(()=>{if(!BD.raf&&BD.cur)bdDraw()},900)}};
+  tick();
+}
+function bdAdd(k){
+  const t=BD.cur,B=S.bg[t.bg];
+  if(k==="ball"&&bdBallId())return;
+  const n=t.ents.filter(e=>e.k===k).length+1, id="e"+Date.now()+n;
+  const lab=k==="A"?String(n):k==="B"?"x"+n:"";
+  const [x0,y0,w,h]=B.vb.split(" ").map(Number), pt=[Math.round(x0+w/2+(n%3)*14),Math.round(y0+h-24)];
+  t.ents.push({id,k,lab}); t.frames.forEach(f=>f.p[id]=pt.slice()); BD.sel=id; renderBoard();
+}
+function bdAddDef(){
+  const t=BD.cur,fr=t.frames[BD.f]; const att=t.ents.filter(e=>e.k==="A"); const goal=BDC.goal;
+  att.forEach(a=>{const lab="x"+a.lab; if(t.ents.some(e=>e.k==="B"&&e.lab===lab))return;
+    const id="e"+Date.now()+lab; t.ents.push({id,k:"B",lab,g:a.id});
+    t.frames.forEach(f=>{const p=f.p[a.id]||fr.p[a.id];const dx=goal[0]-p[0],dy=goal[1]-p[1],d=Math.hypot(dx,dy)||1;f.p[id]=[Math.round(p[0]+dx/d*16),Math.round(p[1]+dy/d*16)]});});
+  renderBoard();
+}
+if(BDC){
+  const svg=$("#bdSvg");
+  svg.addEventListener("pointerdown",ev=>{if(!BD.cur)return;bdStop();const [x,y]=bdPt(ev),en=bdHit(x,y);BD.sel=en?en.id:null;
+    if(en){const fr=BD.cur.frames[BD.f],bid=bdBallId(),bp=bid&&fr.p[bid],ep=fr.p[en.id];
+      const carry=en.k!=="ball"&&bp&&Math.hypot(bp[0]-ep[0],bp[1]-ep[1])<15;
+      BD.drag={id:en.id,carry:carry?bid:null,off:carry?[bp[0]-ep[0],bp[1]-ep[1]]:null};svg.setPointerCapture(ev.pointerId)}
+    renderBoard();ev.preventDefault()});
+  svg.addEventListener("pointermove",ev=>{if(!BD.drag)return;const [x,y]=bdPt(ev),fr=BD.cur.frames[BD.f];fr.p[BD.drag.id]=[x,y];
+    if(BD.drag.carry)fr.p[BD.drag.carry]=[x+BD.drag.off[0],y+BD.drag.off[1]];
+    if(BD.cur.follow!==false&&BD.f>0)BD.cur.ents.forEach(e=>{if(e.k==="B"&&e.g===BD.drag.id&&fr.p[e.id]){const g=BDC.goal,dx=g[0]-x,dy=g[1]-y,d=Math.hypot(dx,dy)||1;fr.p[e.id]=[Math.round(x+dx/d*16),Math.round(y+dy/d*16)]}});
+    bdDraw()});
+  const up=()=>{if(!BD.drag)return;const t=BD.cur,fr=t.frames[BD.f],en=t.ents.find(e=>e.id===BD.drag.id);
+    if(en&&en.k==="ball"){const p=fr.p[en.id];const h=t.ents.filter(e=>e.k!=="ball"&&fr.p[e.id]).map(e=>[e,Math.hypot(fr.p[e.id][0]-p[0],fr.p[e.id][1]-p[1])]).sort((a,b)=>a[1]-b[1])[0];
+      if(h&&h[1]<18){const q=fr.p[h[0].id];fr.p[en.id]=[q[0]+7,q[1]+6]}}
+    BD.drag=null;bdDraw()};
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+  $("#bdBack").onclick=()=>{bdStop();if(BD.cur){BD.cur=null;renderBoard()}else{renderHome();show("home")}};
+  $("#bdNewBtn").onclick=()=>{BD.cur=bdNew();BD.f=0;BD.sel=null;renderBoard()};
+  $("#bdImpBtn").onclick=()=>$("#bdImp").classList.toggle("hidden");
+  $("#bdImpGo").onclick=()=>{try{const t=bdDecode($("#bdImpTxt").value);BD.list.push(t);bdSave();$("#bdImpTxt").value="";$("#bdImp").classList.add("hidden");$("#bdImpMsg").textContent="✅ 已匯入「"+t.name+"」";renderBoard()}catch(e){$("#bdImpMsg").textContent="❌ 代碼看起來不完整或不是這個運動的戰術，請確認整段都有貼上。"}};
+  $("#bdName").oninput=e=>BD.cur.name=e.target.value;
+  $("#bdDesc").oninput=e=>BD.cur.desc=e.target.value;
+  $("#bdKey").oninput=e=>BD.cur.key=e.target.value;
+  $("#bdCap").oninput=e=>BD.cur.frames[BD.f].cap=e.target.value;
+  $("#bdFollow").onchange=e=>{BD.cur.follow=e.target.checked};
+  $("#bdBg").onchange=e=>{BD.cur.bg=e.target.value;bdStop();bdDraw()};
+  $("#bdAddA").onclick=()=>bdAdd("A");$("#bdAddB").onclick=()=>bdAdd("B");$("#bdAddBall").onclick=()=>bdAdd("ball");$("#bdAddDef").onclick=bdAddDef;
+  $("#bdNext").onclick=()=>{bdStop();const t=BD.cur,f=t.frames[BD.f];t.frames.splice(BD.f+1,0,{cap:"",p:JSON.parse(JSON.stringify(f.p))});BD.f++;renderBoard();$("#bdCap").focus()};
+  $("#bdDelF").onclick=()=>{if(BD.f===0)return;BD.cur.frames.splice(BD.f,1);BD.f--;renderBoard()};
+  $("#bdPlay").onclick=bdPlay;
+  $("#bdCancel").onclick=()=>{bdStop();BD.cur=null;renderBoard()};
+  $("#bdSaveBtn").onclick=()=>{const t=BD.cur;t.name=t.name.trim();
+    if(!t.name){$("#bdMsg").textContent="請先幫戰術取個名字。";$("#bdName").focus();return}
+    if(BUILTIN_TAC.some(x=>x.name===t.name))t.name+="（自訂）";
+    const i=BD.list.findIndex(x=>x.id===t.id); if(i>=0)BD.list[i]=t; else BD.list.push(t);
+    bdSave(); bdStop(); BD.cur=null; $("#bdMsg").textContent=""; $("#bdImpMsg").textContent="✅ 已儲存「"+t.name+"」，也會出現在學習頁和戰術動畫測驗裡。"; renderBoard()};
+}
+
+</script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

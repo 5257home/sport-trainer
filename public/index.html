@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>運動訓練中心</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f1;--panel:#ffffff;--panel2:#f1ede6;--line:#e3ddd2;--ink:#231c14;--mute:#7a7064;--orange:#e0661a;--orange2:#a8490a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg) radial-gradient(circle at 85% -10%,rgba(224,102,26,.12),transparent 40%) fixed;color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.6rem;font-weight:900;margin:0}
+.sub{color:var(--mute);margin:4px 0 22px;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,var(--tint) 0,var(--panel) 55%);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:16px;padding:18px;transition:.15s;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.09)}
+.card.soon{opacity:.55}
+.ic{font-size:2rem;line-height:1}
+.card h3{margin:8px 0 2px;font-size:1.15rem}
+.card p{margin:0;color:var(--mute);font-size:.86rem}
+.badge{position:absolute;top:14px;right:14px;font-size:.72rem;padding:2px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--mute)}
+.badge.live{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.prog{margin-top:10px;font-size:.8rem;color:var(--acc)}
+.feat{margin-top:22px;box-shadow:0 2px 12px rgba(0,0,0,.05);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.feat h2{font-size:1rem;margin:0 0 8px}
+.feat ul{margin:0;padding-left:20px;color:var(--mute);font-size:.9rem}
+.note{font-size:.8rem;color:var(--mute);margin-top:18px}
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.tab{all:unset;cursor:pointer;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;color:var(--mute)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🏟️ 運動裁判・球員・教練訓練中心</h1>
+  <p class="sub">裁判學判決，球員學戰術與術語，教練學臨場與帶隊；每項運動都依該運動國際總會的最新規則製作。</p>
+  <div class="tabs" id="tabs"></div>
+  <p class="sub" style="margin:-10px 0 14px"><a href="teams.html" style="color:var(--orange);font-weight:700;text-decoration:none">👥 我的球隊：建立或加入球隊、教練看球員成績 →</a></p>
+  <p class="sub" id="tabDesc" style="margin:-8px 0 16px"></p>
+  <div class="grid" id="grid"></div>
+  <div class="feat">
+    <h2>裁判、球員、教練訓練都有的練習</h2>
+    <ul>
+      <li>情境判決：讀場上情境，選出判決與罰則，附規則依據</li>
+      <li>圖片判讀與動畫片段：看場地圖、特寫、裁判手勢圖，或慢動作重播後再判</li>
+      <li>錯題本、限時挑戰、規則速查（依條文編號整理）</li>
+      <li>我的比賽影片：載入自己的影片，邊看邊記錄判決時間點</li>
+      <li>球員訓練另有：術語卡與測驗、戰術動畫（可瀏覽、可測驗）、戰術情境題</li>
+      <li>教練訓練另有：臨場紀錄板（暫停、犯規提醒）、臨場決策、練習規劃、數據判讀、可匯出給球員的戰術板</li>
+    </ul>
+  </div>
+  <p class="note">本中心為自學練習用；題目解說為規則重點的簡化說明，非官方原文。圖片與動畫為示意圖。正式執法前，請以各運動國際總會與國內協會公告的規則為準。</p>
+</div>
+<script>
+const SPORTS=[{"id": "basketball", "ic": "🏀", "name": "籃球", "desc": "FIBA 2026 規則；情境、OBRI 判例、進攻計時器、手勢與動畫", "live": true, "acc": "#e0661a", "tint": "#f5e8d6"}, {"id": "volleyball", "ic": "🏐", "name": "排球", "desc": "FIVB 2025–2028 規則；擊球、網前、輪轉、自由球員與手勢", "live": true, "acc": "#2b6cb0", "tint": "#e1eef9"}, {"id": "football", "ic": "⚽", "name": "足球", "desc": "IFAB 2026/27 規則；越位、犯規紀律、手球、恢復比賽與手勢", "live": true, "acc": "#2f8a3b", "tint": "#e0f0dc"}, {"id": "baseball-intl", "ic": "⚾", "name": "棒球・國際版", "desc": "WBSC 棒球規則 2025–2026；突破僵局、投球計時等國際規定", "live": true, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "baseball-tw", "ic": "⚾", "name": "棒球・國內版", "desc": "中華民國棒球規則＋黑豹旗規程（業餘）＋中華職棒 2026 修訂", "live": true, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "softball-intl", "ic": "🥎", "name": "壘球・國際版", "desc": "WBSC 快速壘球規則 2026–2029；提早離壘新認定等", "live": true, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "softball-tw", "ic": "🥎", "name": "壘球・國內版", "desc": "中華民國壘球協會 2026～2029 壘球規則＋協會盃規程", "live": true, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "badminton", "ic": "🏸", "name": "羽球", "desc": "BWF 規則；現行 21 分制與 2027 起 3×15 新制、發球、違例與重發", "live": true, "acc": "#1f8a6b", "tint": "#e0f1e9"}, {"id": "tabletennis", "ic": "🏓", "name": "桌球", "desc": "ITTF 2026 規則；發球、阻擋、輪換發球法、行為規定與手勢", "live": true, "acc": "#c0392b", "tint": "#e3e8f7"}];
+const PLAYERS=[{"id": "player-basketball", "ic": "🏀", "name": "籃球", "desc": "72 個術語、19 個戰術動畫（含牛角、西班牙擋拆、防擋拆四種打法）、讀防守傳球題、自訂戰術板", "live": true, "acc": "#e0661a", "tint": "#f5e8d6"}, {"id": "player-volleyball", "ic": "🏐", "name": "排球", "desc": "製作中", "live": false, "acc": "#2b6cb0", "tint": "#e1eef9"}, {"id": "player-football", "ic": "⚽", "name": "足球", "desc": "製作中", "live": false, "acc": "#2f8a3b", "tint": "#e0f0dc"}, {"id": "player-baseball", "ic": "⚾", "name": "棒球", "desc": "製作中", "live": false, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "player-softball", "ic": "🥎", "name": "壘球", "desc": "製作中", "live": false, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "player-badminton", "ic": "🏸", "name": "羽球", "desc": "製作中", "live": false, "acc": "#1f8a6b", "tint": "#e0f1e9"}, {"id": "player-tabletennis", "ic": "🏓", "name": "桌球", "desc": "製作中", "live": false, "acc": "#c0392b", "tint": "#e3e8f7"}];
+const COACHES=[{"id": "coach-basketball", "ic": "🏀", "name": "籃球", "desc": "臨場紀錄板（暫停、犯規、教練技術犯規提醒）、臨場決策、教練挑戰與板凳規則、練習規劃、數據判讀、戰術板", "live": true, "acc": "#e0661a", "tint": "#f5e8d6"}, {"id": "coach-volleyball", "ic": "🏐", "name": "排球", "desc": "製作中", "live": false, "acc": "#2b6cb0", "tint": "#e1eef9"}, {"id": "coach-football", "ic": "⚽", "name": "足球", "desc": "製作中", "live": false, "acc": "#2f8a3b", "tint": "#e0f0dc"}, {"id": "coach-baseball", "ic": "⚾", "name": "棒球", "desc": "製作中", "live": false, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "coach-softball", "ic": "🥎", "name": "壘球", "desc": "製作中", "live": false, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "coach-badminton", "ic": "🏸", "name": "羽球", "desc": "製作中", "live": false, "acc": "#1f8a6b", "tint": "#e0f1e9"}, {"id": "coach-tabletennis", "ic": "🏓", "name": "桌球", "desc": "製作中", "live": false, "acc": "#c0392b", "tint": "#e3e8f7"}];
+const TABS=[["ref","🧑‍⚖️ 裁判訓練","判決、罰則、裁判手勢與規則解釋"],["player","🏃 球員訓練","術語、戰術動畫、球員角度的規則與戰術情境"],["coach","🧑‍🏫 教練訓練","臨場決策、教練與板凳規則、練習規劃、數據判讀與戰術設計"]];
+let tab="ref"; try{tab=localStorage.getItem("refHub:tab")||"ref"}catch(e){}
+function draw(){
+  document.getElementById("tabs").innerHTML=TABS.map(([k,n])=>`<button class="tab ${k===tab?"on":""}" data-k="${k}">${n}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.k;try{localStorage.setItem("refHub:tab",tab)}catch(e){};draw()});
+  document.getElementById("tabDesc").textContent=TABS.find(t=>t[0]===tab)[2];
+  const list=tab==="ref"?SPORTS:tab==="coach"?COACHES:PLAYERS;
+  document.getElementById("grid").innerHTML=list.map(s=>{
+    let prog="";
+    try{const d=JSON.parse(localStorage.getItem("refHub:"+s.id)||"null");
+      if(d){const v=Object.values(d.best||{});prog=`<div class="prog">${v.length?"各模式最佳平均 "+Math.round(v.reduce((a,b)=>a+b,0)/v.length)+"%　":""}錯題 ${d.wrong} 題</div>`}}catch(e){}
+    const st=`--acc:${s.acc};--tint:${s.tint}`;
+    const inner=`<span class="badge ${s.live?"live":""}">${s.live?"已上線":"製作中"}</span><div class="ic">${s.ic}</div><h3>${s.name}</h3><p>${s.desc}</p>${prog}`;
+    return s.live?`<a class="card" style="${st}" href="${s.id}.html">${inner}</a>`:`<div class="card soon" style="${st}">${inner}</div>`;
+  }).join("");
+}
+draw();
+</script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
