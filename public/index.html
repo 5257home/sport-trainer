@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>運動訓練中心</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e0661a">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f5f1;--panel:#ffffff;--panel2:#f1ede6;--line:#e3ddd2;--ink:#231c14;--mute:#7a7064;--orange:#e0661a;--orange2:#a8490a}
@@ -33,9 +41,13 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
 </head>
 <body>
 <div class="wrap">
-  <h1>🏟️ 運動裁判・球員・教練訓練中心</h1>
+  <h1>🏟️ 運動訓練中心</h1>
   <p class="sub">裁判學判決，球員學戰術與術語，教練學臨場與帶隊；每項運動都依該運動國際總會的最新規則製作。</p>
   <div class="tabs" id="tabs"></div>
+  <div id="installCard" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:-8px 0 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap">
+    <span style="font-size:1.4rem">📲</span><span style="flex:1;min-width:200px"><b>加到手機桌面</b><br><span class="kbd" id="installTxt" style="color:var(--mute);font-size:.86rem">像 App 一樣從桌面直接開啟。</span></span>
+    <button id="installBtn" style="all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;background:var(--orange);color:#fff;font-weight:700">安裝</button>
+    <button id="installX" style="all:unset;cursor:pointer;color:var(--mute);padding:4px 8px" aria-label="關閉">✕</button></div>
   <p class="sub" style="margin:-10px 0 14px"><a href="teams.html" style="color:var(--orange);font-weight:700;text-decoration:none">👥 我的球隊：建立或加入球隊、教練看球員成績 →</a></p>
   <p class="sub" id="tabDesc" style="margin:-8px 0 16px"></p>
   <div class="grid" id="grid"></div>
@@ -73,6 +85,24 @@ function draw(){
   }).join("");
 }
 draw();
+</script>
+<script>
+/* 加到手機桌面 */
+(()=>{const card=document.getElementById("installCard"),btn=document.getElementById("installBtn"),txt=document.getElementById("installTxt");
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(standalone||localStorage.getItem("installHide"))return;
+  const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const inApp=/\bLine\/|FBAN|FBAV|Instagram/i.test(ua);
+  const showCard=()=>{card.style.display="flex"};
+  let ev=null;
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;btn.style.display="";txt.textContent="像 App 一樣從桌面直接開啟。";showCard()});
+  btn.onclick=async()=>{if(!ev)return;ev.prompt();const r=await ev.userChoice;ev=null;if(r.outcome==="accepted")card.style.display="none"};
+  document.getElementById("installX").onclick=()=>{card.style.display="none";localStorage.setItem("installHide","1")};
+  addEventListener("appinstalled",()=>{card.style.display="none"});
+  if(inApp){btn.style.display="none";txt.textContent="請先用 Safari 或 Chrome 開啟這個網址，再加到主畫面。";showCard()}
+  else if(iOS){btn.style.display="none";txt.innerHTML="在 Safari 按下方的 <b>分享</b> 按鈕（方框加向上箭頭），再選「<b>加入主畫面</b>」。";showCard()}
+  else if(/Android/i.test(ua)){btn.style.display="none";txt.innerHTML="在 Chrome 按右上角 <b>⋮</b>，選「<b>安裝應用程式</b>」或「<b>加到主畫面</b>」。";setTimeout(()=>{if(!ev)showCard()},2500)}
+})();
 </script>
 <script src="firebase-config.js"></script>
 <script type="module" src="auth.js"></script>
