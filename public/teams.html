@@ -90,6 +90,9 @@ input.mini{width:56px;padding:4px 8px}input.pos{width:90px;padding:4px 8px}
 td select{padding:4px 8px}
 .stale{color:var(--bad)}
 .note{background:var(--panel2);border-radius:10px;padding:10px;margin-top:6px}
+#tacVideo{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+#tacVideo .tvc{width:min(760px,100%);height:min(640px,100%);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#tacVideo iframe{border:0;width:100%;height:100%;display:block}
 </style>
 
 <script src="firebase-config.js"></script>
@@ -255,6 +258,18 @@ function viewSettings(x){
     <div class="row" style="margin-top:14px"><button class="btn sm ghost" style="color:var(--bad)" data-del="${tid}">刪除球隊</button></div>`;
 }
 
+/* ---------- 觀看戰術：跳出影片視窗 ---------- */
+function openTacVideo(src){
+  closeTacVideo();
+  const m=document.createElement("div");m.id="tacVideo";
+  m.innerHTML=`<div class="tvc"><iframe title="戰術動畫" src="${esc(src)}"></iframe></div>`;
+  m.onclick=e=>{if(e.target===m)closeTacVideo()};
+  document.body.appendChild(m);document.body.style.overflow="hidden";
+}
+function closeTacVideo(){const m=document.getElementById("tacVideo");if(m)m.remove();document.body.style.overflow=""}
+addEventListener("message",e=>{if(e.origin===location.origin&&e.data==="tacClose")closeTacVideo()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeTacVideo()});
+
 /* ---------- 動作 ---------- */
 function act(sel,fn){document.querySelectorAll("["+sel+"]").forEach(b=>b.onclick=async()=>{
   const args=b.getAttribute(sel).split("|"), tid=args[0];
@@ -291,8 +306,8 @@ function bind(){
       localStorage.setItem(key,JSON.stringify(L));localStorage.setItem("__dirty:"+key.replace(/myTac$/,""),"1");await RH.push(key.replace(/myTac$/,""),app)}
     return t};
   act("data-imp",async([tid,pid],b)=>{await importTac(tid,pid);b.textContent="✅ 已加入（球員版、教練版戰術板）"});
-  act("data-view",async([tid,pid],b)=>{b.textContent="⏳ 開啟中…";const t=await importTac(tid,pid);
-    location.href=(cache[tid].staff?"coach-basketball.html":"player-basketball.html")+"?tac="+encodeURIComponent(t.id)});
+  act("data-view",async([tid,pid],b)=>{b.textContent="⏳ 開啟中…";const t=await importTac(tid,pid);b.textContent="▶ 觀看";
+    openTacVideo((cache[tid].staff?"coach-basketball.html":"player-basketball.html")+"?embed=1&tac="+encodeURIComponent(t.id))});
   act("data-pub",async([tid,id])=>{const t=localTacs().find(x=>x.id===id);if(!t)return;
     await F.setDoc(D(tid,"plays",id),{name:String(t.name||"").slice(0,80),tac:JSON.stringify(t),at:F.serverTimestamp()});rerender(tid)});
   act("data-unpub",async([tid,id],b)=>{if(!confirmTwice(b,"確認取消"))return;await F.deleteDoc(D(tid,"plays",id));rerender(tid)});

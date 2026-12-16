@@ -1223,8 +1223,36 @@ function bdDecode(s){
   t.follow=t.follow!==false; t.name=str(t.name)||"匯入的戰術"; t.desc=str(t.desc); t.key=str(t.key);
   t.id="t"+Date.now(); return t;
 }
-/* 打開某個戰術並直接播放動畫 */
-function bdView(i){const t=BD.list[i];if(!t)return;BD.cur=JSON.parse(JSON.stringify(t));BD.f=0;BD.sel=null;renderBoard();show("board");setTimeout(()=>{try{bdPlay();const e=$("#bdSvg");e&&e.scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}},300)}
+/* 觀看：跳出影片視窗播放戰術動畫 */
+function bdView(i){const t=BD.list[i];if(t)tacModal(t)}
+function tacModal(t,embed){
+  const old=document.getElementById("tacModal");if(old)old.__close();
+  if(!document.getElementById("tacModalCss")){const st=document.createElement("style");st.id="tacModalCss";st.textContent=`
+    #tacModal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+    #tacModal .tm{background:var(--panel,#fff);color:var(--ink,#222);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+    #tacModal .tmh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+    #tacModal .tmh h3{margin:0;font-size:1.1rem}
+    #tacModal svg{width:100%;display:block;border-radius:10px;background:#1a1613}
+    #tacModal .tmx{all:unset;cursor:pointer;font-size:1.3rem;padding:2px 10px;border-radius:8px}
+    body.tacEmbed>*:not(#tacModal){display:none!important}
+    body.tacEmbed #tacModal{background:transparent;padding:0;align-items:flex-start}
+    body.tacEmbed #tacModal .tm{box-shadow:none;border-radius:0;width:100%}`;document.head.appendChild(st)}
+  const m=document.createElement("div");m.id="tacModal";
+  m.innerHTML=`<div class="tm" role="dialog" aria-modal="true"><div class="tmh"><h3></h3><button class="tmx" aria-label="關閉">✕</button></div>
+    <svg></svg><div class="cap"></div><div class="tmc"></div><p class="kbd tmd" style="margin:8px 0 0"></p></div>`;
+  m.querySelector("h3").textContent="▶ "+(t.name||"戰術");
+  m.querySelector(".tmd").textContent=[t.desc,t.key?"重點："+t.key:""].filter(Boolean).join("　");
+  document.body.appendChild(m);
+  let P=null;
+  if(t.frames&&t.frames.length>=2){const c=bdConv(t).c;m.querySelector("svg").setAttribute("viewBox",S.bg[c.bg].vb);P=tacPlayer(c,m.querySelector("svg"),m.querySelector(".cap"),m.querySelector(".tmc"));setTimeout(()=>P.toggle(),250)}
+  else m.querySelector(".cap").textContent="這個戰術還沒有動作步驟，沒有動畫可以播放。";
+  const onKey=e=>{if(e.key==="Escape")close();else if(e.key===" "&&P){e.preventDefault();P.toggle()}};
+  const close=()=>{if(P)P.stop();m.remove();document.removeEventListener("keydown",onKey);if(embed)try{parent.postMessage("tacClose","*")}catch(e){}};
+  m.__close=close;
+  m.querySelector(".tmx").onclick=close;
+  if(!embed)m.onclick=e=>{if(e.target===m)close()};
+  document.addEventListener("keydown",onKey);
+}
 /* 匯出：登入時產生 6 碼戰術碼（存在雲端），沒登入時給長代碼 */
 async function bdExport(i,b){
   const t=BD.list[i],long=bdCode(t),box=$("#bdx"+i);
