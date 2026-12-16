@@ -2,7 +2,7 @@
    Google 登入＋雲端同步（Firebase Auth + Firestore）
    - 沒登入：網站照舊，資料只存在這台裝置的瀏覽器
    - 登入後：每個練習頁的資料同步到 users/{uid}/apps/{頁面}
-   - 球隊：成績摘要同步到 teams/{teamId}/members/{uid}
+   - 球隊：成績摘要同步到 teams/{teamId}/stats/{uid}（只有本人、教練、隊長看得到）
    ===================================================================== */
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const RH = window.RH = { user: null, ready: null, fb: null };
@@ -126,7 +126,7 @@ async function main() {
       if (appId && summary) {
         const prof = await getDoc(doc(db, "users", u.uid));
         for (const tid of (prof.exists() ? prof.data().teams || [] : [])) {
-          try { await updateDoc(doc(db, "teams", tid, "members", u.uid), new FieldPath("apps", appId), { ...summary, at: Date.now() }, "lastAt", serverTimestamp(), "displayName", u.displayName || ""); } catch (e) { }
+          try { await setDoc(doc(db, "teams", tid, "stats", u.uid), { apps: { [appId]: { ...summary, at: Date.now() } }, lastAt: serverTimestamp(), displayName: u.displayName || "" }, { merge: true }); } catch (e) { }
         }
       }
       renderBox(box);

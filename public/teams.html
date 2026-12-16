@@ -32,7 +32,7 @@ th{color:var(--mute);font-weight:500}
 <body>
 <div class="wrap">
   <div class="row" style="justify-content:space-between">
-    <div><h1>👥 我的球隊</h1><p class="sub">教練建立球隊、發加入碼給球員；教練可以看球員的練習成績，也能把戰術直接發給全隊。</p></div>
+    <div><h1>👥 我的球隊</h1><p class="sub">建立或加入球隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，球員看公告和戰術。</p></div>
     <a class="btn ghost" href="index.html" style="text-decoration:none">← 回首頁</a>
   </div>
 
@@ -42,130 +42,267 @@ th{color:var(--mute);font-weight:500}
   </div>
 
   <div id="main" class="hidden">
-    <div class="card">
-      <h2>🙋 加入球隊（球員）</h2>
-      <div class="row"><input type="text" id="joinCode" maxlength="6" placeholder="輸入教練給你的 6 碼加入碼" style="text-transform:uppercase;width:240px"><button class="btn" id="joinBtn">加入</button></div>
-      <div class="msg" id="joinMsg"></div>
-    </div>
-    <div id="memberTeams"></div>
+    <div id="teams"><p class="kbd">載入中…</p></div>
 
-    <div class="card">
-      <h2>🧑‍🏫 建立球隊（教練）</h2>
-      <div class="row"><input type="text" id="newName" maxlength="40" placeholder="球隊名稱，例如：XX 高中男籃" style="width:280px">
-        <select id="newSport"><option value="basketball">籃球</option></select><button class="btn" id="createBtn">建立</button></div>
-      <div class="msg" id="createMsg"></div>
+    <div class="row" style="gap:14px;align-items:stretch">
+      <div class="card" style="flex:1;min-width:260px">
+        <h2>🙋 加入球隊</h2>
+        <div class="row"><input type="text" id="joinCode" maxlength="6" placeholder="教練給你的 6 碼加入碼" style="text-transform:uppercase;width:200px"><button class="btn" id="joinBtn">加入</button></div>
+        <div class="msg" id="joinMsg"></div>
+      </div>
+      <div class="card" style="flex:1;min-width:260px">
+        <h2>🧑‍🏫 建立球隊（成為總教練）</h2>
+        <div class="row"><input type="text" id="newName" maxlength="40" placeholder="球隊名稱，例如：XX 高中男籃" style="width:220px">
+          <select id="newSport"><option value="basketball">籃球</option><option value="volleyball">排球</option><option value="football">足球</option><option value="baseball">棒球</option><option value="softball">壘球</option><option value="badminton">羽球</option><option value="tabletennis">桌球</option></select><button class="btn" id="createBtn">建立</button></div>
+        <div class="msg" id="createMsg"></div>
+      </div>
     </div>
-    <div id="coachTeams"></div>
+
+    <details class="card"><summary style="cursor:pointer;font-weight:700">各身分能做什麼？</summary>
+      <div style="overflow-x:auto"><table>
+        <tr><th></th><th>總教練</th><th>助理教練</th><th>隊長</th><th>球員</th></tr>
+        <tr><td>看名單、公告、戰術</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>看自己的成績</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>看全隊成績與練習狀況</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
+        <tr><td>發布公告</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
+        <tr><td>寫球員備註（球員看不到）</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
+        <tr><td>編背號、位置；發布戰術</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
+        <tr><td>移出球員</td><td>✅</td><td>✅（球員、隊長）</td><td>—</td><td>—</td></tr>
+        <tr><td>指派角色、球隊設定、刪除球隊</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
+      </table></div>
+    </details>
   </div>
-  <p class="kbd">球員的成績摘要只包含各練習模式的最佳分數、錯題數與最近練習時間；教練看不到球員的其他資料。</p>
+  <p class="kbd">成績摘要只包含各練習模式的平均最佳分數、錯題數與最近練習時間，教練和隊長看不到你的其他資料。</p>
 </div>
+
+<style>
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:12px 0 10px}
+.tab{all:unset;cursor:pointer;padding:7px 12px;border-radius:10px 10px 0 0;font-size:.9rem;color:var(--mute)}
+.tab.on{color:var(--ink);font-weight:800;box-shadow:inset 0 -3px 0 var(--orange)}
+.role{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.78rem;font-weight:700;vertical-align:middle}
+.role.head{background:#e0661a;color:#fff}.role.assistant{background:#f6d7bf;color:#7a3a0c}.role.captain{background:#d9ecdb;color:#1f5d28}.role.player{background:var(--panel2);color:var(--mute)}
+.post{border-bottom:1px solid var(--line);padding:10px 0}
+.post .meta{color:var(--mute);font-size:.8rem}
+.post.pin{background:#fff8ef;margin:0 -10px;padding:10px}
+textarea{font:inherit;width:100%;min-height:70px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box}
+input.mini{width:56px;padding:4px 8px}input.pos{width:90px;padding:4px 8px}
+td select{padding:4px 8px}
+.stale{color:var(--bad)}
+.note{background:var(--panel2);border-radius:10px;padding:10px;margin-top:6px}
+</style>
 
 <script src="firebase-config.js"></script>
 <script>
 const APP_NAMES={"basketball":"籃球裁判","volleyball":"排球裁判","football":"足球裁判","baseball-intl":"棒球裁判（國際）","baseball-tw":"棒球裁判（國內）",
  "softball-intl":"壘球裁判（國際）","softball-tw":"壘球裁判（國內）","badminton":"羽球裁判","tabletennis":"桌球裁判","player-basketball":"籃球球員","coach-basketball":"籃球教練"};
+const SPORT_ICON={basketball:"🏀",volleyball:"🏐",football:"⚽",baseball:"⚾",softball:"🥎",badminton:"🏸",tabletennis:"🏓"};
+const ROLE_NAME={head:"總教練",assistant:"助理教練",captain:"隊長",player:"球員"};
+const ROLE_ORDER={head:0,assistant:1,captain:2,player:3};
 const TAC_KEYS={"player-basketball":"refTrainer:player-basketball:myTac","coach-basketball":"refTrainer:coach-basketball:myTac"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 const localTacs=()=>{const m=new Map();Object.values(TAC_KEYS).forEach(k=>{try{(JSON.parse(localStorage.getItem(k)||"[]")||[]).forEach(t=>t&&t.id&&m.set(t.id,t))}catch(e){}});return [...m.values()]};
-const when=ms=>{if(!ms)return "—";const d=(Date.now()-ms)/86400000;return d<1?"今天":d<2?"昨天":Math.floor(d)+" 天前"};
 const tsMs=t=>t&&t.toMillis?t.toMillis():(typeof t==="number"?t:0);
+const days=ms=>ms?(Date.now()-ms)/86400000:Infinity;
+const when=ms=>{if(!ms)return "—";const d=days(ms);return d<1?"今天":d<2?"昨天":Math.floor(d)+" 天前"};
+const date=ms=>ms?new Date(ms).toLocaleDateString("zh-TW"):"—";
+const roleTag=r=>`<span class="role ${esc(r)}">${esc(ROLE_NAME[r]||"球員")}</span>`;
 function newCode(){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";const r=crypto.getRandomValues(new Uint32Array(6));for(const x of r)s+=A[x%A.length];return s}
+const openTab={};      /* 每個球隊目前打開的分頁 */
+const cache={};        /* 每個球隊載入的資料 */
 
+/* ---------- 載入 ---------- */
+async function loadTeam(tid){
+  const F=RH.fb,db=F.db,u=RH.user;
+  const ts=await F.getDoc(F.doc(db,"teams",tid)); if(!ts.exists())return null;
+  const t={id:tid,...ts.data()};
+  const isOwner=t.coachUid===u.uid;
+  let members=(await F.getDocs(F.collection(db,"teams",tid,"members"))).docs.map(x=>({uid:x.id,...x.data()}));
+  /* 舊球隊：總教練還沒在名單裡，補上 */
+  if(isOwner&&!members.some(m=>m.uid===u.uid)){
+    const me={displayName:u.displayName||"",role:"head",number:"",position:"",joinedAt:F.serverTimestamp()};
+    await F.setDoc(F.doc(db,"teams",tid,"members",u.uid),me).catch(()=>{});
+    await F.setDoc(F.doc(db,"users",u.uid),{teams:F.arrayUnion(tid)},{merge:true}).catch(()=>{});
+    members.push({uid:u.uid,...me,joinedAt:Date.now()});
+  }
+  const mine=members.find(m=>m.uid===u.uid);
+  const role=isOwner?"head":(mine&&mine.role)||"player";
+  const staff=isOwner||role==="head"||role==="assistant", seeStats=staff||role==="captain";
+  const safe=async p=>{try{return await p}catch(e){console.warn(e);return null}};
+  const [posts,plays,stats,notes,myStat]=await Promise.all([
+    safe(F.getDocs(F.collection(db,"teams",tid,"posts"))),
+    safe(F.getDocs(F.collection(db,"teams",tid,"plays"))),
+    seeStats?safe(F.getDocs(F.collection(db,"teams",tid,"stats"))):null,
+    staff?safe(F.getDocs(F.collection(db,"teams",tid,"notes"))):null,
+    safe(F.getDoc(F.doc(db,"teams",tid,"stats",u.uid)))]);
+  const map=q=>q?Object.fromEntries(q.docs.map(d=>[d.id,d.data()])):{};
+  const statMap=map(stats); if(myStat&&myStat.exists())statMap[u.uid]=myStat.data();
+  /* 舊資料：成績摘要以前存在名單裡 */
+  members.forEach(m=>{if(!statMap[m.uid]&&m.apps&&(seeStats||m.uid===u.uid))statMap[m.uid]={apps:m.apps,lastAt:m.lastAt}});
+  members.sort((a,b)=>(ROLE_ORDER[a.role]??3)-(ROLE_ORDER[b.role]??3)||(parseInt(a.number)||999)-(parseInt(b.number)||999)||String(a.displayName).localeCompare(String(b.displayName),"zh-Hant"));
+  return {t,isOwner,role,staff,seeStats,members,
+    posts:posts?posts.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||tsMs(b.at)-tsMs(a.at)):[],
+    plays:plays?plays.docs.map(d=>({id:d.id,...d.data()})):[],stats:statMap,notes:map(notes)};
+}
 async function refresh(){
-  const F=RH.fb,u=RH.user,db=F.db;
-  /* 我加入的球隊 */
+  const F=RH.fb,db=F.db,u=RH.user;
   const prof=await F.getDoc(F.doc(db,"users",u.uid));
-  const mine=prof.exists()?(prof.data().teams||[]):[];
-  let html="";
-  for(const tid of mine){
-    let t; try{const s=await F.getDoc(F.doc(db,"teams",tid)); if(!s.exists())continue; t=s.data()}catch(e){continue}
-    let plays=[]; try{plays=(await F.getDocs(F.collection(db,"teams",tid,"plays"))).docs.map(d=>({id:d.id,...d.data()}))}catch(e){}
-    html+=`<div class="card"><h2>🏀 ${esc(t.name)} <span class="kbd">（我是球員）</span></h2>
-      <p class="kbd">你的練習成績摘要會自動同步給教練。</p>
-      <h3 style="font-size:.95rem;margin:12px 0 4px">教練發布的戰術（${plays.length}）</h3>
-      ${plays.length?plays.map(p=>`<div class="tac"><span>${esc(p.name)}</span><button class="btn sm" data-imp="${esc(tid)}|${esc(p.id)}">加入我的戰術板</button></div>`).join(""):`<p class="kbd">教練還沒有發布戰術。</p>`}
-      <div class="row" style="margin-top:12px"><button class="btn sm ghost" data-leave="${esc(tid)}">退出球隊</button></div><div class="msg" id="pm-${esc(tid)}"></div></div>`;
-  }
-  $("#memberTeams").innerHTML=html;
-  /* 我當教練的球隊 */
-  const q=F.query(F.collection(db,"teams"),F.where("coachUid","==",u.uid));
-  const ts=(await F.getDocs(q)).docs;
-  let ch="";
-  for(const d of ts){
-    const t=d.data(), tid=d.id;
-    const mem=(await F.getDocs(F.collection(db,"teams",tid,"members"))).docs.map(x=>({uid:x.id,...x.data()}));
-    const plays=(await F.getDocs(F.collection(db,"teams",tid,"plays"))).docs.map(x=>({id:x.id,...x.data()}));
-    const apps=[...new Set(mem.flatMap(m=>Object.keys(m.apps||{})))];
-    const tacs=localTacs();
-    ch+=`<div class="card"><h2>🧑‍🏫 ${esc(t.name)} <span class="kbd">（我是教練）</span></h2>
-      <div class="row">加入碼：<span class="code">${esc(t.joinCode)}</span><span class="kbd">把這組碼給球員，在本頁「加入球隊」輸入。</span></div>
-      <h3 style="font-size:.95rem;margin:16px 0 0">球員練習成績（${mem.length} 人）</h3>
-      ${mem.length?`<div style="overflow-x:auto"><table><tr><th>球員</th><th>最近練習</th>${apps.map(a=>`<th>${esc(APP_NAMES[a]||a)}<br><span class="kbd">平均最佳／錯題</span></th>`).join("")}<th></th></tr>
-       ${mem.sort((a,b)=>tsMs(b.lastAt)-tsMs(a.lastAt)).map(m=>`<tr><td>${esc(m.displayName||"（未命名）")}</td><td>${when(tsMs(m.lastAt))}</td>${apps.map(a=>{const x=(m.apps||{})[a];return `<td>${x?`${x.avg!=null?x.avg+"%":"—"}／${x.wrong}`:"—"}</td>`}).join("")}
-       <td><button class="btn sm ghost" data-kick="${esc(tid)}|${esc(m.uid)}">移出</button></td></tr>`).join("")}</table></div>`:`<p class="kbd">還沒有球員加入。</p>`}
-      <h3 style="font-size:.95rem;margin:16px 0 4px">發布戰術給全隊</h3>
-      <p class="kbd">下面列出你在這台裝置的戰術板（球員版、教練版）畫的戰術。</p>
-      ${tacs.length?tacs.map(x=>{const on=plays.some(p=>p.id===x.id);return `<div class="tac"><span>${esc(x.name)}</span>${on?`<button class="btn sm ghost" data-unpub="${esc(tid)}|${esc(x.id)}">取消發布</button>`:`<button class="btn sm" data-pub="${esc(tid)}|${esc(x.id)}">發布</button>`}</div>`}).join(""):`<p class="kbd">還沒有自訂戰術。先到籃球球員版或教練版的「戰術板」畫一個。</p>`}
-      ${plays.filter(p=>!tacs.some(x=>x.id===p.id)).map(p=>`<div class="tac"><span>${esc(p.name)} <span class="pill">已發布</span></span><button class="btn sm ghost" data-unpub="${esc(tid)}|${esc(p.id)}">取消發布</button></div>`).join("")}
-      <div class="row" style="margin-top:14px"><button class="btn sm ghost" data-del="${esc(tid)}|${esc(t.joinCode)}">刪除球隊</button></div><div class="msg" id="cm-${esc(tid)}"></div></div>`;
-  }
-  $("#coachTeams").innerHTML=ch;
+  const ids=new Set(prof.exists()?(prof.data().teams||[]):[]);
+  try{(await F.getDocs(F.query(F.collection(db,"teams"),F.where("coachUid","==",u.uid)))).docs.forEach(d=>ids.add(d.id))}catch(e){}
+  const list=[];
+  for(const tid of ids){try{const x=await loadTeam(tid);if(x){cache[tid]=x;list.push(x)}}catch(e){console.warn(e)}}
+  list.sort((a,b)=>(ROLE_ORDER[a.role]??3)-(ROLE_ORDER[b.role]??3));
+  $("#teams").innerHTML=list.length?list.map(teamCard).join(""):`<div class="card"><p class="kbd" style="margin:0">你還沒有加入任何球隊。輸入加入碼加入，或建立一支新球隊。</p></div>`;
   bind();
 }
-function bind(){
-  const F=RH.fb,u=RH.user,db=F.db;
-  document.querySelectorAll("[data-imp]").forEach(b=>b.onclick=async()=>{
-    const [tid,pid]=b.dataset.imp.split("|");
-    try{const s=await F.getDoc(F.doc(db,"teams",tid,"plays",pid));const t=JSON.parse(s.data().tac);
-      for(const [app,key] of Object.entries(TAC_KEYS)){
-        let L=[];try{L=JSON.parse(localStorage.getItem(key)||"[]")||[]}catch(e){}
-        const i=L.findIndex(x=>x.id===t.id); if(i>=0)L[i]=t; else L.push(t);
-        localStorage.setItem(key,JSON.stringify(L)); localStorage.setItem("__dirty:"+key.replace(/myTac$/,""),"1");
-        await RH.push(key.replace(/myTac$/,""),app);
-      }
-      b.textContent="✅ 已加入（球員版、教練版戰術板）";
-    }catch(e){$("#pm-"+tid).textContent="❌ 匯入失敗："+(e.code||e.message)}
-  });
-  document.querySelectorAll("[data-leave]").forEach(b=>b.onclick=async()=>{
-    if(!b.dataset.sure){b.dataset.sure=1;b.textContent="再按一次確認退出";return}
-    const tid=b.dataset.leave;
-    await F.deleteDoc(F.doc(db,"teams",tid,"members",u.uid)).catch(()=>{});
-    await F.setDoc(F.doc(db,"users",u.uid),{teams:F.arrayRemove(tid)},{merge:true}); refresh();
-  });
-  document.querySelectorAll("[data-pub]").forEach(b=>b.onclick=async()=>{
-    const [tid,id]=b.dataset.pub.split("|"); const t=localTacs().find(x=>x.id===id); if(!t)return;
-    try{await F.setDoc(F.doc(db,"teams",tid,"plays",id),{name:String(t.name||"").slice(0,80),tac:JSON.stringify(t),at:F.serverTimestamp()});refresh()}
-    catch(e){$("#cm-"+tid).textContent="❌ 發布失敗："+(e.code||e.message)}
-  });
-  document.querySelectorAll("[data-unpub]").forEach(b=>b.onclick=async()=>{const [tid,id]=b.dataset.unpub.split("|");await F.deleteDoc(F.doc(db,"teams",tid,"plays",id));refresh()});
-  document.querySelectorAll("[data-kick]").forEach(b=>b.onclick=async()=>{
-    if(!b.dataset.sure){b.dataset.sure=1;b.textContent="確認移出";return}
-    const [tid,uid]=b.dataset.kick.split("|"); await F.deleteDoc(F.doc(db,"teams",tid,"members",uid)); refresh()});
-  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
-    if(!b.dataset.sure){b.dataset.sure=1;b.textContent="再按一次確認刪除（球員紀錄也會一起移除）";return}
-    const [tid,code]=b.dataset.del.split("|");
-    try{
-      for(const sub of ["members","plays"]){const ds=(await F.getDocs(F.collection(db,"teams",tid,sub))).docs;for(const d of ds)await F.deleteDoc(d.ref)}
-      await F.deleteDoc(F.doc(db,"joinCodes",code)).catch(()=>{});
-      await F.deleteDoc(F.doc(db,"teams",tid)); refresh();
-    }catch(e){$("#cm-"+tid).textContent="❌ 刪除失敗："+(e.code||e.message)}
-  });
+async function rerender(tid){const x=await loadTeam(tid);if(!x){refresh();return}cache[tid]=x;const el=document.getElementById("team-"+tid);if(el){el.outerHTML=teamCard(x);bind()}}
+
+/* ---------- 畫面 ---------- */
+function teamCard(x){
+  const {t}=x, tabs=[["posts","📢 公告"],["roster","👥 名單"]];
+  tabs.push(["stats",x.seeStats?"📊 成績":"📊 我的成績"]);
+  if(x.plays.length||x.staff)tabs.push(["plays","📋 戰術"]);
+  if(x.isOwner)tabs.push(["settings","⚙️ 設定"]);
+  const cur=tabs.some(([k])=>k===openTab[t.id])?openTab[t.id]:"posts";
+  const body={posts:viewPosts,roster:viewRoster,stats:viewStats,plays:viewPlays,settings:viewSettings}[cur](x);
+  return `<div class="card" id="team-${esc(t.id)}">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">${SPORT_ICON[t.sport]||"🏅"} ${esc(t.name)} ${roleTag(x.role)}</h2>
+      <span class="kbd">${x.members.length} 人${t.open===false?"・🔒 暫停加入":""}</span></div>
+    ${x.staff?`<div class="row" style="margin-top:6px">加入碼：<span class="code">${esc(t.joinCode)}</span><span class="kbd">${t.open===false?"目前暫停加入，到「設定」開放。":"把這組碼給球員，在本頁「加入球隊」輸入。"}</span></div>`:""}
+    <div class="tabs">${tabs.map(([k,n])=>`<button class="tab ${k===cur?"on":""}" data-tab="${esc(t.id)}|${k}">${n}</button>`).join("")}</div>
+    ${body}
+    <div class="msg" id="m-${esc(t.id)}"></div></div>`;
 }
+function viewPosts(x){
+  const me=RH.user.uid, canPost=x.staff||x.role==="captain", tid=esc(x.t.id);
+  return `${canPost?`<div style="margin-bottom:10px"><textarea id="post-${tid}" maxlength="1000" placeholder="寫一則公告給全隊，例如：週六早上 8 點練球、記得帶水壺"></textarea>
+      <div class="row" style="margin-top:6px"><button class="btn sm" data-post="${tid}">發布公告</button><span class="kbd">全隊都看得到。</span></div></div>`:""}
+    ${x.posts.length?x.posts.map(p=>`<div class="post ${p.pinned?"pin":""}">
+      <div class="meta">${p.pinned?"📌 置頂・":""}${esc(p.byName||"")} ${roleTag(p.role)}・${date(tsMs(p.at))}</div>
+      <div style="white-space:pre-wrap;margin-top:4px">${esc(p.text)}</div>
+      ${x.staff||p.by===me?`<div class="row" style="margin-top:6px">${x.staff?`<button class="btn sm ghost" data-pin="${tid}|${esc(p.id)}|${p.pinned?0:1}">${p.pinned?"取消置頂":"置頂"}</button>`:""}<button class="btn sm ghost" data-delpost="${tid}|${esc(p.id)}">刪除</button></div>`:""}
+    </div>`).join(""):`<p class="kbd">還沒有公告。</p>`}`;
+}
+function viewRoster(x){
+  const me=RH.user.uid, tid=esc(x.t.id);
+  const canKick=m=>m.uid!==me&&(x.isOwner||(x.staff&&["player","captain"].includes(m.role||"player")));
+  return `<div style="overflow-x:auto"><table><tr><th>背號</th><th>姓名</th><th>身分</th><th>位置</th><th>加入</th><th></th></tr>
+    ${x.members.map(m=>{const r=m.role||"player",u=esc(m.uid);return `<tr>
+      <td>${x.staff?`<input class="mini" maxlength="4" data-f="number" data-u="${u}" value="${esc(m.number||"")}">`:esc(m.number||"—")}</td>
+      <td>${esc(m.displayName||"（未命名）")}${m.uid===me?' <span class="kbd">（我）</span>':""}</td>
+      <td>${x.isOwner&&r!=="head"?`<select data-role="${tid}|${u}">${["assistant","captain","player"].map(k=>`<option value="${k}" ${k===r?"selected":""}>${ROLE_NAME[k]}</option>`).join("")}</select>`:roleTag(r)}</td>
+      <td>${x.staff?`<input class="pos" maxlength="20" data-f="position" data-u="${u}" value="${esc(m.position||"")}" placeholder="例：控衛">`:esc(m.position||"—")}</td>
+      <td class="kbd">${date(tsMs(m.joinedAt))}</td>
+      <td>${canKick(m)?`<button class="btn sm ghost" data-kick="${tid}|${u}">移出</button>`:""}</td></tr>`}).join("")}</table></div>
+    <div class="row" style="margin-top:10px">${x.staff?`<button class="btn sm" data-saveroster="${tid}">儲存背號／位置</button>`:""}
+      ${x.isOwner?"":`<button class="btn sm ghost" data-leave="${tid}">退出球隊</button>`}</div>`;
+}
+function statCells(apps,s){return apps.map(a=>{const v=((s&&s.apps)||{})[a];return `<td>${v?`${v.avg!=null?v.avg+"%":"—"}／${v.wrong??0}`:"—"}</td>`}).join("")}
+function viewStats(x){
+  const me=RH.user.uid, tid=esc(x.t.id);
+  if(!x.seeStats){
+    const s=x.stats[me], apps=Object.keys((s&&s.apps)||{});
+    return apps.length?`<p class="kbd">這是你同步給球隊的練習摘要，教練和隊長也看得到。</p><table><tr><th>練習</th><th>平均最佳</th><th>錯題</th></tr>
+      ${apps.map(a=>{const v=s.apps[a];return `<tr><td>${esc(APP_NAMES[a]||a)}</td><td>${v.avg!=null?v.avg+"%":"—"}</td><td>${v.wrong??0}</td></tr>`}).join("")}</table>
+      <p class="kbd">最近練習：${when(tsMs(s.lastAt))}</p>`:`<p class="kbd">你還沒有練習紀錄。到任何練習頁作答後，成績會自動同步到這裡。</p>`;
+  }
+  const players=x.members.filter(m=>m.role!=="head"&&m.role!=="assistant");
+  const apps=[...new Set(players.flatMap(m=>Object.keys((x.stats[m.uid]||{}).apps||{})))];
+  const stale=players.filter(m=>days(tsMs((x.stats[m.uid]||{}).lastAt))>=7).length;
+  return `<p class="kbd">${players.length} 位球員，${stale?`<b class="stale">${stale} 位超過 7 天沒練習</b>`:"大家這週都有練習 👍"}。格子內是「平均最佳分數／錯題數」。</p>
+    ${players.length?`<div style="overflow-x:auto"><table><tr><th>球員</th><th>最近練習</th>${apps.map(a=>`<th>${esc(APP_NAMES[a]||a)}</th>`).join("")}${x.staff?"<th>教練備註</th>":""}</tr>
+    ${players.sort((a,b)=>tsMs((x.stats[b.uid]||{}).lastAt)-tsMs((x.stats[a.uid]||{}).lastAt)).map(m=>{const s=x.stats[m.uid],l=tsMs((s||{}).lastAt),n=x.notes[m.uid],u=esc(m.uid);return `<tr>
+      <td>${m.number?`<span class="pill">${esc(m.number)}</span> `:""}${esc(m.displayName||"（未命名）")} ${m.role==="captain"?roleTag("captain"):""}</td>
+      <td class="${days(l)>=7?"stale":""}">${when(l)}</td>${statCells(apps,s)}
+      ${x.staff?`<td><button class="btn sm ghost" data-note="${tid}|${u}">${n&&n.text?"📝 查看":"＋ 備註"}</button></td>`:""}</tr>
+      ${x.staff?`<tr class="hidden" id="note-${tid}-${u}"><td colspan="${apps.length+3}"><div class="note"><textarea maxlength="2000" placeholder="只有教練看得到，例如：防守站位要再加強">${esc(n&&n.text||"")}</textarea>
+        <div class="row" style="margin-top:6px"><button class="btn sm" data-savenote="${tid}|${u}">儲存備註</button><span class="kbd">${n&&n.at?"上次更新："+date(tsMs(n.at)):"球員和隊長看不到備註。"}</span></div></div></td></tr>`:""}`}).join("")}</table></div>`:`<p class="kbd">還沒有球員加入。</p>`}`;
+}
+function viewPlays(x){
+  const tid=esc(x.t.id);
+  let h=`<h3 style="font-size:.95rem;margin:4px 0">已發布的戰術（${x.plays.length}）</h3>
+    ${x.plays.length?x.plays.map(p=>`<div class="tac"><span>${esc(p.name)}</span><span class="row"><button class="btn sm" data-imp="${tid}|${esc(p.id)}">加入我的戰術板</button>${x.staff?`<button class="btn sm ghost" data-unpub="${tid}|${esc(p.id)}">取消發布</button>`:""}</span></div>`).join(""):`<p class="kbd">還沒有發布戰術。</p>`}`;
+  if(x.staff){const tacs=localTacs().filter(t=>!x.plays.some(p=>p.id===t.id));
+    h+=`<h3 style="font-size:.95rem;margin:16px 0 4px">發布我的戰術</h3><p class="kbd">下面是你在這台裝置的戰術板（籃球球員版、教練版）畫的戰術。</p>
+    ${tacs.length?tacs.map(t=>`<div class="tac"><span>${esc(t.name)}</span><button class="btn sm" data-pub="${tid}|${esc(t.id)}">發布給全隊</button></div>`).join(""):`<p class="kbd">沒有可發布的戰術。先到籃球球員版或教練版的「戰術板」畫一個。</p>`}`}
+  return h;
+}
+function viewSettings(x){
+  const t=x.t,tid=esc(t.id);
+  return `<div class="row"><span style="width:90px">球隊名稱</span><input type="text" id="rn-${tid}" maxlength="40" value="${esc(t.name)}" style="width:240px"><button class="btn sm" data-rename="${tid}">儲存</button></div>
+    <div class="row" style="margin-top:10px"><span style="width:90px">加入球隊</span><span>${t.open===false?"🔒 暫停中，新球員無法加入":"✅ 開放中"}</span><button class="btn sm ghost" data-open="${tid}|${t.open===false?1:0}">${t.open===false?"開放加入":"暫停加入"}</button></div>
+    <div class="row" style="margin-top:10px"><span style="width:90px">加入碼</span><span class="code">${esc(t.joinCode)}</span><button class="btn sm ghost" data-newcode="${tid}">換一組新的</button><span class="kbd">舊的碼會失效，已加入的人不受影響。</span></div>
+    <p class="kbd" style="margin-top:14px">要指派助理教練或隊長，到「名單」分頁改身分欄。</p>
+    <div class="row" style="margin-top:14px"><button class="btn sm ghost" style="color:var(--bad)" data-del="${tid}">刪除球隊</button></div>`;
+}
+
+/* ---------- 動作 ---------- */
+function act(sel,fn){document.querySelectorAll("["+sel+"]").forEach(b=>b.onclick=async()=>{
+  const args=b.getAttribute(sel).split("|"), tid=args[0];
+  try{await fn(args,b)}catch(e){console.warn(e);const m=document.getElementById("m-"+tid);if(m)m.textContent="❌ 失敗："+(e.code||e.message)}})}
+function confirmTwice(b,txt){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=txt;return false}
+function bind(){
+  const F=RH.fb,u=RH.user,db=F.db,D=(...p)=>F.doc(db,"teams",...p);
+  act("data-tab",([tid,k])=>{openTab[tid]=k;const el=document.getElementById("team-"+tid);el.outerHTML=teamCard(cache[tid]);bind()});
+  act("data-post",async([tid])=>{const ta=document.getElementById("post-"+tid),text=ta.value.trim().slice(0,1000);if(!text)return;
+    await F.addDoc(F.collection(db,"teams",tid,"posts"),{text,by:u.uid,byName:u.displayName||"",role:cache[tid].role,at:F.serverTimestamp(),pinned:false});rerender(tid)});
+  act("data-pin",async([tid,pid,v])=>{await F.updateDoc(D(tid,"posts",pid),{pinned:v==="1"});rerender(tid)});
+  act("data-delpost",async([tid,pid],b)=>{if(!confirmTwice(b,"確認刪除"))return;await F.deleteDoc(D(tid,"posts",pid));rerender(tid)});
+  act("data-saveroster",async([tid],b)=>{
+    const card=document.getElementById("team-"+tid),x=cache[tid];let n=0;
+    for(const m of x.members){const ch={};card.querySelectorAll(`[data-u="${CSS.escape(m.uid)}"][data-f]`).forEach(i=>{const v=i.value.trim();if(v!==(m[i.dataset.f]||""))ch[i.dataset.f]=v});
+      if(Object.keys(ch).length){await F.updateDoc(D(tid,"members",m.uid),ch);n++}}
+    document.getElementById("m-"+tid).textContent=n?`✅ 已更新 ${n} 人`:"沒有變更。";if(n)setTimeout(()=>rerender(tid),600)});
+  document.querySelectorAll("[data-role]").forEach(s=>s.onchange=async()=>{const [tid,uid]=s.dataset.role.split("|");
+    try{await F.updateDoc(D(tid,"members",uid),{role:s.value});document.getElementById("m-"+tid).textContent="✅ 已改為"+ROLE_NAME[s.value];setTimeout(()=>rerender(tid),600)}
+    catch(e){document.getElementById("m-"+tid).textContent="❌ 失敗："+(e.code||e.message)}});
+  act("data-kick",async([tid,uid],b)=>{if(!confirmTwice(b,"確認移出"))return;
+    await F.deleteDoc(D(tid,"members",uid));await F.deleteDoc(D(tid,"stats",uid)).catch(()=>{});await F.deleteDoc(D(tid,"notes",uid)).catch(()=>{});rerender(tid)});
+  act("data-leave",async([tid],b)=>{if(!confirmTwice(b,"再按一次確認退出"))return;
+    await F.deleteDoc(D(tid,"stats",u.uid)).catch(()=>{});await F.deleteDoc(D(tid,"members",u.uid));
+    await F.setDoc(F.doc(db,"users",u.uid),{teams:F.arrayRemove(tid)},{merge:true});refresh()});
+  act("data-note",([tid,uid])=>{document.getElementById(`note-${tid}-${uid}`).classList.toggle("hidden")});
+  act("data-savenote",async([tid,uid],b)=>{const text=b.closest(".note").querySelector("textarea").value.trim().slice(0,2000);
+    if(text)await F.setDoc(D(tid,"notes",uid),{text,by:u.uid,at:F.serverTimestamp()});else await F.deleteDoc(D(tid,"notes",uid));
+    b.textContent="✅ 已儲存";setTimeout(()=>rerender(tid),600)});
+  act("data-imp",async([tid,pid],b)=>{const s=await F.getDoc(D(tid,"plays",pid));const t=JSON.parse(s.data().tac);
+    for(const [app,key] of Object.entries(TAC_KEYS)){let L=[];try{L=JSON.parse(localStorage.getItem(key)||"[]")||[]}catch(e){}
+      const i=L.findIndex(x=>x.id===t.id);if(i>=0)L[i]=t;else L.push(t);
+      localStorage.setItem(key,JSON.stringify(L));localStorage.setItem("__dirty:"+key.replace(/myTac$/,""),"1");await RH.push(key.replace(/myTac$/,""),app)}
+    b.textContent="✅ 已加入（球員版、教練版戰術板）"});
+  act("data-pub",async([tid,id])=>{const t=localTacs().find(x=>x.id===id);if(!t)return;
+    await F.setDoc(D(tid,"plays",id),{name:String(t.name||"").slice(0,80),tac:JSON.stringify(t),at:F.serverTimestamp()});rerender(tid)});
+  act("data-unpub",async([tid,id],b)=>{if(!confirmTwice(b,"確認取消"))return;await F.deleteDoc(D(tid,"plays",id));rerender(tid)});
+  act("data-rename",async([tid])=>{const name=document.getElementById("rn-"+tid).value.trim().slice(0,40);if(!name)return;await F.updateDoc(D(tid),{name});rerender(tid)});
+  act("data-open",async([tid,v])=>{await F.updateDoc(D(tid),{open:v==="1"});rerender(tid)});
+  act("data-newcode",async([tid],b)=>{if(!confirmTwice(b,"確認換新（舊碼會失效）"))return;
+    const old=cache[tid].t.joinCode;let code=null;
+    for(let i=0;i<5;i++){const c=newCode();if(!(await F.getDoc(F.doc(db,"joinCodes",c))).exists()){code=c;break}}
+    if(!code)throw new Error("產生加入碼失敗，請再試一次");
+    await F.updateDoc(D(tid),{joinCode:code});await F.setDoc(F.doc(db,"joinCodes",code),{teamId:tid,coachUid:u.uid});
+    await F.deleteDoc(F.doc(db,"joinCodes",old)).catch(()=>{});rerender(tid)});
+  act("data-del",async([tid],b)=>{if(!confirmTwice(b,"再按一次確認刪除（所有成績、公告、備註都會移除）"))return;
+    for(const sub of ["posts","plays","notes","stats","members"]){const ds=(await F.getDocs(F.collection(db,"teams",tid,sub)).catch(()=>({docs:[]}))).docs;for(const d of ds)if(!(sub==="members"&&d.id===u.uid))await F.deleteDoc(d.ref)}
+    await F.deleteDoc(D(tid,"members",u.uid)).catch(()=>{});
+    await F.deleteDoc(F.doc(db,"joinCodes",cache[tid].t.joinCode)).catch(()=>{});
+    await F.deleteDoc(D(tid));await F.setDoc(F.doc(db,"users",u.uid),{teams:F.arrayRemove(tid)},{merge:true});delete cache[tid];refresh()});
+}
+
 document.addEventListener("rh:user",async e=>{
   const u=e.detail; $("#needLogin").classList.toggle("hidden",!!u); $("#main").classList.toggle("hidden",!u);
   if(!u)return;
   const F=RH.fb,db=F.db;
   $("#joinBtn").onclick=async()=>{
-    const code=$("#joinCode").value.trim().toUpperCase(); const m=$("#joinMsg");
+    const code=$("#joinCode").value.trim().toUpperCase(), m=$("#joinMsg");
     if(!/^[A-Z0-9]{6}$/.test(code)){m.textContent="請輸入 6 碼加入碼。";return}
     try{
       const c=await F.getDoc(F.doc(db,"joinCodes",code)); if(!c.exists()){m.textContent="❌ 找不到這組加入碼，請跟教練確認。";return}
       const tid=c.data().teamId;
-      await F.setDoc(F.doc(db,"teams",tid,"members",u.uid),{displayName:u.displayName||"",code,joinedAt:F.serverTimestamp(),lastAt:F.serverTimestamp(),apps:{}});
+      try{await F.setDoc(F.doc(db,"teams",tid,"members",u.uid),{displayName:u.displayName||"",code,role:"player",number:"",position:"",joinedAt:F.serverTimestamp()})}
+      catch(e){m.textContent=e.code==="permission-denied"?"❌ 無法加入：這支球隊目前暫停加入，或你已經在隊上。":"❌ 加入失敗："+(e.code||e.message);return}
       await F.setDoc(F.doc(db,"users",u.uid),{teams:F.arrayUnion(tid)},{merge:true});
       /* 立刻把現有成績摘要送一次 */
-      for(const [app] of Object.entries(APP_NAMES)){const raw=localStorage.getItem("refHub:"+app);if(!raw)continue;
+      for(const app of Object.keys(APP_NAMES)){if(!localStorage.getItem("refHub:"+app))continue;
         const pre=app==="basketball"?"refTrainer:":"refTrainer:"+app+":"; localStorage.setItem("__dirty:"+pre,"1"); await RH.push(pre,app)}
       m.textContent="✅ 已加入球隊！"; $("#joinCode").value=""; refresh();
     }catch(e){m.textContent="❌ 加入失敗："+(e.code||e.message)}
@@ -173,15 +310,17 @@ document.addEventListener("rh:user",async e=>{
   $("#createBtn").onclick=async()=>{
     const name=$("#newName").value.trim().slice(0,40), m=$("#createMsg"); if(!name){m.textContent="請輸入球隊名稱。";return}
     try{
-      let code; for(let i=0;i<5;i++){code=newCode(); const c=await F.getDoc(F.doc(db,"joinCodes",code)); if(!c.exists())break; code=null}
+      let code=null; for(let i=0;i<5;i++){const c=newCode(); if(!(await F.getDoc(F.doc(db,"joinCodes",c))).exists()){code=c;break}}
       if(!code){m.textContent="❌ 產生加入碼失敗，請再試一次。";return}
       const ref=F.doc(F.collection(db,"teams"));
-      await F.setDoc(ref,{name,sport:$("#newSport").value,coachUid:u.uid,joinCode:code,createdAt:F.serverTimestamp()});
+      await F.setDoc(ref,{name,sport:$("#newSport").value,coachUid:u.uid,joinCode:code,open:true,createdAt:F.serverTimestamp()});
       await F.setDoc(F.doc(db,"joinCodes",code),{teamId:ref.id,coachUid:u.uid});
+      await F.setDoc(F.doc(db,"teams",ref.id,"members",u.uid),{displayName:u.displayName||"",role:"head",number:"",position:"",joinedAt:F.serverTimestamp()});
+      await F.setDoc(F.doc(db,"users",u.uid),{teams:F.arrayUnion(ref.id)},{merge:true});
       m.textContent="✅ 已建立，加入碼是 "+code; $("#newName").value=""; refresh();
     }catch(e){m.textContent="❌ 建立失敗："+(e.code||e.message)}
   };
-  refresh().catch(err=>console.warn(err));
+  refresh().catch(err=>{console.warn(err);$("#teams").innerHTML=`<div class="card"><p class="kbd">載入球隊失敗：${esc(err.code||err.message)}</p></div>`});
 });
 </script>
 <script type="module" src="auth.js"></script>
