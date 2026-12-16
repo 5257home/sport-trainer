@@ -1,5 +1,5 @@
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDK•••••••••••••••••••••••••••••••",
+  apiKey: "AIzaSyDKOe3EAl4zKo8i_PGq925k5PNqxjJVz6k",
   authDomain: "sport-trainer-45760.firebaseapp.com",
   projectId: "sport-trainer-45760",
   storageBucket: "sport-trainer-45760.firebasestorage.app",
