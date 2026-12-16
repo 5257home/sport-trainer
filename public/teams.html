@@ -51,7 +51,7 @@ th{color:var(--mute);font-weight:500}
         <div class="msg" id="joinMsg"></div>
       </div>
       <div class="card" style="flex:1;min-width:260px">
-        <h2>🧑‍🏫 建立球隊（成為總教練）</h2>
+        <h2>🧑‍🏫 建立球隊（成為總教練／負責人）</h2>
         <div class="row"><input type="text" id="newName" maxlength="40" placeholder="球隊名稱，例如：XX 高中男籃" style="width:220px">
           <select id="newSport"><option value="basketball">籃球</option><option value="volleyball">排球</option><option value="football">足球</option><option value="baseball">棒球</option><option value="softball">壘球</option><option value="badminton">羽球</option><option value="tabletennis">桌球</option></select><button class="btn" id="createBtn">建立</button></div>
         <div class="msg" id="createMsg"></div>
@@ -60,7 +60,7 @@ th{color:var(--mute);font-weight:500}
 
     <details class="card"><summary style="cursor:pointer;font-weight:700">各身分能做什麼？</summary>
       <div style="overflow-x:auto"><table>
-        <tr><th></th><th>總教練</th><th>助理教練</th><th>隊長</th><th>球員</th></tr>
+        <tr><th></th><th>總教練（負責人）</th><th>助理教練</th><th>隊長</th><th>球員</th></tr>
         <tr><td>看名單、公告、戰術</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
         <tr><td>看自己的成績</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
         <tr><td>看全隊成績與練習狀況</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
@@ -96,7 +96,7 @@ td select{padding:4px 8px}
 const APP_NAMES={"basketball":"籃球裁判","volleyball":"排球裁判","football":"足球裁判","baseball-intl":"棒球裁判（國際）","baseball-tw":"棒球裁判（國內）",
  "softball-intl":"壘球裁判（國際）","softball-tw":"壘球裁判（國內）","badminton":"羽球裁判","tabletennis":"桌球裁判","player-basketball":"籃球球員","coach-basketball":"籃球教練"};
 const SPORT_ICON={basketball:"🏀",volleyball:"🏐",football:"⚽",baseball:"⚾",softball:"🥎",badminton:"🏸",tabletennis:"🏓"};
-const ROLE_NAME={head:"總教練",assistant:"助理教練",captain:"隊長",player:"球員"};
+const ROLE_NAME={head:"總教練（負責人）",assistant:"助理教練",captain:"隊長",player:"球員"};
 const ROLE_ORDER={head:0,assistant:1,captain:2,player:3};
 const TAC_KEYS={"player-basketball":"refTrainer:player-basketball:myTac","coach-basketball":"refTrainer:coach-basketball:myTac"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
