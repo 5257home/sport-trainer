@@ -36,7 +36,8 @@ service cloud.firestore {
         && team(request.resource.data.teamId).coachUid == request.auth.uid
         && team(request.resource.data.teamId).joinCode == code;
       allow update: if false;
-      allow delete: if signedIn() && resource.data.coachUid == request.auth.uid;
+      // 建立者或目前的總教練（轉移後）可以刪除
+      allow delete: if signedIn() && (resource.data.coachUid == request.auth.uid || team(resource.data.teamId).coachUid == request.auth.uid);
     }
 
     match /teams/{teamId} {
@@ -48,7 +49,11 @@ service cloud.firestore {
         && request.resource.data.joinCode is string && request.resource.data.joinCode.size() == 6;
       // 只有總教練能改球隊設定（名稱、加入碼、是否開放加入）
       allow update: if signedIn() && resource.data.coachUid == request.auth.uid
-        && request.resource.data.coachUid == resource.data.coachUid
+        // 轉移總教練：新的總教練必須已在名單上，而且同一批寫入會把他設為 head
+        && (request.resource.data.coachUid == resource.data.coachUid
+            || (exists(memberPath(teamId, request.resource.data.coachUid))
+                && getAfter(memberPath(teamId, request.resource.data.coachUid)).data.role == 'head'
+                && getAfter(memberPath(teamId, request.auth.uid)).data.role == 'assistant'))
         && shortStr(request.resource.data.name, 40) && request.resource.data.name.size() > 0
         && request.resource.data.joinCode is string && request.resource.data.joinCode.size() == 6;
       allow delete: if signedIn() && resource.data.coachUid == request.auth.uid;
@@ -73,7 +78,12 @@ service cloud.firestore {
           // 總教練：另外可以指派角色（不能改自己、不能再指派一位 head）
           || (isOwner(teamId) && uid != request.auth.uid && changed().hasOnly(['role', 'number', 'position'])
               && request.resource.data.role in ['assistant', 'captain', 'player']
-              && shortStr(request.resource.data.get('number', ''), 4) && shortStr(request.resource.data.get('position', ''), 20));
+              && shortStr(request.resource.data.get('number', ''), 4) && shortStr(request.resource.data.get('position', ''), 20))
+          // 轉移總教練（同一批寫入）：新總教練改成 head，原總教練改成 assistant
+          || (isOwner(teamId) && uid != request.auth.uid && changed().hasOnly(['role'])
+              && request.resource.data.role == 'head' && getAfter(teamPath(teamId)).data.coachUid == uid)
+          || (isOwner(teamId) && uid == request.auth.uid && changed().hasOnly(['role'])
+              && request.resource.data.role == 'assistant' && getAfter(teamPath(teamId)).data.coachUid != uid);
         // 退出：本人（總教練除外，總教練要刪除球隊）；移出：總教練可移任何人，助理教練只能移球員和隊長
         allow delete: if (isMe(uid) && !isOwner(teamId))
           || isOwner(teamId)

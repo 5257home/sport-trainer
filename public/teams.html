@@ -228,11 +228,16 @@ function viewPlays(x){
   return h;
 }
 function viewSettings(x){
-  const t=x.t,tid=esc(t.id);
+  const t=x.t,tid=esc(t.id),others=x.members.filter(m=>m.uid!==RH.user.uid);
   return `<div class="row"><span style="width:90px">球隊名稱</span><input type="text" id="rn-${tid}" maxlength="40" value="${esc(t.name)}" style="width:240px"><button class="btn sm" data-rename="${tid}">儲存</button></div>
     <div class="row" style="margin-top:10px"><span style="width:90px">加入球隊</span><span>${t.open===false?"🔒 暫停中，新球員無法加入":"✅ 開放中"}</span><button class="btn sm ghost" data-open="${tid}|${t.open===false?1:0}">${t.open===false?"開放加入":"暫停加入"}</button></div>
     <div class="row" style="margin-top:10px"><span style="width:90px">加入碼</span><span class="code">${esc(t.joinCode)}</span><button class="btn sm ghost" data-newcode="${tid}">換一組新的</button><span class="kbd">舊的碼會失效，已加入的人不受影響。</span></div>
     <p class="kbd" style="margin-top:14px">要指派助理教練或隊長，到「名單」分頁改身分欄。</p>
+    <h3 style="font-size:.95rem;margin:18px 0 4px">🔁 轉移總教練</h3>
+    ${others.length?`<div class="row"><select id="tf-${tid}"><option value="">選擇新的總教練…</option>${others.map(m=>`<option value="${esc(m.uid)}">${esc(m.displayName||"（未命名）")}（${esc(ROLE_NAME[m.role]||"球員")}）</option>`).join("")}</select>
+      <button class="btn sm ghost" data-transfer="${tid}">轉移</button></div>
+      <p class="kbd">轉移後對方會成為總教練，擁有全部權限；你會變成助理教練，之後無法自己拿回，要請新的總教練再轉回給你。</p>`
+    :`<p class="kbd">要先有其他人加入球隊，才能轉移給他。</p>`}
     <div class="row" style="margin-top:14px"><button class="btn sm ghost" style="color:var(--bad)" data-del="${tid}">刪除球隊</button></div>`;
 }
 
@@ -281,6 +286,16 @@ function bind(){
     if(!code)throw new Error("產生加入碼失敗，請再試一次");
     await F.updateDoc(D(tid),{joinCode:code});await F.setDoc(F.doc(db,"joinCodes",code),{teamId:tid,coachUid:u.uid});
     await F.deleteDoc(F.doc(db,"joinCodes",old)).catch(()=>{});rerender(tid)});
+  act("data-transfer",async([tid],b)=>{
+    const sel=document.getElementById("tf-"+tid),to=sel.value;if(!to){sel.focus();return}
+    const who=sel.options[sel.selectedIndex].text;
+    if(!confirmTwice(b,"再按一次確認轉移給 "+who))return;
+    const batch=F.writeBatch(db);
+    batch.update(D(tid),{coachUid:to});
+    batch.update(D(tid,"members",to),{role:"head"});
+    batch.update(D(tid,"members",u.uid),{role:"assistant"});
+    await batch.commit();
+    openTab[tid]="roster";document.getElementById("m-"+tid).textContent="✅ 已轉移，你現在是助理教練。";setTimeout(()=>rerender(tid),600)});
   act("data-del",async([tid],b)=>{if(!confirmTwice(b,"再按一次確認刪除（所有成績、公告、備註都會移除）"))return;
     for(const sub of ["posts","plays","notes","stats","members"]){const ds=(await F.getDocs(F.collection(db,"teams",tid,sub)).catch(()=>({docs:[]}))).docs;for(const d of ds)if(!(sub==="members"&&d.id===u.uid))await F.deleteDoc(d.ref)}
     await F.deleteDoc(D(tid,"members",u.uid)).catch(()=>{});
