@@ -215,7 +215,7 @@ video{width:100%;border-radius:12px;margin-top:10px;background:#000}
       <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
       <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
       <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
-      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdPrevF" title="看前一步">◀ 前一步</button><button class="btn sm ghost" id="bdNextF" title="看後一步">後一步 ▶</button><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
       <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
       <label class="kbd" id="bdCapLab" for="bdCap"></label>
       <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
@@ -1716,9 +1716,7 @@ function bdUndoRedo(redo){
   BD.f=Math.min(BD.f,BD.cur.frames.length-1);if(BD.sel&&!BD.cur.ents.some(e=>e.id===BD.sel))BD.sel=null;bdStop();renderBoard();
 }
 function bdHistBtns(){const u=$("#bdUndo"),r=$("#bdRedo");if(!u)return;
-  u.disabled=!BH.u.length;u.style.opacity=BH.u.length?1:.4;r.disabled=!BH.r.length;r.style.opacity=BH.r.length?1:.4;
-  const n=BD.cur?BD.cur.frames.length:0,pv=$("#bdPrevF"),nx=$("#bdNextF");
-  pv.disabled=BD.f<=0;pv.style.opacity=BD.f>0?1:.4;nx.disabled=BD.f>=n-1;nx.style.opacity=BD.f<n-1?1:.4}
+  u.disabled=!BH.u.length;u.style.opacity=BH.u.length?1:.4;r.disabled=!BH.r.length;r.style.opacity=BH.r.length?1:.4;}
 function renderBoard(){
   const L=$("#bdList"),E=$("#bdEdit");
   bdTrack();
@@ -1831,8 +1829,6 @@ if(BDC){
   $("#bdDelF").onclick=()=>{if(BD.f===0)return;BD.cur.frames.splice(BD.f,1);BD.f--;renderBoard()};
   $("#bdPlay").onclick=bdPlay;
   $("#bdUndo").onclick=()=>bdUndoRedo(false);$("#bdRedo").onclick=()=>bdUndoRedo(true);
-  $("#bdPrevF").onclick=()=>{if(BD.f>0){bdStop();BD.f--;renderBoard()}};
-  $("#bdNextF").onclick=()=>{if(BD.cur&&BD.f<BD.cur.frames.length-1){bdStop();BD.f++;renderBoard()}};
   document.addEventListener("keydown",e=>{
     if(!BD.cur||$("#bdEdit").classList.contains("hidden")||document.getElementById("tacModal"))return;
     if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))&&!(e.ctrlKey||e.metaKey))return;
