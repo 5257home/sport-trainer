@@ -68,8 +68,9 @@ th{color:var(--mute);font-weight:500}
         <tr><td>寫球員備註（球員看不到）</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
         <tr><td>編背號、位置；發布戰術</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
         <tr><td>移出球員</td><td>✅</td><td>✅（球員、隊長）</td><td>—</td><td>—</td></tr>
-        <tr><td>指派角色、球隊設定、刪除球隊</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>指派身分、自訂身分、球隊設定、轉移、刪除球隊</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
       </table></div>
+      <p class="kbd">總教練可以自訂身分（例如副隊長、球經），每個自訂身分會套用上面其中一欄的權限。</p>
     </details>
   </div>
   <p class="kbd">成績摘要只包含各練習模式的平均最佳分數、錯題數與最近練習時間，教練和隊長看不到你的其他資料。</p>
@@ -106,7 +107,8 @@ const tsMs=t=>t&&t.toMillis?t.toMillis():(typeof t==="number"?t:0);
 const days=ms=>ms?(Date.now()-ms)/86400000:Infinity;
 const when=ms=>{if(!ms)return "—";const d=days(ms);return d<1?"今天":d<2?"昨天":Math.floor(d)+" 天前"};
 const date=ms=>ms?new Date(ms).toLocaleDateString("zh-TW"):"—";
-const roleTag=r=>`<span class="role ${esc(r)}">${esc(ROLE_NAME[r]||"球員")}</span>`;
+const roleTag=(r,title)=>`<span class="role ${esc(r||"player")}">${esc(title||ROLE_NAME[r]||"球員")}</span>`;
+const LEVEL_NAME={assistant:"助理教練級",captain:"隊長級",player:"球員級"};
 function newCode(){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";const r=crypto.getRandomValues(new Uint32Array(6));for(const x of r)s+=A[x%A.length];return s}
 const openTab={};      /* 每個球隊目前打開的分頁 */
 const cache={};        /* 每個球隊載入的資料 */
@@ -126,7 +128,7 @@ async function loadTeam(tid){
     members.push({uid:u.uid,...me,joinedAt:Date.now()});
   }
   const mine=members.find(m=>m.uid===u.uid);
-  const role=isOwner?"head":(mine&&mine.role)||"player";
+  const role=isOwner?"head":(mine&&mine.role)||"player", title=isOwner?"":(mine&&mine.title)||"";
   const staff=isOwner||role==="head"||role==="assistant", seeStats=staff||role==="captain";
   const safe=async p=>{try{return await p}catch(e){console.warn(e);return null}};
   const [posts,plays,stats,notes,myStat]=await Promise.all([
@@ -140,7 +142,7 @@ async function loadTeam(tid){
   /* 舊資料：成績摘要以前存在名單裡 */
   members.forEach(m=>{if(!statMap[m.uid]&&m.apps&&(seeStats||m.uid===u.uid))statMap[m.uid]={apps:m.apps,lastAt:m.lastAt}});
   members.sort((a,b)=>(ROLE_ORDER[a.role]??3)-(ROLE_ORDER[b.role]??3)||(parseInt(a.number)||999)-(parseInt(b.number)||999)||String(a.displayName).localeCompare(String(b.displayName),"zh-Hant"));
-  return {t,isOwner,role,staff,seeStats,members,
+  return {t,isOwner,role,title,staff,seeStats,members,
     posts:posts?posts.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||tsMs(b.at)-tsMs(a.at)):[],
     plays:plays?plays.docs.map(d=>({id:d.id,...d.data()})):[],stats:statMap,notes:map(notes)};
 }
@@ -166,7 +168,7 @@ function teamCard(x){
   const cur=tabs.some(([k])=>k===openTab[t.id])?openTab[t.id]:"posts";
   const body={posts:viewPosts,roster:viewRoster,stats:viewStats,plays:viewPlays,settings:viewSettings}[cur](x);
   return `<div class="card" id="team-${esc(t.id)}">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">${SPORT_ICON[t.sport]||"🏅"} ${esc(t.name)} ${roleTag(x.role)}</h2>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">${SPORT_ICON[t.sport]||"🏅"} ${esc(t.name)} ${roleTag(x.role,x.title)}</h2>
       <span class="kbd">${x.members.length} 人${t.open===false?"・🔒 暫停加入":""}</span></div>
     ${x.staff?`<div class="row" style="margin-top:6px">加入碼：<span class="code">${esc(t.joinCode)}</span><span class="kbd">${t.open===false?"目前暫停加入，到「設定」開放。":"把這組碼給球員，在本頁「加入球隊」輸入。"}</span></div>`:""}
     <div class="tabs">${tabs.map(([k,n])=>`<button class="tab ${k===cur?"on":""}" data-tab="${esc(t.id)}|${k}">${n}</button>`).join("")}</div>
@@ -178,7 +180,7 @@ function viewPosts(x){
   return `${canPost?`<div style="margin-bottom:10px"><textarea id="post-${tid}" maxlength="1000" placeholder="寫一則公告給全隊，例如：週六早上 8 點練球、記得帶水壺"></textarea>
       <div class="row" style="margin-top:6px"><button class="btn sm" data-post="${tid}">發布公告</button><span class="kbd">全隊都看得到。</span></div></div>`:""}
     ${x.posts.length?x.posts.map(p=>`<div class="post ${p.pinned?"pin":""}">
-      <div class="meta">${p.pinned?"📌 置頂・":""}${esc(p.byName||"")} ${roleTag(p.role)}・${date(tsMs(p.at))}</div>
+      <div class="meta">${p.pinned?"📌 置頂・":""}${esc(p.byName||"")} ${roleTag(p.role,p.title)}・${date(tsMs(p.at))}</div>
       <div style="white-space:pre-wrap;margin-top:4px">${esc(p.text)}</div>
       ${x.staff||p.by===me?`<div class="row" style="margin-top:6px">${x.staff?`<button class="btn sm ghost" data-pin="${tid}|${esc(p.id)}|${p.pinned?0:1}">${p.pinned?"取消置頂":"置頂"}</button>`:""}<button class="btn sm ghost" data-delpost="${tid}|${esc(p.id)}">刪除</button></div>`:""}
     </div>`).join(""):`<p class="kbd">還沒有公告。</p>`}`;
@@ -190,7 +192,7 @@ function viewRoster(x){
     ${x.members.map(m=>{const r=m.role||"player",u=esc(m.uid);return `<tr>
       <td>${x.staff?`<input class="mini" maxlength="4" data-f="number" data-u="${u}" value="${esc(m.number||"")}">`:esc(m.number||"—")}</td>
       <td>${esc(m.displayName||"（未命名）")}${m.uid===me?' <span class="kbd">（我）</span>':""}</td>
-      <td>${x.isOwner&&r!=="head"?`<select data-role="${tid}|${u}">${["assistant","captain","player"].map(k=>`<option value="${k}" ${k===r?"selected":""}>${ROLE_NAME[k]}</option>`).join("")}</select>`:roleTag(r)}</td>
+      <td>${x.isOwner&&r!=="head"?roleSelect(x,m):roleTag(r,m.title)}</td>
       <td>${x.staff?`<input class="pos" maxlength="20" data-f="position" data-u="${u}" value="${esc(m.position||"")}" placeholder="例：控衛">`:esc(m.position||"—")}</td>
       <td class="kbd">${date(tsMs(m.joinedAt))}</td>
       <td>${canKick(m)?`<button class="btn sm ghost" data-kick="${tid}|${u}">移出</button>`:""}</td></tr>`}).join("")}</table></div>
@@ -212,7 +214,7 @@ function viewStats(x){
   return `<p class="kbd">${players.length} 位球員，${stale?`<b class="stale">${stale} 位超過 7 天沒練習</b>`:"大家這週都有練習 👍"}。格子內是「平均最佳分數／錯題數」。</p>
     ${players.length?`<div style="overflow-x:auto"><table><tr><th>球員</th><th>最近練習</th>${apps.map(a=>`<th>${esc(APP_NAMES[a]||a)}</th>`).join("")}${x.staff?"<th>教練備註</th>":""}</tr>
     ${players.sort((a,b)=>tsMs((x.stats[b.uid]||{}).lastAt)-tsMs((x.stats[a.uid]||{}).lastAt)).map(m=>{const s=x.stats[m.uid],l=tsMs((s||{}).lastAt),n=x.notes[m.uid],u=esc(m.uid);return `<tr>
-      <td>${m.number?`<span class="pill">${esc(m.number)}</span> `:""}${esc(m.displayName||"（未命名）")} ${m.role==="captain"?roleTag("captain"):""}</td>
+      <td>${m.number?`<span class="pill">${esc(m.number)}</span> `:""}${esc(m.displayName||"（未命名）")} ${m.role==="captain"||m.title?roleTag(m.role,m.title):""}</td>
       <td class="${days(l)>=7?"stale":""}">${when(l)}</td>${statCells(apps,s)}
       ${x.staff?`<td><button class="btn sm ghost" data-note="${tid}|${u}">${n&&n.text?"📝 查看":"＋ 備註"}</button></td>`:""}</tr>
       ${x.staff?`<tr class="hidden" id="note-${tid}-${u}"><td colspan="${apps.length+3}"><div class="note"><textarea maxlength="2000" placeholder="只有教練看得到，例如：防守站位要再加強">${esc(n&&n.text||"")}</textarea>
@@ -227,14 +229,26 @@ function viewPlays(x){
     ${tacs.length?tacs.map(t=>`<div class="tac"><span>${esc(t.name)}</span><button class="btn sm" data-pub="${tid}|${esc(t.id)}">發布給全隊</button></div>`).join(""):`<p class="kbd">沒有可發布的戰術。先到籃球球員版或教練版的「戰術板」畫一個。</p>`}`}
   return h;
 }
+function roleSelect(x,m){
+  const cur=(m.role||"player")+"|"+(m.title||""), opts=[["assistant|","助理教練"],["captain|","隊長"],["player|","球員"],...(x.t.titles||[]).map(c=>[c.level+"|"+c.name,c.name+"（"+LEVEL_NAME[c.level]+"）"])];
+  if(!opts.some(([v])=>v===cur))opts.push([cur,(m.title||ROLE_NAME[m.role])+"（已刪除的身分）"]);
+  return `<select data-role="${esc(x.t.id)}|${esc(m.uid)}">${opts.map(([v,n])=>`<option value="${esc(v)}" ${v===cur?"selected":""}>${esc(n)}</option>`).join("")}</select>`;
+}
 function viewSettings(x){
   const t=x.t,tid=esc(t.id),others=x.members.filter(m=>m.uid!==RH.user.uid);
   return `<div class="row"><span style="width:90px">球隊名稱</span><input type="text" id="rn-${tid}" maxlength="40" value="${esc(t.name)}" style="width:240px"><button class="btn sm" data-rename="${tid}">儲存</button></div>
     <div class="row" style="margin-top:10px"><span style="width:90px">加入球隊</span><span>${t.open===false?"🔒 暫停中，新球員無法加入":"✅ 開放中"}</span><button class="btn sm ghost" data-open="${tid}|${t.open===false?1:0}">${t.open===false?"開放加入":"暫停加入"}</button></div>
     <div class="row" style="margin-top:10px"><span style="width:90px">加入碼</span><span class="code">${esc(t.joinCode)}</span><button class="btn sm ghost" data-newcode="${tid}">換一組新的</button><span class="kbd">舊的碼會失效，已加入的人不受影響。</span></div>
     <p class="kbd" style="margin-top:14px">要指派助理教練或隊長，到「名單」分頁改身分欄。</p>
+    <h3 style="font-size:.95rem;margin:18px 0 4px">🏷️ 自訂身分</h3>
+    <p class="kbd">例如副隊長、球經、體能教練。每個身分要選一種權限：助理教練級（看成績、寫備註、編名單、發戰術）、隊長級（看成績、發公告）、球員級（一般隊員）。</p>
+    ${(t.titles||[]).map((c,i)=>`<div class="tac"><span>${roleTag(c.level,c.name)} <span class="kbd">${LEVEL_NAME[c.level]}權限</span></span><button class="btn sm ghost" data-deltitle="${tid}|${i}">刪除</button></div>`).join("")}
+    <div class="row" style="margin-top:8px"><input type="text" id="tn-${tid}" maxlength="12" placeholder="身分名稱，例：副隊長" style="width:170px">
+      <select id="tl-${tid}"><option value="captain">隊長級權限</option><option value="player">球員級權限</option><option value="assistant">助理教練級權限</option></select>
+      <button class="btn sm" data-addtitle="${tid}">新增</button></div>
+    <p class="kbd">新增後到「名單」分頁的身分欄就能選。</p>
     <h3 style="font-size:.95rem;margin:18px 0 4px">🔁 轉移總教練</h3>
-    ${others.length?`<div class="row"><select id="tf-${tid}"><option value="">選擇新的總教練…</option>${others.map(m=>`<option value="${esc(m.uid)}">${esc(m.displayName||"（未命名）")}（${esc(ROLE_NAME[m.role]||"球員")}）</option>`).join("")}</select>
+    ${others.length?`<div class="row"><select id="tf-${tid}"><option value="">選擇新的總教練…</option>${others.map(m=>`<option value="${esc(m.uid)}">${esc(m.displayName||"（未命名）")}（${esc(m.title||ROLE_NAME[m.role]||"球員")}）</option>`).join("")}</select>
       <button class="btn sm ghost" data-transfer="${tid}">轉移</button></div>
       <p class="kbd">轉移後對方會成為總教練，擁有全部權限；你會變成助理教練，之後無法自己拿回，要請新的總教練再轉回給你。</p>`
     :`<p class="kbd">要先有其他人加入球隊，才能轉移給他。</p>`}
@@ -250,7 +264,7 @@ function bind(){
   const F=RH.fb,u=RH.user,db=F.db,D=(...p)=>F.doc(db,"teams",...p);
   act("data-tab",([tid,k])=>{openTab[tid]=k;const el=document.getElementById("team-"+tid);el.outerHTML=teamCard(cache[tid]);bind()});
   act("data-post",async([tid])=>{const ta=document.getElementById("post-"+tid),text=ta.value.trim().slice(0,1000);if(!text)return;
-    await F.addDoc(F.collection(db,"teams",tid,"posts"),{text,by:u.uid,byName:u.displayName||"",role:cache[tid].role,at:F.serverTimestamp(),pinned:false});rerender(tid)});
+    await F.addDoc(F.collection(db,"teams",tid,"posts"),{text,by:u.uid,byName:u.displayName||"",role:cache[tid].role,title:cache[tid].title||"",at:F.serverTimestamp(),pinned:false});rerender(tid)});
   act("data-pin",async([tid,pid,v])=>{await F.updateDoc(D(tid,"posts",pid),{pinned:v==="1"});rerender(tid)});
   act("data-delpost",async([tid,pid],b)=>{if(!confirmTwice(b,"確認刪除"))return;await F.deleteDoc(D(tid,"posts",pid));rerender(tid)});
   act("data-saveroster",async([tid],b)=>{
@@ -259,7 +273,8 @@ function bind(){
       if(Object.keys(ch).length){await F.updateDoc(D(tid,"members",m.uid),ch);n++}}
     document.getElementById("m-"+tid).textContent=n?`✅ 已更新 ${n} 人`:"沒有變更。";if(n)setTimeout(()=>rerender(tid),600)});
   document.querySelectorAll("[data-role]").forEach(s=>s.onchange=async()=>{const [tid,uid]=s.dataset.role.split("|");
-    try{await F.updateDoc(D(tid,"members",uid),{role:s.value});document.getElementById("m-"+tid).textContent="✅ 已改為"+ROLE_NAME[s.value];setTimeout(()=>rerender(tid),600)}
+    const [role,...tt]=s.value.split("|"),title=tt.join("|");
+    try{await F.updateDoc(D(tid,"members",uid),{role,title});document.getElementById("m-"+tid).textContent="✅ 已改為"+(title||ROLE_NAME[role]);setTimeout(()=>rerender(tid),600)}
     catch(e){document.getElementById("m-"+tid).textContent="❌ 失敗："+(e.code||e.message)}});
   act("data-kick",async([tid,uid],b)=>{if(!confirmTwice(b,"確認移出"))return;
     await F.deleteDoc(D(tid,"members",uid));await F.deleteDoc(D(tid,"stats",uid)).catch(()=>{});await F.deleteDoc(D(tid,"notes",uid)).catch(()=>{});rerender(tid)});
@@ -286,14 +301,28 @@ function bind(){
     if(!code)throw new Error("產生加入碼失敗，請再試一次");
     await F.updateDoc(D(tid),{joinCode:code});await F.setDoc(F.doc(db,"joinCodes",code),{teamId:tid,coachUid:u.uid});
     await F.deleteDoc(F.doc(db,"joinCodes",old)).catch(()=>{});rerender(tid)});
+  act("data-addtitle",async([tid])=>{
+    const name=document.getElementById("tn-"+tid).value.trim().slice(0,12),level=document.getElementById("tl-"+tid).value,L=cache[tid].t.titles||[];
+    const m=document.getElementById("m-"+tid);
+    if(!name){m.textContent="請輸入身分名稱。";return}
+    if(Object.values(ROLE_NAME).includes(name)||L.some(c=>c.name===name)){m.textContent="已經有這個身分了。";return}
+    if(L.length>=20){m.textContent="最多 20 個自訂身分。";return}
+    await F.updateDoc(D(tid),{titles:[...L,{name,level}]});rerender(tid)});
+  act("data-deltitle",async([tid,i],b)=>{
+    const L=[...(cache[tid].t.titles||[])],c=L[+i];if(!c)return;
+    const used=cache[tid].members.filter(m=>m.title===c.name);
+    if(!confirmTwice(b,used.length?`確認刪除（${used.length} 人會改回原本的${ROLE_NAME[c.level]}）`:"確認刪除"))return;
+    L.splice(+i,1);await F.updateDoc(D(tid),{titles:L});
+    for(const m of used)await F.updateDoc(D(tid,"members",m.uid),{title:""});
+    rerender(tid)});
   act("data-transfer",async([tid],b)=>{
     const sel=document.getElementById("tf-"+tid),to=sel.value;if(!to){sel.focus();return}
     const who=sel.options[sel.selectedIndex].text;
     if(!confirmTwice(b,"再按一次確認轉移給 "+who))return;
     const batch=F.writeBatch(db);
     batch.update(D(tid),{coachUid:to});
-    batch.update(D(tid,"members",to),{role:"head"});
-    batch.update(D(tid,"members",u.uid),{role:"assistant"});
+    batch.update(D(tid,"members",to),{role:"head",title:""});
+    batch.update(D(tid,"members",u.uid),{role:"assistant",title:""});
     await batch.commit();
     openTab[tid]="roster";document.getElementById("m-"+tid).textContent="✅ 已轉移，你現在是助理教練。";setTimeout(()=>rerender(tid),600)});
   act("data-del",async([tid],b)=>{if(!confirmTwice(b,"再按一次確認刪除（所有成績、公告、備註都會移除）"))return;

@@ -47,7 +47,7 @@ service cloud.firestore {
         && request.resource.data.coachUid == request.auth.uid
         && shortStr(request.resource.data.name, 40) && request.resource.data.name.size() > 0
         && request.resource.data.joinCode is string && request.resource.data.joinCode.size() == 6;
-      // 只有總教練能改球隊設定（名稱、加入碼、是否開放加入）
+      // 只有總教練能改球隊設定（名稱、加入碼、是否開放加入、自訂身分）
       allow update: if signedIn() && resource.data.coachUid == request.auth.uid
         // 轉移總教練：新的總教練必須已在名單上，而且同一批寫入會把他設為 head
         && (request.resource.data.coachUid == resource.data.coachUid
@@ -55,7 +55,8 @@ service cloud.firestore {
                 && getAfter(memberPath(teamId, request.resource.data.coachUid)).data.role == 'head'
                 && getAfter(memberPath(teamId, request.auth.uid)).data.role == 'assistant'))
         && shortStr(request.resource.data.name, 40) && request.resource.data.name.size() > 0
-        && request.resource.data.joinCode is string && request.resource.data.joinCode.size() == 6;
+        && request.resource.data.joinCode is string && request.resource.data.joinCode.size() == 6
+        && request.resource.data.get('titles', []) is list && request.resource.data.get('titles', []).size() <= 20;
       allow delete: if signedIn() && resource.data.coachUid == request.auth.uid;
 
       // 名單：全隊可看（名字、角色、背號、位置），不含成績
@@ -76,13 +77,15 @@ service cloud.firestore {
           || (isStaff(teamId) && changed().hasOnly(['number', 'position'])
               && shortStr(request.resource.data.get('number', ''), 4) && shortStr(request.resource.data.get('position', ''), 20))
           // 總教練：另外可以指派角色（不能改自己、不能再指派一位 head）
-          || (isOwner(teamId) && uid != request.auth.uid && changed().hasOnly(['role', 'number', 'position'])
+          // 自訂身分（例如副隊長、球經）：title 是顯示名稱，權限仍依 role
+          || (isOwner(teamId) && uid != request.auth.uid && changed().hasOnly(['role', 'title', 'number', 'position'])
               && request.resource.data.role in ['assistant', 'captain', 'player']
+              && shortStr(request.resource.data.get('title', ''), 12)
               && shortStr(request.resource.data.get('number', ''), 4) && shortStr(request.resource.data.get('position', ''), 20))
           // 轉移總教練（同一批寫入）：新總教練改成 head，原總教練改成 assistant
-          || (isOwner(teamId) && uid != request.auth.uid && changed().hasOnly(['role'])
+          || (isOwner(teamId) && uid != request.auth.uid && changed().hasOnly(['role', 'title'])
               && request.resource.data.role == 'head' && getAfter(teamPath(teamId)).data.coachUid == uid)
-          || (isOwner(teamId) && uid == request.auth.uid && changed().hasOnly(['role'])
+          || (isOwner(teamId) && uid == request.auth.uid && changed().hasOnly(['role', 'title'])
               && request.resource.data.role == 'assistant' && getAfter(teamPath(teamId)).data.coachUid != uid);
         // 退出：本人（總教練除外，總教練要刪除球隊）；移出：總教練可移任何人，助理教練只能移球員和隊長
         allow delete: if (isMe(uid) && !isOwner(teamId))
@@ -111,7 +114,7 @@ service cloud.firestore {
         allow read: if inTeam(teamId);
         allow create: if (isStaff(teamId) || myRole(teamId) == 'captain')
           && request.resource.data.by == request.auth.uid
-          && request.resource.data.keys().hasOnly(['text', 'by', 'byName', 'role', 'at', 'pinned'])
+          && request.resource.data.keys().hasOnly(['text', 'by', 'byName', 'role', 'title', 'at', 'pinned'])
           && shortStr(request.resource.data.text, 1000) && request.resource.data.text.size() > 0;
         allow update: if isStaff(teamId) && changed().hasOnly(['pinned']);
         allow delete: if isStaff(teamId) || (signedIn() && resource.data.by == request.auth.uid);
