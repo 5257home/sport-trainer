@@ -223,7 +223,7 @@ function viewStats(x){
 function viewPlays(x){
   const tid=esc(x.t.id);
   let h=`<h3 style="font-size:.95rem;margin:4px 0">已發布的戰術（${x.plays.length}）</h3>
-    ${x.plays.length?x.plays.map(p=>`<div class="tac"><span>${esc(p.name)}</span><span class="row"><button class="btn sm" data-imp="${tid}|${esc(p.id)}">加入我的戰術板</button>${x.staff?`<button class="btn sm ghost" data-unpub="${tid}|${esc(p.id)}">取消發布</button>`:""}</span></div>`).join(""):`<p class="kbd">還沒有發布戰術。</p>`}`;
+    ${x.plays.length?x.plays.map(p=>`<div class="tac"><span>${esc(p.name)}</span><span class="row"><button class="btn sm" data-view="${tid}|${esc(p.id)}">▶ 觀看</button><button class="btn sm ghost" data-imp="${tid}|${esc(p.id)}">加入我的戰術板</button>${x.staff?`<button class="btn sm ghost" data-unpub="${tid}|${esc(p.id)}">取消發布</button>`:""}</span></div>`).join(""):`<p class="kbd">還沒有發布戰術。</p>`}`;
   if(x.staff){const tacs=localTacs().filter(t=>!x.plays.some(p=>p.id===t.id));
     h+=`<h3 style="font-size:.95rem;margin:16px 0 4px">發布我的戰術</h3><p class="kbd">下面是你在這台裝置的戰術板（籃球球員版、教練版）畫的戰術。</p>
     ${tacs.length?tacs.map(t=>`<div class="tac"><span>${esc(t.name)}</span><button class="btn sm" data-pub="${tid}|${esc(t.id)}">發布給全隊</button></div>`).join(""):`<p class="kbd">沒有可發布的戰術。先到籃球球員版或教練版的「戰術板」畫一個。</p>`}`}
@@ -285,11 +285,14 @@ function bind(){
   act("data-savenote",async([tid,uid],b)=>{const text=b.closest(".note").querySelector("textarea").value.trim().slice(0,2000);
     if(text)await F.setDoc(D(tid,"notes",uid),{text,by:u.uid,at:F.serverTimestamp()});else await F.deleteDoc(D(tid,"notes",uid));
     b.textContent="✅ 已儲存";setTimeout(()=>rerender(tid),600)});
-  act("data-imp",async([tid,pid],b)=>{const s=await F.getDoc(D(tid,"plays",pid));const t=JSON.parse(s.data().tac);
+  const importTac=async(tid,pid)=>{const s=await F.getDoc(D(tid,"plays",pid));const t=JSON.parse(s.data().tac);
     for(const [app,key] of Object.entries(TAC_KEYS)){let L=[];try{L=JSON.parse(localStorage.getItem(key)||"[]")||[]}catch(e){}
       const i=L.findIndex(x=>x.id===t.id);if(i>=0)L[i]=t;else L.push(t);
       localStorage.setItem(key,JSON.stringify(L));localStorage.setItem("__dirty:"+key.replace(/myTac$/,""),"1");await RH.push(key.replace(/myTac$/,""),app)}
-    b.textContent="✅ 已加入（球員版、教練版戰術板）"});
+    return t};
+  act("data-imp",async([tid,pid],b)=>{await importTac(tid,pid);b.textContent="✅ 已加入（球員版、教練版戰術板）"});
+  act("data-view",async([tid,pid],b)=>{b.textContent="⏳ 開啟中…";const t=await importTac(tid,pid);
+    location.href=(cache[tid].staff?"coach-basketball.html":"player-basketball.html")+"?tac="+encodeURIComponent(t.id)});
   act("data-pub",async([tid,id])=>{const t=localTacs().find(x=>x.id===id);if(!t)return;
     await F.setDoc(D(tid,"plays",id),{name:String(t.name||"").slice(0,80),tac:JSON.stringify(t),at:F.serverTimestamp()});rerender(tid)});
   act("data-unpub",async([tid,id],b)=>{if(!confirmTwice(b,"確認取消"))return;await F.deleteDoc(D(tid,"plays",id));rerender(tid)});
