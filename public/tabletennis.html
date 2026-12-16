@@ -178,8 +178,8 @@ video{width:100%;border-radius:12px;margin-top:10px;background:#000}
   <section id="board" class="hidden">
     <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
     <div class="card" id="bdList">
-      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入代碼</button></div>
-      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="貼上隊友傳來的戰術代碼（TAC1: 開頭）" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
       <p class="kbd" id="bdImpMsg"></p>
       <div id="bdItems"></div>
       <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
@@ -939,6 +939,31 @@ function bdDecode(s){
 }
 /* 打開某個戰術並直接播放動畫 */
 function bdView(i){const t=BD.list[i];if(!t)return;BD.cur=JSON.parse(JSON.stringify(t));BD.f=0;BD.sel=null;renderBoard();show("board");setTimeout(()=>{try{bdPlay();const e=$("#bdSvg");e&&e.scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}},300)}
+/* 匯出：登入時產生 6 碼戰術碼（存在雲端），沒登入時給長代碼 */
+async function bdExport(i,b){
+  const t=BD.list[i],long=bdCode(t),box=$("#bdx"+i);
+  const copy=(txt,btn)=>{try{navigator.clipboard.writeText(txt).then(()=>{btn.textContent="✅ 已複製"}).catch(()=>{})}catch(e){}};
+  const longHtml=`<textarea readonly rows="3" style="width:100%">${long}</textarea>`;
+  if(!(window.RH&&RH.user&&RH.fb)){
+    box.innerHTML=`<p class="kbd" style="margin:8px 0 4px">把這段代碼傳給隊友，對方在「匯入代碼」貼上即可。<b>登入後可以改用 6 碼的短戰術碼。</b></p>${longHtml}`;copy(long,b);return}
+  b.textContent="⏳ 產生中…";
+  const F=RH.fb,json=JSON.stringify(t);let map={};try{map=JSON.parse(localStorage.getItem("tacShareMap")||"{}")||{}}catch(e){}
+  let code=map[t.id]&&map[t.id].j===json?map[t.id].c:null;
+  try{
+    if(code&&!(await F.getDoc(F.doc(F.db,"tacShares",code))).exists())code=null;
+    if(!code){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+      for(let k=0;k<5&&!code;k++){let c="";for(const x of crypto.getRandomValues(new Uint32Array(6)))c+=A[x%A.length];
+        if(!(await F.getDoc(F.doc(F.db,"tacShares",c))).exists())code=c}
+      if(!code)throw new Error("code");
+      await F.setDoc(F.doc(F.db,"tacShares",code),{tac:json,app:S.id,by:RH.user.uid,at:F.serverTimestamp()});
+      map[t.id]={c:code,j:json};localStorage.setItem("tacShareMap",JSON.stringify(map))}
+    box.innerHTML=`<p class="kbd" style="margin:8px 0 4px">把這組<b>戰術碼</b>傳給隊友，對方在「匯入代碼」輸入即可：</p>
+      <div class="row"><span style="font-family:ui-monospace,monospace;font-size:1.4rem;font-weight:800;letter-spacing:.18em;background:var(--panel2,#f1ede6);padding:4px 14px;border-radius:8px">${code}</span><button class="btn sm ghost" data-cc>複製</button></div>
+      <details style="margin-top:6px"><summary class="kbd" style="cursor:pointer">沒有網路時用的長代碼</summary>${longHtml}</details>`;
+    box.querySelector("[data-cc]").onclick=e=>copy(code,e.target);copy(code,b);
+  }catch(e){console.warn(e);box.innerHTML=`<p class="kbd" style="margin:8px 0 4px">暫時無法產生短戰術碼，請改傳這段長代碼：</p>${longHtml}`;copy(long,b)}
+  setTimeout(()=>{b.textContent="📤 匯出代碼"},2500);
+}
 function openBoard(){BD.cur=null;bdStop();renderBoard();show("board")}
 function renderBoard(){
   const L=$("#bdList"),E=$("#bdEdit");
@@ -951,9 +976,7 @@ function renderBoard(){
     document.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>bdView(+b.dataset.pv));
     document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dl;
       if(b.dataset.sure){BD.list.splice(i,1);bdSave();renderBoard()}else{b.dataset.sure=1;b.textContent="再按一次確認刪除"}});
-    document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ex,c=bdCode(BD.list[i]);
-      $("#bdx"+i).innerHTML=`<p class="kbd" style="margin:8px 0 4px">把這段代碼傳給隊友，對方在「匯入代碼」貼上即可：</p><textarea readonly rows="3" style="width:100%">${c}</textarea>`;
-      try{navigator.clipboard.writeText(c).then(()=>{b.textContent="✅ 已複製"}).catch(()=>{})}catch(e){}});
+    document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>bdExport(+b.dataset.ex,b));
     return;
   }
   const t=BD.cur;
@@ -1029,7 +1052,19 @@ if(BDC){
   $("#bdBack").onclick=()=>{bdStop();if(BD.cur){BD.cur=null;renderBoard()}else{renderHome();show("home")}};
   $("#bdNewBtn").onclick=()=>{BD.cur=bdNew();BD.f=0;BD.sel=null;renderBoard()};
   $("#bdImpBtn").onclick=()=>$("#bdImp").classList.toggle("hidden");
-  $("#bdImpGo").onclick=()=>{try{const t=bdDecode($("#bdImpTxt").value);BD.list.push(t);bdSave();$("#bdImpTxt").value="";$("#bdImp").classList.add("hidden");$("#bdImpMsg").textContent="✅ 已匯入「"+t.name+"」";renderBoard()}catch(e){$("#bdImpMsg").textContent="❌ 代碼看起來不完整或不是這個運動的戰術，請確認整段都有貼上。"}};
+  $("#bdImpGo").onclick=async()=>{const v=$("#bdImpTxt").value.trim(),m=$("#bdImpMsg");
+    try{let code=v;
+      const short=v.replace(/[\s-]/g,"").toUpperCase();
+      if(/^[A-Z0-9]{6}$/.test(short)){
+        if(!window.RH||!RH.fb){m.textContent="❌ 6 碼戰術碼需要連上網路才能使用，請稍後再試，或請隊友改傳長代碼。";return}
+        m.textContent="⏳ 讀取中…";
+        const d=await RH.fb.getDoc(RH.fb.doc(RH.fb.db,"tacShares",short));
+        if(!d.exists()){m.textContent="❌ 找不到這組戰術碼，請確認有沒有打錯。";return}
+        code="TAC1:"+btoa(unescape(encodeURIComponent(d.data().tac)));
+        try{bdDecode(code)}catch(e){m.textContent="❌ 這是其他運動的戰術，請到對應的練習頁匯入。";return}
+      }
+      const t=bdDecode(code);BD.list.push(t);bdSave();$("#bdImpTxt").value="";$("#bdImp").classList.add("hidden");m.textContent="✅ 已匯入「"+t.name+"」";renderBoard()}
+    catch(e){m.textContent="❌ 代碼看起來不完整或不是這個運動的戰術，請確認整段都有貼上。"}};
   $("#bdName").oninput=e=>BD.cur.name=e.target.value;
   $("#bdDesc").oninput=e=>BD.cur.desc=e.target.value;
   $("#bdKey").oninput=e=>BD.cur.key=e.target.value;

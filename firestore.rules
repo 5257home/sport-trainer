@@ -40,6 +40,20 @@ service cloud.firestore {
       allow delete: if signedIn() && (resource.data.coachUid == request.auth.uid || team(resource.data.teamId).coachUid == request.auth.uid);
     }
 
+    // 戰術碼：用 6 碼分享戰術。任何人知道完整的碼就能讀（不用登入），不能列出全部；登入者可以建立，建立者可以刪除
+    match /tacShares/{code} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn()
+        && code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.keys().hasOnly(['tac', 'app', 'by', 'at'])
+        && request.resource.data.tac is string && request.resource.data.tac.size() < 200000
+        && shortStr(request.resource.data.app, 40);
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.by == request.auth.uid;
+    }
+
     match /teams/{teamId} {
       allow get: if signedIn() && (resource.data.coachUid == request.auth.uid || isMember(teamId));
       allow list: if signedIn() && resource.data.coachUid == request.auth.uid;
