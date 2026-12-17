@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>匹克球裁判判決訓練器</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e0661a">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110f; --panel:#1e1a17; --panel2:#27221e; --line:#3a332d;
+  --ink:#f3ece4; --mute:#a99d90; --orange:#f07c2a; --orange2:#ffb070;
+  --good:#4cc38a; --bad:#ef5a5a; --wood:#c98a4b; --on:#1a0f06;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+button,select,input{font-family:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:46px;height:46px;flex:none}.logo svg{width:46px;height:46px}
+h1{font-size:1.45rem;margin:0;font-weight:900;letter-spacing:.02em}
+.sub{color:var(--mute);font-size:.88rem;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mode{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.15s;display:block}
+.mode:hover,.mode:focus-visible{border-color:var(--orange);transform:translateY(-2px)}
+.mode h3{margin:6px 0 4px;font-size:1.08rem}
+.mode p{margin:0;color:var(--mute);font-size:.88rem}
+.mode .ic{font-size:1.6rem}
+.mode .new{font-size:.7rem;background:var(--orange);color:var(--on);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:700;vertical-align:middle}
+.best{margin-top:8px;font-size:.78rem;color:var(--orange2)}
+.row{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center}
+.chip{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;color:var(--mute)}
+.chip.on{background:var(--orange);border-color:var(--orange);color:var(--on);font-weight:700}
+.label{font-size:.8rem;color:var(--mute);margin:14px 0 6px;letter-spacing:.05em}
+.btn{all:unset;cursor:pointer;background:var(--orange);color:var(--on);font-weight:700;padding:11px 20px;border-radius:12px;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 14px;font-size:.9rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.prog{flex:1;height:6px;background:var(--panel2);border-radius:9px;overflow:hidden;min-width:120px}
+.prog i{display:block;height:100%;background:var(--orange);transition:width .3s}
+.tag{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--orange2);border:1px solid var(--line)}
+.q{font-size:1.12rem;font-weight:500;margin:12px 0 16px}
+.opts{display:grid;gap:9px}
+.opt{all:unset;cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not([disabled]){border-color:var(--orange)}
+.opt .k{font-family:Oswald;color:var(--mute);min-width:16px}
+.opt.right{border-color:var(--good);background:rgba(76,195,138,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(239,90,90,.12)}
+.opt[disabled]{cursor:default}
+.exp{margin-top:14px;padding:14px;border-radius:12px;background:var(--panel2);border-left:4px solid var(--orange);font-size:.93rem}
+.exp b.ok{color:var(--good)} .exp b.no{color:var(--bad)}
+.shotclock{display:flex;justify-content:center;margin:6px 0 4px}
+.led{font-family:Oswald;font-weight:700;font-size:3.6rem;line-height:1;color:#ff3b30;background:#0b0b0b;border:3px solid #333;border-radius:12px;padding:8px 22px;text-shadow:0 0 14px rgba(255,59,48,.65);letter-spacing:.06em;min-width:120px;text-align:center}
+.timer{font-family:Oswald;font-size:1.3rem;color:var(--orange2)}
+.timer.low{color:var(--bad)}
+.court{width:100%;height:auto;display:block;margin:8px 0 6px;border-radius:12px;background:#1a1613}
+.media{margin-top:8px}
+.media svg{width:100%;height:auto;display:block;border-radius:12px;background:#1a1613;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.media svg.fig{max-width:340px;margin:0 auto;background:#1a1613}
+.bdform{display:grid;grid-template-columns:1fr auto;gap:8px}.bdform .wide{grid-column:1/-1}
+.mine{font-size:.72rem;background:var(--orange);color:var(--on);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.cap{min-height:1.7em;text-align:center;color:var(--orange2);font-weight:700;margin:6px 0 4px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.hint{font-size:.88rem;color:var(--mute);text-align:center;padding:10px;border:1px dashed var(--line);border-radius:12px}
+.score{font-family:Oswald;font-size:3rem;color:var(--orange);margin:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:500}
+.review{margin-top:14px}
+.review details{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.review summary{cursor:pointer}
+.note{font-size:.8rem;color:var(--mute);margin-top:22px}
+.note a{color:var(--orange2)}
+.gl-cat{font-weight:700;color:var(--orange2);margin:14px 0 6px}
+.gl{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.gl b{font-size:1.02rem}.gl .en{color:var(--mute);font-size:.82rem;margin-left:6px}.gl p{margin:4px 0 0;font-size:.92rem}
+.tac{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.tac h4{margin:0 0 4px;font-size:1.05rem}.tac ol{margin:6px 0 0;padding-left:20px;font-size:.92rem}
+.tac svg{width:100%;max-width:560px;display:block;height:auto;border-radius:10px;background:#1a1613;margin-top:8px}
+.hidden{display:none!important}
+.rules{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.rules .rh{font-weight:700;color:var(--orange2);margin-bottom:6px}
+.rules details,.rcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px}
+.rules summary,.rcard summary{cursor:pointer}
+.rules ul,.rcard ul{margin:8px 0 2px;padding-left:20px}
+.rules li,.rcard li{margin-bottom:4px}
+.rules a{color:var(--orange2)}
+.docs{margin-bottom:16px}
+.docs .rh{font-weight:700;color:var(--orange2);margin-bottom:8px}
+.doc{display:block;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.doc:hover{border-color:var(--orange)}
+.doc b{display:block}
+.doc span{font-size:.84rem;color:var(--mute)}
+.kbd{font-size:.75rem;color:var(--mute)}
+select,textarea,input[type=text]{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.92rem}
+input[type=file]{color:var(--mute);font-size:.9rem}
+video{width:100%;border-radius:12px;margin-top:10px;background:#000}
+.mk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.mk .t{all:unset;cursor:pointer;font-family:Oswald;color:var(--orange2);min-width:62px}
+.mk .x{all:unset;cursor:pointer;color:var(--mute);margin-left:auto;padding:0 6px}
+</style>
+<style>:root{--bg:#f1f7f7;--panel:#ffffff;--panel2:#dff1f2;--line:#c4e0e2;--ink:#11302f;--mute:#55706f;--orange:#0e7c86;--orange2:#095a61;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(14,124,134,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#f2d64b"/><g fill="#b39a1c"><circle cx="17" cy="15" r="2.6"/><circle cx="29" cy="13" r="2.6"/><circle cx="12" cy="26" r="2.6"/><circle cx="24" cy="24" r="2.6"/><circle cx="36" cy="24" r="2.6"/><circle cx="18" cy="35" r="2.6"/><circle cx="30" cy="35" r="2.6"/></g></svg></div>
+    <div style="flex:1">
+      <h1>匹克球裁判判決訓練器</h1>
+      <p class="sub">依 USA Pickleball《Official Rulebook》2026 年版（國際通用版本）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代 USA Pickleball 官方規則。圖片與動畫為示意圖，非真實比賽畫面。計分方式（傳統或每球得分）、局數與暫停次數依賽會規程而定；國內賽事請以主辦單位的競賽規程為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">USA Pickleball Official Rulebook 2026 規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://pickleballcanada.org/wp-content/uploads/2026/03/2026-Official-Rulebook-EN.pdf"><b>2026 Official Rulebook</b><span>2026 年版匹克球規則（Pickleball Canada 轉載 USA Pickleball 規則，英文 PDF）</span></a><a class="doc" href="https://pickleballcanada.org/wp-content/uploads/2026/04/2026-Rulebook-Change-Document-EN.pdf"><b>2026 Rulebook Changes</b><span>2026 年規則修訂對照（英文 PDF）</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script>
+/* ===================== 共用：工具與圖形引擎 ===================== */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const H=(x,y)=>[[0,x,y]];
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd166"/></marker><pattern id="st" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="8" fill="#151515"/><rect x="4" width="4" height="8" fill="#eee"/></pattern></defs>`;
+function pos(p,t){
+  if(t<=p[0][0])return [p[0][1],p[0][2]];
+  for(let i=1;i<p.length;i++){ if(t<=p[i][0]){const a=p[i-1],b=p[i],f=(t-a[0])/((b[0]-a[0])||1);return [a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]} }
+  const l=p[p.length-1];return [l[1],l[2]];
+}
+const txt=(x,y,s,sz=11,c="#fff")=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#14110f" stroke-width="3">${s}</text>`;
+function star(x,y,r){let d="";for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;d+=(i?"L":"M")+(x+rr*Math.cos(a)).toFixed(1)+","+(y+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#ffd166" stroke="#14110f"/>`}
+
+/* 場景：SPORT.bg[名稱] = {vb, svg, pr(球員半徑), br(球半徑), ball(球顏色)}；SPORT.overlays 為可開關的標示 */
+function drawScene(c,t){
+  const B=SPORT.bg[c.bg]; let s=DEFS+B.svg;
+  Object.entries(SPORT.overlays||{}).forEach(([k,v])=>{if(c[k])s+=v});
+  (c.m||[]).forEach(m=>{
+    if(t<m.t||(m.te!=null&&t>m.te))return;
+    if(m.k==="foot") s+=`<ellipse cx="${m.x}" cy="${m.y}" rx="7" ry="4" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.4"/>`+txt(m.x,m.y-8,m.s,10,"#ffd166");
+    else if(m.k==="star") s+=star(m.x,m.y,m.r||10);
+    else if(m.k==="txt") s+=txt(m.x,m.y,m.s,m.sz||11,m.c||"#fff");
+    else if(m.k==="arrow") s+=`<line x1="${m.x}" y1="${m.y}" x2="${m.x2}" y2="${m.y2}" stroke="${m.c||"#ffd166"}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>`;
+    else if(m.k==="line") s+=`<line x1="${m.x}" y1="${m.y}" x2="${m.x2}" y2="${m.y2}" stroke="${m.c||"#ffd166"}" stroke-width="${m.w||2}" ${m.dash?'stroke-dasharray="5 4"':""}/>`;
+    else if(m.k==="num") s+=`<circle cx="${m.x}" cy="${m.y}" r="9" fill="#ffd166"/><text x="${m.x}" y="${m.y+4}" font-size="11" text-anchor="middle" font-weight="900" fill="#1a0f06">${m.s}</text>`;
+    else if(m.k==="raw") s+=m.s;
+  });
+  (c.e||[]).forEach(e=>{
+    if(e.vis&&(t<e.vis[0]||t>e.vis[1]))return;
+    const [x,y]=pos(e.p,t);
+    if(e.air!=null&&t>=e.air&&(e.airEnd==null||t<=e.airEnd)) s+=`<circle cx="${x}" cy="${y}" r="${(B.pr||9)+5}" fill="none" stroke="#fff" stroke-dasharray="3 3"/>`+txt(x,y-(B.pr||9)-9,"騰空",9);
+    if(e.k==="ball") s+=`<circle cx="${x}" cy="${y}" r="${e.r||B.br||5}" fill="${B.ball||"#e0782a"}" stroke="#3a1a05" stroke-width="1.5"/>`;
+    else{
+      const col=e.c||(e.k==="A"?"#f07c2a":e.k==="R"?"#ffd166":"#3b82f6"), r=e.r||(e.k==="hand"?8:(B.pr||9));
+      s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#14110f" stroke-width="1.5"/><text x="${x}" y="${y+r*.37}" font-size="${r*.95}" font-weight="700" text-anchor="middle" fill="${e.k==="R"?"#1a0f06":"#fff"}">${e.lab||""}</text>`;
+    }
+  });
+  if(c.tm&&t>=c.tm.t0){
+    const v=(Math.min(t,c.tm.t1)-c.tm.t0).toFixed(1), lim=c.tm.lim||3;
+    s+=`<rect x="${c.tm.x-66}" y="${c.tm.y-15}" width="132" height="22" rx="6" fill="#0b0b0b" stroke="#444"/>`+txt(c.tm.x,c.tm.y+1,`${c.tm.lab}：${v} 秒`,11,+v>=lim?"#ff6b6b":"#ffd166");
+  }
+  if(c.sc){
+    let k=c.sc.k[0];for(const kk of c.sc.k)if(t>=kk[0])k=kk;
+    const v=k[2]?Math.max(0,k[1]-(t-k[0])):k[1];
+    s+=`<rect x="${c.sc.x}" y="${c.sc.y}" width="58" height="30" rx="5" fill="#0b0b0b" stroke="#444"/><text x="${c.sc.x+29}" y="${c.sc.y+23}" font-size="20" font-family="Oswald" font-weight="700" fill="#ff3b30" text-anchor="middle">${v<5?v.toFixed(1):Math.ceil(v)}</text><text x="${c.sc.x+29}" y="${c.sc.y+42}" font-size="8.5" fill="#a99d90" text-anchor="middle">${c.sc.lab||"計時器"}</text>`;
+  }
+  return s;
+}
+const sceneSVG=(c,t=99)=>`<svg viewBox="${SPORT.bg[c.bg].vb}" xmlns="http://www.w3.org/2000/svg">${drawScene(c,t)}</svg>`;
+
+/* 特寫圖用 */
+function shoe(x1,x2,yc,dash){return `<rect x="${x1}" y="${yc-14}" width="${x2-x1}" height="28" rx="14" fill="${dash?"none":"#3a332d"}" stroke="#fff" stroke-width="2" ${dash?'stroke-dasharray="5 4"':""}/>`}
+const floorBg=(c="#c98a4b",o=.35)=>`<rect width="400" height="200" fill="#1a1613"/><rect x="6" y="6" width="388" height="188" rx="8" fill="${c}" opacity="${o}"/>`;
+
+/* ===================== 裁判人形（手指逐一繪製） ===================== */
+const SKIN="#e6b48a", SKD="#c98f63", OUT="#6e4329";
+const deg=a=>a*Math.PI/180;
+function finger(x,y,len,a,w=4.6){
+  const ex=x+Math.sin(deg(a))*len, ey=y-Math.cos(deg(a))*len;
+  const nx=x+Math.sin(deg(a))*(len-2.2), ny=y-Math.cos(deg(a))*(len-2.2);
+  return `<line x1="${x}" y1="${y}" x2="${ex.toFixed(2)}" y2="${ey.toFixed(2)}" stroke="${OUT}" stroke-width="${w+1.3}" stroke-linecap="round"/>`+
+         `<line x1="${x}" y1="${y}" x2="${ex.toFixed(2)}" y2="${ey.toFixed(2)}" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round"/>`+
+         `<ellipse cx="${nx.toFixed(2)}" cy="${ny.toFixed(2)}" rx="1.3" ry="1.7" transform="rotate(${a} ${nx.toFixed(2)} ${ny.toFixed(2)})" fill="#f3d2b5" opacity=".9"/>`;
+}
+/* 手：腕在原點、手指朝 -y；拇指在 +x 側。pose：open flat fist thumb point n2 n3 n4 n5 card:#色 */
+function handLocal(pose){
+  const FX=[6.6,2.2,-2.2,-6.6], FL=[15,16.5,15,12], FA=[5,1,-2,-6];
+  const palm=`<path d="M-7,0 L-9,-17 Q-9.5,-21 -6,-21 L6,-21 Q9.5,-21 9,-17 L7.5,0 Z" fill="${SKIN}" stroke="${OUT}" stroke-width="1.1"/>`+
+             `<path d="M-4,-6 Q0,-3 5,-8" stroke="${SKD}" stroke-width=".9" fill="none"/>`;
+  const thumbOut=finger(7.5,-6,13,52,5.2), thumbFlat=finger(8,-5,13,20,5.2), thumbUp=finger(7,-15,14,4,5.4);
+  const thumbFold=`<line x1="8" y1="-5" x2="-3" y2="-12" stroke="${OUT}" stroke-width="6.4" stroke-linecap="round"/><line x1="8" y1="-5" x2="-3" y2="-12" stroke="${SKIN}" stroke-width="5" stroke-linecap="round"/>`;
+  const curl=i=>`<rect x="${FX[i]-2.4}" y="-25" width="4.8" height="9" rx="2.4" fill="${SKIN}" stroke="${OUT}" stroke-width="1"/>`;
+  const fistFront=`<path d="M-9,-13 L9,-13 M-9,-8 L8,-8" stroke="${SKD}" stroke-width="1"/>`+FX.map(x=>`<line x1="${x+2.2}" y1="-24" x2="${x+2.2}" y2="-14" stroke="${OUT}" stroke-width=".7"/>`).join("");
+  const ext=n=>[0,1,2,3].map(i=>i<n?finger(FX[i],-19,FL[i],FA[i]):curl(i)).join("");
+  if(pose.startsWith("card")){const col=pose.split(":")[1]||"#ffd400";
+    return `<rect x="-11" y="-52" width="22" height="30" rx="2" fill="${col}" stroke="#333"/>`+palm+[0,1,2,3].map(curl).join("")+fistFront+thumbFold;}
+  switch(pose){
+    case "open": return [0,1,2,3].map(i=>finger(FX[i],-19,FL[i],FA[i]*1.6)).join("")+palm+thumbOut;
+    case "flat": return [0,1,2,3].map(i=>finger(FX[i],-19,FL[i],0)).join("")+palm+thumbFlat;
+    case "fist": return palm+[0,1,2,3].map(curl).join("")+fistFront+thumbFold;
+    case "thumb": return palm+[0,1,2,3].map(curl).join("")+fistFront+thumbUp;
+    case "point": return ext(1)+palm+thumbFold;
+    case "n2": return ext(2)+palm+thumbFold;
+    case "n3": return ext(3)+palm+thumbFold;
+    case "n4": return ext(4)+palm+thumbFold;
+    case "n5": return [0,1,2,3].map(i=>finger(FX[i],-19,FL[i],FA[i]*1.6)).join("")+palm+thumbOut;
+  }
+}
+function hand(w,ang,pose,k=1.18){
+  const m=w[0]>120?-1:1;
+  return `<g transform="translate(${w[0]} ${w[1]}) rotate(${ang}) scale(${m*k} ${k})">${handLocal(pose)}</g>`;
+}
+function seg(a,b,c,w){return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${OUT}" stroke-width="${w+2}" stroke-linecap="round"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}
+function armDraw(a){
+  const U=SPORT.uniform, s=a.s,e=a.e,w=a.w;
+  const ang=a.ang!=null?a.ang:Math.atan2(w[0]-e[0],-(w[1]-e[1]))*180/Math.PI;
+  const mid=[s[0]+(e[0]-s[0])*(U.sleeve||.5),s[1]+(e[1]-s[1])*(U.sleeve||.5)];
+  const extra=a.flag?`<line x1="${w[0]}" y1="${w[1]}" x2="${a.flag[0]}" y2="${a.flag[1]}" stroke="#555" stroke-width="3"/><path d="M${a.flag[0]},${a.flag[1]} l${a.flag[2]||26},4 l-4,16 l-${(a.flag[2]||26)-4},-4 Z" fill="#ffd400" stroke="#b30000" stroke-width="2"/>`:"";
+  return seg(s,e,SKIN,13)+seg(e,w,SKIN,11)+seg(s,mid,U.shirt,19)+extra+hand(w,ang,a.p);
+}
+const L0=[95,94], R0=[145,94];
+const LD={s:L0,e:[89,140],w:[88,182],p:"flat",ang:178}, RD={s:R0,e:[151,140],w:[152,182],p:"flat",ang:182};
+function ref(arms,extra="",vb="0 -44 240 342"){
+  const U=SPORT.uniform;
+  const legs=U.shorts
+   ?`<path d="M96,168 L119,168 L118,206 L100,206 Z" fill="${U.pants}" stroke="#000"/><path d="M121,168 L144,168 L140,206 L122,206 Z" fill="${U.pants}" stroke="#000"/>
+     <rect x="102" y="206" width="14" height="38" fill="${SKIN}" stroke="${OUT}" stroke-width=".8"/><rect x="124" y="206" width="14" height="38" fill="${SKIN}" stroke="${OUT}" stroke-width=".8"/>
+     <rect x="101" y="238" width="16" height="48" rx="3" fill="${U.socks||"#111"}"/><rect x="123" y="238" width="16" height="48" rx="3" fill="${U.socks||"#111"}"/>`
+   :`<path d="M96,168 L119,168 L117,284 L102,284 Z" fill="${U.pants}" stroke="#000"/><path d="M121,168 L144,168 L138,284 L123,284 Z" fill="${U.pants}" stroke="#000"/>`;
+  return `<svg class="fig" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${DEFS}
+  <defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="${U.shirtD}"/><stop offset=".25" stop-color="${U.shirt}"/><stop offset=".75" stop-color="${U.shirt}"/><stop offset="1" stop-color="${U.shirtD}"/></linearGradient>
+  <radialGradient id="fc" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f0c39b"/><stop offset="1" stop-color="${SKD}"/></radialGradient>
+  <linearGradient id="bgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a433c"/><stop offset=".82" stop-color="#3a342e"/><stop offset=".82" stop-color="${U.floor||"#6b4a2c"}"/><stop offset="1" stop-color="${U.floor2||"#5a3d24"}"/></linearGradient></defs>
+  <rect x="-60" y="-44" width="360" height="342" fill="url(#bgf)"/>
+  <ellipse cx="120" cy="292" rx="44" ry="5" fill="#000" opacity=".35"/>
+  ${legs}
+  <ellipse cx="106" cy="288" rx="13" ry="5.5" fill="${U.shoes||"#0c0c0c"}"/><ellipse cx="134" cy="288" rx="13" ry="5.5" fill="${U.shoes||"#0c0c0c"}"/>
+  <rect x="112" y="58" width="16" height="26" rx="5" fill="${SKD}"/>
+  <path d="M94,88 Q120,80 146,88 L151,100 L146,172 L94,172 L89,100 Z" fill="url(#sh)" stroke="#3d4247"/>
+  <path d="M110,84 L120,98 L130,84" fill="none" stroke="${U.collar||"#222"}" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="93" y="164" width="54" height="8" fill="#111"/><rect x="117" y="164" width="7" height="8" fill="#888"/>
+  <rect x="99" y="106" width="13" height="9" rx="2" fill="${U.badge||"#2b2f33"}"/><text x="105.5" y="113" font-size="5.5" fill="#ddd" text-anchor="middle" font-family="Oswald">REF</text>
+  <ellipse cx="102" cy="48" rx="3.5" ry="6" fill="${SKD}"/><ellipse cx="138" cy="48" rx="3.5" ry="6" fill="${SKD}"/>
+  <ellipse cx="120" cy="46" rx="17" ry="20.5" fill="url(#fc)" stroke="${OUT}" stroke-width=".8"/>
+  ${U.cap?`<path d="M102,34 Q102,17 120,17 Q138,17 138,34 Z" fill="${U.cap}" stroke="#000"/><path d="M101,34 Q120,37 150,31 L149,35 Q120,41 101,38 Z" fill="${U.cap}" stroke="#000"/>`
+         :`<path d="M102,46 Q99,22 120,21 Q141,22 138,46 Q137,33 128,31 Q121,35 110,32 Q104,35 102,46 Z" fill="#2a1c12" stroke="#120b06" stroke-width=".8"/><path d="M110,25 Q120,22 130,26" stroke="#5a3b24" stroke-width="1.2" fill="none"/>`}
+  <path d="M109,40 Q112,38 115,40 M125,40 Q128,38 131,40" stroke="#2a1d14" stroke-width="1.4" fill="none"/>
+  <ellipse cx="112.5" cy="45" rx="1.6" ry="1.9" fill="#1a1a1a"/><ellipse cx="127.5" cy="45" rx="1.6" ry="1.9" fill="#1a1a1a"/>
+  <path d="M120,46 L118,54 L121,55" stroke="${OUT}" stroke-width="1" fill="none"/>
+  <path d="M114,59 Q120,62 126,59" stroke="#8a3f2c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  ${arms.map(armDraw).join("")}${extra}</svg>`;
+}
+
+/* ===================== 匹克球內容包（依 USA Pickleball Official Rulebook 2026，自行改寫） ===================== */
+const PB_RULES="https://pickleballcanada.org/wp-content/uploads/2026/03/2026-Official-Rulebook-EN.pdf";
+const PB_CHG="https://pickleballcanada.org/wp-content/uploads/2026/04/2026-Rulebook-Change-Document-EN.pdf";
+const SPORT={
+  id:"pickleball", name:"匹克球", storeKey:"refTrainer:pickleball:",
+  title:"匹克球裁判判決訓練器", sub:"依 USA Pickleball《Official Rulebook》2026 年版（國際通用版本）",
+  uniform:{shirt:"#0e5f66",shirtD:"#08403f",pants:"#1d2430",collar:"#ffffff",badge:"#f2d64b",floor:"#2f6b8a",floor2:"#245670"},
+  artLabel:a=>a==="sig"?"司線手勢":"規則 "+a,
+  sigArt:["sig"],
+  cats:["發球","發球順序與報分","兩跳規則","廚房（非截擊區）","落點與司線","球網與失誤","暫停與行為"],
+  calls:["界內","出界","失誤（Fault）","廚房違例","兩跳違例","觸網","重打（Replay）","阻礙（Hinder）","技術警告","技術犯規","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，選出失誤、重打或合法"},
+   {id:"kitchen",kind:"cat",cats:["廚房（非截擊區）","兩跳規則"],ic:"🥒",name:"廚房專練",desc:"非截擊區、衝力入廚房、兩跳規則"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖與落點特寫做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"sig",kind:"sig",ic:"✋",name:"司線手勢",desc:"看手勢描述，說出代表的判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依規則章節整理的匹克球規則重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${PB_RULES}">2026 Official Rulebook（PDF）</a>；修訂內容請見 <a href="${PB_CHG}">2026 修訂對照</a>。`,
+  overlays:{},
+};
+
+/* ---------- 球場（俯視，1 公尺 = 26 單位；球網在 x=200；廚房線在 x=144.6 / 255.4） ---------- */
+const PCOURT=`<rect width="400" height="220" fill="#1a1613"/><rect x="10" y="14" width="380" height="192" fill="#2f6b8a" opacity=".6"/>
+ <rect x="25.6" y="30.7" width="348.8" height="158.6" fill="#2a6fa0" stroke="#fff" stroke-width="2"/>
+ <rect x="144.6" y="30.7" width="110.8" height="158.6" fill="#3f8a63" stroke="#fff" stroke-width="2"/>
+ <line x1="25.6" y1="110" x2="144.6" y2="110" stroke="#fff" stroke-width="2"/><line x1="255.4" y1="110" x2="374.4" y2="110" stroke="#fff" stroke-width="2"/>
+ <line x1="200" y1="24" x2="200" y2="196" stroke="#e8e8e8" stroke-width="4"/><circle cx="200" cy="24" r="3" fill="#aaa"/><circle cx="200" cy="196" r="3" fill="#aaa"/>
+ <text x="172" y="26" font-size="8" fill="#cfe" text-anchor="middle">廚房</text><text x="228" y="26" font-size="8" fill="#cfe" text-anchor="middle">廚房</text>
+ <text x="85" y="214" font-size="9" fill="#ddd" text-anchor="middle">A 方</text><text x="315" y="214" font-size="9" fill="#ddd" text-anchor="middle">B 方</text>`;
+const PSIDE=`<rect width="400" height="260" fill="#1a1613"/><rect x="0" y="200" width="400" height="60" fill="#2a6fa0"/>
+ <rect x="143" y="200" width="114" height="60" fill="#3f8a63"/>
+ <line x1="20" y1="200" x2="380" y2="200" stroke="#fff" stroke-width="2"/>
+ <line x1="200" y1="158" x2="200" y2="200" stroke="#e8e8e8" stroke-width="3"/><rect x="196" y="156" width="8" height="4" fill="#fff"/>
+ <line x1="143" y1="196" x2="143" y2="204" stroke="#fff" stroke-width="3"/><line x1="257" y1="196" x2="257" y2="204" stroke="#fff" stroke-width="3"/>
+ <text x="143" y="218" font-size="9" fill="#ddd" text-anchor="middle">廚房線</text><text x="257" y="218" font-size="9" fill="#ddd" text-anchor="middle">廚房線</text>
+ <text x="100" y="20" font-size="11" fill="#a99d90" text-anchor="middle">A 方</text><text x="300" y="20" font-size="11" fill="#a99d90" text-anchor="middle">B 方</text>`;
+SPORT.bg={
+  court:{vb:"0 0 400 220",svg:PCOURT,pr:8,br:3.5,ball:"#f2d64b"},
+  side:{vb:"0 0 400 260",svg:PSIDE,pr:9,br:4,ball:"#f2d64b"},
+};
+
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("發球",["7"],"截擊式發球（Volley serve）時，球拍以由下往上的弧線揮動，擊球點在腰部以下，拍頭沒有高過手腕。",["合法發球","失誤：一定要用下拋發球","失誤：拍頭要高過手腕","重打"],"截擊式發球須符合三項：由下往上的弧線揮拍、擊球點不高於腰部、擊球瞬間拍頭不高過手腕（7.C）。三項都符合就是合法發球。"),
+ q("發球",["7"],"截擊式發球時，發球員在胸口高度擊球。",["失誤（擊球點高於腰部）","合法","重打","只給警告"],"截擊式發球的擊球點不能高於腰部（7.C.3），違反就是發球失誤。"),
+ q("發球",["7"],"截擊式發球時，擊球瞬間拍頭明顯高過手腕（像網球的切削發球）。",["失誤","合法","重打","由接發球方決定"],"擊球瞬間拍頭不得高過手腕關節（7.C.2），違反就是失誤。"),
+ q("發球",["7"],"發球員改用落地式發球（Drop serve）：讓球從手中自然落下，彈地兩次後才揮拍擊球。",["合法發球","失誤：只能彈一次","失誤：落地式只能彈在發球線後","重打"],"落地式發球時球要從自然高度放開、不能往下丟或往上拋，但彈地次數與位置不限（7.D）。"),
+ q("發球",["7"],"落地式發球時，發球員把球用力往地上丟，讓球彈得比較高再擊球。",["失誤（不能把球往下丟）","合法","重打","警告"],"落地式發球的球必須自然放開，不可往下丟或往上拋來增加彈跳（7.D.1、7.D.2）。"),
+ q("發球",["7"],"擊球瞬間，發球員一腳在底線後，另一腳懸空，沒有碰到場地。",["合法","失誤：兩腳都要著地","失誤：腳誤","重打"],"擊球時至少一腳要踩在正確的發球區（底線後、中線與邊線延長線之間）地面上，且雙腳都不能碰到場內或發球區外（7.A）。另一腳懸空是可以的。"),
+ q("發球",["7"],"擊球瞬間，發球員的前腳腳尖壓到底線。",["失誤（腳誤）","合法","重打","警告"],"發球擊球時，雙腳都不能碰到場地（底線屬於場地），壓線就是失誤（7.A.2）。"),
+ q("發球",["7","13"],"發球擦網後越過廚房，落在斜對角的發球區內。",["好球，繼續比賽","重打（Let）","發球失誤","接發球方得分"],"匹克球發球沒有「擦網重發」。發球碰網後只要越過廚房、落在正確發球區就是好球，繼續比賽（7.E、13.A）。"),
+ q("發球",["7"],"發球打到發球員的搭檔身上。",["失誤","重打","好球","由裁判決定重打"],"發球碰到發球員本人或搭檔（含穿戴與手持物）是失誤（7.E.4）。"),
+ q("發球",["7"],"發球在落地前打到場邊的永久固定物（例如頭頂上的燈架）。",["發球失誤","重打","好球","接發球方失分"],"發球落地前碰到永久固定物是發球方失誤（7.E.3）。"),
+ q("發球",["6"],"裁判還在報分，發球員就發球了。",["失誤","重打","好球","只給提醒"],"必須等分數完整報完才能發球；報分時就擊球，是發球方失誤（6.C）。"),
+ q("發球",["6"],"分數報完後，發球員過了 12 秒才發球。",["失誤（超過 10 秒）","合法","警告","重打"],"報完分後，發球員有 10 秒可以發球（6.D），超過就是失誤。"),
+
+ q("發球順序與報分",["5","6"],"雙打比賽開始時，正確的報分是？",["0–0–2","0–0–1","0–0","1–0–1"],"雙打用三個數字：發球方分數、接發球方分數、發球員序號。開局第一發只有一位發球員，所以報「0–0–2」（6.B.2）。"),
+ q("發球順序與報分",["5"],"單打時，發球員的分數是 7 分。應該從哪一邊發球？",["左邊（奇數）","右邊","任選一邊","由接發球方決定"],"單打時發球員分數為 0 或偶數從右邊發，奇數從左邊發（5.A）。"),
+ q("發球順序與報分",["4"],"傳統計分（發球得分制）下，接發球方贏了這一球。結果？",["不得分，換發（第二發球員或換邊發球）","接發球方得 1 分","雙方各得 1 分","重打"],"傳統計分只有發球方能得分；接發球方贏球只會讓發球權轉移。2026 年版另有選用的每球得分制（Rally scoring），要看賽會採用哪種。"),
+ q("發球順序與報分",["5"],"雙打一位球員發現對方站錯位置，在對打中喊停。裁判確認他說得對。",["重打","喊停的一方失誤","對方失誤","比分照算，不處理"],"任何球員可以喊停指出發球員或站位錯誤；指正正確就重打，指正錯誤則喊停的一方失誤（5.C.1）。"),
+ q("發球順序與報分",["5"],"雙打中，應該接發球的是 B1，結果 B2 接了發球並打回去。",["接發球方失誤","重打","好球，繼續比賽","發球方失誤"],"由錯誤的接發球員回擊發球，是接發球方失誤（5.C.1.c）。"),
+ q("發球順序與報分",["5"],"一球結束後才發現剛剛是錯誤的發球員發球。",["該球結果照算，之後更正","整球重打","發球方失誤並扣分","雙方各減一分"],"錯誤在對打結束後才發現，該球結果維持不變（5.C.2）。"),
+ q("發球順序與報分",["4","15"],"一般單局比賽，比數 10–10。下一分發球方得分，比數 11–10。比賽結束了嗎？",["還沒，要領先 2 分","結束，先到 11 分","打到 12 分就結束","由裁判決定"],"一般為 11 分制且須領先 2 分（4、15.C）。團體賽可能採領先 1 分，要看賽會規定。"),
+
+ q("兩跳規則",["10"],"A 發球後，B 在球落地前就截擊回去。",["B 失誤（違反兩跳規則）","合法","重打","A 失誤"],"兩跳規則：發球與回發球都必須先彈地一次才能擊回（10.A）。接發球員截擊發球是失誤（10.A.1）。"),
+ q("兩跳規則",["10"],"B 正常回發球，A 的搭檔站在底線附近，在球落地前就截擊。",["A 方失誤（回發球也要先彈地）","合法","重打","B 方失誤"],"回發球同樣要讓它先彈地一次，發球方才能回擊；發球方截擊回發球是失誤（10.A.2）。"),
+ q("兩跳規則",["10"],"發球彈地、回發球也彈地之後，第三拍 A 在空中截擊。",["合法","失誤","重打","要彈地才合法"],"兩跳規則只管發球與回發球。兩次彈地之後，雙方都可以截擊（只要不在廚房裡）。"),
+
+ q("廚房（非截擊區）",["11"],"A 站在廚房裡，等球彈地一次後擊球。",["合法","失誤","重打","警告"],"廚房只禁止截擊。球彈地後，球員可以在廚房內擊球（11.A）。"),
+ q("廚房（非截擊區）",["11","3"],"A 在網前截擊時，腳尖踩到廚房線。",["失誤（廚房線屬於廚房）","合法","重打","警告"],"廚房線是廚房的一部分（3.A.4）。截擊時碰到廚房（含廚房線）就是失誤（11.A.1）。"),
+ q("廚房（非截擊區）",["11"],"A 在廚房線後截擊得分，但收不住衝力，在球已經死球後才踩進廚房。",["A 失誤","A 得分","重打","球已死，沒有違例"],"截擊後因衝力進入廚房，即使球已經死球仍算失誤（11.A.2）。"),
+ q("廚房（非截擊區）",["11"],"A 截擊時人在廚房外，但他的球拍在揮拍中碰到廚房地面。",["失誤","合法","重打","只要腳沒進去就合法"],"截擊時，球員身體、衣物或手上的東西（含球拍）碰到廚房都算失誤（11.A.1）。"),
+ q("廚房（非截擊區）",["11"],"A 原本站在廚房內，球飛來時他往後跳，雙腳在空中、還沒落回廚房外就截擊。",["失誤","合法","重打","看他落在哪裡"],"站在廚房裡的球員，必須雙腳都回到廚房外的地面後才能截擊（11.A.3）。"),
+ q("廚房（非截擊區）",["11"],"A 截擊時人在廚房外，他的搭檔此時正站在廚房裡。",["合法","A 方失誤","重打","搭檔要先出來"],"廚房違例只看擊球的人。搭檔站在廚房內不影響 A 的截擊。"),
+ q("廚房（非截擊區）",["11"],"A 在廚房外截擊完，帽子掉進廚房（球還在比賽中）。",["失誤","合法","重打","要看帽子掉的時間"],"截擊動作造成身上穿戴的物品落入廚房，算截擊者進入廚房，判失誤（11.A）。"),
+
+ q("落點與司線",["8"],"回擊的球落在底線上（球的一部分碰線）。",["界內","出界","重打","由球員協商"],"除了發球落在廚房線外，球碰到任何線都算界內（3.A.4、8.B）。"),
+ q("落點與司線",["7","8"],"發球落在廚房線上。",["發球失誤（出界）","好球","重打","由裁判決定"],"發球必須越過廚房，落在廚房線上就算出界（8.C）。"),
+ q("落點與司線",["7","8"],"發球落在接發球區的底線上。",["好球","出界","重打","失誤"],"發球區的邊線、中線與底線都屬於發球區，落在這些線上是好球（8.B）。"),
+ q("落點與司線",["8"],"非正式比賽，B 不確定球有沒有出界。",["判界內","判出界","重打","問旁觀者後決定"],"只要有疑問，就判界內（8.D）。只有清楚看到球與線之間有空隙才能喊出界（8.E）。"),
+ q("落點與司線",["8"],"B1 喊「出界」，B2 說「我看是界內」。",["判界內","判出界","重打","由裁判看重播"],"同隊兩人看法不同時，判界內（8.H）。"),
+ q("落點與司線",["8"],"2026 年版：B 和搭檔討論了好幾秒，才回頭喊「出界」。",["不應接受，司線須立即判定","有效，出界","重打","由對方決定"],"2026 年版強調出界判定必須即時，延遲的判定不被鼓勵；猶豫時比賽繼續。"),
+ q("落點與司線",["10"],"A 的球顯然會飛出底線很遠，B 站在場外，用手接住了這顆球。",["B 失誤","A 失誤（球會出界）","重打","B 得分"],"球在落地前碰到球員（不論站在場內或場外）都算該球員失誤（10.C.3）。應該讓球落地再判出界。"),
+
+ q("球網與失誤",["13"],"對打中，A 截擊後收不住，大腿碰到球網，此時球還沒落地。",["A 失誤","合法","重打","B 失誤"],"球還在比賽中時，球員身體、衣物或球拍碰到球網或網柱，都是失誤（13.G）。"),
+ q("球網與失誤",["13"],"A 把球拍伸過網，在球還沒越網之前就擊球。",["A 失誤","合法","重打","B 失誤"],"在球越網前擊球是失誤（13.F）。"),
+ q("球網與失誤",["13"],"B 的回球從網柱外側繞過、低於球網高度，落在 A 的場內。",["好球","失誤","重打","發球方得分"],"球可以從網柱外側繞過，不論高低，落在場內就是好球（13.C）。"),
+ q("球網與失誤",["13"],"A 擊球後隨揮越過球網的垂直延伸面，但沒有碰到球網。",["合法","失誤","重打","警告"],"擊到球之後隨揮越過網面是可以的（13.I.1）；擊球前越過，或沒擊到球就越過，才是失誤。"),
+ q("球網與失誤",["10"],"A 一次揮拍中，球連續碰到球拍兩次，揮拍方向一致。",["合法","失誤（連擊）","重打","警告"],"一次連續、同方向的揮拍中意外碰到兩次是合法的（10.D.1）；不是一次揮拍，或兩位隊友都碰到球，才是失誤。"),
+ q("球網與失誤",["12"],"A 擊球前球拍脫手，球拍飛出去打到球並過網。",["A 失誤","好球","重打","B 失誤"],"擊球時必須手握球拍（12.B）。拋出的球拍打到球是失誤。"),
+ q("球網與失誤",["13"],"2026 年版：B 的球越網、在 A 的場內彈地後，再撞到網柱。",["B 得分（好球），依規則不算自動失誤","重打","B 失誤","A 得分"],"2026 年版修訂：球已經過網並在場內彈地後才碰網柱，不再一律算失誤，可能成為合法的致勝球。"),
+ q("球網與失誤",["9"],"對打中，一顆鄰場的球滾進場內，A 立即喊停。",["重打（阻礙）","A 失誤","比賽繼續","B 得分"],"外來干擾造成的阻礙由球員喊停，判重打（9.C）。正式比賽須由裁判確認，不成立的阻礙要判喊停方失誤。"),
+
+ q("暫停與行為",["21"],"11 分制的一般比賽，每隊有幾次標準暫停？",["2 次，每次最多 1 分鐘","1 次，2 分鐘","3 次，30 秒","不限次數"],"11 分與 15 分制每隊 2 次，21 分制 3 次，每次最長 1 分鐘（21.A）。"),
+ q("暫停與行為",["21"],"11 分制的單局比賽（或決勝局），什麼時候換邊？",["一方先得 6 分時","5 分時","8 分時","不用換邊"],"11 分制在一方得 6 分時換邊，15 分制 8 分、21 分制 11 分時換邊（21.B）。"),
+ q("暫停與行為",["21"],"球已經發出後，A 才請求暫停。",["A 失誤","暫停有效","重打後暫停","警告"],"暫停必須在兩球之間、下一發之前提出，太晚提出是失誤（21.A.2）。"),
+ q("暫停與行為",["10","20"],"B 準備擊球時，A 突然大叫、跺腳想干擾對方。",["A 失誤（干擾）","重打","警告","合法"],"不得故意干擾正要擊球的對手（10.F）。正式比賽由裁判判定，干擾成立判失誤（20.I）。"),
+ q("暫停與行為",["21"],"球員受傷請求醫療暫停。每場最多多久？",["一次，最多 15 分鐘","兩次，各 5 分鐘","不限","一次，3 分鐘"],"每場比賽可有一次醫療暫停，最長 15 分鐘（21.C）。"),
+ q("暫停與行為",["20"],"2026 年版：比賽開始前，球員在場邊對裁判大聲謾罵。",["可以給警告或技術犯規","比賽還沒開始，無法處罰","直接判輸","交給賽事總監，裁判不處理"],"2026 年版明確規定，球員在比賽開始前、在場邊的行為也可以被警告或處罰。"),
+];
+
+/* ---------- 特寫圖 ---------- */
+const lineImg=(dy,lab,lineLab,kit)=>`<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#1a1613"/><rect x="0" y="40" width="300" height="160" fill="#2a6fa0"/>
+ ${kit?`<rect x="0" y="102" width="300" height="98" fill="#3f8a63"/>`:""}
+ <rect x="0" y="92" width="300" height="10" fill="#fff"/>${txt(150,70,kit?"發球區":"場外",11,"#ddd")}${txt(150,155,kit?"廚房":"場內",11,"#ddd")}${txt(40,88,lineLab,10,"#ddd")}
+ <circle cx="150" cy="${82+dy}" r="11" fill="#f2d64b" stroke="#8a7a1a"/><circle cx="146" cy="${79+dy}" r="1.6" fill="#8a7a1a"/><circle cx="154" cy="${84+dy}" r="1.6" fill="#8a7a1a"/>${txt(150,30,lab,11,"#ffd166")}</svg>`;
+const footImg=(onLine)=>`<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#1a1613"/><rect x="0" y="40" width="300" height="160" fill="#2a6fa0"/>
+ <rect x="0" y="120" width="300" height="80" fill="#3f8a63"/><rect x="0" y="112" width="300" height="10" fill="#fff"/>${txt(250,106,"廚房線",10,"#ddd")}${txt(150,175,"廚房",11,"#ddd")}${txt(150,60,"廚房外",10,"#ddd")}
+ ${shoe(110,190,onLine?110:84)}${txt(150,30,"截擊瞬間，前腳的位置",11,"#ffd166")}</svg>`;
+const PCLOSE={
+  baseTouch:lineImg(14,"回擊球的落點：球碰到底線","底線",false),
+  kitServe:lineImg(14,"發球的落點：球碰到廚房線","廚房線",true),
+  footOn:footImg(true),
+  footOff:footImg(false),
+};
+
+/* ---------- 司線手勢 ---------- */
+const SIGNALS=[
+ ["司線員喊「Out」，手臂向側面平伸，指向球出界的方向","出界"],
+ ["司線員雙手在腰前向場內伸出，掌心朝下","界內"],
+ ["司線員用雙手遮住眼睛","視線被擋，無法判定"],
+];
+const FIGS={
+  "出界":ref([LD,{s:R0,e:[186,96],w:[226,96],p:"point",ang:96}],"","-20 -44 280 342"),
+  "界內":ref([{s:L0,e:[70,128],w:[48,166],p:"flat",ang:-150},{s:R0,e:[170,128],w:[192,166],p:"flat",ang:150}],"","-20 -44 280 342"),
+  "視線被擋，無法判定":ref([{s:L0,e:[88,110],w:[108,52],p:"flat",ang:30},{s:R0,e:[152,110],w:[132,52],p:"flat",ang:-30}]),
+};
+
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"pb:baseTouch",svg:PCLOSE.baseTouch,q:"對打中回擊的球落點如圖：球碰到底線。判決？",opts:["界內","出界","重打","由球員協商"],exp:"除了發球碰到廚房線之外，球碰到任何線都算界內。",art:["8"]},
+ {key:"pb:kitServe",svg:PCLOSE.kitServe,q:"發球的落點如圖：球碰到廚房線。判決？",opts:["發球失誤（出界）","好球","重打","接發球方失誤"],exp:"發球必須越過廚房；落在廚房線上算出界（8.C）。",art:["7","8"]},
+ {key:"pb:footOn",svg:PCLOSE.footOn,q:"A 在空中截擊時，前腳的位置如圖（鞋子壓到廚房線）。判決？",opts:["失誤（廚房違例）","合法","重打","警告"],exp:"廚房線屬於廚房；截擊時碰到廚房線就是失誤。",art:["11"]},
+ {key:"pb:footOff",svg:PCLOSE.footOff,q:"A 截擊時，前腳的位置如圖（在廚房線後，沒有碰線）。只看腳的位置，判決？",opts:["合法","失誤","重打","警告"],exp:"腳在廚房線外、沒有碰線，截擊合法。但要注意截擊後不能因衝力踩進廚房。",art:["11"]},
+ {key:"pb:serveBox",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"A",p:H(16,150)},{k:"B",lab:"B",p:H(384,70)}],m:[{t:0,k:"txt",x:200,y:12,s:"A 從右半邊發球的落點",sz:10},{t:0,k:"arrow",x:24,y:148,x2:290,y2:150},{t:0,k:"star",x:290,y:150,r:6}]}),q:"A 從右半邊（下方）發球，落點如圖（星號）。判決？",opts:["發球失誤：應落在斜對角（上方）的發球區","好球","重打","接發球方失誤"],exp:"發球要落在斜對角的發球區。A 從下半邊發球，應落在 B 那側上半部的發球區；圖中落在同側下半部，是失誤。",art:["7"]},
+];
+
+/* ---------- 動畫片段（俯視：A 在左、B 在右） ---------- */
+const CLIPS=[
+ {key:"pbc:momentum",q:"俯視視角。A 在網前截擊得分，注意 A 截擊後腳步的位置。判決？",opts:["A 失誤（衝力進入廚房）","A 得分","重打","B 失誤"],exp:"截擊後因衝力踩進廚房，即使球已經結束，仍是失誤（11.A.2）。",art:["11"],
+  c:{bg:"court",dur:2.8,e:[{k:"A",lab:"A",p:[[0,128,80],[1.0,138,80],[1.6,152,80],[2.8,152,80]]},{k:"B",lab:"B",p:H(300,90)},
+   {k:"ball",p:[[0,300,90],[1.0,140,82],[1.5,300,140],[1.8,330,160],[2.8,330,160]]}],
+   m:[{t:1.0,k:"star",x:140,y:80,r:7},{t:1.6,k:"foot",x:152,y:92,s:"踩進廚房"}],caps:[[0,1.0,"A 在廚房線後截擊"],[1.0,1.5,"球打到 B 那邊得分"],[1.5,2.4,"A 收不住，一腳踩進廚房"]]}},
+ {key:"pbc:twobounce",q:"俯視視角。A 發球，B 回擊。注意 A 方第三拍擊球前，球有沒有落地。判決？",opts:["A 方失誤（回發球沒彈地就截擊）","合法","重打","B 方失誤"],exp:"兩跳規則：回發球也必須先彈地一次，發球方才能擊回（10.A.2）。",art:["10"],
+  c:{bg:"court",dur:3.0,e:[{k:"A",lab:"A",p:[[0,18,150],[1.8,60,140],[3.0,60,140]]},{k:"B",lab:"B",p:H(382,70)},
+   {k:"ball",p:[[0,24,148],[0.8,320,70],[1.0,370,68],[1.9,64,138],[2.4,300,120],[3.0,330,120]]}],
+   m:[{t:0.8,k:"star",x:320,y:70,r:6},{t:1.9,k:"star",x:64,y:138,r:7}],caps:[[0,0.9,"A 發球，球在 B 的發球區彈地"],[1.0,1.8,"B 回發球"],[1.8,2.4,"A 在球落地前就截擊"]]}},
+ {key:"pbc:servekit",q:"側面視角，A 發球。注意發球落點與廚房線的位置。判決？",opts:["發球失誤（落在廚房線上）","好球","重打","接發球方失誤"],exp:"發球必須越過廚房線；落在廚房線上算出界（8.C）。",art:["7","8"],
+  c:{bg:"side",dur:2.4,e:[{k:"A",lab:"A",p:H(30,180)},{k:"B",lab:"B",p:H(370,180)},
+   {k:"ball",p:[[0,40,185],[0.7,140,140],[1.3,230,150],[1.6,257,198],[2.1,290,170],[2.4,310,160]]}],
+   m:[{t:1.6,k:"star",x:257,y:198,r:7}],caps:[[0,0.7,"A 截擊式發球"],[1.2,1.8,"球落在廚房線上"]]}},
+];
+
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "3":{t:"場地與器材",s:["場地長 13.41 公尺、寬 6.10 公尺；球網中央高 0.86 公尺、網柱處 0.91 公尺。","廚房（非截擊區）為網兩側各 2.13 公尺；廚房線屬於廚房。","發球區的邊線、中線與底線都屬於發球區；發球區是底線後、中線與邊線延長線之間。"]},
+ "4":{t:"得分",s:["傳統計分只有發球方能得分；一般 11 分制、須領先 2 分。","2026 年版：部分賽制可選用每球得分制（Rally scoring），贏球的一方得分。"]},
+ "5":{t:"站位與發球順序",s:["單打：發球員分數 0 或偶數從右邊發，奇數從左邊。","雙打：兩位隊友都發過後才換發；開局第一發的一方只有第二發球員。","任何球員可喊停指出站位或發球員錯誤；正確就重打，錯誤則喊停方失誤。","錯誤的接發球員回擊是接發球方失誤；對打結束後才發現則結果照算。"]},
+ "6":{t:"準備與報分",s:["報分前可舉拍、舉手或轉身表示未準備好。","單打報兩個數字，雙打報三個數字（開局 0–0–2）。","報分完成前發球是失誤；報完分後須在 10 秒內發球。"]},
+ "7":{t:"發球",s:["至少一腳著地在發球區，雙腳都不能碰到場地或發球區外。","截擊式發球：由下往上弧線揮拍、擊球點不高於腰部、拍頭不高於手腕。","落地式發球：球從自然高度放開，不可丟或拋，彈地次數不限。","發球須越過廚房落在斜對角發球區；碰網後落進發球區仍是好球（沒有重發）。","發球碰到發球員或搭檔、或落地前碰到永久固定物都是失誤。"]},
+ "8":{t:"司線",s:["球碰到線算界內；但發球落在廚房線上算出界。","有疑問就判界內；只有清楚看到空隙才能喊出界。","同隊兩人看法不同時判界內。","2026 年版：出界判定須即時，延遲判定不被接受。"]},
+ "9":{t:"死球、失誤與阻礙",s:["失誤、阻礙或司線判定都使球成為死球。","阻礙（如外來的球滾進場）判重打；正式比賽須裁判確認，不成立則喊停方失誤。"]},
+ "10":{t:"對打中的情況",s:["兩跳規則：發球與回發球都要先彈地一次。","球在落地前碰到球員或其穿戴物是該球員失誤（不論在場內或場外）。","回擊球落地前碰到永久固定物是擊球方失誤。","一次連續同方向揮拍的連擊合法；兩位隊友都碰到球是失誤。","不得故意干擾正要擊球的對手。"]},
+ "11":{t:"廚房（非截擊區）",s:["截擊時不能碰到廚房（含廚房線），身上穿戴與手持物也算。","截擊後因衝力進入廚房也算失誤，即使球已死球。","從廚房內出來的球員，雙腳都要回到廚房外才能截擊。","球彈地後可以在廚房內擊球。"]},
+ "12":{t:"擊球時的球拍",s:["擊球時必須手握球拍；拋出的球拍擊球是失誤。","持球、帶球（球停在拍面上）是失誤。"]},
+ "13":{t:"球網與網柱",s:["對打中的球碰網仍在比賽中；回擊球卡在網上則重打。","從網柱外側繞過的球合法；從網與網柱之間穿過是失誤。","球還在比賽中時，身體、衣物或球拍碰到球網或網柱是失誤。","球越網前擊球是失誤；擊球後隨揮越網合法。","2026 年版：球過網並在場內彈地後才碰網柱，不再一律算失誤。"]},
+ "15":{t:"賽制與計分方式",s:["賽會可採用 11、15、21 分制及三戰兩勝等；一般須領先 2 分。","團體賽可採領先 1 分即勝。"]},
+ "20":{t:"正式比賽的情況",s:["阻礙須由裁判確認，不成立則喊停方失誤。","干擾成立時由裁判判失誤。","2026 年版：比賽開始前在場邊的行為也可被警告或處罰。"]},
+ "21":{t:"暫停與換邊",s:["標準暫停：11、15 分制每隊 2 次，21 分制 3 次，每次最多 1 分鐘。","暫停須在兩球之間提出，太晚提出是失誤。","單局或決勝局換邊：11 分制 6 分、15 分制 8 分、21 分制 11 分時。","醫療暫停每場一次，最長 15 分鐘。"]},
+ "sig":{t:"司線手勢",s:["出界：喊「Out」並手臂平伸指向出界方向。","界內：雙手在腰前伸出、掌心朝下。","視線被擋：雙手遮住眼睛。"]},
+};
+
+/* ===================== 共用：訓練器邏輯 =====================
+ */
+/* 各運動內容包須提供：SPORT、SCEN、SIGNALS、FIGS、IMGQ、CLIPS、RULES */
+const S=SPORT;
+const GL=(typeof GLOSSARY!=="undefined")?GLOSSARY:[];
+const TAC=(typeof TACTICS!=="undefined")?TACTICS:[];
+let selCats=new Set(S.cats), qCount=10;
+let deck=[], idx=0, correct=0, answered=false, log=[], mode=null, tId=null, tLeft=0;
+const store={
+  get(k,d){try{const v=localStorage.getItem(S.storeKey+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(S.storeKey+k,JSON.stringify(v));localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}}
+};
+let mem={best:store.get("best",{}),wrong:store.get("wrong",[])};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+
+/* 圖片題中的手勢圖：每個 FIGS 自動成為一題 */
+Object.entries(FIGS).forEach(([name,svg])=>{
+  const others=shuffle(SIGNALS.map(s=>s[1]).filter(n=>n!==name)).slice(0,3);
+  IMGQ.push({key:"fig:"+name,svg,q:"圖中裁判的手勢代表什麼？",opts:[name,...others],exp:"這是「"+name+"」的手勢："+((SIGNALS.find(s=>s[1]===name)||["",""])[0])+"。",art:S.sigArt});
+});
+function sigQ(){
+  return SIGNALS.map(([d,m])=>{
+    const others=shuffle(SIGNALS.filter(s=>s[1]!==m)).slice(0,3).map(s=>s[1]);
+    return {cat:"手勢",q:"裁判做出這個手勢：「"+d+"」。代表什麼？",opts:[m,...others],exp:"「"+d+"」＝"+m+"。",key:"sig:"+m,art:S.sigArt};
+  });
+}
+const keyOf=q=>q.key||q.q;
+const scenPool=cats=>SCEN.filter(q=>!cats||cats.includes(q.cat)).map(q=>({...q,key:q.q}));
+const imgPool=()=>IMGQ.map(q=>({...q,cat:"圖片判讀"}));
+const clipPool=()=>CLIPS.map(q=>({...q,cat:"動畫片段"}));
+function glossQ(){
+  const out=[];
+  GL.forEach(g=>{
+    const same=GL.filter(x=>x!==g&&x.cat===g.cat), other=GL.filter(x=>x!==g&&x.cat!==g.cat);
+    const pick=n=>shuffle(same).concat(shuffle(other)).slice(0,n);
+    out.push({cat:"術語",key:"gl:"+g.t,q:"「"+g.t+(g.en?"（"+g.en+"）":"")+"」是什麼意思？",opts:[g.d,...pick(3).map(x=>x.d)],exp:"「"+g.t+"」："+g.d+(g.x?"<br>"+g.x:"")});
+    out.push({cat:"術語",key:"glr:"+g.t,q:"下面描述的是哪一個術語？\n"+g.d,opts:[g.t,...pick(3).map(x=>x.t)],exp:"這是「"+g.t+(g.en?"（"+g.en+"）":"")+"」。"+(g.x?"<br>"+g.x:"")});
+  });
+  return out;
+}
+function tacQ(){
+  return TAC.filter(t=>t.c).map(t=>({cat:"戰術動畫",key:"tac:"+t.name,c:t.c,q:"看完這段動畫，這是哪一種戰術或打法？",
+    opts:[t.name,...shuffle(TAC.filter(x=>x!==t)).slice(0,3).map(x=>x.name)],exp:"<b>"+t.name+(t.en?"（"+t.en+"）":"")+"</b>："+t.desc+(t.key?"<br>重點："+t.key:""),art:t.art}));
+}
+const allPool=()=>[...scenPool(),...sigQ(),...imgPool(),...clipPool(),...glossQ(),...tacQ(),...(typeof passQ==="function"?passQ():[])];
+
+/* 規則依據 */
+function artsOf(q){return q.art||(S.artKey&&S.artKey[q.key])||[]}
+function ruleBlock(q){
+  const arts=artsOf(q); if(!arts.length)return "";
+  return `<div class="rules"><div class="rh">📖 規則依據</div>`+arts.map(a=>{const r=RULES[a];return r?`<details><summary>${S.artLabel(a)}　${r.t}</summary><ul>${r.s.map(x=>`<li>${x}</li>`).join("")}</ul></details>`:""}).join("")+
+  `<div class="kbd">以上為條文重點整理，非官方原文。${S.docsInline}</div></div>`;
+}
+function renderRules(filter=""){
+  const f=filter.trim();
+  const list=Object.entries(RULES).filter(([a,r])=>!f||(S.artLabel(a)+r.t+r.s.join("")).includes(f));
+  $("#ruleList").innerHTML=list.length?list.map(([a,r])=>`<details class="rcard"${f?" open":""}><summary><b>${S.artLabel(a)}</b>　${r.t}</summary><ul>${r.s.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join(""):`<p class="kbd">找不到符合的條文。</p>`;
+}
+
+/* ===================== 學習頁（術語與戰術） ===================== */
+/* 通用戰術動畫播放器：暫停／繼續、拖曳進度、慢速播放 */
+function tacPlayer(c,svg,cap,box){
+  const P={t:0,playing:false,last:0,raf:0,speed:+(localStorage.getItem("tacSpeed")||1)||1};
+  box.innerHTML=`<div class="ctrl" style="margin-top:6px"><button class="btn sm" data-a="pp">▶ 播放</button><input type="range" data-a="sc" min="0" max="${c.dur}" step="0.01" value="0" style="flex:1;min-width:120px"><span class="kbd" data-a="tl"></span></div>
+    <div class="row" style="margin:10px 0 16px;row-gap:10px"><span class="kbd">速度</span>${[1,0.75,0.5,0.25].map(s=>`<button class="chip ${s===P.speed?"on":""}" data-s="${s}">${s===1?"正常":s+"×"}</button>`).join("")}</div>`;
+  const pp=box.querySelector('[data-a="pp"]'),sc=box.querySelector('[data-a="sc"]'),tl=box.querySelector('[data-a="tl"]');
+  const draw=()=>{svg.innerHTML=drawScene(c,P.t);const k=(c.caps||[]).filter(k=>P.t>=k[0]&&P.t<=k[1]).pop();if(cap)cap.textContent=k?k[2]:"";
+    sc.value=P.t;tl.textContent=P.t.toFixed(1)+" / "+c.dur.toFixed(1)+" 秒";pp.textContent=P.playing?"❚❚ 暫停":(P.t>=c.dur?"↺ 重播":(P.t>0?"▶ 繼續":"▶ 播放"))};
+  const step=now=>{if(!P.playing)return;P.t=Math.min(c.dur,P.t+(now-P.last)/1000*P.speed);P.last=now;if(P.t>=c.dur)P.playing=false;draw();if(P.playing)P.raf=requestAnimationFrame(step)};
+  P.stop=()=>{P.playing=false;cancelAnimationFrame(P.raf)};
+  P.toggle=()=>{if(P.playing){P.stop();draw();return}if(P.t>=c.dur)P.t=0;P.playing=true;P.last=performance.now();draw();P.raf=requestAnimationFrame(step)};
+  pp.onclick=P.toggle;
+  sc.oninput=e=>{P.stop();P.t=+e.target.value;draw()};
+  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{P.speed=+b.dataset.s;try{localStorage.setItem("tacSpeed",P.speed)}catch(e){}
+    box.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",x===b))});
+  draw();return P;
+}
+let LT="gl",LV="全部"; const MINI=[];
+function stopMini(){MINI.forEach(m=>m.stop());MINI.length=0}
+function playMini(i){
+  const t=TAC[i]; if(!t||!t.c)return;
+  const P=tacPlayer(t.c,document.getElementById("tsvg"+i),document.getElementById("tcap"+i),document.getElementById("tctl"+i));
+  MINI.push(P); P.toggle();
+}
+function renderLearn(){
+  stopMini();
+  const f=$("#learnSearch").value.trim();
+  const tabs=[["gl","📚 術語"],["tac","🧠 戰術"]].filter(([k])=>k==="gl"?GL.length:TAC.length);
+  $("#learnTabs").innerHTML=tabs.map(([k,n])=>`<button class="chip ${k===LT?"on":""}" data-t="${k}">${n}</button>`).join("");
+  document.querySelectorAll("#learnTabs .chip").forEach(b=>b.onclick=()=>{LT=b.dataset.t;renderLearn()});
+  if(LT==="gl"){
+    const list=GL.filter(g=>!f||(g.t+(g.en||"")+g.d+(g.x||"")).toLowerCase().includes(f.toLowerCase()));
+    const cats=[...new Set(list.map(g=>g.cat))];
+    $("#learnList").innerHTML=list.length?cats.map(c=>`<div class="gl-cat">${c}</div>`+list.filter(g=>g.cat===c).map(g=>`<div class="gl"><b>${g.t}</b>${g.en?`<span class="en">${g.en}</span>`:""}<p>${g.d}</p>${g.x?`<p class="kbd">${g.x}</p>`:""}</div>`).join("")).join(""):`<p class="kbd">找不到符合的術語。</p>`;
+  }else{
+    const lvOf=t=>t.mine?"我的":(t.lv||"基礎"), lvs=["全部",...["基礎","進階","我的"].filter(l=>TAC.some(t=>lvOf(t)===l))];
+    const idxs=TAC.map((t,i)=>i).filter(i=>(LV==="全部"||lvOf(TAC[i])===LV)&&(!f||(TAC[i].name+(TAC[i].en||"")+TAC[i].desc).includes(f)));
+    $("#learnList").innerHTML=(lvs.length>2?`<div class="row" style="margin-bottom:10px">${lvs.map(l=>`<button class="chip ${l===LV?"on":""}" data-lv="${l}">${l}</button>`).join("")}</div>`:"")+(idxs.length?idxs.map(i=>{const t=TAC[i];return `<div class="tac"><h4>${t.name}${t.mine?`<span class="mine">我的</span>`:t.lv==="進階"?`<span class="mine" style="background:#7c3aed">進階</span>`:""}${t.en?` <span class="kbd">${t.en}</span>`:""}</h4><p style="margin:0">${t.desc}</p>${t.steps?`<ol>${t.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}${t.key?`<p class="kbd" style="margin:6px 0 0">重點：${t.key}</p>`:""}${t.c?`<svg id="tsvg${i}" viewBox="${S.bg[t.c.bg].vb}">${drawScene(t.c,0)}</svg><div class="cap" id="tcap${i}"></div><div id="tctl${i}"><button class="btn sm" data-p="${i}">▶ 播放動畫</button></div>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的戰術。</p>`);
+    document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{LV=b.dataset.lv;renderLearn()});
+    document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>playMini(+b.dataset.p));
+  }
+}
+$("#learnSearch").oninput=renderLearn;
+$("#learnBack").onclick=()=>{stopMini();renderHome();show("home")};
+
+/* ===================== 首頁 ===================== */
+function renderHome(){
+  $("#modeList").innerHTML=S.modes.map(m=>{
+    const b=mem.best[m.id];
+    return `<button class="mode" data-m="${m.id}"><div class="ic">${m.ic}</div><h3>${m.name}${m.nw?'<span class="new">新</span>':""}</h3><p>${m.desc}</p>${b!=null&&!["vid","rules","learn"].includes(m.kind)?`<div class="best">最佳正確率 ${b}%</div>`:""}</button>`;
+  }).join("");
+  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));
+  $("#countChips").innerHTML=[10,20,"全部"].map(n=>`<button class="chip ${n===qCount?"on":""}" data-n="${n}">${n}${n==="全部"?"":" 題"}</button>`).join("");
+  document.querySelectorAll("#countChips .chip").forEach(c=>c.onclick=()=>{qCount=c.dataset.n==="全部"?"全部":+c.dataset.n;renderHome()});
+  $("#catChips").innerHTML=S.cats.map(c=>`<button class="chip ${selCats.has(c)?"on":""}" data-c="${c}">${c}</button>`).join("");
+  document.querySelectorAll("#catChips .chip").forEach(c=>c.onclick=()=>{
+    const k=c.dataset.c; if(selCats.has(k)){if(selCats.size>1)selCats.delete(k)}else selCats.add(k); renderHome();});
+  $("#wrongCount").textContent=`目前有 ${mem.wrong.length} 題錯題`;
+  $("#reviewBtn").style.opacity=mem.wrong.length?1:.4;
+}
+$("#reviewBtn").onclick=()=>{if(mem.wrong.length)start("review")};
+$("#clearWrong").onclick=()=>{mem.wrong=[];store.set("wrong",[]);renderHome()};
+
+/* ===================== 出題 ===================== */
+function start(id){
+  mode=id;
+  const m=S.modes.find(x=>x.id===id)||{kind:"review"};
+  if(m.kind==="vid"){show("vid");return}
+  if(m.kind==="rules"){$("#ruleSearch").value="";renderRules();show("rules");return}
+  if(m.kind==="board"){openBoard();return}
+  if(m.kind==="learn"){LT=m.tab||"gl";$("#learnSearch").value="";renderLearn();show("learn");return}
+  let pool;
+  if(m.kind==="scen") pool=scenPool([...selCats]);
+  else if(m.kind==="cat") pool=scenPool(m.cats);
+  else if(m.kind==="sig") pool=sigQ();
+  else if(m.kind==="img") pool=imgPool();
+  else if(m.kind==="clip") pool=clipPool();
+  else if(m.kind==="gloss") pool=glossQ();
+  else if(m.kind==="tac") pool=tacQ();
+  else if(m.kind==="pass") pool=passQ();
+  else if(m.kind==="blitz") pool=allPool().filter(q=>!q.c);
+  else pool=allPool().filter(q=>mem.wrong.includes(keyOf(q)));
+  pool=shuffle(pool);
+  const n=(qCount==="全部"||m.kind==="review")?pool.length:Math.min(qCount,pool.length);
+  deck=pool.slice(0,n).map(q=>({...q,order:shuffle(q.opts.map((t,i)=>({t,ok:i===0})))}));
+  idx=0;correct=0;log=[];
+  show("quiz"); renderQ();
+}
+function show(id){
+  stopClip(); clearInterval(tId); if(id!=="learn"&&typeof stopMini==="function")stopMini();if(id!=="board"&&typeof bdStop==="function")bdStop();
+  if(id!=="vid"){const v=$("#vidEl");if(v)v.pause()}
+  ["home","quiz","result","vid","rules","learn","board"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);
+}
+
+/* 動畫播放器 */
+const P={c:null,t:0,playing:false,speed:1,last:0,raf:0,done:false};
+function stopClip(){P.playing=false;cancelAnimationFrame(P.raf);P.c=null}
+function clipFrame(){
+  if(!P.c)return;
+  $("#clipSvg").innerHTML=drawScene(P.c,P.t);
+  const cap=(P.c.caps||[]).filter(k=>P.t>=k[0]&&P.t<=k[1]).pop();
+  $("#cap").textContent=cap?cap[2]:"";
+  $("#scrub").value=P.t;
+  $("#tlab").textContent=P.t.toFixed(1)+" / "+P.c.dur.toFixed(1)+" 秒";
+  $("#playBtn").textContent=P.playing?"❚❚ 暫停":(P.t>=P.c.dur?"↺ 重播":"▶ 播放");
+}
+function clipStep(now){
+  if(!P.playing)return;
+  P.t=Math.min(P.c.dur,P.t+(now-P.last)/1000*P.speed);P.last=now;
+  if(P.t>=P.c.dur){P.playing=false;if(!P.done){P.done=true;revealOpts()}}
+  clipFrame(); if(P.playing)P.raf=requestAnimationFrame(clipStep);
+}
+function togglePlay(){
+  if(!P.c)return;
+  if(P.playing){P.playing=false;clipFrame();return}
+  if(P.t>=P.c.dur)P.t=0;
+  P.playing=true;P.last=performance.now();P.raf=requestAnimationFrame(clipStep);
+}
+function revealOpts(){$("#opts").classList.remove("hidden");$("#clipHint").classList.add("hidden")}
+function mountClip(c){
+  P.c=c;P.t=0;P.done=false;P.playing=false;
+  $("#visual").innerHTML=`<svg id="clipSvg" viewBox="${S.bg[c.bg].vb}" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="cap" id="cap"></div>
+  <div class="ctrl"><button class="btn sm" id="playBtn">▶ 播放</button>
+   <input type="range" id="scrub" min="0" max="${c.dur}" step="0.01" value="0">
+   <span class="kbd" id="tlab"></span></div>
+  <div class="row" style="margin-top:8px" id="spd">${[1,0.5,0.25].map(s=>`<button class="chip ${s===P.speed?"on":""}" data-s="${s}">${s===1?"正常":s+"×"}</button>`).join("")}</div>`;
+  $("#playBtn").onclick=togglePlay;
+  $("#scrub").oninput=e=>{P.playing=false;P.t=+e.target.value;clipFrame()};
+  document.querySelectorAll("#spd .chip").forEach(b=>b.onclick=()=>{P.speed=+b.dataset.s;document.querySelectorAll("#spd .chip").forEach(x=>x.classList.toggle("on",x===b))});
+  clipFrame(); setTimeout(togglePlay,400);
+}
+function renderQ(){
+  answered=false; clearInterval(tId); stopClip();
+  const q=deck[idx];
+  $("#progBar").style.width=(idx/deck.length*100)+"%";
+  $("#progTxt").textContent=`${idx+1} / ${deck.length}　答對 ${correct}`;
+  $("#qTag").textContent=q.cat;
+  $("#opts").classList.remove("hidden"); $("#clipHint").classList.add("hidden");
+  if(q.c){ mountClip(q.c); $("#opts").classList.add("hidden"); $("#clipHint").classList.remove("hidden"); }
+  else if(q.svg) $("#visual").innerHTML=q.svg;
+  else if(q.sc!==undefined) $("#visual").innerHTML=`<div class="shotclock"><div class="led">${q.sc}</div></div><div class="kbd" style="text-align:center">${q.scLab||"事件發生時的計時器"}</div>`;
+  else $("#visual").innerHTML="";
+  $("#qText").innerHTML=esc(q.q).replace(/\n/g,"<br>");
+  $("#opts").innerHTML=q.order.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${o.t}</span></button>`).join("");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  $("#exp").classList.add("hidden"); $("#nextBtn").classList.add("hidden");
+  const m=S.modes.find(x=>x.id===mode)||{};
+  if(m.kind==="blitz"){
+    tLeft=10; $("#timer").classList.remove("hidden"); tick();
+    tId=setInterval(()=>{tLeft--;tick();if(tLeft<=0){clearInterval(tId);answer(-1)}},1000);
+  } else $("#timer").classList.add("hidden");
+}
+function tick(){const t=$("#timer");t.textContent=tLeft+"s";t.classList.toggle("low",tLeft<=3)}
+function answer(i){
+  if(answered)return; answered=true; clearInterval(tId);
+  const q=deck[idx], ok=i>=0&&q.order[i].ok;
+  if(ok)correct++;
+  revealOpts(); if(q.after){mountClip(q.after)}
+  document.querySelectorAll(".opt").forEach((b,j)=>{
+    b.disabled=true;
+    if(q.order[j].ok)b.classList.add("right"); else if(j===i)b.classList.add("wrong");
+  });
+  const right=q.order.find(o=>o.ok).t;
+  $("#exp").innerHTML=(ok?`<b class="ok">正確！</b> `:`<b class="no">${i<0?"時間到。":"不對。"}</b> 正確答案：${right}<br>`)+q.exp+(q.after?`<br><span class="kbd">上方正在播放完整戰術。</span>`:q.c?`<br><span class="kbd">可以拖動上方時間軸再看一次關鍵瞬間。</span>`:"")+ruleBlock(q);
+  $("#exp").classList.remove("hidden"); $("#nextBtn").classList.remove("hidden");
+  $("#nextBtn").textContent=idx===deck.length-1?"看結果 →":"下一題 →";
+  log.push({q,ok,picked:i>=0?q.order[i].t:"（逾時）",right});
+  const k=keyOf(q);
+  if(!ok&&!mem.wrong.includes(k))mem.wrong.push(k);
+  if(ok&&mode==="review")mem.wrong=mem.wrong.filter(x=>x!==k);
+  store.set("wrong",mem.wrong);
+}
+$("#nextBtn").onclick=next;
+function next(){ if(idx<deck.length-1){idx++;renderQ()} else finish() }
+function finish(){
+  const pct=Math.round(correct/deck.length*100);
+  if(mode!=="review"&&(mem.best[mode]==null||pct>mem.best[mode])){mem.best[mode]=pct;store.set("best",mem.best)}
+  $("#resMode").textContent=(S.modes.find(m=>m.id===mode)||{name:"錯題複習"}).name+"　結果";
+  $("#resScore").textContent=pct+"%";
+  $("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+(pct>=90?"判得很穩，可以挑戰限時模式！":pct>=70?"不錯，再複習錯題就更扎實了。":"先看下面的解說，再練一次。");
+  const by={};
+  log.forEach(l=>{by[l.q.cat]=by[l.q.cat]||[0,0];by[l.q.cat][1]++;if(l.ok)by[l.q.cat][0]++});
+  $("#resTable").innerHTML="<tr><th>類別</th><th>答對</th><th>正確率</th></tr>"+Object.entries(by).map(([c,[a,n]])=>`<tr><td>${c}</td><td>${a}/${n}</td><td>${Math.round(a/n*100)}%</td></tr>`).join("");
+  const wrong=log.filter(l=>!l.ok);
+  $("#resReview").innerHTML=wrong.length?`<div class="label">答錯的題目</div>`+wrong.map(l=>`<details><summary>${l.q.q}</summary>${l.q.svg?`<div class="media">${l.q.svg}</div>`:""}<p>你的答案：${l.picked}<br>正確答案：<b>${l.right}</b></p><p class="kbd">${l.q.exp}</p>${ruleBlock(l.q)}</details>`).join(""):"";
+  show("result");
+}
+$("#againBtn").onclick=()=>start(mode==="review"&&!mem.wrong.length?S.modes[0].id:mode);
+$("#homeBtn").onclick=()=>{renderHome();show("home")};
+$("#quitBtn").onclick=()=>{renderHome();show("home")};
+$("#rulesBack").onclick=()=>{renderHome();show("home")};
+$("#ruleSearch").oninput=e=>renderRules(e.target.value);
+document.addEventListener("keydown",e=>{
+  if(e.target.matches&&e.target.matches("input,select,textarea"))return;
+  if(!$("#quiz").classList.contains("hidden")){
+    if(e.key===" "&&P.c){e.preventDefault();togglePlay();return}
+    const optsOpen=!$("#opts").classList.contains("hidden");
+    if(!answered&&optsOpen&&/^[1-4]$/.test(e.key))answer(+e.key-1);
+    else if(answered&&e.key==="Enter")next();
+  }
+});
+
+/* ===================== 我的比賽影片 ===================== */
+const V={key:null,marks:[]};
+const fmt=s=>{const m=Math.floor(s/60),r=(s%60).toFixed(1);return m+":"+(r<10?"0":"")+r};
+$("#callSel").innerHTML=S.calls.map(c=>`<option>${c}</option>`).join("");
+$("#rateChips").innerHTML=[1,0.5,0.25].map(r=>`<button class="chip ${r===1?"on":""}" data-r="${r}">${r===1?"正常":r+"×"}</button>`).join("");
+document.querySelectorAll("#rateChips .chip").forEach(b=>b.onclick=()=>{$("#vidEl").playbackRate=+b.dataset.r;document.querySelectorAll("#rateChips .chip").forEach(x=>x.classList.toggle("on",x===b))});
+document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{const v=$("#vidEl");v.pause();v.currentTime=Math.max(0,Math.min(v.duration||0,v.currentTime+ +b.dataset.step))});
+$("#vidFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const v=$("#vidEl"); try{URL.revokeObjectURL(v.src)}catch(_){}
+  v.src=URL.createObjectURL(f); v.classList.remove("hidden"); $("#vidTools").classList.remove("hidden");
+  const r=document.querySelector("#rateChips .chip.on"); v.playbackRate=r?+r.dataset.r:1;
+  V.key="vid:"+f.name+":"+f.size; V.marks=store.get(V.key,[]); renderMarks();
+};
+$("#markBtn").onclick=()=>{
+  const v=$("#vidEl"); if(!V.key)return; v.pause();
+  V.marks.push({t:v.currentTime,c:$("#callSel").value,n:$("#callNote").value.trim()});
+  V.marks.sort((a,b)=>a.t-b.t); store.set(V.key,V.marks); $("#callNote").value=""; renderMarks();
+};
+function renderMarks(){
+  $("#markList").innerHTML=V.marks.length?V.marks.map((m,i)=>`<div class="mk"><button class="t" data-i="${i}">${fmt(m.t)}</button><span><b>${esc(m.c)}</b>${m.n?"　"+esc(m.n):""}</span><button class="x" data-d="${i}" aria-label="刪除">✕</button></div>`).join(""):`<p class="kbd">還沒有紀錄。看到要判的瞬間，選好判決後按「記錄」。</p>`;
+  document.querySelectorAll(".mk .t").forEach(b=>b.onclick=()=>{const v=$("#vidEl");v.currentTime=V.marks[+b.dataset.i].t;v.pause()});
+  document.querySelectorAll(".mk .x").forEach(b=>b.onclick=()=>{V.marks.splice(+b.dataset.d,1);store.set(V.key,V.marks);renderMarks()});
+}
+$("#copyMarks").onclick=async()=>{
+  const s=V.marks.map(m=>`${fmt(m.t)}\t${m.c}${m.n?"\t"+m.n:""}`).join("\n");
+  try{await navigator.clipboard.writeText(s);$("#copyMsg").textContent="已複製"}catch(e){$("#copyMsg").textContent="瀏覽器不允許複製，請手動選取上方紀錄"}
+};
+$("#clearMarks").onclick=()=>{if(!V.key)return;V.marks=[];store.set(V.key,[]);renderMarks()};
+$("#vidBack").onclick=()=>{renderHome();show("home")};
+
+/* 入口頁會讀取的進度摘要 */
+try{localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}
+const _fin=finish;
+renderHome();
+
+
+/* ===================== 自訂戰術板（SPORT.board 有設定才啟用） ===================== */
+const BDC=S.board||null;
+const BD={list:store.get("myTac",[]),cur:null,f:0,sel:null,drag:null,raf:0};
+const BUILTIN_TAC=TAC.slice();
+const STEP=1.3, LEAD=0.8;
+/* 誰持球：離球最近、距離 18 以內的進攻球員 */
+function bdHolder(t,fr){const b=t.ents.find(e=>e.k==="ball");const bp=b&&fr.p[b.id];if(!bp)return null;let h=null,bd=18;
+  t.ents.forEach(e=>{if(e.k!=="A")return;const q=fr.p[e.id];if(!q)return;const d=Math.hypot(q[0]-bp[0],q[1]-bp[1]);if(d<bd){bd=d;h=e.id}});return h}
+function bdScr(t,i,id){const fr=t.frames[i],pv=t.frames[i-1]||fr,c=fr.p[id],a=pv.p[id]||c;let dx=c[0]-a[0],dy=c[1]-a[1];
+  if(Math.hypot(dx,dy)<4){const g=BDC?BDC.goal:[510,150];dx=g[0]-c[0];dy=g[1]-c[1]}
+  const d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,cx=c[0]-ux*11,cy=c[1]-uy*11;
+  return {x:Math.round(cx-uy*10),y:Math.round(cy+ux*10),x2:Math.round(cx+uy*10),y2:Math.round(cy-ux*10)}}
+function bdConv(t){
+  const n=t.frames.length, T=i=>i===0?0:LEAD+i*STEP;
+  const e=t.ents.map(en=>{
+    const p=[];t.frames.forEach((fr,i)=>{const q=fr.p[en.id]||t.frames[0].p[en.id];if(i===0){p.push([0,...q]);if(n>1)p.push([LEAD,...q])}else p.push([T(i),...q])});
+    if(p.length===1)p.push([1,...p[0].slice(1)]);
+    return {k:en.k,lab:en.lab,p};
+  });
+  const m=[], bid=(t.ents.find(x=>x.k==="ball")||{}).id, H=t.frames.map(fr=>bdHolder(t,fr));
+  t.frames.forEach((fr,i)=>{
+    const s0=i===0?0:LEAD+(i-1)*STEP, s1=i===0?LEAD:T(i);
+    (fr.scr||[]).forEach(id=>{if(fr.p[id])m.push({t:i===0?0:s0+STEP*.35,te:s1+STEP*.6,k:"line",w:3.5,c:"#ffd166",...bdScr(t,i,id)})});
+    if(i===0)return; const pv=t.frames[i-1];
+    t.ents.forEach(en=>{const a=pv.p[en.id],b=fr.p[en.id];if(!a||!b||Math.hypot(a[0]-b[0],a[1]-b[1])<7)return;
+      if(en.k==="ball"){if(H[i]&&H[i]===H[i-1])return;m.push({t:s0,te:s1+.4,k:"arrow",x:a[0],y:a[1],x2:b[0],y2:b[1],c:"#ffd166"});return}
+      const dr=en.k==="A"&&en.id===H[i-1]&&en.id===H[i];
+      m.push({t:s0,te:s1+.4,k:"arrow",x:a[0],y:a[1],x2:b[0],y2:b[1],c:dr?"#ffb066":en.k==="A"?"#ffffff":"#9cc3ff"})});
+  });
+  const dur=(n>1?T(n-1):1)+0.6;
+  const caps=t.frames.map((fr,i)=>i===0?[0,LEAD,fr.cap||""]:[LEAD+(i-1)*STEP,T(i),fr.cap||""]).filter(c=>c[2]);
+  return {name:t.mine===false?t.name:esc(t.name),en:t.en||"",desc:t.mine===false?t.desc:esc(t.desc||"（自訂戰術）"),key:t.mine===false?(t.key||""):esc(t.key||""),
+    mine:t.mine!==false,lv:t.lv,id:t.id,steps:t.frames.map(f=>f.cap).filter(Boolean).map(x=>t.mine===false?x:esc(x)),c:{bg:t.bg,dur,e,caps,m}};
+}
+/* 內建進階戰術的簡寫格式 → 戰術板格式：每一步只寫有變動的人；"b":"2" 表示球在 2 號手上；防守者沒寫時自動跟著自己的人 */
+function bdNorm(a){
+  const f0=a.frames[0].p, ents=[];
+  Object.keys(f0).forEach(k=>ents.push(k==="b"?{id:"b",k:"ball",lab:""}:k[0]==="x"?{id:k,k:"B",lab:k,g:k.slice(1)}:{id:k,k:"A",lab:k}));
+  const goal=BDC.goal, frames=[]; let hold=null;
+  a.frames.forEach((fr,i)=>{
+    const prev=i?frames[i-1].p:{}, p={};
+    ents.forEach(e=>{if(e.k!=="ball")p[e.id]=(fr.p[e.id]||prev[e.id]).slice()});
+    ents.forEach(e=>{if(e.k==="B"&&!fr.p[e.id]&&a.follow!==false&&p[e.g]&&i>0&&fr.p[e.g]){const q=p[e.g],dx=goal[0]-q[0],dy=goal[1]-q[1],d=Math.hypot(dx,dy)||1;p[e.id]=[Math.round(q[0]+dx/d*16),Math.round(q[1]+dy/d*16)]}});
+    const b=fr.p.b; if(typeof b==="string")hold=b; else if(b){hold=null;p.b=b.slice()}
+    if(hold)p.b=[p[hold][0]+7,p[hold][1]+6]; else if(!p.b)p.b=prev.b.slice();
+    frames.push({cap:fr.cap||"",p,scr:fr.scr||[]});
+  });
+  return {id:"adv:"+a.name,name:a.name,en:a.en,desc:a.desc,key:a.key,lv:"進階",mine:false,bg:a.bg||"half",ents,frames,noPass:a.noPass};
+}
+const ADV_N=(BDC&&typeof TACTICS_ADV!=="undefined")?TACTICS_ADV.map(bdNorm):[];
+if(ADV_N.length)BUILTIN_TAC.push(...ADV_N.map(bdConv));
+/* 讀防守：動畫停在傳球前一刻，問球該傳給誰 */
+function passQ(){
+  const out=[];
+  [...ADV_N.filter(t=>!t.noPass),...BD.list].forEach(t=>{
+    const H=t.frames.map(fr=>bdHolder(t,fr)), lab=id=>(t.ents.find(e=>e.id===id)||{}).lab;
+    const full=bdConv(t);
+    for(let i=1;i<t.frames.length;i++){
+      if(!H[i-1]||!H[i]||H[i]===H[i-1])continue;
+      const others=t.ents.filter(e=>e.k==="A"&&e.id!==H[i]&&e.id!==H[i-1]).map(e=>"傳給 "+esc(e.lab)+" 號");
+      if(others.length<1)continue;
+      const sub=bdConv({...t,frames:t.frames.slice(0,i)}).c;
+      out.push({cat:"讀防守・傳球",key:"pass:"+t.id+":"+i,c:sub,after:full.c,
+        q:`【${t.name}】動畫停在傳球前一刻。依照這套戰術，${lab(H[i-1])} 號接下來應該把球傳給誰？`,
+        opts:["傳給 "+esc(lab(H[i]))+" 號",...shuffle(others).slice(0,3)],
+        exp:`<b>${full.name}</b>${t.frames[i].cap?"："+(t.mine===false?t.frames[i].cap:esc(t.frames[i].cap)):""}${full.key?"<br>重點："+full.key:""}`});
+    }
+  });
+  return out;
+}
+function syncTac(){TAC.length=0;TAC.push(...BUILTIN_TAC,...BD.list.map(bdConv))}
+if(BDC)syncTac();
+function bdSave(){store.set("myTac",BD.list);syncTac()}
+const bdNew=()=>{
+  const ents=[],p={};
+  BDC.init.forEach(([k,lab,x,y],i)=>{const id="e"+i;ents.push({id,k,lab});p[id]=[x,y]});
+  return {id:"t"+Date.now(),name:"",desc:"",key:"",bg:BDC.bgs[0][0],ents,frames:[{cap:"",p}]};
+};
+const bdCode=t=>"TAC1:"+btoa(unescape(encodeURIComponent(JSON.stringify(t))));
+function bdDecode(s){
+  s=s.trim(); if(!s.startsWith("TAC1:"))throw 0;
+  const t=JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
+  if(!t.ents||!t.frames||!t.frames.length||!BDC.bgs.some(b=>b[0]===t.bg))throw 0;
+  const num=v=>typeof v==="number"&&isFinite(v), str=v=>typeof v==="string"?v.slice(0,200):"";
+  t.ents=t.ents.filter(e=>["A","B","ball"].includes(e.k)&&/^[A-Za-z0-9_]{1,40}$/.test(e.id)).map(e=>({id:e.id,k:e.k,lab:/^x?\d{1,2}$/.test(e.lab)?e.lab:"",...(typeof e.g==="string"&&/^[A-Za-z0-9_]{1,40}$/.test(e.g)?{g:e.g}:{})}));
+  t.frames=t.frames.slice(0,30).map(f=>{const p={};t.ents.forEach(e=>{const q=f.p&&f.p[e.id];if(Array.isArray(q)&&num(q[0])&&num(q[1]))p[e.id]=[q[0],q[1]]});return {cap:str(f.cap),p,scr:Array.isArray(f.scr)?f.scr.filter(x=>p[x]):[]}});
+  t.ents=t.ents.filter(e=>t.frames[0].p[e.id]);
+  t.follow=t.follow!==false; t.name=str(t.name)||"匯入的戰術"; t.desc=str(t.desc); t.key=str(t.key);
+  t.id="t"+Date.now(); return t;
+}
+/* 觀看：跳出影片視窗播放戰術動畫 */
+function bdView(i){const t=BD.list[i];if(t)tacModal(t)}
+function tacModal(t,embed){
+  const old=document.getElementById("tacModal");if(old)old.__close();
+  if(!document.getElementById("tacModalCss")){const st=document.createElement("style");st.id="tacModalCss";st.textContent=`
+    #tacModal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+    #tacModal .tm{background:var(--panel,#fff);color:var(--ink,#222);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+    #tacModal .tmh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+    #tacModal .tmh h3{margin:0;font-size:1.1rem}
+    #tacModal svg{width:100%;display:block;border-radius:10px;background:#1a1613}
+    #tacModal .tmx{all:unset;cursor:pointer;font-size:1.3rem;padding:2px 10px;border-radius:8px}
+    body.tacEmbed>*:not(#tacModal){display:none!important}
+    body.tacEmbed #tacModal{background:transparent;padding:0;align-items:flex-start}
+    body.tacEmbed #tacModal .tm{box-shadow:none;border-radius:0;width:100%}`;document.head.appendChild(st)}
+  const m=document.createElement("div");m.id="tacModal";
+  m.innerHTML=`<div class="tm" role="dialog" aria-modal="true"><div class="tmh"><h3></h3><button class="tmx" aria-label="關閉">✕</button></div>
+    <svg></svg><div class="cap"></div><div class="tmc"></div><p class="kbd tmd" style="margin:8px 0 0"></p></div>`;
+  m.querySelector("h3").textContent="▶ "+(t.name||"戰術");
+  m.querySelector(".tmd").textContent=[t.desc,t.key?"重點："+t.key:""].filter(Boolean).join("　");
+  document.body.appendChild(m);
+  let P=null;
+  if(t.frames&&t.frames.length>=2){const c=bdConv(t).c;m.querySelector("svg").setAttribute("viewBox",S.bg[c.bg].vb);P=tacPlayer(c,m.querySelector("svg"),m.querySelector(".cap"),m.querySelector(".tmc"));setTimeout(()=>P.toggle(),250)}
+  else m.querySelector(".cap").textContent="這個戰術還沒有動作步驟，沒有動畫可以播放。";
+  const onKey=e=>{if(e.key==="Escape")close();else if(e.key===" "&&P){e.preventDefault();P.toggle()}};
+  const close=()=>{if(P)P.stop();m.remove();document.removeEventListener("keydown",onKey);if(embed)try{parent.postMessage("tacClose","*")}catch(e){}};
+  m.__close=close;
+  m.querySelector(".tmx").onclick=close;
+  if(!embed)m.onclick=e=>{if(e.target===m)close()};
+  document.addEventListener("keydown",onKey);
+}
+/* 匯出：登入時產生 6 碼戰術碼（存在雲端），沒登入時給長代碼 */
+async function bdExport(i,b){
+  const t=BD.list[i],long=bdCode(t),box=$("#bdx"+i);
+  const copy=(txt,btn)=>{try{navigator.clipboard.writeText(txt).then(()=>{btn.textContent="✅ 已複製"}).catch(()=>{})}catch(e){}};
+  const longHtml=`<textarea readonly rows="3" style="width:100%">${long}</textarea>`;
+  if(!(window.RH&&RH.user&&RH.fb)){
+    box.innerHTML=`<p class="kbd" style="margin:8px 0 4px">把這段代碼傳給隊友，對方在「匯入代碼」貼上即可。<b>登入後可以改用 6 碼的短戰術碼。</b></p>${longHtml}`;copy(long,b);return}
+  b.textContent="⏳ 產生中…";
+  const F=RH.fb,json=JSON.stringify(t);let map={};try{map=JSON.parse(localStorage.getItem("tacShareMap")||"{}")||{}}catch(e){}
+  let code=map[t.id]&&map[t.id].j===json?map[t.id].c:null;
+  try{
+    if(code&&!(await F.getDoc(F.doc(F.db,"tacShares",code))).exists())code=null;
+    if(!code){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+      for(let k=0;k<5&&!code;k++){let c="";for(const x of crypto.getRandomValues(new Uint32Array(6)))c+=A[x%A.length];
+        if(!(await F.getDoc(F.doc(F.db,"tacShares",c))).exists())code=c}
+      if(!code)throw new Error("code");
+      await F.setDoc(F.doc(F.db,"tacShares",code),{tac:json,app:S.id,by:RH.user.uid,at:F.serverTimestamp()});
+      map[t.id]={c:code,j:json};localStorage.setItem("tacShareMap",JSON.stringify(map))}
+    box.innerHTML=`<p class="kbd" style="margin:8px 0 4px">把這組<b>戰術碼</b>傳給隊友，對方在「匯入代碼」輸入即可：</p>
+      <div class="row"><span style="font-family:ui-monospace,monospace;font-size:1.4rem;font-weight:800;letter-spacing:.18em;background:var(--panel2,#f1ede6);padding:4px 14px;border-radius:8px">${code}</span><button class="btn sm ghost" data-cc>複製</button></div>
+      <details style="margin-top:6px"><summary class="kbd" style="cursor:pointer">沒有網路時用的長代碼</summary>${longHtml}</details>`;
+    box.querySelector("[data-cc]").onclick=e=>copy(code,e.target);copy(code,b);
+  }catch(e){console.warn(e);box.innerHTML=`<p class="kbd" style="margin:8px 0 4px">暫時無法產生短戰術碼，請改傳這段長代碼：</p>${longHtml}`;copy(long,b)}
+  setTimeout(()=>{b.textContent="📤 匯出代碼"},2500);
+}
+function openBoard(){BD.cur=null;bdStop();renderBoard();show("board")}
+/* 編輯紀錄：復原／重做 */
+const BH={u:[],r:[],last:null,obj:null};
+function bdTrack(){
+  if(!BD.cur){BH.obj=null;return}
+  const j=JSON.stringify(BD.cur);
+  if(BH.obj!==BD.cur){BH.obj=BD.cur;BH.u=[];BH.r=[];BH.last=j;return}
+  if(j!==BH.last){BH.u.push(BH.last);if(BH.u.length>80)BH.u.shift();BH.r=[];BH.last=j}
+}
+function bdUndoRedo(redo){
+  bdTrack();const from=redo?BH.r:BH.u,to=redo?BH.u:BH.r;if(!from.length)return;
+  to.push(BH.last);const j=from.pop();BD.cur=JSON.parse(j);BH.obj=BD.cur;BH.last=j;
+  BD.f=Math.min(BD.f,BD.cur.frames.length-1);if(BD.sel&&!BD.cur.ents.some(e=>e.id===BD.sel))BD.sel=null;bdStop();renderBoard();
+}
+function bdHistBtns(){const u=$("#bdUndo"),r=$("#bdRedo");if(!u)return;
+  u.disabled=!BH.u.length;u.style.opacity=BH.u.length?1:.4;r.disabled=!BH.r.length;r.style.opacity=BH.r.length?1:.4;}
+function renderBoard(){
+  const L=$("#bdList"),E=$("#bdEdit");
+  bdTrack();
+  L.classList.toggle("hidden",!!BD.cur); E.classList.toggle("hidden",!BD.cur);
+  if(!BD.cur){
+    $("#bdItems").innerHTML=BD.list.length?BD.list.map((t,i)=>`<div class="tac"><h4>${esc(t.name)} <span class="kbd">${t.frames.length} 個步驟</span></h4>${t.desc?`<p style="margin:0">${esc(t.desc)}</p>`:""}
+      <div class="row" style="margin-top:8px"><button class="btn sm" data-pv="${i}">▶ 觀看</button><button class="btn sm ghost" data-ed="${i}">✏️ 編輯</button><button class="btn sm ghost" data-ex="${i}">📤 匯出代碼</button><button class="btn sm ghost" data-dl="${i}">🗑 刪除</button></div><div id="bdx${i}"></div></div>`).join("")
+      :`<p class="kbd">還沒有自訂戰術。按「＋ 新增戰術」開始：先擺好起始站位，再按「＋ 下一步」把球員拖到新位置，一步一步做成動畫。</p>`;
+    document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{BD.cur=JSON.parse(JSON.stringify(BD.list[+b.dataset.ed]));BD.f=0;BD.sel=null;renderBoard()});
+    document.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>bdView(+b.dataset.pv));
+    document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dl;
+      if(b.dataset.sure){BD.list.splice(i,1);bdSave();renderBoard()}else{b.dataset.sure=1;b.textContent="再按一次確認刪除"}});
+    document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>bdExport(+b.dataset.ex,b));
+    return;
+  }
+  const t=BD.cur;
+  $("#bdName").value=t.name;$("#bdDesc").value=t.desc;$("#bdKey").value=t.key;
+  $("#bdBg").innerHTML=BDC.bgs.map(([k,n])=>`<option value="${k}" ${k===t.bg?"selected":""}>${n}</option>`).join("");
+  $("#bdFrames").innerHTML=t.frames.map((f,i)=>`<button class="chip ${i===BD.f?"on":""}" data-f="${i}">${i===0?"起始站位":"第 "+i+" 步"}</button>`).join("");
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{bdStop();BD.f=+b.dataset.f;renderBoard()});
+  $("#bdCap").value=t.frames[BD.f].cap||"";
+  $("#bdCapLab").textContent=BD.f===0?"起始站位說明（可空白）":`第 ${BD.f} 步說明：這一步發生什麼事`;
+  $("#bdDelF").disabled=BD.f===0; $("#bdDelF").style.opacity=BD.f===0?.4:1;
+  const se=t.ents.find(e=>e.id===BD.sel);
+  $("#bdSelInfo").innerHTML=se?`已選取：<b>${se.k==="ball"?"球":esc(se.lab)}</b>　<button class="chip" id="bdDelE">移除</button>`:"點一下球員可選取；拖曳可移動。持球者移動時球會跟著走；選取球員後可標記「這一步做掩護」。";
+  if(se&&se.k!=="ball"){const on=(t.frames[BD.f].scr||[]).includes(se.id);$("#bdSelInfo").innerHTML+=` <button class="chip ${on?"on":""}" id="bdScrE">🧱 ${on?"取消掩護":"這一步做掩護"}</button>`;
+    $("#bdScrE").onclick=()=>{const fr=t.frames[BD.f];fr.scr=fr.scr||[];fr.scr=on?fr.scr.filter(x=>x!==se.id):[...fr.scr,se.id];renderBoard()}}
+  $("#bdFollow").checked=t.follow!==false;
+  if(se)$("#bdDelE").onclick=()=>{t.ents=t.ents.filter(e=>e.id!==se.id);t.frames.forEach(f=>delete f.p[se.id]);BD.sel=null;renderBoard()};
+  bdDraw();bdHistBtns();
+}
+function bdDraw(){
+  const t=BD.cur,B=S.bg[t.bg],svg=$("#bdSvg"); svg.setAttribute("viewBox",B.vb);
+  const fr=t.frames[BD.f],pv=BD.f>0?t.frames[BD.f-1]:null; let m="";
+  if(pv)t.ents.forEach(en=>{const a=pv.p[en.id],b=fr.p[en.id];if(!a||!b)return;
+    const r=en.k==="ball"?(B.br||5):(B.pr||9);
+    m+=`<circle cx="${a[0]}" cy="${a[1]}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="2 2"/>`;
+    if(Math.hypot(a[0]-b[0],a[1]-b[1])>4)m+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${en.k==="ball"?"#ffd166":"#fff"}" stroke-width="1.6" stroke-dasharray="${en.k==="ball"?"2 3":"5 4"}" marker-end="url(#ah)" opacity=".8"/>`;});
+  (fr.scr||[]).forEach(id=>{if(fr.p[id]){const l=bdScr(t,BD.f,id);m+=`<line x1="${l.x}" y1="${l.y}" x2="${l.x2}" y2="${l.y2}" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>`}});
+  const se=BD.sel&&fr.p[BD.sel]; if(se)m+=`<circle cx="${se[0]}" cy="${se[1]}" r="${(B.pr||9)+6}" fill="none" stroke="#ffd166" stroke-width="2.5"/>`;
+  const e=t.ents.filter(en=>fr.p[en.id]).map(en=>({k:en.k,lab:en.lab,p:[[0,...fr.p[en.id]],[1,...fr.p[en.id]]]}));
+  e.sort((a,b)=>(a.k==="ball")-(b.k==="ball"));
+  svg.innerHTML=drawScene({bg:t.bg,e,m:[{t:0,k:"raw",s:m}]},0);
+}
+function bdPt(ev){const svg=$("#bdSvg"),p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+  const [x0,y0,w,h]=svg.getAttribute("viewBox").split(" ").map(Number);return [Math.round(Math.max(x0+6,Math.min(x0+w-6,q.x))),Math.round(Math.max(y0+6,Math.min(y0+h-6,q.y)))]}
+function bdHit(x,y){const fr=BD.cur.frames[BD.f];let best=null,bd=16;
+  BD.cur.ents.forEach(en=>{const p=fr.p[en.id];if(!p)return;const d=Math.hypot(p[0]-x,p[1]-y)-(en.k==="ball"?3:0);if(d<bd){bd=d;best=en}});return best}
+function bdBallId(){const b=BD.cur.ents.find(e=>e.k==="ball");return b&&b.id}
+function bdStop(){cancelAnimationFrame(BD.raf);BD.raf=0;if(BD.pl){BD.pl.stop();BD.pl=null}const c=$("#bdPlayCap");if(c)c.textContent="";const k=$("#bdCtl");if(k)k.innerHTML=""}
+function bdPlay(){
+  bdStop(); const t=BD.cur; if(t.frames.length<2){$("#bdPlayCap").textContent="至少要有「＋ 下一步」做出一步，才有動畫可播。";return}
+  BD.pl=tacPlayer(bdConv(t).c,$("#bdSvg"),$("#bdPlayCap"),$("#bdCtl"));BD.pl.toggle();
+}
+function bdAdd(k){
+  const t=BD.cur,B=S.bg[t.bg];
+  if(k==="ball"&&bdBallId())return;
+  const n=t.ents.filter(e=>e.k===k).length+1, id="e"+Date.now()+n;
+  const lab=k==="A"?String(n):k==="B"?"x"+n:"";
+  const [x0,y0,w,h]=B.vb.split(" ").map(Number), pt=[Math.round(x0+w/2+(n%3)*14),Math.round(y0+h-24)];
+  t.ents.push({id,k,lab}); t.frames.forEach(f=>f.p[id]=pt.slice()); BD.sel=id; renderBoard();
+}
+function bdAddDef(){
+  const t=BD.cur,fr=t.frames[BD.f]; const att=t.ents.filter(e=>e.k==="A"); const goal=BDC.goal;
+  att.forEach(a=>{const lab="x"+a.lab; if(t.ents.some(e=>e.k==="B"&&e.lab===lab))return;
+    const id="e"+Date.now()+lab; t.ents.push({id,k:"B",lab,g:a.id});
+    t.frames.forEach(f=>{const p=f.p[a.id]||fr.p[a.id];const dx=goal[0]-p[0],dy=goal[1]-p[1],d=Math.hypot(dx,dy)||1;f.p[id]=[Math.round(p[0]+dx/d*16),Math.round(p[1]+dy/d*16)]});});
+  renderBoard();
+}
+if(BDC){
+  const svg=$("#bdSvg");
+  svg.addEventListener("pointerdown",ev=>{if(!BD.cur)return;bdStop();const [x,y]=bdPt(ev),en=bdHit(x,y);BD.sel=en?en.id:null;
+    if(en){const fr=BD.cur.frames[BD.f],bid=bdBallId(),bp=bid&&fr.p[bid],ep=fr.p[en.id];
+      const carry=en.k!=="ball"&&bp&&Math.hypot(bp[0]-ep[0],bp[1]-ep[1])<15;
+      BD.drag={id:en.id,carry:carry?bid:null,off:carry?[bp[0]-ep[0],bp[1]-ep[1]]:null};svg.setPointerCapture(ev.pointerId)}
+    renderBoard();ev.preventDefault()});
+  svg.addEventListener("pointermove",ev=>{if(!BD.drag)return;const [x,y]=bdPt(ev),fr=BD.cur.frames[BD.f];fr.p[BD.drag.id]=[x,y];
+    if(BD.drag.carry)fr.p[BD.drag.carry]=[x+BD.drag.off[0],y+BD.drag.off[1]];
+    if(BD.cur.follow!==false&&BD.f>0)BD.cur.ents.forEach(e=>{if(e.k==="B"&&e.g===BD.drag.id&&fr.p[e.id]){const g=BDC.goal,dx=g[0]-x,dy=g[1]-y,d=Math.hypot(dx,dy)||1;fr.p[e.id]=[Math.round(x+dx/d*16),Math.round(y+dy/d*16)]}});
+    bdDraw()});
+  const up=()=>{if(!BD.drag)return;const t=BD.cur,fr=t.frames[BD.f],en=t.ents.find(e=>e.id===BD.drag.id);
+    if(en&&en.k==="ball"){const p=fr.p[en.id];const h=t.ents.filter(e=>e.k!=="ball"&&fr.p[e.id]).map(e=>[e,Math.hypot(fr.p[e.id][0]-p[0],fr.p[e.id][1]-p[1])]).sort((a,b)=>a[1]-b[1])[0];
+      if(h&&h[1]<18){const q=fr.p[h[0].id];fr.p[en.id]=[q[0]+7,q[1]+6]}}
+    BD.drag=null;bdDraw();bdTrack();bdHistBtns()};
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+  $("#bdBack").onclick=()=>{bdStop();if(BD.cur){BD.cur=null;renderBoard()}else{renderHome();show("home")}};
+  $("#bdNewBtn").onclick=()=>{BD.cur=bdNew();BD.f=0;BD.sel=null;renderBoard()};
+  $("#bdImpBtn").onclick=()=>$("#bdImp").classList.toggle("hidden");
+  $("#bdImpGo").onclick=async()=>{const v=$("#bdImpTxt").value.trim(),m=$("#bdImpMsg");
+    try{let code=v;
+      const short=v.replace(/[\s-]/g,"").toUpperCase();
+      if(/^[A-Z0-9]{6}$/.test(short)){
+        if(!window.RH||!RH.fb){m.textContent="❌ 6 碼戰術碼需要連上網路才能使用，請稍後再試，或請隊友改傳長代碼。";return}
+        m.textContent="⏳ 讀取中…";
+        const d=await RH.fb.getDoc(RH.fb.doc(RH.fb.db,"tacShares",short));
+        if(!d.exists()){m.textContent="❌ 找不到這組戰術碼，請確認有沒有打錯。";return}
+        code="TAC1:"+btoa(unescape(encodeURIComponent(d.data().tac)));
+        try{bdDecode(code)}catch(e){m.textContent="❌ 這是其他運動的戰術，請到對應的練習頁匯入。";return}
+      }
+      const t=bdDecode(code);BD.list.push(t);bdSave();$("#bdImpTxt").value="";$("#bdImp").classList.add("hidden");m.textContent="✅ 已匯入「"+t.name+"」";renderBoard()}
+    catch(e){m.textContent="❌ 代碼看起來不完整或不是這個運動的戰術，請確認整段都有貼上。"}};
+  $("#bdName").oninput=e=>BD.cur.name=e.target.value;
+  $("#bdDesc").oninput=e=>BD.cur.desc=e.target.value;
+  $("#bdKey").oninput=e=>BD.cur.key=e.target.value;
+  $("#bdCap").oninput=e=>BD.cur.frames[BD.f].cap=e.target.value;
+  $("#bdFollow").onchange=e=>{BD.cur.follow=e.target.checked};
+  $("#bdBg").onchange=e=>{BD.cur.bg=e.target.value;bdStop();bdDraw()};
+  $("#bdAddA").onclick=()=>bdAdd("A");$("#bdAddB").onclick=()=>bdAdd("B");$("#bdAddBall").onclick=()=>bdAdd("ball");$("#bdAddDef").onclick=bdAddDef;
+  $("#bdNext").onclick=()=>{bdStop();const t=BD.cur,f=t.frames[BD.f];t.frames.splice(BD.f+1,0,{cap:"",p:JSON.parse(JSON.stringify(f.p))});BD.f++;renderBoard();$("#bdCap").focus()};
+  $("#bdDelF").onclick=()=>{if(BD.f===0)return;BD.cur.frames.splice(BD.f,1);BD.f--;renderBoard()};
+  $("#bdPlay").onclick=bdPlay;
+  $("#bdUndo").onclick=()=>bdUndoRedo(false);$("#bdRedo").onclick=()=>bdUndoRedo(true);
+  document.addEventListener("keydown",e=>{
+    if(!BD.cur||$("#bdEdit").classList.contains("hidden")||document.getElementById("tacModal"))return;
+    if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))&&!(e.ctrlKey||e.metaKey))return;
+    const k=e.key.toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&k==="z"&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();bdUndoRedo(e.shiftKey)}
+    else if((e.ctrlKey||e.metaKey)&&k==="y"&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();bdUndoRedo(true)}
+  });
+  $("#bdCancel").onclick=()=>{bdStop();BD.cur=null;renderBoard()};
+  $("#bdSaveBtn").onclick=()=>{const t=BD.cur;t.name=t.name.trim();
+    if(!t.name){$("#bdMsg").textContent="請先幫戰術取個名字。";$("#bdName").focus();return}
+    if(BUILTIN_TAC.some(x=>x.name===t.name))t.name+="（自訂）";
+    const i=BD.list.findIndex(x=>x.id===t.id); if(i>=0)BD.list[i]=t; else BD.list.push(t);
+    bdSave(); bdStop(); BD.cur=null; $("#bdMsg").textContent=""; $("#bdImpMsg").textContent="✅ 已儲存「"+t.name+"」，也會出現在學習頁和戰術動畫測驗裡。"; renderBoard()};
+}
+
+</script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
