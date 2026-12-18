@@ -64,6 +64,7 @@ h1{font-size:1.45rem;margin:0;font-weight:900;letter-spacing:.02em}
 .timer.low{color:var(--bad)}
 .court{width:100%;height:auto;display:block;margin:8px 0 6px;border-radius:12px;background:#1a1613}
 .media{margin-top:8px}
+.media .sigphoto{margin:0 auto;max-width:340px}.media .sigphoto img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}.media .sigphoto figcaption{font-size:11px;opacity:.6;text-align:center;margin-top:4px}
 .media svg{width:100%;height:auto;display:block;border-radius:12px;background:#1a1613;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .media svg.fig{max-width:340px;margin:0 auto;background:#1a1613}
 .bdform{display:grid;grid-template-columns:1fr auto;gap:8px}.bdform .wide{grid-column:1/-1}
@@ -683,6 +684,9 @@ const FIGS={
   "惡意犯規":ref([{s:L0,e:[86,50],w:[116,10],p:"fist",ang:25},{s:R0,e:[156,50],w:[130,14],p:"fist",ang:-70}]),
   "腳踢球違例":ref([LD,{s:R0,e:[161,140],w:[158,184],p:"point",ang:192}],`<circle cx="134" cy="284" r="13" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 3"/>`),
 };
+/* 真人手勢照片（AI 生成示意照）：有照片的手勢改用照片，沒有的保留線條圖 */
+const SIG_PHOTOS={"走步":"travel","非法運球（兩次運球）":"dribble","攜帶球（翻腕）":"carry","3 秒違例":"s3","5 秒違例":"s5","24 秒（進攻計時器）違例":"s24","回場違例":"backcourt","阻擋犯規":"block","帶球撞人":"charge","拉人":"hold","推人":"push","技術犯規":"tech","爭球情況":"jump","替補":"sub","3 分球試投":"p3att","3 分球得分":"p3made","停錶":"stop","犯規停錶":"foulstop","開錶":"start","進攻計時器重置":"reset","取消得分／取消比賽動作":"cancel","延誤比賽":"delay","擾亂犯規":"disrupt","惡意犯規":"unsport"};
+Object.entries(SIG_PHOTOS).forEach(([n,f])=>{FIGS[n]=`<figure class="sigphoto"><img src="img/signals/basketball/${f}.jpg" alt="裁判手勢照片" loading="lazy"><figcaption>示意照片（AI 生成）</figcaption></figure>`;});
 
 /* ===================== 圖片題 ===================== */
 const IMGQ=[
