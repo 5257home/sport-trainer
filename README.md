@@ -67,3 +67,17 @@
 ## 七、費用
 
 一般學校球隊、裁判研習班規模（幾十到幾百人）的使用量，通常在 Firebase 免費額度內。人數變多時，可以在 Firebase 主控台的「用量與帳單」查看。
+
+---
+
+## 新增運動頁（開發者備註）
+
+練習頁的共用程式拆成三個檔案，所有練習頁共用，改一次就全部生效：
+
+- `public/engine.css`：共用樣式
+- `public/engine-a.js`：工具與圖形引擎（裁判人形、球場圖）
+- `public/engine-b.js`：首頁、出題、錯題本、影片、戰術板
+
+每個練習頁的 HTML 只放該運動的內容包（`SPORT`、`SCEN`、`SIGNALS`、`FIGS`、`IMGQ`、`CLIPS`、`RULES` 等），夾在 `engine-a.js` 和 `engine-b.js` 中間。
+要新增運動：複製一個現有運動頁、換掉內容包，再把頁面加到 `index.html`、`teams.html` 與 `rules-docs.js`。
+頁面需要額外畫面時，用 `EXTRA_SECTIONS`（畫面 id）和 `MODE_HOOKS`（自訂模式）擴充，例如籃球的手勢圖鑑。

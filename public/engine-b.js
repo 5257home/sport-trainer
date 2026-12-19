@@ -1,0 +1,532 @@
+/* 運動訓練中心：共用練習程式（下半：首頁、出題、影片、戰術板）。改這裡會套用到所有練習頁。
+   頁面可用 MODE_HOOKS（自訂模式）與 EXTRA_SECTIONS（額外畫面）擴充。 */
+/* ===================== 學習頁（術語與戰術） ===================== */
+/* 通用戰術動畫播放器：暫停／繼續、拖曳進度、慢速播放 */
+function tacPlayer(c,svg,cap,box){
+  const P={t:0,playing:false,last:0,raf:0,speed:+(localStorage.getItem("tacSpeed")||1)||1};
+  box.innerHTML=`<div class="ctrl" style="margin-top:6px"><button class="btn sm" data-a="pp">▶ 播放</button><input type="range" data-a="sc" min="0" max="${c.dur}" step="0.01" value="0" style="flex:1;min-width:120px"><span class="kbd" data-a="tl"></span></div>
+    <div class="row" style="margin:10px 0 16px;row-gap:10px"><span class="kbd">速度</span>${[1,0.75,0.5,0.25].map(s=>`<button class="chip ${s===P.speed?"on":""}" data-s="${s}">${s===1?"正常":s+"×"}</button>`).join("")}</div>`;
+  const pp=box.querySelector('[data-a="pp"]'),sc=box.querySelector('[data-a="sc"]'),tl=box.querySelector('[data-a="tl"]');
+  const draw=()=>{svg.innerHTML=drawScene(c,P.t);const k=(c.caps||[]).filter(k=>P.t>=k[0]&&P.t<=k[1]).pop();if(cap)cap.textContent=k?k[2]:"";
+    sc.value=P.t;tl.textContent=P.t.toFixed(1)+" / "+c.dur.toFixed(1)+" 秒";pp.textContent=P.playing?"❚❚ 暫停":(P.t>=c.dur?"↺ 重播":(P.t>0?"▶ 繼續":"▶ 播放"))};
+  const step=now=>{if(!P.playing)return;P.t=Math.min(c.dur,P.t+(now-P.last)/1000*P.speed);P.last=now;if(P.t>=c.dur)P.playing=false;draw();if(P.playing)P.raf=requestAnimationFrame(step)};
+  P.stop=()=>{P.playing=false;cancelAnimationFrame(P.raf)};
+  P.toggle=()=>{if(P.playing){P.stop();draw();return}if(P.t>=c.dur)P.t=0;P.playing=true;P.last=performance.now();draw();P.raf=requestAnimationFrame(step)};
+  pp.onclick=P.toggle;
+  sc.oninput=e=>{P.stop();P.t=+e.target.value;draw()};
+  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{P.speed=+b.dataset.s;try{localStorage.setItem("tacSpeed",P.speed)}catch(e){}
+    box.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",x===b))});
+  draw();return P;
+}
+let LT="gl",LV="全部"; const MINI=[];
+function stopMini(){MINI.forEach(m=>m.stop());MINI.length=0}
+function playMini(i){
+  const t=TAC[i]; if(!t||!t.c)return;
+  const P=tacPlayer(t.c,document.getElementById("tsvg"+i),document.getElementById("tcap"+i),document.getElementById("tctl"+i));
+  MINI.push(P); P.toggle();
+}
+function renderLearn(){
+  stopMini();
+  const f=$("#learnSearch").value.trim();
+  const tabs=[["gl","📚 術語"],["tac","🧠 戰術"]].filter(([k])=>k==="gl"?GL.length:TAC.length);
+  $("#learnTabs").innerHTML=tabs.map(([k,n])=>`<button class="chip ${k===LT?"on":""}" data-t="${k}">${n}</button>`).join("");
+  document.querySelectorAll("#learnTabs .chip").forEach(b=>b.onclick=()=>{LT=b.dataset.t;renderLearn()});
+  if(LT==="gl"){
+    const list=GL.filter(g=>!f||(g.t+(g.en||"")+g.d+(g.x||"")).toLowerCase().includes(f.toLowerCase()));
+    const cats=[...new Set(list.map(g=>g.cat))];
+    $("#learnList").innerHTML=list.length?cats.map(c=>`<div class="gl-cat">${c}</div>`+list.filter(g=>g.cat===c).map(g=>`<div class="gl"><b>${g.t}</b>${g.en?`<span class="en">${g.en}</span>`:""}<p>${g.d}</p>${g.x?`<p class="kbd">${g.x}</p>`:""}</div>`).join("")).join(""):`<p class="kbd">找不到符合的術語。</p>`;
+  }else{
+    const lvOf=t=>t.mine?"我的":(t.lv||"基礎"), lvs=["全部",...["基礎","進階","我的"].filter(l=>TAC.some(t=>lvOf(t)===l))];
+    const idxs=TAC.map((t,i)=>i).filter(i=>(LV==="全部"||lvOf(TAC[i])===LV)&&(!f||(TAC[i].name+(TAC[i].en||"")+TAC[i].desc).includes(f)));
+    $("#learnList").innerHTML=(lvs.length>2?`<div class="row" style="margin-bottom:10px">${lvs.map(l=>`<button class="chip ${l===LV?"on":""}" data-lv="${l}">${l}</button>`).join("")}</div>`:"")+(idxs.length?idxs.map(i=>{const t=TAC[i];return `<div class="tac"><h4>${t.name}${t.mine?`<span class="mine">我的</span>`:t.lv==="進階"?`<span class="mine" style="background:#7c3aed">進階</span>`:""}${t.en?` <span class="kbd">${t.en}</span>`:""}</h4><p style="margin:0">${t.desc}</p>${t.steps?`<ol>${t.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}${t.key?`<p class="kbd" style="margin:6px 0 0">重點：${t.key}</p>`:""}${t.c?`<svg id="tsvg${i}" viewBox="${S.bg[t.c.bg].vb}">${drawScene(t.c,0)}</svg><div class="cap" id="tcap${i}"></div><div id="tctl${i}"><button class="btn sm" data-p="${i}">▶ 播放動畫</button></div>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的戰術。</p>`);
+    document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{LV=b.dataset.lv;renderLearn()});
+    document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>playMini(+b.dataset.p));
+  }
+}
+$("#learnSearch").oninput=renderLearn;
+$("#learnBack").onclick=()=>{stopMini();renderHome();show("home")};
+
+/* ===================== 首頁 ===================== */
+function renderHome(){
+  $("#modeList").innerHTML=S.modes.map(m=>{
+    const b=mem.best[m.id];
+    return `<button class="mode" data-m="${m.id}"><div class="ic">${m.ic}</div><h3>${m.name}${m.nw?'<span class="new">新</span>':""}</h3><p>${m.desc}</p>${b!=null&&!["vid","rules","learn","board","tool","sigbook"].includes(m.kind)?`<div class="best">最佳正確率 ${b}%</div>`:""}</button>`;
+  }).join("");
+  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));
+  $("#countChips").innerHTML=[10,20,"全部"].map(n=>`<button class="chip ${n===qCount?"on":""}" data-n="${n}">${n}${n==="全部"?"":" 題"}</button>`).join("");
+  document.querySelectorAll("#countChips .chip").forEach(c=>c.onclick=()=>{qCount=c.dataset.n==="全部"?"全部":+c.dataset.n;renderHome()});
+  $("#catChips").innerHTML=S.cats.map(c=>`<button class="chip ${selCats.has(c)?"on":""}" data-c="${c}">${c}</button>`).join("");
+  document.querySelectorAll("#catChips .chip").forEach(c=>c.onclick=()=>{
+    const k=c.dataset.c; if(selCats.has(k)){if(selCats.size>1)selCats.delete(k)}else selCats.add(k); renderHome();});
+  $("#wrongCount").textContent=`目前有 ${mem.wrong.length} 題錯題`;
+  $("#reviewBtn").style.opacity=mem.wrong.length?1:.4;
+}
+$("#reviewBtn").onclick=()=>{if(mem.wrong.length)start("review")};
+$("#clearWrong").onclick=()=>{mem.wrong=[];store.set("wrong",[]);renderHome()};
+
+/* ===================== 出題 ===================== */
+function start(id){
+  mode=id;
+  const m=S.modes.find(x=>x.id===id)||{kind:"review"};
+  if(typeof MODE_HOOKS!=="undefined"&&MODE_HOOKS[m.kind]){MODE_HOOKS[m.kind](m);return}
+  if(m.kind==="vid"){show("vid");return}
+  if(m.kind==="rules"){$("#ruleSearch").value="";renderRules();show("rules");return}
+  if(m.kind==="board"){openBoard();return}
+  if(m.kind==="learn"){LT=m.tab||"gl";$("#learnSearch").value="";renderLearn();show("learn");return}
+  let pool;
+  if(m.kind==="scen") pool=scenPool([...selCats]);
+  else if(m.kind==="cat") pool=scenPool(m.cats);
+  else if(m.kind==="sig") pool=sigQ();
+  else if(m.kind==="img") pool=imgPool();
+  else if(m.kind==="clip") pool=clipPool();
+  else if(m.kind==="gloss") pool=glossQ();
+  else if(m.kind==="tac") pool=tacQ();
+  else if(m.kind==="pass") pool=passQ();
+  else if(m.kind==="blitz") pool=allPool().filter(q=>!q.c);
+  else pool=allPool().filter(q=>mem.wrong.includes(keyOf(q)));
+  pool=shuffle(pool);
+  const n=(qCount==="全部"||m.kind==="review")?pool.length:Math.min(qCount,pool.length);
+  deck=pool.slice(0,n).map(q=>({...q,order:shuffle(q.opts.map((t,i)=>({t,ok:i===0})))}));
+  idx=0;correct=0;log=[];
+  show("quiz"); renderQ();
+}
+function show(id){
+  stopClip(); clearInterval(tId); if(id!=="learn"&&typeof stopMini==="function")stopMini();if(id!=="board"&&typeof bdStop==="function")bdStop();
+  if(id!=="vid"){const v=$("#vidEl");if(v)v.pause()}
+  ["home","quiz","result","vid","rules","learn","board",...(typeof EXTRA_SECTIONS!=="undefined"?EXTRA_SECTIONS:[])].forEach(s=>{const el=$("#"+s);if(el)el.classList.toggle("hidden",s!==id)});window.scrollTo(0,0);
+}
+
+/* 動畫播放器 */
+const P={c:null,t:0,playing:false,speed:1,last:0,raf:0,done:false};
+function stopClip(){P.playing=false;cancelAnimationFrame(P.raf);P.c=null}
+function clipFrame(){
+  if(!P.c)return;
+  $("#clipSvg").innerHTML=drawScene(P.c,P.t);
+  const cap=(P.c.caps||[]).filter(k=>P.t>=k[0]&&P.t<=k[1]).pop();
+  $("#cap").textContent=cap?cap[2]:"";
+  $("#scrub").value=P.t;
+  $("#tlab").textContent=P.t.toFixed(1)+" / "+P.c.dur.toFixed(1)+" 秒";
+  $("#playBtn").textContent=P.playing?"❚❚ 暫停":(P.t>=P.c.dur?"↺ 重播":"▶ 播放");
+}
+function clipStep(now){
+  if(!P.playing)return;
+  P.t=Math.min(P.c.dur,P.t+(now-P.last)/1000*P.speed);P.last=now;
+  if(P.t>=P.c.dur){P.playing=false;if(!P.done){P.done=true;revealOpts()}}
+  clipFrame(); if(P.playing)P.raf=requestAnimationFrame(clipStep);
+}
+function togglePlay(){
+  if(!P.c)return;
+  if(P.playing){P.playing=false;clipFrame();return}
+  if(P.t>=P.c.dur)P.t=0;
+  P.playing=true;P.last=performance.now();P.raf=requestAnimationFrame(clipStep);
+}
+function revealOpts(){$("#opts").classList.remove("hidden");$("#clipHint").classList.add("hidden")}
+function mountClip(c){
+  P.c=c;P.t=0;P.done=false;P.playing=false;
+  $("#visual").innerHTML=`<svg id="clipSvg" viewBox="${S.bg[c.bg].vb}" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="cap" id="cap"></div>
+  <div class="ctrl"><button class="btn sm" id="playBtn">▶ 播放</button>
+   <input type="range" id="scrub" min="0" max="${c.dur}" step="0.01" value="0">
+   <span class="kbd" id="tlab"></span></div>
+  <div class="row" style="margin-top:8px" id="spd">${[1,0.5,0.25].map(s=>`<button class="chip ${s===P.speed?"on":""}" data-s="${s}">${s===1?"正常":s+"×"}</button>`).join("")}</div>`;
+  $("#playBtn").onclick=togglePlay;
+  $("#scrub").oninput=e=>{P.playing=false;P.t=+e.target.value;clipFrame()};
+  document.querySelectorAll("#spd .chip").forEach(b=>b.onclick=()=>{P.speed=+b.dataset.s;document.querySelectorAll("#spd .chip").forEach(x=>x.classList.toggle("on",x===b))});
+  clipFrame(); setTimeout(togglePlay,400);
+}
+function renderQ(){
+  answered=false; clearInterval(tId); stopClip();
+  const q=deck[idx];
+  $("#progBar").style.width=(idx/deck.length*100)+"%";
+  $("#progTxt").textContent=`${idx+1} / ${deck.length}　答對 ${correct}`;
+  $("#qTag").textContent=q.cat;
+  $("#opts").classList.remove("hidden"); $("#clipHint").classList.add("hidden");
+  if(q.c){ mountClip(q.c); $("#opts").classList.add("hidden"); $("#clipHint").classList.remove("hidden"); }
+  else if(q.svg) $("#visual").innerHTML=q.svg;
+  else if(q.sc!==undefined) $("#visual").innerHTML=`<div class="shotclock"><div class="led">${q.sc}</div></div><div class="kbd" style="text-align:center">${q.scLab||"事件發生時的計時器"}</div>`;
+  else $("#visual").innerHTML="";
+  $("#qText").innerHTML=esc(q.q).replace(/\n/g,"<br>");
+  $("#opts").innerHTML=q.order.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${o.t}</span></button>`).join("");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  $("#exp").classList.add("hidden"); $("#nextBtn").classList.add("hidden");
+  const m=S.modes.find(x=>x.id===mode)||{};
+  if(m.kind==="blitz"){
+    tLeft=10; $("#timer").classList.remove("hidden"); tick();
+    tId=setInterval(()=>{tLeft--;tick();if(tLeft<=0){clearInterval(tId);answer(-1)}},1000);
+  } else $("#timer").classList.add("hidden");
+}
+function tick(){const t=$("#timer");t.textContent=tLeft+"s";t.classList.toggle("low",tLeft<=3)}
+function answer(i){
+  if(answered)return; answered=true; clearInterval(tId);
+  const q=deck[idx], ok=i>=0&&q.order[i].ok;
+  if(ok)correct++;
+  revealOpts(); if(q.after){mountClip(q.after)}
+  document.querySelectorAll(".opt").forEach((b,j)=>{
+    b.disabled=true;
+    if(q.order[j].ok)b.classList.add("right"); else if(j===i)b.classList.add("wrong");
+  });
+  const right=q.order.find(o=>o.ok).t;
+  $("#exp").innerHTML=(ok?`<b class="ok">正確！</b> `:`<b class="no">${i<0?"時間到。":"不對。"}</b> 正確答案：${right}<br>`)+q.exp+(q.after?`<br><span class="kbd">上方正在播放完整戰術。</span>`:q.c?`<br><span class="kbd">可以拖動上方時間軸再看一次關鍵瞬間。</span>`:"")+ruleBlock(q);
+  $("#exp").classList.remove("hidden"); $("#nextBtn").classList.remove("hidden");
+  $("#nextBtn").textContent=idx===deck.length-1?"看結果 →":"下一題 →";
+  log.push({q,ok,picked:i>=0?q.order[i].t:"（逾時）",right});
+  const k=keyOf(q);
+  if(!ok&&!mem.wrong.includes(k))mem.wrong.push(k);
+  if(ok&&mode==="review")mem.wrong=mem.wrong.filter(x=>x!==k);
+  store.set("wrong",mem.wrong);
+}
+$("#nextBtn").onclick=next;
+function next(){ if(idx<deck.length-1){idx++;renderQ()} else finish() }
+function finish(){
+  const pct=Math.round(correct/deck.length*100);
+  if(mode!=="review"&&(mem.best[mode]==null||pct>mem.best[mode])){mem.best[mode]=pct;store.set("best",mem.best)}
+  $("#resMode").textContent=(S.modes.find(m=>m.id===mode)||{name:"錯題複習"}).name+"　結果";
+  $("#resScore").textContent=pct+"%";
+  $("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+(pct>=90?"判得很穩，可以挑戰限時模式！":pct>=70?"不錯，再複習錯題就更扎實了。":"先看下面的解說，再練一次。");
+  const by={};
+  log.forEach(l=>{by[l.q.cat]=by[l.q.cat]||[0,0];by[l.q.cat][1]++;if(l.ok)by[l.q.cat][0]++});
+  $("#resTable").innerHTML="<tr><th>類別</th><th>答對</th><th>正確率</th></tr>"+Object.entries(by).map(([c,[a,n]])=>`<tr><td>${c}</td><td>${a}/${n}</td><td>${Math.round(a/n*100)}%</td></tr>`).join("");
+  const wrong=log.filter(l=>!l.ok);
+  $("#resReview").innerHTML=wrong.length?`<div class="label">答錯的題目</div>`+wrong.map(l=>`<details><summary>${l.q.q}</summary>${l.q.svg?`<div class="media">${l.q.svg}</div>`:""}<p>你的答案：${l.picked}<br>正確答案：<b>${l.right}</b></p><p class="kbd">${l.q.exp}</p>${ruleBlock(l.q)}</details>`).join(""):"";
+  show("result");
+}
+$("#againBtn").onclick=()=>start(mode==="review"&&!mem.wrong.length?S.modes[0].id:mode);
+$("#homeBtn").onclick=()=>{renderHome();show("home")};
+$("#quitBtn").onclick=()=>{renderHome();show("home")};
+$("#rulesBack").onclick=()=>{renderHome();show("home")};
+$("#ruleSearch").oninput=e=>renderRules(e.target.value);
+document.addEventListener("keydown",e=>{
+  if(e.target.matches&&e.target.matches("input,select,textarea"))return;
+  if(!$("#quiz").classList.contains("hidden")){
+    if(e.key===" "&&P.c){e.preventDefault();togglePlay();return}
+    const optsOpen=!$("#opts").classList.contains("hidden");
+    if(!answered&&optsOpen&&/^[1-4]$/.test(e.key))answer(+e.key-1);
+    else if(answered&&e.key==="Enter")next();
+  }
+});
+
+/* ===================== 我的比賽影片 ===================== */
+const V={key:null,marks:[]};
+const fmt=s=>{const m=Math.floor(s/60),r=(s%60).toFixed(1);return m+":"+(r<10?"0":"")+r};
+$("#callSel").innerHTML=S.calls.map(c=>`<option>${c}</option>`).join("");
+$("#rateChips").innerHTML=[1,0.5,0.25].map(r=>`<button class="chip ${r===1?"on":""}" data-r="${r}">${r===1?"正常":r+"×"}</button>`).join("");
+document.querySelectorAll("#rateChips .chip").forEach(b=>b.onclick=()=>{$("#vidEl").playbackRate=+b.dataset.r;document.querySelectorAll("#rateChips .chip").forEach(x=>x.classList.toggle("on",x===b))});
+document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{const v=$("#vidEl");v.pause();v.currentTime=Math.max(0,Math.min(v.duration||0,v.currentTime+ +b.dataset.step))});
+$("#vidFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const v=$("#vidEl"); try{URL.revokeObjectURL(v.src)}catch(_){}
+  v.src=URL.createObjectURL(f); v.classList.remove("hidden"); $("#vidTools").classList.remove("hidden");
+  const r=document.querySelector("#rateChips .chip.on"); v.playbackRate=r?+r.dataset.r:1;
+  V.key="vid:"+f.name+":"+f.size; V.marks=store.get(V.key,[]); renderMarks();
+};
+$("#markBtn").onclick=()=>{
+  const v=$("#vidEl"); if(!V.key)return; v.pause();
+  V.marks.push({t:v.currentTime,c:$("#callSel").value,n:$("#callNote").value.trim()});
+  V.marks.sort((a,b)=>a.t-b.t); store.set(V.key,V.marks); $("#callNote").value=""; renderMarks();
+};
+function renderMarks(){
+  $("#markList").innerHTML=V.marks.length?V.marks.map((m,i)=>`<div class="mk"><button class="t" data-i="${i}">${fmt(m.t)}</button><span><b>${esc(m.c)}</b>${m.n?"　"+esc(m.n):""}</span><button class="x" data-d="${i}" aria-label="刪除">✕</button></div>`).join(""):`<p class="kbd">還沒有紀錄。看到要判的瞬間，選好判決後按「記錄」。</p>`;
+  document.querySelectorAll(".mk .t").forEach(b=>b.onclick=()=>{const v=$("#vidEl");v.currentTime=V.marks[+b.dataset.i].t;v.pause()});
+  document.querySelectorAll(".mk .x").forEach(b=>b.onclick=()=>{V.marks.splice(+b.dataset.d,1);store.set(V.key,V.marks);renderMarks()});
+}
+$("#copyMarks").onclick=async()=>{
+  const s=V.marks.map(m=>`${fmt(m.t)}\t${m.c}${m.n?"\t"+m.n:""}`).join("\n");
+  try{await navigator.clipboard.writeText(s);$("#copyMsg").textContent="已複製"}catch(e){$("#copyMsg").textContent="瀏覽器不允許複製，請手動選取上方紀錄"}
+};
+$("#clearMarks").onclick=()=>{if(!V.key)return;V.marks=[];store.set(V.key,[]);renderMarks()};
+$("#vidBack").onclick=()=>{renderHome();show("home")};
+
+/* 入口頁會讀取的進度摘要 */
+try{localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}
+const _fin=finish;
+renderHome();
+
+
+/* ===================== 自訂戰術板（SPORT.board 有設定才啟用） ===================== */
+const BDC=S.board||null;
+const BD={list:store.get("myTac",[]),cur:null,f:0,sel:null,drag:null,raf:0};
+const BUILTIN_TAC=TAC.slice();
+const STEP=1.3, LEAD=0.8;
+/* 誰持球：離球最近、距離 18 以內的進攻球員 */
+function bdHolder(t,fr){const b=t.ents.find(e=>e.k==="ball");const bp=b&&fr.p[b.id];if(!bp)return null;let h=null,bd=18;
+  t.ents.forEach(e=>{if(e.k!=="A")return;const q=fr.p[e.id];if(!q)return;const d=Math.hypot(q[0]-bp[0],q[1]-bp[1]);if(d<bd){bd=d;h=e.id}});return h}
+function bdScr(t,i,id){const fr=t.frames[i],pv=t.frames[i-1]||fr,c=fr.p[id],a=pv.p[id]||c;let dx=c[0]-a[0],dy=c[1]-a[1];
+  if(Math.hypot(dx,dy)<4){const g=BDC?BDC.goal:[510,150];dx=g[0]-c[0];dy=g[1]-c[1]}
+  const d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,cx=c[0]-ux*11,cy=c[1]-uy*11;
+  return {x:Math.round(cx-uy*10),y:Math.round(cy+ux*10),x2:Math.round(cx+uy*10),y2:Math.round(cy-ux*10)}}
+function bdConv(t){
+  const n=t.frames.length, T=i=>i===0?0:LEAD+i*STEP;
+  const e=t.ents.map(en=>{
+    const p=[];t.frames.forEach((fr,i)=>{const q=fr.p[en.id]||t.frames[0].p[en.id];if(i===0){p.push([0,...q]);if(n>1)p.push([LEAD,...q])}else p.push([T(i),...q])});
+    if(p.length===1)p.push([1,...p[0].slice(1)]);
+    return {k:en.k,lab:en.lab,p};
+  });
+  const m=[], bid=(t.ents.find(x=>x.k==="ball")||{}).id, H=t.frames.map(fr=>bdHolder(t,fr));
+  t.frames.forEach((fr,i)=>{
+    const s0=i===0?0:LEAD+(i-1)*STEP, s1=i===0?LEAD:T(i);
+    (fr.scr||[]).forEach(id=>{if(fr.p[id])m.push({t:i===0?0:s0+STEP*.35,te:s1+STEP*.6,k:"line",w:3.5,c:"#ffd166",...bdScr(t,i,id)})});
+    if(i===0)return; const pv=t.frames[i-1];
+    t.ents.forEach(en=>{const a=pv.p[en.id],b=fr.p[en.id];if(!a||!b||Math.hypot(a[0]-b[0],a[1]-b[1])<7)return;
+      if(en.k==="ball"){if(H[i]&&H[i]===H[i-1])return;m.push({t:s0,te:s1+.4,k:"arrow",x:a[0],y:a[1],x2:b[0],y2:b[1],c:"#ffd166"});return}
+      const dr=en.k==="A"&&en.id===H[i-1]&&en.id===H[i];
+      m.push({t:s0,te:s1+.4,k:"arrow",x:a[0],y:a[1],x2:b[0],y2:b[1],c:dr?"#ffb066":en.k==="A"?"#ffffff":"#9cc3ff"})});
+  });
+  const dur=(n>1?T(n-1):1)+0.6;
+  const caps=t.frames.map((fr,i)=>i===0?[0,LEAD,fr.cap||""]:[LEAD+(i-1)*STEP,T(i),fr.cap||""]).filter(c=>c[2]);
+  return {name:t.mine===false?t.name:esc(t.name),en:t.en||"",desc:t.mine===false?t.desc:esc(t.desc||"（自訂戰術）"),key:t.mine===false?(t.key||""):esc(t.key||""),
+    mine:t.mine!==false,lv:t.lv,id:t.id,steps:t.frames.map(f=>f.cap).filter(Boolean).map(x=>t.mine===false?x:esc(x)),c:{bg:t.bg,dur,e,caps,m}};
+}
+/* 內建進階戰術的簡寫格式 → 戰術板格式：每一步只寫有變動的人；"b":"2" 表示球在 2 號手上；防守者沒寫時自動跟著自己的人 */
+function bdNorm(a){
+  const f0=a.frames[0].p, ents=[];
+  Object.keys(f0).forEach(k=>ents.push(k==="b"?{id:"b",k:"ball",lab:""}:k[0]==="x"?{id:k,k:"B",lab:k,g:k.slice(1)}:{id:k,k:"A",lab:k}));
+  const goal=BDC.goal, frames=[]; let hold=null;
+  a.frames.forEach((fr,i)=>{
+    const prev=i?frames[i-1].p:{}, p={};
+    ents.forEach(e=>{if(e.k!=="ball")p[e.id]=(fr.p[e.id]||prev[e.id]).slice()});
+    ents.forEach(e=>{if(e.k==="B"&&!fr.p[e.id]&&a.follow!==false&&p[e.g]&&i>0&&fr.p[e.g]){const q=p[e.g],dx=goal[0]-q[0],dy=goal[1]-q[1],d=Math.hypot(dx,dy)||1;p[e.id]=[Math.round(q[0]+dx/d*16),Math.round(q[1]+dy/d*16)]}});
+    const b=fr.p.b; if(typeof b==="string")hold=b; else if(b){hold=null;p.b=b.slice()}
+    if(hold)p.b=[p[hold][0]+7,p[hold][1]+6]; else if(!p.b)p.b=prev.b.slice();
+    frames.push({cap:fr.cap||"",p,scr:fr.scr||[]});
+  });
+  return {id:"adv:"+a.name,name:a.name,en:a.en,desc:a.desc,key:a.key,lv:"進階",mine:false,bg:a.bg||"half",ents,frames,noPass:a.noPass};
+}
+const ADV_N=(BDC&&typeof TACTICS_ADV!=="undefined")?TACTICS_ADV.map(bdNorm):[];
+if(ADV_N.length)BUILTIN_TAC.push(...ADV_N.map(bdConv));
+/* 讀防守：動畫停在傳球前一刻，問球該傳給誰 */
+function passQ(){
+  const out=[];
+  [...ADV_N.filter(t=>!t.noPass),...BD.list].forEach(t=>{
+    const H=t.frames.map(fr=>bdHolder(t,fr)), lab=id=>(t.ents.find(e=>e.id===id)||{}).lab;
+    const full=bdConv(t);
+    for(let i=1;i<t.frames.length;i++){
+      if(!H[i-1]||!H[i]||H[i]===H[i-1])continue;
+      const others=t.ents.filter(e=>e.k==="A"&&e.id!==H[i]&&e.id!==H[i-1]).map(e=>"傳給 "+esc(e.lab)+" 號");
+      if(others.length<1)continue;
+      const sub=bdConv({...t,frames:t.frames.slice(0,i)}).c;
+      out.push({cat:"讀防守・傳球",key:"pass:"+t.id+":"+i,c:sub,after:full.c,
+        q:`【${t.name}】動畫停在傳球前一刻。依照這套戰術，${lab(H[i-1])} 號接下來應該把球傳給誰？`,
+        opts:["傳給 "+esc(lab(H[i]))+" 號",...shuffle(others).slice(0,3)],
+        exp:`<b>${full.name}</b>${t.frames[i].cap?"："+(t.mine===false?t.frames[i].cap:esc(t.frames[i].cap)):""}${full.key?"<br>重點："+full.key:""}`});
+    }
+  });
+  return out;
+}
+function syncTac(){TAC.length=0;TAC.push(...BUILTIN_TAC,...BD.list.map(bdConv))}
+if(BDC)syncTac();
+function bdSave(){store.set("myTac",BD.list);syncTac()}
+const bdNew=()=>{
+  const ents=[],p={};
+  BDC.init.forEach(([k,lab,x,y],i)=>{const id="e"+i;ents.push({id,k,lab});p[id]=[x,y]});
+  return {id:"t"+Date.now(),name:"",desc:"",key:"",bg:BDC.bgs[0][0],ents,frames:[{cap:"",p}]};
+};
+const bdCode=t=>"TAC1:"+btoa(unescape(encodeURIComponent(JSON.stringify(t))));
+function bdDecode(s){
+  s=s.trim(); if(!s.startsWith("TAC1:"))throw 0;
+  const t=JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
+  if(!t.ents||!t.frames||!t.frames.length||!BDC.bgs.some(b=>b[0]===t.bg))throw 0;
+  const num=v=>typeof v==="number"&&isFinite(v), str=v=>typeof v==="string"?v.slice(0,200):"";
+  t.ents=t.ents.filter(e=>["A","B","ball"].includes(e.k)&&/^[A-Za-z0-9_]{1,40}$/.test(e.id)).map(e=>({id:e.id,k:e.k,lab:/^x?\d{1,2}$/.test(e.lab)?e.lab:"",...(typeof e.g==="string"&&/^[A-Za-z0-9_]{1,40}$/.test(e.g)?{g:e.g}:{})}));
+  t.frames=t.frames.slice(0,30).map(f=>{const p={};t.ents.forEach(e=>{const q=f.p&&f.p[e.id];if(Array.isArray(q)&&num(q[0])&&num(q[1]))p[e.id]=[q[0],q[1]]});return {cap:str(f.cap),p,scr:Array.isArray(f.scr)?f.scr.filter(x=>p[x]):[]}});
+  t.ents=t.ents.filter(e=>t.frames[0].p[e.id]);
+  t.follow=t.follow!==false; t.name=str(t.name)||"匯入的戰術"; t.desc=str(t.desc); t.key=str(t.key);
+  t.id="t"+Date.now(); return t;
+}
+/* 觀看：跳出影片視窗播放戰術動畫 */
+function bdView(i){const t=BD.list[i];if(t)tacModal(t)}
+function tacModal(t,embed){
+  const old=document.getElementById("tacModal");if(old)old.__close();
+  if(!document.getElementById("tacModalCss")){const st=document.createElement("style");st.id="tacModalCss";st.textContent=`
+    #tacModal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+    #tacModal .tm{background:var(--panel,#fff);color:var(--ink,#222);border-radius:16px;width:min(760px,100%);max-height:100%;overflow:auto;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+    #tacModal .tmh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+    #tacModal .tmh h3{margin:0;font-size:1.1rem}
+    #tacModal svg{width:100%;display:block;border-radius:10px;background:#1a1613}
+    #tacModal .tmx{all:unset;cursor:pointer;font-size:1.3rem;padding:2px 10px;border-radius:8px}
+    body.tacEmbed>*:not(#tacModal){display:none!important}
+    body.tacEmbed #tacModal{background:transparent;padding:0;align-items:flex-start}
+    body.tacEmbed #tacModal .tm{box-shadow:none;border-radius:0;width:100%}`;document.head.appendChild(st)}
+  const m=document.createElement("div");m.id="tacModal";
+  m.innerHTML=`<div class="tm" role="dialog" aria-modal="true"><div class="tmh"><h3></h3><button class="tmx" aria-label="關閉">✕</button></div>
+    <svg></svg><div class="cap"></div><div class="tmc"></div><p class="kbd tmd" style="margin:8px 0 0"></p></div>`;
+  m.querySelector("h3").textContent="▶ "+(t.name||"戰術");
+  m.querySelector(".tmd").textContent=[t.desc,t.key?"重點："+t.key:""].filter(Boolean).join("　");
+  document.body.appendChild(m);
+  let P=null;
+  if(t.frames&&t.frames.length>=2){const c=bdConv(t).c;m.querySelector("svg").setAttribute("viewBox",S.bg[c.bg].vb);P=tacPlayer(c,m.querySelector("svg"),m.querySelector(".cap"),m.querySelector(".tmc"));setTimeout(()=>P.toggle(),250)}
+  else m.querySelector(".cap").textContent="這個戰術還沒有動作步驟，沒有動畫可以播放。";
+  const onKey=e=>{if(e.key==="Escape")close();else if(e.key===" "&&P){e.preventDefault();P.toggle()}};
+  const close=()=>{if(P)P.stop();m.remove();document.removeEventListener("keydown",onKey);if(embed)try{parent.postMessage("tacClose","*")}catch(e){}};
+  m.__close=close;
+  m.querySelector(".tmx").onclick=close;
+  if(!embed)m.onclick=e=>{if(e.target===m)close()};
+  document.addEventListener("keydown",onKey);
+}
+/* 匯出：登入時產生 6 碼戰術碼（存在雲端），沒登入時給長代碼 */
+async function bdExport(i,b){
+  const t=BD.list[i],long=bdCode(t),box=$("#bdx"+i);
+  const copy=(txt,btn)=>{try{navigator.clipboard.writeText(txt).then(()=>{btn.textContent="✅ 已複製"}).catch(()=>{})}catch(e){}};
+  const longHtml=`<textarea readonly rows="3" style="width:100%">${long}</textarea>`;
+  if(!(window.RH&&RH.user&&RH.fb)){
+    box.innerHTML=`<p class="kbd" style="margin:8px 0 4px">把這段代碼傳給隊友，對方在「匯入代碼」貼上即可。<b>登入後可以改用 6 碼的短戰術碼。</b></p>${longHtml}`;copy(long,b);return}
+  b.textContent="⏳ 產生中…";
+  const F=RH.fb,json=JSON.stringify(t);let map={};try{map=JSON.parse(localStorage.getItem("tacShareMap")||"{}")||{}}catch(e){}
+  let code=map[t.id]&&map[t.id].j===json?map[t.id].c:null;
+  try{
+    if(code&&!(await F.getDoc(F.doc(F.db,"tacShares",code))).exists())code=null;
+    if(!code){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+      for(let k=0;k<5&&!code;k++){let c="";for(const x of crypto.getRandomValues(new Uint32Array(6)))c+=A[x%A.length];
+        if(!(await F.getDoc(F.doc(F.db,"tacShares",c))).exists())code=c}
+      if(!code)throw new Error("code");
+      await F.setDoc(F.doc(F.db,"tacShares",code),{tac:json,app:S.id,by:RH.user.uid,at:F.serverTimestamp()});
+      map[t.id]={c:code,j:json};localStorage.setItem("tacShareMap",JSON.stringify(map))}
+    box.innerHTML=`<p class="kbd" style="margin:8px 0 4px">把這組<b>戰術碼</b>傳給隊友，對方在「匯入代碼」輸入即可：</p>
+      <div class="row"><span style="font-family:ui-monospace,monospace;font-size:1.4rem;font-weight:800;letter-spacing:.18em;background:var(--panel2,#f1ede6);padding:4px 14px;border-radius:8px">${code}</span><button class="btn sm ghost" data-cc>複製</button></div>
+      <details style="margin-top:6px"><summary class="kbd" style="cursor:pointer">沒有網路時用的長代碼</summary>${longHtml}</details>`;
+    box.querySelector("[data-cc]").onclick=e=>copy(code,e.target);copy(code,b);
+  }catch(e){console.warn(e);box.innerHTML=`<p class="kbd" style="margin:8px 0 4px">暫時無法產生短戰術碼，請改傳這段長代碼：</p>${longHtml}`;copy(long,b)}
+  setTimeout(()=>{b.textContent="📤 匯出代碼"},2500);
+}
+function openBoard(){BD.cur=null;bdStop();renderBoard();show("board")}
+/* 編輯紀錄：復原／重做 */
+const BH={u:[],r:[],last:null,obj:null};
+function bdTrack(){
+  if(!BD.cur){BH.obj=null;return}
+  const j=JSON.stringify(BD.cur);
+  if(BH.obj!==BD.cur){BH.obj=BD.cur;BH.u=[];BH.r=[];BH.last=j;return}
+  if(j!==BH.last){BH.u.push(BH.last);if(BH.u.length>80)BH.u.shift();BH.r=[];BH.last=j}
+}
+function bdUndoRedo(redo){
+  bdTrack();const from=redo?BH.r:BH.u,to=redo?BH.u:BH.r;if(!from.length)return;
+  to.push(BH.last);const j=from.pop();BD.cur=JSON.parse(j);BH.obj=BD.cur;BH.last=j;
+  BD.f=Math.min(BD.f,BD.cur.frames.length-1);if(BD.sel&&!BD.cur.ents.some(e=>e.id===BD.sel))BD.sel=null;bdStop();renderBoard();
+}
+function bdHistBtns(){const u=$("#bdUndo"),r=$("#bdRedo");if(!u)return;
+  u.disabled=!BH.u.length;u.style.opacity=BH.u.length?1:.4;r.disabled=!BH.r.length;r.style.opacity=BH.r.length?1:.4;}
+function renderBoard(){
+  const L=$("#bdList"),E=$("#bdEdit");
+  bdTrack();
+  L.classList.toggle("hidden",!!BD.cur); E.classList.toggle("hidden",!BD.cur);
+  if(!BD.cur){
+    $("#bdItems").innerHTML=BD.list.length?BD.list.map((t,i)=>`<div class="tac"><h4>${esc(t.name)} <span class="kbd">${t.frames.length} 個步驟</span></h4>${t.desc?`<p style="margin:0">${esc(t.desc)}</p>`:""}
+      <div class="row" style="margin-top:8px"><button class="btn sm" data-pv="${i}">▶ 觀看</button><button class="btn sm ghost" data-ed="${i}">✏️ 編輯</button><button class="btn sm ghost" data-ex="${i}">📤 匯出代碼</button><button class="btn sm ghost" data-dl="${i}">🗑 刪除</button></div><div id="bdx${i}"></div></div>`).join("")
+      :`<p class="kbd">還沒有自訂戰術。按「＋ 新增戰術」開始：先擺好起始站位，再按「＋ 下一步」把球員拖到新位置，一步一步做成動畫。</p>`;
+    document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{BD.cur=JSON.parse(JSON.stringify(BD.list[+b.dataset.ed]));BD.f=0;BD.sel=null;renderBoard()});
+    document.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>bdView(+b.dataset.pv));
+    document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dl;
+      if(b.dataset.sure){BD.list.splice(i,1);bdSave();renderBoard()}else{b.dataset.sure=1;b.textContent="再按一次確認刪除"}});
+    document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>bdExport(+b.dataset.ex,b));
+    return;
+  }
+  const t=BD.cur;
+  $("#bdName").value=t.name;$("#bdDesc").value=t.desc;$("#bdKey").value=t.key;
+  $("#bdBg").innerHTML=BDC.bgs.map(([k,n])=>`<option value="${k}" ${k===t.bg?"selected":""}>${n}</option>`).join("");
+  $("#bdFrames").innerHTML=t.frames.map((f,i)=>`<button class="chip ${i===BD.f?"on":""}" data-f="${i}">${i===0?"起始站位":"第 "+i+" 步"}</button>`).join("");
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{bdStop();BD.f=+b.dataset.f;renderBoard()});
+  $("#bdCap").value=t.frames[BD.f].cap||"";
+  $("#bdCapLab").textContent=BD.f===0?"起始站位說明（可空白）":`第 ${BD.f} 步說明：這一步發生什麼事`;
+  $("#bdDelF").disabled=BD.f===0; $("#bdDelF").style.opacity=BD.f===0?.4:1;
+  const se=t.ents.find(e=>e.id===BD.sel);
+  $("#bdSelInfo").innerHTML=se?`已選取：<b>${se.k==="ball"?"球":esc(se.lab)}</b>　<button class="chip" id="bdDelE">移除</button>`:"點一下球員可選取；拖曳可移動。持球者移動時球會跟著走；選取球員後可標記「這一步做掩護」。";
+  if(se&&se.k!=="ball"){const on=(t.frames[BD.f].scr||[]).includes(se.id);$("#bdSelInfo").innerHTML+=` <button class="chip ${on?"on":""}" id="bdScrE">🧱 ${on?"取消掩護":"這一步做掩護"}</button>`;
+    $("#bdScrE").onclick=()=>{const fr=t.frames[BD.f];fr.scr=fr.scr||[];fr.scr=on?fr.scr.filter(x=>x!==se.id):[...fr.scr,se.id];renderBoard()}}
+  $("#bdFollow").checked=t.follow!==false;
+  if(se)$("#bdDelE").onclick=()=>{t.ents=t.ents.filter(e=>e.id!==se.id);t.frames.forEach(f=>delete f.p[se.id]);BD.sel=null;renderBoard()};
+  bdDraw();bdHistBtns();
+}
+function bdDraw(){
+  const t=BD.cur,B=S.bg[t.bg],svg=$("#bdSvg"); svg.setAttribute("viewBox",B.vb);
+  const fr=t.frames[BD.f],pv=BD.f>0?t.frames[BD.f-1]:null; let m="";
+  if(pv)t.ents.forEach(en=>{const a=pv.p[en.id],b=fr.p[en.id];if(!a||!b)return;
+    const r=en.k==="ball"?(B.br||5):(B.pr||9);
+    m+=`<circle cx="${a[0]}" cy="${a[1]}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="2 2"/>`;
+    if(Math.hypot(a[0]-b[0],a[1]-b[1])>4)m+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${en.k==="ball"?"#ffd166":"#fff"}" stroke-width="1.6" stroke-dasharray="${en.k==="ball"?"2 3":"5 4"}" marker-end="url(#ah)" opacity=".8"/>`;});
+  (fr.scr||[]).forEach(id=>{if(fr.p[id]){const l=bdScr(t,BD.f,id);m+=`<line x1="${l.x}" y1="${l.y}" x2="${l.x2}" y2="${l.y2}" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>`}});
+  const se=BD.sel&&fr.p[BD.sel]; if(se)m+=`<circle cx="${se[0]}" cy="${se[1]}" r="${(B.pr||9)+6}" fill="none" stroke="#ffd166" stroke-width="2.5"/>`;
+  const e=t.ents.filter(en=>fr.p[en.id]).map(en=>({k:en.k,lab:en.lab,p:[[0,...fr.p[en.id]],[1,...fr.p[en.id]]]}));
+  e.sort((a,b)=>(a.k==="ball")-(b.k==="ball"));
+  svg.innerHTML=drawScene({bg:t.bg,e,m:[{t:0,k:"raw",s:m}]},0);
+}
+function bdPt(ev){const svg=$("#bdSvg"),p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+  const [x0,y0,w,h]=svg.getAttribute("viewBox").split(" ").map(Number);return [Math.round(Math.max(x0+6,Math.min(x0+w-6,q.x))),Math.round(Math.max(y0+6,Math.min(y0+h-6,q.y)))]}
+function bdHit(x,y){const fr=BD.cur.frames[BD.f];let best=null,bd=16;
+  BD.cur.ents.forEach(en=>{const p=fr.p[en.id];if(!p)return;const d=Math.hypot(p[0]-x,p[1]-y)-(en.k==="ball"?3:0);if(d<bd){bd=d;best=en}});return best}
+function bdBallId(){const b=BD.cur.ents.find(e=>e.k==="ball");return b&&b.id}
+function bdStop(){cancelAnimationFrame(BD.raf);BD.raf=0;if(BD.pl){BD.pl.stop();BD.pl=null}const c=$("#bdPlayCap");if(c)c.textContent="";const k=$("#bdCtl");if(k)k.innerHTML=""}
+function bdPlay(){
+  bdStop(); const t=BD.cur; if(t.frames.length<2){$("#bdPlayCap").textContent="至少要有「＋ 下一步」做出一步，才有動畫可播。";return}
+  BD.pl=tacPlayer(bdConv(t).c,$("#bdSvg"),$("#bdPlayCap"),$("#bdCtl"));BD.pl.toggle();
+}
+function bdAdd(k){
+  const t=BD.cur,B=S.bg[t.bg];
+  if(k==="ball"&&bdBallId())return;
+  const n=t.ents.filter(e=>e.k===k).length+1, id="e"+Date.now()+n;
+  const lab=k==="A"?String(n):k==="B"?"x"+n:"";
+  const [x0,y0,w,h]=B.vb.split(" ").map(Number), pt=[Math.round(x0+w/2+(n%3)*14),Math.round(y0+h-24)];
+  t.ents.push({id,k,lab}); t.frames.forEach(f=>f.p[id]=pt.slice()); BD.sel=id; renderBoard();
+}
+function bdAddDef(){
+  const t=BD.cur,fr=t.frames[BD.f]; const att=t.ents.filter(e=>e.k==="A"); const goal=BDC.goal;
+  att.forEach(a=>{const lab="x"+a.lab; if(t.ents.some(e=>e.k==="B"&&e.lab===lab))return;
+    const id="e"+Date.now()+lab; t.ents.push({id,k:"B",lab,g:a.id});
+    t.frames.forEach(f=>{const p=f.p[a.id]||fr.p[a.id];const dx=goal[0]-p[0],dy=goal[1]-p[1],d=Math.hypot(dx,dy)||1;f.p[id]=[Math.round(p[0]+dx/d*16),Math.round(p[1]+dy/d*16)]});});
+  renderBoard();
+}
+if(BDC){
+  const svg=$("#bdSvg");
+  svg.addEventListener("pointerdown",ev=>{if(!BD.cur)return;bdStop();const [x,y]=bdPt(ev),en=bdHit(x,y);BD.sel=en?en.id:null;
+    if(en){const fr=BD.cur.frames[BD.f],bid=bdBallId(),bp=bid&&fr.p[bid],ep=fr.p[en.id];
+      const carry=en.k!=="ball"&&bp&&Math.hypot(bp[0]-ep[0],bp[1]-ep[1])<15;
+      BD.drag={id:en.id,carry:carry?bid:null,off:carry?[bp[0]-ep[0],bp[1]-ep[1]]:null};svg.setPointerCapture(ev.pointerId)}
+    renderBoard();ev.preventDefault()});
+  svg.addEventListener("pointermove",ev=>{if(!BD.drag)return;const [x,y]=bdPt(ev),fr=BD.cur.frames[BD.f];fr.p[BD.drag.id]=[x,y];
+    if(BD.drag.carry)fr.p[BD.drag.carry]=[x+BD.drag.off[0],y+BD.drag.off[1]];
+    if(BD.cur.follow!==false&&BD.f>0)BD.cur.ents.forEach(e=>{if(e.k==="B"&&e.g===BD.drag.id&&fr.p[e.id]){const g=BDC.goal,dx=g[0]-x,dy=g[1]-y,d=Math.hypot(dx,dy)||1;fr.p[e.id]=[Math.round(x+dx/d*16),Math.round(y+dy/d*16)]}});
+    bdDraw()});
+  const up=()=>{if(!BD.drag)return;const t=BD.cur,fr=t.frames[BD.f],en=t.ents.find(e=>e.id===BD.drag.id);
+    if(en&&en.k==="ball"){const p=fr.p[en.id];const h=t.ents.filter(e=>e.k!=="ball"&&fr.p[e.id]).map(e=>[e,Math.hypot(fr.p[e.id][0]-p[0],fr.p[e.id][1]-p[1])]).sort((a,b)=>a[1]-b[1])[0];
+      if(h&&h[1]<18){const q=fr.p[h[0].id];fr.p[en.id]=[q[0]+7,q[1]+6]}}
+    BD.drag=null;bdDraw();bdTrack();bdHistBtns()};
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+  $("#bdBack").onclick=()=>{bdStop();if(BD.cur){BD.cur=null;renderBoard()}else{renderHome();show("home")}};
+  $("#bdNewBtn").onclick=()=>{BD.cur=bdNew();BD.f=0;BD.sel=null;renderBoard()};
+  $("#bdImpBtn").onclick=()=>$("#bdImp").classList.toggle("hidden");
+  $("#bdImpGo").onclick=async()=>{const v=$("#bdImpTxt").value.trim(),m=$("#bdImpMsg");
+    try{let code=v;
+      const short=v.replace(/[\s-]/g,"").toUpperCase();
+      if(/^[A-Z0-9]{6}$/.test(short)){
+        if(!window.RH||!RH.fb){m.textContent="❌ 6 碼戰術碼需要連上網路才能使用，請稍後再試，或請隊友改傳長代碼。";return}
+        m.textContent="⏳ 讀取中…";
+        const d=await RH.fb.getDoc(RH.fb.doc(RH.fb.db,"tacShares",short));
+        if(!d.exists()){m.textContent="❌ 找不到這組戰術碼，請確認有沒有打錯。";return}
+        code="TAC1:"+btoa(unescape(encodeURIComponent(d.data().tac)));
+        try{bdDecode(code)}catch(e){m.textContent="❌ 這是其他運動的戰術，請到對應的練習頁匯入。";return}
+      }
+      const t=bdDecode(code);BD.list.push(t);bdSave();$("#bdImpTxt").value="";$("#bdImp").classList.add("hidden");m.textContent="✅ 已匯入「"+t.name+"」";renderBoard()}
+    catch(e){m.textContent="❌ 代碼看起來不完整或不是這個運動的戰術，請確認整段都有貼上。"}};
+  $("#bdName").oninput=e=>BD.cur.name=e.target.value;
+  $("#bdDesc").oninput=e=>BD.cur.desc=e.target.value;
+  $("#bdKey").oninput=e=>BD.cur.key=e.target.value;
+  $("#bdCap").oninput=e=>BD.cur.frames[BD.f].cap=e.target.value;
+  $("#bdFollow").onchange=e=>{BD.cur.follow=e.target.checked};
+  $("#bdBg").onchange=e=>{BD.cur.bg=e.target.value;bdStop();bdDraw()};
+  $("#bdAddA").onclick=()=>bdAdd("A");$("#bdAddB").onclick=()=>bdAdd("B");$("#bdAddBall").onclick=()=>bdAdd("ball");$("#bdAddDef").onclick=bdAddDef;
+  $("#bdNext").onclick=()=>{bdStop();const t=BD.cur,f=t.frames[BD.f];t.frames.splice(BD.f+1,0,{cap:"",p:JSON.parse(JSON.stringify(f.p))});BD.f++;renderBoard();$("#bdCap").focus()};
+  $("#bdDelF").onclick=()=>{if(BD.f===0)return;BD.cur.frames.splice(BD.f,1);BD.f--;renderBoard()};
+  $("#bdPlay").onclick=bdPlay;
+  $("#bdUndo").onclick=()=>bdUndoRedo(false);$("#bdRedo").onclick=()=>bdUndoRedo(true);
+  document.addEventListener("keydown",e=>{
+    if(!BD.cur||$("#bdEdit").classList.contains("hidden")||document.getElementById("tacModal"))return;
+    if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))&&!(e.ctrlKey||e.metaKey))return;
+    const k=e.key.toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&k==="z"&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();bdUndoRedo(e.shiftKey)}
+    else if((e.ctrlKey||e.metaKey)&&k==="y"&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();bdUndoRedo(true)}
+  });
+  $("#bdCancel").onclick=()=>{bdStop();BD.cur=null;renderBoard()};
+  $("#bdSaveBtn").onclick=()=>{const t=BD.cur;t.name=t.name.trim();
+    if(!t.name){$("#bdMsg").textContent="請先幫戰術取個名字。";$("#bdName").focus();return}
+    if(BUILTIN_TAC.some(x=>x.name===t.name))t.name+="（自訂）";
+    const i=BD.list.findIndex(x=>x.id===t.id); if(i>=0)BD.list[i]=t; else BD.list.push(t);
+    bdSave(); bdStop(); BD.cur=null; $("#bdMsg").textContent=""; $("#bdImpMsg").textContent="✅ 已儲存「"+t.name+"」，也會出現在學習頁和戰術動畫測驗裡。"; renderBoard()};
+}
+
