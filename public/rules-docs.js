@@ -67,6 +67,7 @@
       D("ihf-indoor-handball-rules-2025.pdf", "IHF Rules of the Game – Indoor Handball", "室內手球規則全文（英文），2025/7/1 起", 89, 2.7, "https://www.ihf.info/sites/default/files/2025-07/09A%20-%20Rules%20of%20the%20Game_Indoor%20Handball_E.pdf", "IHF"),
     ]},
     icehockey: { ic: "🏒", name: "冰球", docs: [
+      D("iihf-rulebook-2026-27-zh.pdf", "IIHF 官方規則書 2026/27（繁體中文翻譯）", "依 IIHF 2026/27 英文版逐章翻譯的非官方中文版；條文有疑義時以英文版為準", 212, 7.1, "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf", "IIHF 英文原版"),
       D("iihf-rule-book-2026-27.pdf", "IIHF Official Rulebook 2026/27", "冰球規則全文（英文）", 239, 12.3, "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf", "IIHF"),
     ]},
     woodball: { ic: "🪵", name: "木球", docs: [
