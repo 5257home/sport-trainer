@@ -80,6 +80,15 @@
     leleFootball: { ic: "⚽", name: "樂樂足球", docs: [
       D("ctfa-lele-football-zh.pdf", "國民小學樂樂足球簡易規則（中文）", "中華民國足球協會官網下載區（101 年版，官網上最新的樂樂足球規則）", 2, 0.1, "https://www.ctfa.com.tw/attachments/article/666/%E8%A6%8F%E5%89%870203Microsoft%20Word%20-%20101.pdf", "中華民國足球協會"),
     ]},
+    dodgeball: { ic: "🔴", name: "躲避球", docs: [
+      D("ctdba-dodgeball-rules-111-zh.pdf", "國際躲避球規則（111 年度公告版，中文）", "中華民國躲避球協會官網「比賽規則」區公告的規則", 14, 0.4, "https://sites.google.com/view/ctdba/%E6%AF%94%E8%B3%BD%E8%A6%8F%E5%89%87", "中華民國躲避球協會"),
+    ]},
+    futsal: { ic: "⚽", name: "五人制足球", docs: [
+      D("ctfa-futsal-laws-2025-26-zh.pdf", "2025/26 五人制足球規則（中文）", "中華民國足球協會官網「足球規則」下載區", 189, 4.7, "https://www.ctfa.com.tw/download/lotg/8213-20260414.html", "中華民國足球協會"),
+    ]},
+    tchoukball: { ic: "🎯", name: "巧固球", docs: [
+      X("FITB Official Tchoukball Rules", "國際巧固球總會官方規則（英文）；中華民國巧固球協會官網目前連不上，國內比賽依協會審定之最新規則", "https://fitb.org/wp-content/uploads/2026/04/rules-en.pdf", "FITB 國際巧固球總會"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -88,6 +97,7 @@
     "badminton": "badminton", "tabletennis": "tabletennis", "tennis": "tennis", "pickleball": "pickleball",
     "handball": "handball", "icehockey": "icehockey", "woodball": "woodball",
     "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
+    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file
