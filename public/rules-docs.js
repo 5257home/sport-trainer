@@ -63,6 +63,7 @@
       D("pickleball-rulebook-2026.pdf", "USA Pickleball Official Rulebook 2026", "匹克球規則全文（英文，2026 年 11 月修訂版）", 96, 2.1, "https://pickleballcanada.org/wp-content/uploads/2026/11/2026-Official-Rulebook-EN.pdf", "加拿大匹克球協會轉載 USA Pickleball 原檔"),
     ]},
     handball: { ic: "🤾", name: "手球", docs: [
+      D("hkhb-handball-rules-2025-zh.pdf", "國際手球規則（2025 年 7 月 1 日版本，中文）", "中國香港手球總會編譯；中華民國手球協會官網沒有中文規則，暫用這份", 95, 2.3, "http://www.handball.org.hk/6_Referee/2025-2026/IHF%E6%89%8B%E7%90%83%E7%90%83%E4%BE%8B2025_20250905.pdf", "中國香港手球總會"),
       D("ihf-indoor-handball-rules-2025.pdf", "IHF Rules of the Game – Indoor Handball", "室內手球規則全文（英文），2025/7/1 起", 89, 2.7, "https://www.ihf.info/sites/default/files/2025-07/09A%20-%20Rules%20of%20the%20Game_Indoor%20Handball_E.pdf", "IHF"),
     ]},
     icehockey: { ic: "🏒", name: "冰球", docs: [
