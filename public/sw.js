@@ -1,5 +1,5 @@
 /* 運動訓練中心：離線快取（先用網路，失敗時用上次存下來的版本） */
-const CACHE = "sport-trainer-v13";
+const CACHE = "sport-trainer-v14";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
