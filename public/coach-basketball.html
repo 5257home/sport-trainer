@@ -1440,7 +1440,8 @@ const SIG_CONFUSE=[
 ];
 
 /* 手勢動畫（AI 生成）：有動畫的優先使用 */
-const SIG_ANIM={};
+const SIG_ANIM={"停錶":"stop","犯規停錶":"foulstop","開錶":"start","進攻計時器重置":"reset","暫停":"timeout","媒體暫停":"media","替補":"sub","召喚進場":"beckon","明顯的計數":"count","溝通":"comm","比賽進行方向／球出界":"direction"};
+Object.entries(SIG_ANIM).forEach(([n,f])=>{FIGS[n]=`<figure class="sigphoto"><img src="img/signals/basketball/anim/${f}.webp" alt="裁判手勢動畫" loading="lazy"><figcaption>示意動畫（AI 生成）・<a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf" target="_blank" rel="noopener">官方手勢圖：規則書附錄 A</a></figcaption></figure>`;});
 function sigMedia(n){
   if(SIG_ANIM[n])return `<img src="img/signals/basketball/anim/${SIG_ANIM[n]}.webp" alt="${esc(n)} 手勢動畫" loading="lazy">`;
   if(typeof SIG_PHOTOS!=="undefined"&&SIG_PHOTOS[n])return `<img src="img/signals/basketball/${SIG_PHOTOS[n]}.jpg" alt="${esc(n)} 手勢照片" loading="lazy">`;
