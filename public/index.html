@@ -102,10 +102,10 @@ const COACHES=[{"id": "coach-basketball", "ic": "🏀", "name": "籃球", "desc"
 const TABS=[["ref","🧑‍⚖️ 裁判","判決、罰則、裁判手勢與規則解釋"],["player","🏃 球員","術語、戰術動畫、球員角度的規則與戰術情境"],["coach","🧑‍🏫 教練","臨場決策、教練與板凳規則、練習規劃、數據判讀與戰術設計"],["table","⏱️ 紀錄台","計時員、進攻計時員、記錄員：開錶停錶、24／14 秒、記錄表寫法與犯規代號"]];
 let tab="ref"; try{tab=localStorage.getItem("refHub:tab")||"ref"}catch(e){}
 /* 首頁分類：依球類分組 */
-const GROUPS=[["bb","🏀 籃球"],["fb","⚽ 足球"],["base","⚾ 棒壘球"],["team","🏐 排球・手球等團隊球類"],["racket","🏸 球拍類"],["other","🏒 其他"]];
+const GROUPS=[["bb","🏀 籃球"],["fb","⚽ 足球"],["base","⚾ 棒壘球"],["vb","🏐 排球"],["hand","🤾 手球類"],["racket","🏸 球拍類"],["club","🏒 球桿類"],["lele","🧒 樂樂類"]];
 function groupOf(id){id=id.replace(/^(player|coach)-/,"").replace(/-table$/,"");
-  if(/basketball/.test(id))return "bb"; if(/football|futsal/.test(id))return "fb"; if(/baseball|softball/.test(id))return "base";
-  if(/volleyball|handball|dodgeball|tchoukball/.test(id))return "team"; if(/badminton|tabletennis|tennis|pickleball/.test(id))return "racket"; return "other"}
+  if(/^lele-/.test(id))return "lele"; if(/basketball/.test(id))return "bb"; if(/football|futsal/.test(id))return "fb"; if(/baseball|softball/.test(id))return "base";
+  if(/volleyball/.test(id))return "vb"; if(/handball|dodgeball|tchoukball/.test(id))return "hand"; if(/badminton|tabletennis|tennis|pickleball/.test(id))return "racket"; return "club"}
 let grp="all"; try{grp=localStorage.getItem("refHub:grp")||"all"}catch(e){}
 function draw(){
   document.getElementById("tabs").innerHTML=TABS.map(([k,n])=>`<button class="tab ${k===tab?"on":""}" data-k="${k}">${n}</button>`).join("");
