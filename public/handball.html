@@ -344,7 +344,7 @@ function handLocal(pose){
     case "fist": return palm+[0,1,2,3].map(curl).join("")+fistFront+thumbFold;
     case "thumb": return palm+[0,1,2,3].map(curl).join("")+fistFront+thumbUp;
     case "point": return ext(1)+palm+thumbFold;
-    case "n2": return ext(2)+palm+thumbFold;
+    case "n2": return [finger(FX[0],-19,FL[0],14),finger(FX[1],-19,FL[1],-8),curl(2),curl(3)].join("")+palm+thumbFold;
     case "n3": return ext(3)+palm+thumbFold;
     case "n4": return ext(4)+palm+thumbFold;
     case "n5": return [0,1,2,3].map(i=>finger(FX[i],-19,FL[i],FA[i]*1.6)).join("")+palm+thumbOut;
