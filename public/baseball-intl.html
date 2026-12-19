@@ -404,64 +404,6 @@ if(IS_TW) Object.assign(RULES,{
 });
 
 /* ===================== 共用：訓練器邏輯 ===================== */
-/* 各運動內容包須提供：SPORT、SCEN、SIGNALS、FIGS、IMGQ、CLIPS、RULES */
-const S=SPORT;
-const GL=(typeof GLOSSARY!=="undefined")?GLOSSARY:[];
-const TAC=(typeof TACTICS!=="undefined")?TACTICS:[];
-let selCats=new Set(S.cats), qCount=10;
-let deck=[], idx=0, correct=0, answered=false, log=[], mode=null, tId=null, tLeft=0;
-const store={
-  get(k,d){try{const v=localStorage.getItem(S.storeKey+k);return v?JSON.parse(v):d}catch(e){return d}},
-  set(k,v){try{localStorage.setItem(S.storeKey+k,JSON.stringify(v));localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}}
-};
-let mem={best:store.get("best",{}),wrong:store.get("wrong",[])};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
-
-/* 圖片題中的手勢圖：每個 FIGS 自動成為一題 */
-Object.entries(FIGS).forEach(([name,svg])=>{
-  const others=shuffle(SIGNALS.map(s=>s[1]).filter(n=>n!==name)).slice(0,3);
-  IMGQ.push({key:"fig:"+name,svg,q:"圖中裁判的手勢代表什麼？",opts:[name,...others],exp:"這是「"+name+"」的手勢："+((SIGNALS.find(s=>s[1]===name)||["",""])[0])+"。",art:S.sigArt});
-});
-function sigQ(){
-  return SIGNALS.map(([d,m])=>{
-    const others=shuffle(SIGNALS.filter(s=>s[1]!==m)).slice(0,3).map(s=>s[1]);
-    return {cat:"手勢",q:"裁判做出這個手勢：「"+d+"」。代表什麼？",opts:[m,...others],exp:"「"+d+"」＝"+m+"。",key:"sig:"+m,art:S.sigArt};
-  });
-}
-const keyOf=q=>q.key||q.q;
-const scenPool=cats=>SCEN.filter(q=>!cats||cats.includes(q.cat)).map(q=>({...q,key:q.q}));
-const imgPool=()=>IMGQ.map(q=>({...q,cat:"圖片判讀"}));
-const clipPool=()=>CLIPS.map(q=>({...q,cat:"動畫片段"}));
-function glossQ(){
-  const out=[];
-  GL.forEach(g=>{
-    const same=GL.filter(x=>x!==g&&x.cat===g.cat), other=GL.filter(x=>x!==g&&x.cat!==g.cat);
-    const pick=n=>shuffle(same).concat(shuffle(other)).slice(0,n);
-    out.push({cat:"術語",key:"gl:"+g.t,q:"「"+g.t+(g.en?"（"+g.en+"）":"")+"」是什麼意思？",opts:[g.d,...pick(3).map(x=>x.d)],exp:"「"+g.t+"」："+g.d+(g.x?"<br>"+g.x:"")});
-    out.push({cat:"術語",key:"glr:"+g.t,q:"下面描述的是哪一個術語？\n"+g.d,opts:[g.t,...pick(3).map(x=>x.t)],exp:"這是「"+g.t+(g.en?"（"+g.en+"）":"")+"」。"+(g.x?"<br>"+g.x:"")});
-  });
-  return out;
-}
-function tacQ(){
-  return TAC.filter(t=>t.c).map(t=>({cat:"戰術動畫",key:"tac:"+t.name,c:t.c,q:"看完這段動畫，這是哪一種戰術或打法？",
-    opts:[t.name,...shuffle(TAC.filter(x=>x!==t)).slice(0,3).map(x=>x.name)],exp:"<b>"+t.name+(t.en?"（"+t.en+"）":"")+"</b>："+t.desc+(t.key?"<br>重點："+t.key:""),art:t.art}));
-}
-const allPool=()=>[...scenPool(),...sigQ(),...imgPool(),...clipPool(),...glossQ(),...tacQ(),...(typeof passQ==="function"?passQ():[])];
-
-/* 規則依據 */
-function artsOf(q){return q.art||(S.artKey&&S.artKey[q.key])||[]}
-function ruleBlock(q){
-  const arts=artsOf(q); if(!arts.length)return "";
-  return `<div class="rules"><div class="rh">📖 規則依據</div>`+arts.map(a=>{const r=RULES[a];return r?`<details><summary>${S.artLabel(a)}　${r.t}</summary><ul>${r.s.map(x=>`<li>${x}</li>`).join("")}</ul></details>`:""}).join("")+
-  `<div class="kbd">以上為條文重點整理，非官方原文。${S.docsInline}</div></div>`;
-}
-function renderRules(filter=""){
-  const f=filter.trim();
-  const list=Object.entries(RULES).filter(([a,r])=>!f||(S.artLabel(a)+r.t+r.s.join("")).includes(f));
-  $("#ruleList").innerHTML=list.length?list.map(([a,r])=>`<details class="rcard"${f?" open":""}><summary><b>${S.artLabel(a)}</b>　${r.t}</summary><ul>${r.s.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join(""):`<p class="kbd">找不到符合的條文。</p>`;
-}
-
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>
