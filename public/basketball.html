@@ -91,6 +91,15 @@ th{color:var(--mute);font-weight:500}
 .hidden{display:none!important}
 .rules{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
 .rules .rh{font-weight:700;color:var(--orange2);margin-bottom:6px}
+.sbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sbcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sbcard .sbm{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#d9d9d9;display:flex;align-items:center;justify-content:center}
+.sbcard .sbm img{width:100%;height:100%;object-fit:cover;display:block}.sbcard .sbm svg{width:100%;height:100%}
+.sbcard .sbm .sbtodo{font-size:13px;opacity:.6}
+.sbcard h4{margin:8px 0 4px;font-size:16px}.sbcard p{margin:4px 0;font-size:13px;line-height:1.5}.sbcard p b{opacity:.7;font-weight:600;margin-right:4px}
+.sbpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.sbpair .sbm{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#d9d9d9}.sbpair img{width:100%;height:100%;object-fit:cover}.sbpair svg{width:100%;height:100%}
+.sbpair h4{margin:6px 0;font-size:14px;text-align:center}.sbpair p{grid-column:1/3;margin:0;font-size:13px}
 .rules details,.rcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px}
 .rules summary,.rcard summary{cursor:pointer}
 .rules ul,.rcard ul{margin:8px 0 2px;padding-left:20px}
@@ -223,6 +232,21 @@ video{width:100%;border-radius:12px;margin-top:10px;background:#000}
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="sigbook" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="sigbookBack">← 離開</button>
+      <span class="kbd">FIBA 2026 規則附錄 A 的全部裁判手勢</span>
+    </div>
+    <div class="card">
+      <div class="row" id="sigbookTabs" style="row-gap:8px"></div>
+      <input type="text" id="sigbookSearch" placeholder="搜尋：例如 走步、罰 2 次、暫停…" style="width:100%;margin-top:10px">
+      <div id="sigbookList" class="sbgrid" style="margin-top:12px"></div>
+      <h3 style="margin-top:18px">最容易認錯</h3>
+      <div id="sigbookConfuse"></div>
+      <p class="kbd">動畫與照片為 AI 生成的示意畫面，說明文字由本站自行撰寫；以 <a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf" target="_blank" rel="noopener">FIBA 規則書附錄 A</a> 為準。</p>
     </div>
   </section>
 
@@ -413,6 +437,7 @@ const SPORT={
    {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖、地板特寫與手勢圖做判決"},
    {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
    {id:"clock",kind:"cat",cats:["進攻計時器"],ic:"⏱️",name:"進攻計時器",desc:"24／14 秒該重置還是繼續？"},
+   {id:"sigbook",kind:"sigbook",ic:"📗",name:"手勢圖鑑",desc:"72 個裁判手勢的動畫、比法、意思與對應條文",nw:1},
    {id:"sig",kind:"sig",ic:"✋",name:"裁判手勢",desc:"看手勢描述，說出代表的判決"},
    {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
    {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
@@ -911,6 +936,112 @@ let mem={best:store.get("best",{}),wrong:store.get("wrong",[])};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
 
+
+/* ===================== 手勢圖鑑 ===================== */
+/* 手勢圖鑑：分組、意思與對應條文（文字為本站自行撰寫） */
+const SIGBOOK_GROUPS=["計時與場上管理","得分","違例","犯規種類","球員號碼","報告與罰球執行"];
+const SIGBOOK={
+"停錶":[0,"比賽計時鐘停止。違例、爭球、受傷等需要停錶的情況都會先比這個。","50"],
+"犯規停錶":[0,"有人犯規，計時鐘停止。接著裁判會到記錄台報告犯規球員和罰則。","50"],
+"開錶":[0,"告訴計時員開始走錶，例如擲界外球被場上球員碰到的那一刻。","50"],
+"進攻計時器重置":[0,"進攻計時器要重新設定為 24 或 14 秒。","29"],
+"暫停":[0,"批准球隊請求的暫停。","18"],
+"媒體暫停":[0,"轉播或媒體需要的暫停，只在有規定的賽事使用。","18"],
+"替補":[0,"批准換人，讓替補球員上場。",""],
+"召喚進場":[0,"招手讓等待中的替補球員進入場內。",""],
+"明顯的計數":[0,"裁判正在數秒（例如 5 秒、8 秒、擲界外 5 秒），讓球員看得到時間。","27"],
+"溝通":[0,"裁判之間或與記錄台確認資訊，例如「收到、沒問題」。",""],
+"即時重播系統檢視":[0,"裁判要去看即時重播（IRS）確認判決。","F"],
+"主教練挑戰":[0,"主教練提出挑戰，要求裁判以即時重播重新檢視判決。","F"],
+"延誤比賽":[0,"2026 年版新手勢：球員或球隊延誤比賽，先給警告，再犯可能被判技術犯規。","A"],
+"爭球情況":[0,"兩隊球員同時緊握住球，或球卡在籃框上，依交替擁有箭頭決定球權。","12"],
+"比賽進行方向／球出界":[0,"指出哪一隊擁有球權、往哪個方向進攻；球出界時也用這個手勢。","23"],
+"一分":[1,"罰球命中，得 1 分。","16"],
+"二分":[1,"兩分球投籃命中，得 2 分。","16"],
+"3 分球試投":[1,"球員從三分線外出手，這次是三分球的試投。","16"],
+"3 分球得分":[1,"三分球試投命中，得 3 分。","16"],
+"取消得分／取消比賽動作":[1,"這球不算分，或取消剛才的比賽動作（例如違例在投籃前發生）。","16"],
+"走步":[2,"持球球員移動腳步超過規則允許的範圍。","25"],
+"非法運球（兩次運球）":[2,"運球結束後又再運球，或雙手同時運球。","24"],
+"攜帶球（翻腕）":[2,"運球時手掌托在球下方，把球帶著走再繼續運球。","24"],
+"3 秒違例":[2,"進攻球員在對方限制區內停留超過 3 秒。","26"],
+"5 秒違例":[2,"被嚴密防守的持球球員 5 秒內沒有傳、投或運球。","27"],
+"8 秒違例":[2,"球隊在後場控球超過 8 秒，沒有把球推進到前場。","28"],
+"24 秒（進攻計時器）違例":[2,"進攻計時器歸零前沒有完成投籃出手（球要碰框）。","29"],
+"回場違例":[2,"前場控球的球隊把球帶回後場，並由自己隊先碰到球。","30"],
+"腳踢球違例":[2,"故意用腳或腿踢球、擋球。","13"],
+"妨礙中籃／干擾球":[2,"球在下落途中或在籃框上方時被不合法碰觸（干擾投籃或干擾籃球）。","31"],
+"阻擋犯規":[3,"防守球員沒有取得合法位置就用身體阻擋對手前進；進攻方的非法掩護也用這個手勢。","33"],
+"帶球撞人":[3,"持球（或運球中）的進攻球員衝撞已取得合法位置的防守球員。","33"],
+"拉人":[3,"用手或手臂拉住對手，妨礙對方移動。","34"],
+"推人":[3,"用手或身體推開對手，包括無球狀態下的推人或撞人。","34"],
+"以手接觸對手":[3,"用手持續接觸、控制對手（例如防守時手一直放在運球員身上）。","34"],
+"手部不合法動作（擊腕）":[3,"打到對手的手或手腕，例如抄球時打手。","34"],
+"手部不合法接觸":[3,"用手拍打或接觸對手的手臂造成不當優勢。","34"],
+"鉤人":[3,"用手臂鉤住或勾拉對手。","34"],
+"非法圓柱體":[3,"球員超出自己的圓柱體空間（例如手臂張開過大）造成接觸。","33"],
+"過度揮肘":[3,"手肘大幅揮動，可能打到對手，即使沒有接觸也可能被判違例或犯規。","34"],
+"擊中頭部":[3,"接觸到對手的頭部。","34"],
+"控球隊犯規":[3,"由控球那一隊的球員造成的犯規，判給對方擲界外，不罰球。","42"],
+"投籃動作的犯規":[3,"對正在投籃的球員犯規，接著比出要罰幾球。","34"],
+"非投籃動作的犯規":[3,"不是在投籃動作中的犯規，接著指地板表示擲界外或依球隊犯規處理。","34"],
+"雙方犯規":[3,"兩隊球員幾乎同時互相犯規。","35"],
+"技術犯規":[3,"非身體接觸的犯規，例如對裁判不禮貌、延誤比賽屢勸不聽。","36"],
+"擾亂犯規":[3,"2026 年版新增：為了阻止對方快攻或打斷比賽而故意犯規。","37"],
+"惡意犯規":[3,"不是正當搶球的接觸、過當接觸，或快攻時從後方犯規等。","38"],
+"奪權犯規（取消比賽資格）":[3,"嚴重違反運動精神的行為，球員或教練被取消比賽資格。",""],
+"騙取犯規（假摔）":[3,"假裝被撞（假摔）想騙取犯規。第一次通常先警告。",""],
+"擲界外時非法越過邊線":[3,"第四節及延長賽最後 2 分鐘，擲界外時防守球員把身體越過邊線。","17"],
+"號碼 00 和 0":[4,"向記錄台報告犯規球員號碼：雙手比 0 是 00 號，單手比 0 是 0 號。","A"],
+"號碼 1～5":[4,"報告 1 到 5 號：右手伸出對應的手指數。","A"],
+"號碼 6～10":[4,"報告 6 到 10 號：右手比 5，左手再加 1～5。","A"],
+"號碼 11～15":[4,"報告 11 到 15 號：右手握拳代表 10，左手再加 1～5。","A"],
+"號碼 16":[4,"兩位數號碼要分兩次比：先翻轉手背比十位數，再打開手掌比個位數。","A"],
+"號碼 24":[4,"十位數 2、個位數 4 的比法。","A"],
+"號碼 40":[4,"十位數 4、個位數 0 的比法。","A"],
+"號碼 62":[4,"十位數 6、個位數 2 的比法。","A"],
+"號碼 78":[4,"十位數 7、個位數 8 的比法。","A"],
+"號碼 99":[4,"十位數 9、個位數 9 的比法。","A"],
+"報告：無罰球的犯規":[5,"向記錄台表示這次犯規沒有罰球，由另一隊擲界外。","42"],
+"報告：控球隊犯規":[5,"向記錄台表示是控球隊犯規，球權交給對方。","42"],
+"報告：罰 1 次":[5,"向記錄台報告要罰 1 球。","44"],
+"報告：罰 2 次":[5,"向記錄台報告要罰 2 球。","44"],
+"報告：罰 3 次":[5,"向記錄台報告要罰 3 球。","44"],
+"執行裁判（前導）：罰 1 次":[5,"站在端線的執行裁判告訴罰球員：罰 1 球。","44"],
+"執行裁判（前導）：罰 2 次":[5,"執行裁判告訴罰球員：罰 2 球。","44"],
+"執行裁判（前導）：罰 3 次":[5,"執行裁判告訴罰球員：罰 3 球。","44"],
+"非執行裁判（追蹤／中間）：罰 1 次":[5,"另一位裁判同步表示罰 1 球。","44"],
+"非執行裁判（追蹤／中間）：罰 2 次":[5,"另一位裁判同步表示罰 2 球。","44"],
+"非執行裁判（追蹤／中間）：罰 3 次":[5,"另一位裁判同步表示罰 3 球。","44"]
+};
+/* 最容易認錯的手勢對照 */
+const SIG_CONFUSE=[
+["停錶","犯規停錶","手掌張開＝一般停錶；握拳＝有人犯規。"],
+["阻擋犯規","帶球撞人","雙手叉腰＝防守方阻擋；握拳打掌心＝進攻方撞人。"],
+["技術犯規","暫停","雙手掌比 T＝技術犯規；手掌蓋在食指上＝暫停。"],
+["3 分球得分","非執行裁判（追蹤／中間）：罰 3 次","都是雙手比 3，但得分是三分球命中後，罰 3 次是罰球前的提示。"],
+["推人","以手接觸對手","雙手往前推＝推人；抓住手掌向前移＝用手持續接觸對手。"],
+["惡意犯規","奪權犯規（取消比賽資格）","一手握另一手手腕＝惡意犯規；雙拳高舉＝取消比賽資格。"]
+];
+
+/* 手勢動畫（AI 生成）：有動畫的優先使用 */
+const SIG_ANIM={};
+function sigMedia(n){
+  if(SIG_ANIM[n])return `<img src="img/signals/basketball/anim/${SIG_ANIM[n]}.webp" alt="${esc(n)} 手勢動畫" loading="lazy">`;
+  if(typeof SIG_PHOTOS!=="undefined"&&SIG_PHOTOS[n])return `<img src="img/signals/basketball/${SIG_PHOTOS[n]}.jpg" alt="${esc(n)} 手勢照片" loading="lazy">`;
+  const f=FIGS[n];if(f&&f.indexOf("<svg")>=0)return f.slice(f.indexOf("<svg"),f.lastIndexOf("</svg>")+6);
+  return `<span class="sbtodo">動畫製作中</span>`;
+}
+let SBG=-1;
+function renderSigbook(){
+  const f=$("#sigbookSearch").value.trim();
+  $("#sigbookTabs").innerHTML=[-1,...SIGBOOK_GROUPS.keys()].map(g=>`<button class="chip ${g===SBG?"on":""}" data-g="${g}">${g<0?"全部 "+SIGNALS.length:SIGBOOK_GROUPS[g]+" "+SIGNALS.filter(s=>(SIGBOOK[s[1]]||[])[0]===g).length}</button>`).join("");
+  $("#sigbookTabs").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{SBG=+b.dataset.g;renderSigbook()});
+  const list=SIGNALS.filter(([d,n])=>{const k=SIGBOOK[n]||[9,"",""];return (SBG<0||k[0]===SBG)&&(!f||(n+d+k[1]).includes(f))});
+  const SBK=Object.keys(SIGBOOK);list.sort((a,b)=>SBK.indexOf(a[1])-SBK.indexOf(b[1]));
+  $("#sigbookList").innerHTML=list.length?list.map(([d,n])=>{const k=SIGBOOK[n]||[9,"",""];return `<div class="sbcard"><div class="sbm">${sigMedia(n)}</div><h4>${esc(n)}</h4><p><b>怎麼比</b>${esc(d)}</p><p><b>什麼意思</b>${esc(k[1])}</p>${k[2]?`<p><b>對應規則</b>${S.artLabel(k[2])}</p>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的手勢。</p>`;
+  $("#sigbookConfuse").innerHTML=SIG_CONFUSE.map(([a,b,t])=>`<div class="sbpair"><div><div class="sbm">${sigMedia(a)}</div><h4>A　${esc(a)}</h4></div><div><div class="sbm">${sigMedia(b)}</div><h4>B　${esc(b)}</h4></div><p>${esc(t)}</p></div>`).join("");
+}
 /* 手勢題的錯誤選項：優先從同一組手勢挑 */
 function sigOthers(name){const g=(SIGNALS.find(s=>s[1]===name)||[])[2];const same=shuffle(SIGNALS.filter(s=>s[1]!==name&&g&&s[2]===g)).map(s=>s[1]);const rest=shuffle(SIGNALS.filter(s=>s[1]!==name&&!same.includes(s[1]))).map(s=>s[1]);return [...same,...rest].slice(0,3);}
 /* 圖片題中的手勢圖：每個 FIGS 自動成為一題 */
@@ -1026,6 +1157,7 @@ function start(id){
   mode=id;
   const m=S.modes.find(x=>x.id===id)||{kind:"review"};
   if(m.kind==="vid"){show("vid");return}
+  if(m.kind==="sigbook"){SBG=-1;$("#sigbookSearch").value="";renderSigbook();show("sigbook");return}
   if(m.kind==="rules"){$("#ruleSearch").value="";renderRules();show("rules");return}
   if(m.kind==="board"){openBoard();return}
   if(m.kind==="learn"){LT=m.tab||"gl";$("#learnSearch").value="";renderLearn();show("learn");return}
@@ -1049,7 +1181,7 @@ function start(id){
 function show(id){
   stopClip(); clearInterval(tId); if(id!=="learn"&&typeof stopMini==="function")stopMini();if(id!=="board"&&typeof bdStop==="function")bdStop();
   if(id!=="vid"){const v=$("#vidEl");if(v)v.pause()}
-  ["home","quiz","result","vid","rules","learn","board"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);
+  ["home","quiz","result","vid","rules","learn","board","sigbook"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);
 }
 
 /* 動畫播放器 */
@@ -1149,6 +1281,8 @@ function finish(){
 $("#againBtn").onclick=()=>start(mode==="review"&&!mem.wrong.length?S.modes[0].id:mode);
 $("#homeBtn").onclick=()=>{renderHome();show("home")};
 $("#quitBtn").onclick=()=>{renderHome();show("home")};
+$("#sigbookBack").onclick=()=>{renderHome();show("home")};
+$("#sigbookSearch").oninput=()=>renderSigbook();
 $("#rulesBack").onclick=()=>{renderHome();show("home")};
 $("#ruleSearch").oninput=e=>renderRules(e.target.value);
 document.addEventListener("keydown",e=>{
