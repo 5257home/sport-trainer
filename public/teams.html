@@ -2,8 +2,20 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script src="prefs.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>我的球隊｜運動訓練中心</title>
+<meta name="description" content="建立或加入球隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，球員看公告和戰術。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="我的球隊｜運動訓練中心">
+<meta property="og:description" content="建立或加入球隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，球員看公告和戰術。">
+<meta property="og:url" content="https://sport-trainer.pages.dev/teams.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#e0661a">
 <link rel="icon" type="image/png" href="icons/favicon.png">
@@ -150,12 +162,19 @@ async function loadTeam(tid){
     safe(F.getDoc(F.doc(db,"teams",tid,"stats",u.uid)))]);
   const map=q=>q?Object.fromEntries(q.docs.map(d=>[d.id,d.data()])):{};
   const statMap=map(stats); if(myStat&&myStat.exists())statMap[u.uid]=myStat.data();
+  /* 作業：教練、隊長看全隊完成情況；球員只看自己的 */
+  const hwQ=await safe(F.getDocs(F.collection(db,"teams",tid,"hw")));
+  const hw=hwQ?await Promise.all(hwQ.docs.map(async d=>{const h={id:d.id,...d.data(),done:{}};
+    if(seeStats){const ds=await safe(F.getDocs(F.collection(db,"teams",tid,"hw",d.id,"done")));if(ds)ds.docs.forEach(x=>h.done[x.id]=x.data())}
+    else{const ds=await safe(F.getDoc(F.doc(db,"teams",tid,"hw",d.id,"done",u.uid)));if(ds&&ds.exists())h.done[u.uid]=ds.data()}
+    return h})):[];
+  hw.sort((a,b)=>tsMs(b.at)-tsMs(a.at));
   /* 舊資料：成績摘要以前存在名單裡 */
   members.forEach(m=>{if(!statMap[m.uid]&&m.apps&&(seeStats||m.uid===u.uid))statMap[m.uid]={apps:m.apps,lastAt:m.lastAt}});
   members.sort((a,b)=>(ROLE_ORDER[a.role]??3)-(ROLE_ORDER[b.role]??3)||(parseInt(a.number)||999)-(parseInt(b.number)||999)||String(a.displayName).localeCompare(String(b.displayName),"zh-Hant"));
   return {t,isOwner,role,title,staff,seeStats,members,
     posts:posts?posts.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||tsMs(b.at)-tsMs(a.at)):[],
-    plays:plays?plays.docs.map(d=>({id:d.id,...d.data()})):[],stats:statMap,notes:map(notes)};
+    plays:plays?plays.docs.map(d=>({id:d.id,...d.data()})):[],stats:statMap,notes:map(notes),hw};
 }
 async function refresh(){
   const F=RH.fb,db=F.db,u=RH.user;
@@ -172,12 +191,12 @@ async function rerender(tid){const x=await loadTeam(tid);if(!x){refresh();return
 
 /* ---------- 畫面 ---------- */
 function teamCard(x){
-  const {t}=x, tabs=[["posts","📢 公告"],["roster","👥 名單"]];
+  const {t}=x, tabs=[["posts","📢 公告"],["hw","📝 作業"],["roster","👥 名單"]];
   tabs.push(["stats",x.seeStats?"📊 成績":"📊 我的成績"]);
   if(x.plays.length||x.staff)tabs.push(["plays","📋 戰術"]);
   if(x.isOwner)tabs.push(["settings","⚙️ 設定"]);
   const cur=tabs.some(([k])=>k===openTab[t.id])?openTab[t.id]:"posts";
-  const body={posts:viewPosts,roster:viewRoster,stats:viewStats,plays:viewPlays,settings:viewSettings}[cur](x);
+  const body={posts:viewPosts,hw:viewHw,roster:viewRoster,stats:viewStats,plays:viewPlays,settings:viewSettings}[cur](x);
   return `<div class="card" id="team-${esc(t.id)}">
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">${SPORT_ICON[t.sport]||"🏅"} ${esc(t.name)} ${roleTag(x.role,x.title)}</h2>
       <span class="kbd">${x.members.length} 人${t.open===false?"・🔒 暫停加入":""}</span></div>
@@ -195,6 +214,40 @@ function viewPosts(x){
       <div style="white-space:pre-wrap;margin-top:4px">${esc(p.text)}</div>
       ${x.staff||p.by===me?`<div class="row" style="margin-top:6px">${x.staff?`<button class="btn sm ghost" data-pin="${tid}|${esc(p.id)}|${p.pinned?0:1}">${p.pinned?"取消置頂":"置頂"}</button>`:""}<button class="btn sm ghost" data-delpost="${tid}|${esc(p.id)}">刪除</button></div>`:""}
     </div>`).join(""):`<p class="kbd">還沒有公告。</p>`}`;
+}
+/* ---------- 作業：教練指定練習頁、模式、題數與期限，球員做完自動交成績 ---------- */
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function hwLink(x,h){return `${encodeURIComponent(h.app)}.html?mode=${encodeURIComponent(h.mode)}&n=${h.n}&hw=${encodeURIComponent(x.t.id+"."+h.id)}`}
+function viewHw(x){
+  const me=RH.user.uid,tid=esc(x.t.id),players=x.members.filter(m=>m.role!=="head"&&m.role!=="assistant");
+  let h="";
+  if(x.staff)h+=`<div class="note" style="margin-bottom:12px"><b>指派新作業</b>
+    <div class="row" style="margin-top:8px"><select id="hwApp-${tid}" data-hwapp="${tid}"><option value="">選擇練習…</option>${Object.entries(APP_NAMES).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join("")}</select>
+      <select id="hwMode-${tid}" disabled><option value="">先選練習</option></select></div>
+    <div class="row" style="margin-top:8px"><span>題數</span><select id="hwN-${tid}"><option>5</option><option selected>10</option><option>20</option></select>
+      <span>期限</span><input type="date" id="hwDue-${tid}" min="${todayStr()}"></div>
+    <div class="row" style="margin-top:8px"><input type="text" id="hwT-${tid}" maxlength="80" placeholder="給球員的說明（可不填），例：週末前完成，80 分以上" style="width:100%"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" data-hwadd="${tid}">指派給全隊</button><span class="kbd">球員登入後做完，成績會自動交回來。</span></div></div>`;
+  if(!x.hw.length)return h+`<p class="kbd">${x.staff?"還沒有作業。":"教練還沒有指派作業。"}</p>`;
+  return h+x.hw.map(w=>{
+    const mine=w.done[me],late=w.due&&w.due<todayStr(),cnt=players.filter(m=>w.done[m.uid]).length;
+    return `<div class="post"><div class="row" style="justify-content:space-between">
+      <span><b>${esc(APP_NAMES[w.app]||w.app)}・${esc(w.modeName||w.mode)}</b>　${w.n} 題${w.due?`　<span class="${late?"stale":"kbd"}">期限 ${esc(w.due)}${late?"（已過）":""}</span>`:""}</span>
+      <span class="row"><a class="btn sm" style="text-decoration:none" href="${hwLink(x,w)}">${mine?"再做一次":"▶ 開始作業"}</a>${x.staff?`<button class="btn sm ghost" data-hwdel="${tid}|${esc(w.id)}">刪除</button>`:""}</span></div>
+      ${w.title?`<div style="white-space:pre-wrap;margin-top:4px">${esc(w.title)}</div>`:""}
+      <div class="meta">${esc(w.byName||"")}・${date(tsMs(w.at))}${mine?`　✅ 我的最佳 ${mine.score}%（做了 ${mine.tries||1} 次）`:""}</div>
+      ${x.seeStats?`<details style="margin-top:6px"><summary class="kbd">完成 ${cnt} / ${players.length} 人</summary><table><tr><th>球員</th><th>最佳</th><th>次數</th><th>最近</th></tr>
+        ${players.map(m=>{const d=w.done[m.uid];return `<tr><td>${m.number?`<span class="pill">${esc(m.number)}</span> `:""}${esc(m.displayName||"（未命名）")}</td>${d?`<td>${d.score}%</td><td>${d.tries||1}</td><td>${when(tsMs(d.at))}</td>`:`<td class="${late?"stale":"kbd"}" colspan="3">${late?"逾期未完成":"還沒做"}</td>`}</tr>`}).join("")}</table></details>`:""}
+    </div>`}).join("");
+}
+/* 用隱藏框架打開練習頁，讀出它可指派的模式 */
+const modeCache={};
+function loadModes(app){
+  if(modeCache[app])return Promise.resolve(modeCache[app]);
+  return new Promise(res=>{const f=document.createElement("iframe");f.style.display="none";f.src=app+".html?listmodes=1";
+    const done=v=>{removeEventListener("message",on);f.remove();clearTimeout(tm);if(v)modeCache[app]=v;res(v||[])};
+    const on=e=>{if(e.origin===location.origin&&e.data&&e.data.type==="rhModes"&&e.data.app===app)done(e.data.modes)};
+    const tm=setTimeout(()=>done(null),15000);addEventListener("message",on);document.body.appendChild(f)});
 }
 function viewRoster(x){
   const me=RH.user.uid, tid=esc(x.t.id);
@@ -288,6 +341,17 @@ function bind(){
   act("data-tab",([tid,k])=>{openTab[tid]=k;const el=document.getElementById("team-"+tid);el.outerHTML=teamCard(cache[tid]);bind()});
   act("data-post",async([tid])=>{const ta=document.getElementById("post-"+tid),text=ta.value.trim().slice(0,1000);if(!text)return;
     await F.addDoc(F.collection(db,"teams",tid,"posts"),{text,by:u.uid,byName:u.displayName||"",role:cache[tid].role,title:cache[tid].title||"",at:F.serverTimestamp(),pinned:false});rerender(tid)});
+  document.querySelectorAll("[data-hwapp]").forEach(s=>s.onchange=async()=>{const tid=s.dataset.hwapp,sel=document.getElementById("hwMode-"+tid);
+    sel.disabled=true;sel.innerHTML=`<option value="">${s.value?"讀取中…":"先選練習"}</option>`;if(!s.value)return;
+    const ms=await loadModes(s.value);sel.innerHTML=ms.length?ms.map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join(""):`<option value="">讀取失敗，請再選一次</option>`;sel.disabled=!ms.length});
+  act("data-hwadd",async([tid])=>{const g=k=>document.getElementById(k+"-"+tid),m=document.getElementById("m-"+tid);
+    const app=g("hwApp").value,mode=g("hwMode").value;if(!app||!mode){m.textContent="請先選練習和模式。";return}
+    const modeName=g("hwMode").selectedOptions[0].textContent.slice(0,40);
+    await F.addDoc(F.collection(db,"teams",tid,"hw"),{app,mode,modeName,n:+g("hwN").value,due:g("hwDue").value||"",title:g("hwT").value.trim().slice(0,80),by:u.uid,byName:u.displayName||"",at:F.serverTimestamp()});
+    m.textContent="✅ 已指派";rerender(tid)});
+  act("data-hwdel",async([tid,hid],b)=>{if(!confirmTwice(b,"確認刪除（成績一起刪）"))return;
+    const ds=(await F.getDocs(F.collection(db,"teams",tid,"hw",hid,"done")).catch(()=>({docs:[]}))).docs;for(const d of ds)await F.deleteDoc(d.ref);
+    await F.deleteDoc(D(tid,"hw",hid));rerender(tid)});
   act("data-pin",async([tid,pid,v])=>{await F.updateDoc(D(tid,"posts",pid),{pinned:v==="1"});rerender(tid)});
   act("data-delpost",async([tid,pid],b)=>{if(!confirmTwice(b,"確認刪除"))return;await F.deleteDoc(D(tid,"posts",pid));rerender(tid)});
   act("data-saveroster",async([tid],b)=>{
@@ -352,6 +416,9 @@ function bind(){
     await batch.commit();
     openTab[tid]="roster";document.getElementById("m-"+tid).textContent="✅ 已轉移，你現在是助理教練。";setTimeout(()=>rerender(tid),600)});
   act("data-del",async([tid],b)=>{if(!confirmTwice(b,"再按一次確認刪除（所有成績、公告、備註都會移除）"))return;
+    for(const h of (await F.getDocs(F.collection(db,"teams",tid,"hw")).catch(()=>({docs:[]}))).docs){
+      for(const d of (await F.getDocs(F.collection(db,"teams",tid,"hw",h.id,"done")).catch(()=>({docs:[]}))).docs)await F.deleteDoc(d.ref).catch(()=>{});
+      await F.deleteDoc(h.ref).catch(()=>{})}
     for(const sub of ["posts","plays","notes","stats","members"]){const ds=(await F.getDocs(F.collection(db,"teams",tid,sub)).catch(()=>({docs:[]}))).docs;for(const d of ds)if(!(sub==="members"&&d.id===u.uid))await F.deleteDoc(d.ref)}
     await F.deleteDoc(D(tid,"members",u.uid)).catch(()=>{});
     await F.deleteDoc(F.doc(db,"joinCodes",cache[tid].t.joinCode)).catch(()=>{});

@@ -18,6 +18,20 @@ const WRONG_NEED=2;
 function wrongAdd(k){if(!mem.wrong.includes(k))mem.wrong.push(k);mem.hits[k]=0;mem.at[k]=Date.now();delete mem.rm[k]}
 function wrongDrop(keys){const t=Date.now();keys.forEach(k=>{delete mem.hits[k];delete mem.at[k];mem.rm[k]=t});mem.wrong=mem.wrong.filter(x=>!keys.includes(x));
   const e=Object.entries(mem.rm);if(e.length>800)mem.rm=Object.fromEntries(e.sort((x,y)=>y[1]-x[1]).slice(0,800))}
+/* 教練指派的作業：網址帶 &hw=球隊.作業，做完自動把成績交給球隊（要登入） */
+const HW=(()=>{const v=new URLSearchParams(location.search).get("hw"),m=v&&v.match(/^([A-Za-z0-9_-]{1,40})\.([A-Za-z0-9_-]{1,40})$/);return m?{tid:m[1],hid:m[2]}:null})();
+async function submitHw(pct,ok,total){
+  const el=$("#resMsg"),say=t=>{el.textContent+=" "+t};
+  try{
+    if(!window.RH||!RH.ready){say("📝 這頁沒有連上帳號系統，作業成績沒有送出。");return}
+    await RH.ready; if(!RH.user){say("📝 要先用右下角「用 Google 登入」，作業成績才能交給教練。");return}
+    const F=RH.fb,ref=F.doc(F.db,"teams",HW.tid,"hw",HW.hid,"done",RH.user.uid);
+    const old=await F.getDoc(ref),o=old.exists()?old.data():null,tries=((o&&o.tries)||0)+1;
+    const best=o&&o.score>pct?{score:o.score,correct:o.correct,total:o.total}:{score:pct,correct:ok,total};
+    await F.setDoc(ref,{...best,tries,at:F.serverTimestamp(),displayName:RH.user.displayName||""});
+    say(`📝 作業已交給教練（第 ${tries} 次，最佳 ${best.score}%）。`);
+  }catch(e){console.warn(e);say("📝 作業送出失敗："+(e.code||e.message)+"，請確認你還在這支球隊。")}
+}
 function wrongSave(){store.set("wrongHits",mem.hits);store.set("wrongAt",mem.at);store.set("wrongRm",mem.rm);store.set("wrong",mem.wrong)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
@@ -52,6 +66,26 @@ function tacQ(){
     opts:[t.name,...shuffle(TAC.filter(x=>x!==t)).slice(0,3).map(x=>x.name)],exp:"<b>"+t.name+(t.en?"（"+t.en+"）":"")+"</b>："+t.desc+(t.key?"<br>重點："+t.key:""),art:t.art}));
 }
 const allPool=()=>[...scenPool(),...sigQ(),...imgPool(),...clipPool(),...glossQ(),...tacQ(),...(typeof passQ==="function"?passQ():[])];
+/* 難度：題目可自帶 lv:"basic"|"adv"；沒標的依類型自動分（手勢、術語、圖片＝基礎；動畫、判例、新規則、長情境＝進階） */
+const LV_NAMES={all:"全部",basic:"基礎",adv:"進階"};
+let lvSel=store.get("lv","all");
+const ADV_CAT=/進階|判例|解釋|新規|新制|規程|國際規定|職棒|讀防守|臨場|數據|戰術/;
+function lvOf(q){
+  if(q.lv)return q.lv;
+  if(q.c||q.after)return "adv";
+  if(/^(sig|fig|gl|glr):/.test(q.key||""))return "basic";
+  if(q.cat==="圖片判讀")return "basic";
+  if(ADV_CAT.test(q.cat||""))return "adv";
+  return lvAdvScen().has(q.q)?"adv":"basic";
+}
+/* 情境題依「題目＋解說長度＋引用條文數」排序，最複雜的 40% 算進階 */
+let _lvAdv=null;
+function lvAdvScen(){
+  if(_lvAdv)return _lvAdv;
+  const sc=q=>String(q.q).length+String(q.exp||"").length*.6+((q.art||[]).length*25);
+  const r=SCEN.filter(q=>!q.lv&&!ADV_CAT.test(q.cat||"")).sort((a,b)=>sc(b)-sc(a));
+  return _lvAdv=new Set(r.slice(0,Math.round(r.length*.4)).map(q=>q.q));
+}
 /* 題目改版後，舊的錯題已不存在：載入時清掉，錯題數才準 */
 function pruneWrong(){
   const keys=new Set(allPool().map(keyOf)), before=mem.wrong.length;
@@ -138,6 +172,9 @@ function renderHome(){
   $("#catChips").innerHTML=S.cats.map(c=>`<button class="chip ${selCats.has(c)?"on":""}" data-c="${c}">${c}</button>`).join("");
   document.querySelectorAll("#catChips .chip").forEach(c=>c.onclick=()=>{
     const k=c.dataset.c; if(selCats.has(k)){if(selCats.size>1)selCats.delete(k)}else selCats.add(k); renderHome();});
+  if(!$("#lvChips")){const c=$("#countChips");c.insertAdjacentHTML("afterend",`<div class="label">難度</div><div class="row" id="lvChips"></div>`)}
+  $("#lvChips").innerHTML=Object.entries(LV_NAMES).map(([k,n])=>`<button class="chip ${k===lvSel?"on":""}" data-lv="${k}">${n}</button>`).join("")+`<span class="kbd">基礎：手勢、術語、圖片與短情境；進階：判例、新規則、動畫與複雜情境</span>`;
+  document.querySelectorAll("#lvChips .chip").forEach(c=>c.onclick=()=>{lvSel=c.dataset.lv;store.set("lv",lvSel);renderHome()});
   $("#wrongCount").textContent=`目前有 ${mem.wrong.length} 題錯題（連續答對 ${WRONG_NEED} 次才會移出）`;
   $("#reviewBtn").style.opacity=mem.wrong.length?1:.4;
 }
@@ -168,7 +205,9 @@ function start(id){
     pool=[...w,...shuffle(all.filter(q=>!wk.has(keyOf(q))&&!q.c))].slice(0,10);
   }
   else pool=allPool().filter(q=>mem.wrong.includes(keyOf(q)));
+  if(lvSel!=="all"&&m.kind!=="review"&&m.kind!=="daily"){const f=pool.filter(q=>lvOf(q)===lvSel);if(f.length)pool=f}
   pool=shuffle(pool);
+  try{localStorage.setItem("refHub:last",JSON.stringify({page:location.pathname.split("/").pop()||"index.html",title:document.title,mode:id,name:m.name||(id==="daily"?"每日 10 題":"錯題複習"),at:Date.now()}))}catch(e){}
   const n=(qCount==="全部"||m.kind==="review"||m.kind==="daily")?pool.length:Math.min(qCount,pool.length);
   deck=pool.slice(0,n).map(q=>({...q,order:shuffle(q.opts.map((t,i)=>({t,ok:i===0})))}));
   idx=0;correct=0;log=[];
@@ -278,6 +317,7 @@ function finish(){
   const wrong=log.filter(l=>!l.ok);
   $("#resReview").innerHTML=wrong.length?`<div class="label">答錯的題目</div>`+wrong.map(l=>`<details><summary>${l.q.q}</summary>${l.q.svg?`<div class="media">${l.q.svg}</div>`:""}<p>你的答案：${l.picked}<br>正確答案：<b>${l.right}</b></p><p class="kbd">${l.q.exp}</p>${ruleBlock(l.q)}</details>`).join(""):"";
   show("result");
+  if(HW&&mode===new URLSearchParams(location.search).get("mode"))submitHw(pct,correct,deck.length);
 }
 $("#againBtn").onclick=()=>start(mode==="review"&&!mem.wrong.length?S.modes[0].id:mode);
 $("#homeBtn").onclick=()=>{renderHome();show("home")};
@@ -621,3 +661,12 @@ if(BDC){
 
 /* 載入完成後清掉已不存在的舊錯題（要等所有題庫函式都準備好） */
 pruneWrong();renderHome();
+/* 網址帶 ?mode=模式代號（可加 &n=題數）會直接開始該模式：首頁的「繼續上次練習」、新規則專區與教練作業都用這個 */
+/* 球隊頁要列出本頁可指派的練習模式時，用隱藏框架開 ?listmodes=1 */
+if(new URLSearchParams(location.search).get("listmodes")&&parent!==window){
+  try{parent.postMessage({type:"rhModes",app:S.id,modes:[["daily","每日 10 題"],...S.modes.filter(m=>!["vid","rules","learn","board","tool","sigbook"].includes(m.kind)).map(m=>[m.id,m.name])]},location.origin)}catch(e){}
+}
+(()=>{const q=new URLSearchParams(location.search),id=q.get("mode");if(!id||q.get("tac")||q.get("listmodes"))return;
+  if(id!=="daily"&&id!=="review"&&!S.modes.some(m=>m.id===id))return;
+  const n=q.get("n");if(n)qCount=n==="all"?"全部":Math.max(1,+n||10);
+  start(id);})();

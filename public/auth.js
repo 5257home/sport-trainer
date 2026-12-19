@@ -4,7 +4,7 @@
    - 登入後：每個練習頁的資料同步到 users/{uid}/apps/{頁面}
    - 球隊：成績摘要同步到 teams/{teamId}/stats/{uid}（只有本人、教練、隊長看得到）
    ===================================================================== */
-const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
+const SDK = "https://www.gstatic.com/firebasejs/13.5.1/";
 const RH = window.RH = { user: null, ready: null, fb: null };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -64,7 +64,7 @@ function injectUI() {
   #rhBox{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;gap:8px;align-items:center;background:var(--panel,#fff);border:1px solid var(--line,#ddd);
     border-radius:999px;padding:6px 8px 6px 12px;box-shadow:0 4px 16px rgba(0,0,0,.12);font-size:.85rem;color:var(--ink,#222);max-width:calc(100vw - 28px)}
   #rhBox img{width:26px;height:26px;border-radius:50%}
-  #rhBox button,#rhBox a{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;background:var(--ink,#222);color:#fff;font-weight:700;white-space:nowrap}
+  #rhBox button,#rhBox a{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;background:var(--ink,#222);color:var(--bg,#fff);font-weight:700;white-space:nowrap}
   #rhBox .rh-ghost{background:transparent;color:var(--mute,#666);border:1px solid var(--line,#ddd)}
   #rhBox .rh-st{color:var(--mute,#666);white-space:nowrap}
   #rhWarn{position:fixed;left:0;right:0;top:0;z-index:60;background:#fff4d6;border-bottom:1px solid #e8c66a;padding:10px 14px;font-size:.9rem;color:#5a4300;display:flex;gap:10px;flex-wrap:wrap;align-items:center}

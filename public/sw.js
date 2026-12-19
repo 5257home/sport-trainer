@@ -5,7 +5,7 @@
    - 規則 PDF 很大，不放進快取 */
 const CACHE = "sport-trainer-v19";
 const CORE = ["/", "/index.html", "/rules.html", "/teams.html", "/engine.css", "/engine-a.js", "/engine-b.js",
-  "/rules-docs.js", "/auth.js", "/firebase-config.js", "/manifest.webmanifest",
+  "/rules-docs.js", "/prefs.js", "/auth.js", "/firebase-config.js", "/manifest.webmanifest",
   "/icons/icon-192.png", "/icons/favicon.png", "/icons/pickleball.svg", "/icons/woodball.svg"];
 let PAGES = [];
 try { importScripts("/rules-docs.js"); PAGES = Object.keys(self.RULE_PAGE_SET || {}).map(p => "/" + p + ".html"); } catch (e) { }

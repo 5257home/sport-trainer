@@ -2,8 +2,20 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script src="prefs.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>運動訓練中心</title>
+<meta name="description" content="裁判學判決、球員學戰術與術語、教練學臨場與帶隊；每項運動都依最新規則製作，有錯題本、每日 10 題，可離線練習。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="運動訓練中心">
+<meta property="og:description" content="裁判學判決、球員學戰術與術語、教練學臨場與帶隊；每項運動都依最新規則製作，有錯題本、每日 10 題，可離線練習。">
+<meta property="og:url" content="https://sport-trainer.pages.dev/">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#e0661a">
 <link rel="icon" type="image/png" href="icons/favicon.png">
@@ -36,6 +48,11 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
 .note{font-size:.8rem;color:var(--mute);margin-top:18px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px;max-width:520px}
 .tab{all:unset;cursor:pointer;white-space:nowrap;text-align:center;padding:9px 4px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;color:var(--mute)}
+.resume{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--orange);border-radius:14px;padding:12px 16px;margin:-8px 0 16px}
+.resume b{color:var(--orange)}.resume .go{margin-left:auto;font-weight:700;color:var(--orange);white-space:nowrap}
+.nr{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.nr a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2)}
+.nr a:hover{border-color:var(--orange)}.nr small{display:block;color:var(--mute)}
 .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 </style>
 </head>
@@ -43,6 +60,7 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
 <div class="wrap">
   <h1>🏟️ 運動訓練中心</h1>
   <p class="sub">裁判學判決，球員學戰術與術語，教練學臨場與帶隊；每項運動都依該運動國際總會的最新規則製作。</p>
+  <div id="resume"></div>
   <div class="tabs" id="tabs"></div>
   <div id="installCard" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:-8px 0 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap">
     <span style="font-size:1.4rem">📲</span><span style="flex:1;min-width:200px"><b>加到手機桌面</b><br><span class="kbd" id="installTxt" style="color:var(--mute);font-size:.86rem">像 App 一樣從桌面直接開啟。</span></span>
@@ -51,6 +69,11 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
   <p class="sub" style="margin:-10px 0 14px"><a href="teams.html" style="color:var(--orange);font-weight:700;text-decoration:none">👥 我的球隊：建立或加入球隊、教練看球員成績 →</a>　<a href="rules.html" style="color:var(--orange);font-weight:700;text-decoration:none">📄 規則資料庫：各運動規則全文 PDF →</a></p>
   <p class="sub" id="tabDesc" style="margin:-8px 0 16px"></p>
   <div class="grid" id="grid"></div>
+  <div class="feat" id="newRules">
+    <h2>🆕 新規則專區：今年改了什麼？</h2>
+    <p class="kbd" style="margin:0 0 10px;color:var(--mute);font-size:.86rem">各運動最新年度規則的變更，整理成練習題。點下去直接開始。</p>
+    <div class="nr" id="nrList"></div>
+  </div>
   <div class="feat">
     <h2>裁判、球員、教練、紀錄台訓練都有的練習</h2>
     <ul>
@@ -87,6 +110,15 @@ function draw(){
   }).join("");
 }
 draw();
+/* 新規則專區：各頁的新規則模式（網址加 ?mode= 直接開始） */
+const NEW_RULES=[["basketball","new26","🏀 籃球 FIBA 2026","投籃動作、擾亂犯規、重播等"],["football","new2627","⚽ 足球 IFAB 2026/27","今年競賽規則的修訂"],
+  ["volleyball","new25","🏐 排球 FIVB 2025–2028","新週期的規則修訂"],["softball-intl","new26","🥎 壘球 WBSC 2026–2029","國際規則新週期"],
+  ["softball-tw","new26","🥎 壘球（國內）2026–2029","國際新規加國內規程"],["badminton","new","🏸 羽球 3×15 新計分制","2027/1/4 起實施"],["baseball-tw","tw","⚾ 棒球：中華職棒 2026","國內規程與職棒修訂"]];
+document.getElementById("nrList").innerHTML=NEW_RULES.map(([p,m,t,d])=>`<a href="${p}.html?mode=${m}">${t}<small>${d}</small></a>`).join("");
+/* 繼續上次練習 */
+try{const L=JSON.parse(localStorage.getItem("refHub:last")||"null");
+  if(L&&L.page&&/^[\w-]+\.html$/.test(L.page)&&Date.now()-L.at<30*864e5){const t=String(L.title||"").replace(/[<>&]/g,""),n=String(L.name||"").replace(/[<>&]/g,"");
+    document.getElementById("resume").innerHTML=`<a class="resume" href="${L.page}?mode=${encodeURIComponent(L.mode)}"><span style="font-size:1.5rem">▶️</span><span><b>繼續上次練習</b><br>${t}・${n}</span><span class="go">開始 →</span></a>`}}catch(e){}
 </script>
 <script>
 /* 加到手機桌面 */

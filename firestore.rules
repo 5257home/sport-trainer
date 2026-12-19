@@ -134,6 +134,31 @@ service cloud.firestore {
         allow delete: if isStaff(teamId) || (signedIn() && resource.data.by == request.auth.uid);
       }
 
+      // 作業：全隊可看；教練（含助理）指派與刪除
+      match /hw/{hwId} {
+        allow read: if inTeam(teamId);
+        allow create: if isStaff(teamId)
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.keys().hasOnly(['app', 'mode', 'modeName', 'n', 'due', 'title', 'by', 'byName', 'at'])
+          && shortStr(request.resource.data.app, 40) && shortStr(request.resource.data.mode, 20)
+          && shortStr(request.resource.data.modeName, 40) && shortStr(request.resource.data.due, 10)
+          && shortStr(request.resource.data.title, 80) && shortStr(request.resource.data.byName, 60)
+          && request.resource.data.n is int && request.resource.data.n > 0 && request.resource.data.n <= 100;
+        allow update: if false;
+        allow delete: if isStaff(teamId);
+
+        // 作業成績：本人交；本人、教練、隊長可看
+        match /done/{uid} {
+          allow read: if isMe(uid) || canSeeStats(teamId);
+          allow create, update: if isMe(uid) && isMember(teamId)
+            && exists(/databases/$(database)/documents/teams/$(teamId)/hw/$(hwId))
+            && request.resource.data.keys().hasOnly(['score', 'correct', 'total', 'tries', 'at', 'displayName'])
+            && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 100
+            && request.resource.data.tries is int && shortStr(request.resource.data.displayName, 60);
+          allow delete: if isMe(uid) || isStaff(teamId);
+        }
+      }
+
       // 戰術：全隊可讀，教練（含助理）能發布
       match /plays/{playId} {
         allow read: if inTeam(teamId);

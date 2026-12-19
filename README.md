@@ -81,3 +81,10 @@
 每個練習頁的 HTML 只放該運動的內容包（`SPORT`、`SCEN`、`SIGNALS`、`FIGS`、`IMGQ`、`CLIPS`、`RULES` 等），夾在 `engine-a.js` 和 `engine-b.js` 中間。
 要新增運動：複製一個現有運動頁、換掉內容包，再把頁面加到 `index.html`、`teams.html` 與 `rules-docs.js`。
 頁面需要額外畫面時，用 `EXTRA_SECTIONS`（畫面 id）和 `MODE_HOOKS`（自訂模式）擴充，例如籃球的手勢圖鑑。
+
+### 網址參數（練習頁）
+- `?mode=模式代號&n=題數`：直接開始該模式（首頁「繼續上次練習」、新規則專區用）。`mode=daily` 是每日 10 題。
+- `&hw=球隊ID.作業ID`：教練指派的作業，做完自動把成績寫到 `teams/{球隊}/hw/{作業}/done/{uid}`。
+- `?listmodes=1`：給球隊頁的隱藏框架讀出可指派的模式。
+- 題目可加 `lv:"basic"|"adv"` 指定難度；沒標的由 engine-b.js 的 `lvOf()` 自動判斷。
+- `prefs.js`：深色／淺色、字體大小，每頁 `<head>` 最前面載入。
