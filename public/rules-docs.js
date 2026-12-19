@@ -73,6 +73,13 @@
       D("ctwa-woodball-rules-zh.pdf", "木球規則（中文）", "中華民國木球協會官網「規則」區的木球規則", 24, 1.3, "https://www.woodball.org.tw/brand.php?lid=1020072915_013472210&sid=1020072915_03125431C", "中華民國木球協會"),
       D("iwbf-woodball-rules.pdf", "IWbF Rules of Woodball", "木球規則全文（英文），國際木球總會公開的最新修訂為 2016 年版", 31, 2.8, "https://iwbf-woodball.org/imagess/1021050620_0828E8213p3.pdf", "IWbF 國際木球總會"),
     ]},
+    leleBaseball: { ic: "⚾", name: "樂樂棒球", docs: [
+      X("樂樂棒球一般組規則（中文）", "中華民國樂樂棒球協會官網「規則」頁", "https://chba.org.tw/cmrule/", "中華民國樂樂棒球協會"),
+      X("樂樂棒球全國賽規則（中文 PDF）", "中華民國樂樂棒球協會官網提供的全國賽規則", "https://chba.org.tw/wp-content/uploads/2023/02/%E6%A8%82%E6%A8%82%E6%A3%92%E7%90%83%E5%85%A8%E5%9C%8B%E8%B3%BD%E8%A6%8F%E5%89%87-2.pdf", "中華民國樂樂棒球協會"),
+    ]},
+    leleFootball: { ic: "⚽", name: "樂樂足球", docs: [
+      D("ctfa-lele-football-zh.pdf", "國民小學樂樂足球簡易規則（中文）", "中華民國足球協會官網下載區（101 年版，官網上最新的樂樂足球規則）", 2, 0.1, "https://www.ctfa.com.tw/attachments/article/666/%E8%A6%8F%E5%89%870203Microsoft%20Word%20-%20101.pdf", "中華民國足球協會"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -80,6 +87,7 @@
     "baseball-intl": "baseball", "baseball-tw": "baseball", "softball-intl": "softball", "softball-tw": "softball",
     "badminton": "badminton", "tabletennis": "tabletennis", "tennis": "tennis", "pickleball": "pickleball",
     "handball": "handball", "icehockey": "icehockey", "woodball": "woodball",
+    "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file
