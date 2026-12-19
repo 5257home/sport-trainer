@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>規則資料庫｜運動訓練中心</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e0661a">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f1;--panel:#fff;--panel2:#f1ede6;--line:#e3ddd2;--ink:#231c14;--mute:#7a7064;--orange:#e0661a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.6rem;font-weight:900;margin:0}
+.sub,.kbd{color:var(--mute);font-size:.9rem}
+a{color:var(--orange)}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:.88rem}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.sport{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;scroll-margin-top:12px}
+.sport:target{border-color:var(--orange);box-shadow:0 0 0 3px rgba(224,102,26,.18)}
+.sport h2{margin:0 0 10px;font-size:1.15rem}
+.doc{display:block;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.doc:hover{border-color:var(--orange)}
+.doc b{display:block}
+.doc span{font-size:.84rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>📄 規則資料庫</h1><a class="chip" href="index.html">← 所有運動</a></div>
+  <p class="sub">每項運動的規則全文 PDF，下載自各國際總會或國內協會公開的最新版本，並附上原始出處。正式執法請以官方最新公告為準。</p>
+  <div class="jump" id="jump"></div>
+  <div id="list"></div>
+  <p class="kbd">規則文件的著作權屬於各發行單位，本站僅為方便查閱而收錄原檔，未做任何修改。若官方發布新版，請以出處連結中的最新版本為準。</p>
+</div>
+<script src="rules-docs.js"></script>
+<script>
+const sets=Object.entries(RULE_SETS);
+document.getElementById("jump").innerHTML=sets.map(([k,s])=>`<a class="chip" href="#${k}">${s.ic} ${s.name}</a>`).join("");
+document.getElementById("list").innerHTML=sets.map(([k,s])=>`<section class="sport" id="${k}"><h2>${s.ic} ${s.name}</h2>${s.docs.map(ruleDocHTML).join("")}</section>`).join("");
+if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
+</script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

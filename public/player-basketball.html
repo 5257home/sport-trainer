@@ -1920,6 +1920,7 @@ if(BDC){
   const go=()=>{BD.list=store.get("myTac",[]);syncTac();const t=BD.list.find(t=>t.id===id);if(!t)return false;tacModal(t,embed);if(!embed)history.replaceState(null,"",location.pathname);return true};
   if(!go())setTimeout(()=>{if(!go()&&embed)document.body.insertAdjacentHTML("beforeend",'<p id="tacModal" style="padding:20px">找不到這個戰術。</p>')},1500)})();
 </script>
+<script src="rules-docs.js"></script>
 <script src="firebase-config.js"></script>
 <script type="module" src="auth.js"></script>
 </body>

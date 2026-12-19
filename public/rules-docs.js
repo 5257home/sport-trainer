@@ -1,0 +1,103 @@
+/* 運動訓練中心：各運動的規則全文 PDF（存放在 /rules/，每份都附官方來源）
+   新增運動時：在 RULE_SETS 加一組，並在 PAGE_SET 把頁面檔名對應到那一組。 */
+(function () {
+  const D = (file, title, desc, pages, mb, src, from) => ({ file, title, desc, pages, mb, src, from });
+  const FIBA = "https://assets.fiba.basketball/image/upload/";
+  const RULE_SETS = {
+    basketball: { ic: "🏀", name: "籃球", docs: [
+      D("fiba-obr-2026.pdf", "FIBA Official Basketball Rules 2026", "籃球規則全文（英文），2026/10/1 起生效；手勢在附錄 A", 108, 10.1, FIBA + "documents-corporate-fiba-official-rules-2026-v1-0.pdf", "FIBA"),
+      D("fiba-obri-2026.pdf", "FIBA Official Interpretations 2026（OBRI）", "官方規則解釋與判例，依條文編號排列（英文）", 161, 2.3, FIBA + "documents-corporate-fiba-official-rules-2026-interpretations-v1-0.pdf", "FIBA"),
+      D("fiba-rule-changes-2026.pdf", "FIBA Rules Changes 2026", "2026 年版規則變更摘要（英文）", 25, 0.8, FIBA + "documents-corporate-fiba-official-rules-2026-rule-changes-v10a.pdf", "FIBA"),
+      D("fiba-equipment-2026.pdf", "FIBA Basketball Equipment 2026", "球場、籃架、計時器等器材規格（英文）", 32, 3.0, FIBA + "documents-corporate-fiba-official-rules-2026-equipment-v1-0.pdf", "FIBA"),
+    ]},
+    basketballTable: { ic: "⏱️", name: "籃球紀錄台", docs: [
+      D("fiba-table-officials-manual-v7.pdf", "FIBA Manual for Table Officials v7.0", "記錄員、計時員、進攻計時員手冊，依 2026 規則（英文）", 127, 17.7, "https://kki.is/library/Skrar/Fraedsla/FIBA_Table_Officials_Manual_v7_0_2026_en.pdf", "冰島籃球協會轉載 FIBA 原檔"),
+      D("fiba-obr-2026.pdf", "FIBA Official Basketball Rules 2026", "籃球規則全文；記錄表寫法在附錄 B", 108, 10.1, FIBA + "documents-corporate-fiba-official-rules-2026-v1-0.pdf", "FIBA"),
+    ]},
+    basketball3x3: { ic: "🏀", name: "3x3 籃球", docs: [
+      D("fiba-3x3-rules-2026.pdf", "FIBA 3x3 Basketball Rules 2026", "3x3 規則與器材全文（英文）", 132, 3.3, "https://www.koreabasketball.or.kr/static/2026_FIBA_3x3.pdf", "韓國籃球協會轉載 FIBA 原檔"),
+    ]},
+    football: { ic: "⚽", name: "足球", docs: [
+      D("ctfa-laws-2025-26-zh.pdf", "國際足球規則 2025/26 中文版", "中華民國足球協會中譯本（2026/27 的修訂請看下一份）", 223, 5.2, "https://www.ctfa.com.tw/attachments/article/8109/2025-26%E4%B8%AD%E6%96%87%E7%89%88%E8%B6%B3%E7%90%83%E8%A6%8F%E5%89%87.pdf", "中華民國足球協會"),
+      D("ctfa-changes-2026-27-zh.pdf", "規則改變 2026/27 中文版", "IFAB 2026/27 規則修訂中譯", 27, 0.9, "https://www.ctfa.com.tw/attachments/article/8389/Changes%20to%20the%20Laws%20of%20the%20Game%202026_27%20CH.pdf", "中華民國足球協會"),
+      D("ifab-laws-2026-27.pdf", "IFAB Laws of the Game 2026/27", "最新版足球規則全文（英文）", 131, 22.1, "https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en", "IFAB"),
+      D("ifab-changes-2026-27.pdf", "IFAB Law changes 2026/27", "2026/27 規則修訂摘要（英文）", 31, 0.9, "https://downloads.theifab.com/downloads/changes-to-the-laws-of-the-game-202627?l=en", "IFAB"),
+    ]},
+    volleyball: { ic: "🏐", name: "排球", docs: [
+      D("fivb-volleyball-rules-2025-2028.pdf", "FIVB Official Volleyball Rules 2025–2028", "排球規則全文（英文），含裁判手勢", 89, 4.9, "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf", "FIVB"),
+    ]},
+    baseball: { ic: "⚾", name: "棒球", docs: [
+      D("wbsc-baseball-rules-2025-2026.pdf", "WBSC Official Rules of Baseball 2025–2026", "棒球規則全文（英文）", 216, 3.2, "https://static.wbsc.org/uploads/federations/282/documents/9cecec45-9da5-3be3-729e-c00ea2e42244.pdf", "WBSC"),
+      D("wbsc-baseball-differences.pdf", "WBSC 與 MLB 規則差異表", "WBSC 規則和 Official Baseball Rules 的不同處（英文）", 1, 0.1, "https://static.wbsc.org/uploads/federations/0/cms/documents/8e0a06bb-23d4-23c6-fcf0-29f379721497.pdf", "WBSC"),
+      D("black-panther-2026-regulations.pdf", "2026 黑豹旗全國高中棒球大賽競賽規程", "中華民國棒球協會；國內業餘賽事的補充規定", 11, 0.4, "https://www.kfcivs.hlc.edu.tw/wp-content/uploads/sites/113/2026/08/1150022607A_attach07.pdf", "中華民國棒球協會（學校網站公告）"),
+    ]},
+    softball: { ic: "🥎", name: "壘球", docs: [
+      D("wbsc-softball-rules-2026-2029.pdf", "WBSC Official Rules of Softball 2026–2029 Fast Pitch", "快速壘球規則全文（英文）", 68, 1.9, "https://static.wbsc.org/uploads/federations/0/cms/documents/c4423d39-179f-04ec-9054-99f919b1f85b.pdf", "WBSC"),
+      D("wbsc-softball-changes-2026-2029.pdf", "WBSC 2026–2029 Fast Pitch Rule Changes", "2026–2029 年版規則修訂（英文）", 14, 0.5, "https://static.wbsc.org/uploads/federations/0/cms/documents/f9fd6a91-d7e9-9bb1-99eb-4f81b8abbe59.pdf", "WBSC"),
+      D("tainan-softball.pdf", "2026 協會盃全國壘球錦標賽競賽規程", "中華民國壘球協會；國內賽事的補充規定", 5, 0.4, "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1786515776524.pdf", "中華民國壘球協會（臺南市體育處公告）"),
+    ]},
+    badminton: { ic: "🏸", name: "羽球", docs: [
+      D("bwf-laws-v5-2025.pdf", "BWF Laws of Badminton（現行版 v5.0）", "現行羽球規則全文（英文），21 分制", 14, 0.5, "https://extranet.bwf.sport/docs/document-system/81/1466/1470/Section%204.1%20-%20Laws%20of%20Badminton%20-%2026%20April%202025%20V5.0%20(2)%20.pdf", "BWF"),
+      D("bwf-laws-2027.pdf", "BWF Laws of Badminton（2027/1/4 起）", "新版規則全文（英文），改為 3×15 分制", 15, 0.6, "https://extranet.bwf.sport/docs/document-system/81/1466/1470/Section%204.1%20-%20Laws%20of%20Badminton%20-%20Effective%2004%20January%202027%20V2.pdf", "BWF"),
+      D("bwf-itto-2026.pdf", "BWF Instructions to Technical Officials", "給裁判與司線的執法指引（英文），2026/10/23 起", 48, 1.0, "https://extranet.bwf.sport/docs/document-system/81/1466/1470/Section%204.1.1%20-%20Instructions%20to%20Technical%20Officials%20(ITTO)%20-%20Effective%2023%20October%202026%20V1.0.pdf", "BWF"),
+    ]},
+    tabletennis: { ic: "🏓", name: "桌球", docs: [
+      D("ittf-laws-2026-zh.pdf", "乒乓球比賽規則 中文版（2026 年 1 月）", "國際桌總 2026 規則第 2 章中譯（繁體）", 7, 0.4, "https://www.hktta.org.hk/referee/application/Chapters_2-Laws_Chinese_2026.pdf", "中國香港乒乓總會裁判組"),
+      D("laws-of-table-tennis-2026-27.pdf", "The Laws of Table Tennis 2026–27", "國際桌總 2026 規則第 2 章原文（英文）", 7, 0.3, "https://www.tabletennisengland.co.uk/content/uploads/2026/07/Laws-of-Table-Tennis-2026-27.pdf", "英格蘭桌球協會轉載 ITTF 條文"),
+    ]},
+    tennis: { ic: "🎾", name: "網球", docs: [
+      D("itf-rules-of-tennis-2026.pdf", "ITF Rules of Tennis 2026", "網球規則全文（英文）", 47, 1.7, "https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf", "ITF"),
+      D("itf-amendments-2026.pdf", "ITF 2026 Amendments", "2026 年規則修訂（英文）", 1, 0.4, "https://www.itftennis.com/media/7224/2026-amendments-to-the-rules-of-tennis-and-beach-tennis.pdf", "ITF"),
+    ]},
+    pickleball: { ic: "🏓", name: "匹克球", docs: [
+      D("pickleball-rulebook-2026.pdf", "USA Pickleball Official Rulebook 2026", "匹克球規則全文（英文，2026 年 11 月修訂版）", 96, 2.1, "https://pickleballcanada.org/wp-content/uploads/2026/11/2026-Official-Rulebook-EN.pdf", "加拿大匹克球協會轉載 USA Pickleball 原檔"),
+    ]},
+    handball: { ic: "🤾", name: "手球", docs: [
+      D("ihf-indoor-handball-rules-2025.pdf", "IHF Rules of the Game – Indoor Handball", "室內手球規則全文（英文），2025/7/1 起", 89, 2.7, "https://www.ihf.info/sites/default/files/2025-07/09A%20-%20Rules%20of%20the%20Game_Indoor%20Handball_E.pdf", "IHF"),
+    ]},
+    icehockey: { ic: "🏒", name: "冰球", docs: [
+      D("iihf-rule-book-2026-27.pdf", "IIHF Official Rulebook 2026/27", "冰球規則全文（英文）", 239, 12.3, "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf", "IIHF"),
+    ]},
+    woodball: { ic: "🪵", name: "木球", docs: [
+      D("iwbf-woodball-rules.pdf", "IWbF Rules of Woodball", "木球規則全文（英文），國際木球總會公開的最新修訂為 2016 年版", 31, 2.8, "https://iwbf-woodball.org/imagess/1021050620_0828E8213p3.pdf", "IWbF 國際木球總會"),
+    ]},
+  };
+  const PAGE_SET = {
+    "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
+    "basketball-table": "basketballTable", "basketball3x3": "basketball3x3", "football": "football", "volleyball": "volleyball",
+    "baseball-intl": "baseball", "baseball-tw": "baseball", "softball-intl": "softball", "softball-tw": "softball",
+    "badminton": "badminton", "tabletennis": "tabletennis", "tennis": "tennis", "pickleball": "pickleball",
+    "handball": "handball", "icehockey": "icehockey", "woodball": "woodball",
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const docHTML = d => `<a class="doc" href="rules/${d.file}" target="_blank" rel="noopener"><b>${esc(d.title)}</b><span>${esc(d.desc)}（${d.pages} 頁，${d.mb} MB）</span></a>`
+    + `<div class="kbd" style="margin:-4px 0 8px 2px;font-size:.78rem">出處：<a href="${esc(d.src)}" target="_blank" rel="noopener">${esc(d.from)}</a></div>`;
+  window.RULE_SETS = RULE_SETS; window.RULE_PAGE_SET = PAGE_SET; window.ruleDocHTML = docHTML;
+
+  /* 練習頁：標題列加「📄 規則全文」按鈕；規則速查最上面列出全文 PDF */
+  function setup() {
+    const page = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+    const set = RULE_SETS[PAGE_SET[page]];
+    if (!set || new URLSearchParams(location.search).has("embed")) return;
+    const back = document.querySelector('header a[href="index.html"]');
+    if (back && !document.getElementById("rulesBtn")) {
+      const a = document.createElement("a");
+      a.id = "rulesBtn"; a.className = "chip"; a.href = "rules.html#" + PAGE_SET[page];
+      a.style.textDecoration = "none"; a.textContent = "📄 規則全文";
+      /* 兩顆按鈕上下排，手機上標題才不會被擠窄 */
+      const col = document.createElement("div");
+      col.style.cssText = "display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center;flex:none";
+      back.parentNode.insertBefore(col, back);
+      col.appendChild(back); col.appendChild(a);
+    }
+    const old = document.querySelector(".docs");
+    if (old && !document.getElementById("ruleDocs")) {
+      const box = document.createElement("div");
+      box.className = "docs"; box.id = "ruleDocs";
+      box.innerHTML = `<div class="rh">📄 規則全文 PDF（存放在本站，點擊開啟）</div>` + set.docs.map(docHTML).join("");
+      old.parentNode.insertBefore(box, old);
+      const h = old.querySelector(".rh"); if (h) h.textContent = "🔗 官方網站與其他參考";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+})();
