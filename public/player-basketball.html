@@ -1091,7 +1091,7 @@ const SIG_CONFUSE=[
 ];
 
 /* 手勢動畫（AI 生成）：有動畫的優先使用 */
-const SIG_ANIM={"取消得分／取消比賽動作":"cancel","阻擋犯規":"block","拉人":"hold","報告：罰 1 次":"rep1","報告：罰 2 次":"rep2","報告：罰 3 次":"rep3","一分":"p1","二分":"p2","3 分球試投":"p3att","3 分球得分":"p3made","奪權犯規（取消比賽資格）":"dq","非執行裁判（追蹤／中間）：罰 3 次":"ft3trail","停錶":"stop","犯規停錶":"foulstop","開錶":"start","進攻計時器重置":"reset","暫停":"timeout","媒體暫停":"media","替補":"sub","召喚進場":"beckon","明顯的計數":"count","溝通":"comm","比賽進行方向／球出界":"direction"};
+const SIG_ANIM={"推人":"push","技術犯規":"tech","爭球情況":"jump","取消得分／取消比賽動作":"cancel","阻擋犯規":"block","拉人":"hold","報告：罰 1 次":"rep1","報告：罰 2 次":"rep2","報告：罰 3 次":"rep3","一分":"p1","二分":"p2","3 分球試投":"p3att","3 分球得分":"p3made","奪權犯規（取消比賽資格）":"dq","非執行裁判（追蹤／中間）：罰 3 次":"ft3trail","停錶":"stop","犯規停錶":"foulstop","開錶":"start","進攻計時器重置":"reset","暫停":"timeout","媒體暫停":"media","替補":"sub","召喚進場":"beckon","明顯的計數":"count","溝通":"comm","比賽進行方向／球出界":"direction"};
 Object.entries(SIG_ANIM).forEach(([n,f])=>{FIGS[n]=`<figure class="sigphoto"><img src="img/signals/basketball/anim/${f}.webp" alt="裁判手勢動畫" loading="lazy"><figcaption>示意動畫（AI 生成）・<a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf" target="_blank" rel="noopener">官方手勢圖：規則書附錄 A</a></figcaption></figure>`;});
 function sigMedia(n){
   if(SIG_ANIM[n])return `<img src="img/signals/basketball/anim/${SIG_ANIM[n]}.webp" alt="${esc(n)} 手勢動畫" loading="lazy">`;
