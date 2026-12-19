@@ -90,6 +90,9 @@
     tchoukball: { ic: "🎯", name: "巧固球", docs: [
       X("FITB Official Tchoukball Rules", "國際巧固球總會官方規則（英文）；中華民國巧固球協會官網目前連不上，國內比賽依協會審定之最新規則", "https://fitb.org/wp-content/uploads/2026/04/rules-en.pdf", "FITB 國際巧固球總會"),
     ]},
+    balloonVolleyball: { ic: "🎈", name: "氣球排球", docs: [
+      D("ctfva-balloon-volleyball-rules-2024-zh.pdf", "氣球排球運動規則（2024 年 5 月修訂，中文）", "中華民國氣球排球協會官網「氣球排球介紹」頁提供的正式版規則", 8, 0.7, "https://ctfva.org/intro/", "中華民國氣球排球協會"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -98,7 +101,7 @@
     "badminton": "badminton", "tabletennis": "tabletennis", "tennis": "tennis", "pickleball": "pickleball",
     "handball": "handball", "icehockey": "icehockey", "woodball": "woodball",
     "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
-    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball",
+    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file
