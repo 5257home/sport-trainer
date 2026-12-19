@@ -686,7 +686,7 @@ const FIGS={
 };
 /* 真人手勢照片（AI 生成示意照）：有照片的手勢改用照片，沒有的保留線條圖 */
 const SIG_PHOTOS={"走步":"travel","非法運球（兩次運球）":"dribble","攜帶球（翻腕）":"carry","5 秒違例":"s5","24 秒（進攻計時器）違例":"s24","回場違例":"backcourt","阻擋犯規":"block","帶球撞人":"charge","拉人":"hold","推人":"push","技術犯規":"tech","爭球情況":"jump","替補":"sub","3 分球試投":"p3att","3 分球得分":"p3made","停錶":"stop","犯規停錶":"foulstop","開錶":"start","進攻計時器重置":"reset","取消得分／取消比賽動作":"cancel","延誤比賽":"delay","擾亂犯規":"disrupt","惡意犯規":"unsport"};
-Object.entries(SIG_PHOTOS).forEach(([n,f])=>{FIGS[n]=`<figure class="sigphoto"><img src="img/signals/basketball/${f}.jpg" alt="裁判手勢照片" loading="lazy"><figcaption>示意照片（AI 生成）</figcaption></figure>`;});
+Object.entries(SIG_PHOTOS).forEach(([n,f])=>{FIGS[n]=`<figure class="sigphoto"><img src="img/signals/basketball/${f}.jpg" alt="裁判手勢照片" loading="lazy"><figcaption>示意照片（AI 生成）・<a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf" target="_blank" rel="noopener">官方手勢圖：規則書附錄 A</a></figcaption></figure>`;});
 
 /* ===================== 圖片題 ===================== */
 const IMGQ=[
