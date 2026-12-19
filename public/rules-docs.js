@@ -105,7 +105,9 @@
     ? `<a class="doc" href="rules/${d.file}" target="_blank" rel="noopener"><b>${esc(d.title)}</b><span>${esc(d.desc)}（${d.pages} 頁，${d.mb} MB）</span></a>`
     : `<a class="doc" href="${esc(d.src)}" target="_blank" rel="noopener"><b>🔗 ${esc(d.title)}</b><span>${esc(d.desc)}</span></a>`)
     + `<div class="kbd" style="margin:-4px 0 8px 2px;font-size:.78rem">出處：<a href="${esc(d.src)}" target="_blank" rel="noopener">${esc(d.from)}</a></div>`;
-  window.RULE_SETS = RULE_SETS; window.RULE_PAGE_SET = PAGE_SET; window.ruleDocHTML = docHTML;
+  const G = typeof window !== "undefined" ? window : self; /* 離線快取（sw.js）也會讀這份清單 */
+  G.RULE_SETS = RULE_SETS; G.RULE_PAGE_SET = PAGE_SET; G.ruleDocHTML = docHTML;
+  if (typeof document === "undefined") return;
 
   /* 練習頁：標題列加「📄 規則全文」按鈕；規則速查最上面列出全文 PDF */
   function setup() {
