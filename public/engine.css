@@ -21,6 +21,7 @@ h1{font-size:1.45rem;margin:0;font-weight:900;letter-spacing:.02em}
 .mode .ic{font-size:1.6rem}
 .mode .new{font-size:.7rem;background:var(--orange);color:var(--on);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:700;vertical-align:middle}
 .best{margin-top:8px;font-size:.78rem;color:var(--orange2)}
+.mode.daily{border-color:var(--orange);background:linear-gradient(135deg,var(--panel2),var(--panel))}
 .row{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center}
 .chip{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;color:var(--mute)}
 .chip.on{background:var(--orange);border-color:var(--orange);color:var(--on);font-weight:700}

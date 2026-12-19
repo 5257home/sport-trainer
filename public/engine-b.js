@@ -11,7 +11,14 @@ const store={
   get(k,d){try{const v=localStorage.getItem(S.storeKey+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem(S.storeKey+k,JSON.stringify(v));localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}}
 };
-let mem={best:store.get("best",{}),wrong:store.get("wrong",[])};
+let mem={best:store.get("best",{}),wrong:store.get("wrong",[]),hits:store.get("wrongHits",{}),at:store.get("wrongAt",{}),rm:store.get("wrongRm",{}),daily:store.get("daily",{last:"",streak:0,best:0})};
+if(Array.isArray(mem.rm))mem.rm={};
+/* 錯題本：答錯加入；之後連續答對 2 次才移出。加入／移出時間記在 wrongAt／wrongRm，雲端同步時以最後一次為準 */
+const WRONG_NEED=2;
+function wrongAdd(k){if(!mem.wrong.includes(k))mem.wrong.push(k);mem.hits[k]=0;mem.at[k]=Date.now();delete mem.rm[k]}
+function wrongDrop(keys){const t=Date.now();keys.forEach(k=>{delete mem.hits[k];delete mem.at[k];mem.rm[k]=t});mem.wrong=mem.wrong.filter(x=>!keys.includes(x));
+  const e=Object.entries(mem.rm);if(e.length>800)mem.rm=Object.fromEntries(e.sort((x,y)=>y[1]-x[1]).slice(0,800))}
+function wrongSave(){store.set("wrongHits",mem.hits);store.set("wrongAt",mem.at);store.set("wrongRm",mem.rm);store.set("wrong",mem.wrong)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
 
@@ -45,6 +52,13 @@ function tacQ(){
     opts:[t.name,...shuffle(TAC.filter(x=>x!==t)).slice(0,3).map(x=>x.name)],exp:"<b>"+t.name+(t.en?"（"+t.en+"）":"")+"</b>："+t.desc+(t.key?"<br>重點："+t.key:""),art:t.art}));
 }
 const allPool=()=>[...scenPool(),...sigQ(),...imgPool(),...clipPool(),...glossQ(),...tacQ(),...(typeof passQ==="function"?passQ():[])];
+/* 題目改版後，舊的錯題已不存在：載入時清掉，錯題數才準 */
+function pruneWrong(){
+  const keys=new Set(allPool().map(keyOf)), before=mem.wrong.length;
+  mem.wrong=mem.wrong.filter(k=>keys.has(k));
+  [mem.hits,mem.at].forEach(o=>Object.keys(o).forEach(k=>{if(!mem.wrong.includes(k))delete o[k]}));
+  if(mem.wrong.length!==before)store.set("wrong",mem.wrong);
+}
 
 /* 規則依據 */
 function artsOf(q){return q.art||(S.artKey&&S.artKey[q.key])||[]}
@@ -106,8 +120,15 @@ $("#learnSearch").oninput=renderLearn;
 $("#learnBack").onclick=()=>{stopMini();renderHome();show("home")};
 
 /* ===================== 首頁 ===================== */
+/* 每日 10 題：最多 5 題錯題＋其他隨機題，每天完成一次累積連續天數 */
+const dayStr=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function dailyStreak(){const D=mem.daily,y=new Date();y.setDate(y.getDate()-1);return (D.last===dayStr()||D.last===dayStr(y))?D.streak:0}
+function dailyCard(){
+  const D=mem.daily,done=D.last===dayStr(),st=dailyStreak();
+  return `<button class="mode daily" data-m="daily"><div class="ic">🔥</div><h3>每日 10 題</h3><p>${done?"今天已完成，明天再來保持連續紀錄！也可以再練一次。":"每天花 3 分鐘：錯題優先，再加上隨機題目。"}</p><div class="best">${st?`已連續 ${st} 天`:"今天開始第 1 天"}${D.best>1?`　最長 ${D.best} 天`:""}</div></button>`;
+}
 function renderHome(){
-  $("#modeList").innerHTML=S.modes.map(m=>{
+  $("#modeList").innerHTML=dailyCard()+S.modes.map(m=>{
     const b=mem.best[m.id];
     return `<button class="mode" data-m="${m.id}"><div class="ic">${m.ic}</div><h3>${m.name}${m.nw?'<span class="new">新</span>':""}</h3><p>${m.desc}</p>${b!=null&&!["vid","rules","learn","board","tool","sigbook"].includes(m.kind)?`<div class="best">最佳正確率 ${b}%</div>`:""}</button>`;
   }).join("");
@@ -117,16 +138,16 @@ function renderHome(){
   $("#catChips").innerHTML=S.cats.map(c=>`<button class="chip ${selCats.has(c)?"on":""}" data-c="${c}">${c}</button>`).join("");
   document.querySelectorAll("#catChips .chip").forEach(c=>c.onclick=()=>{
     const k=c.dataset.c; if(selCats.has(k)){if(selCats.size>1)selCats.delete(k)}else selCats.add(k); renderHome();});
-  $("#wrongCount").textContent=`目前有 ${mem.wrong.length} 題錯題`;
+  $("#wrongCount").textContent=`目前有 ${mem.wrong.length} 題錯題（連續答對 ${WRONG_NEED} 次才會移出）`;
   $("#reviewBtn").style.opacity=mem.wrong.length?1:.4;
 }
 $("#reviewBtn").onclick=()=>{if(mem.wrong.length)start("review")};
-$("#clearWrong").onclick=()=>{mem.wrong=[];store.set("wrong",[]);renderHome()};
+$("#clearWrong").onclick=()=>{if(!mem.wrong.length||!confirm("確定清空全部 "+mem.wrong.length+" 題錯題？"))return;wrongDrop([...mem.wrong]);wrongSave();renderHome()};
 
 /* ===================== 出題 ===================== */
 function start(id){
   mode=id;
-  const m=S.modes.find(x=>x.id===id)||{kind:"review"};
+  const m=S.modes.find(x=>x.id===id)||{kind:id==="daily"?"daily":"review"};
   if(typeof MODE_HOOKS!=="undefined"&&MODE_HOOKS[m.kind]){MODE_HOOKS[m.kind](m);return}
   if(m.kind==="vid"){show("vid");return}
   if(m.kind==="rules"){$("#ruleSearch").value="";renderRules();show("rules");return}
@@ -142,9 +163,13 @@ function start(id){
   else if(m.kind==="tac") pool=tacQ();
   else if(m.kind==="pass") pool=passQ();
   else if(m.kind==="blitz") pool=allPool().filter(q=>!q.c);
+  else if(m.kind==="daily"){
+    const all=allPool(), w=shuffle(all.filter(q=>mem.wrong.includes(keyOf(q)))).slice(0,5), wk=new Set(w.map(keyOf));
+    pool=[...w,...shuffle(all.filter(q=>!wk.has(keyOf(q))&&!q.c))].slice(0,10);
+  }
   else pool=allPool().filter(q=>mem.wrong.includes(keyOf(q)));
   pool=shuffle(pool);
-  const n=(qCount==="全部"||m.kind==="review")?pool.length:Math.min(qCount,pool.length);
+  const n=(qCount==="全部"||m.kind==="review"||m.kind==="daily")?pool.length:Math.min(qCount,pool.length);
   deck=pool.slice(0,n).map(q=>({...q,order:shuffle(q.opts.map((t,i)=>({t,ok:i===0})))}));
   idx=0;correct=0;log=[];
   show("quiz"); renderQ();
@@ -225,23 +250,28 @@ function answer(i){
     if(q.order[j].ok)b.classList.add("right"); else if(j===i)b.classList.add("wrong");
   });
   const right=q.order.find(o=>o.ok).t;
-  $("#exp").innerHTML=(ok?`<b class="ok">正確！</b> `:`<b class="no">${i<0?"時間到。":"不對。"}</b> 正確答案：${right}<br>`)+q.exp+(q.after?`<br><span class="kbd">上方正在播放完整戰術。</span>`:q.c?`<br><span class="kbd">可以拖動上方時間軸再看一次關鍵瞬間。</span>`:"")+ruleBlock(q);
+  const k=keyOf(q);let wn="";
+  if(!ok){const had=mem.wrong.includes(k);wrongAdd(k);wn=had?"錯題本：重新計算，要再連續答對 "+WRONG_NEED+" 次":"已加入錯題本"}
+  else if(mem.wrong.includes(k)){mem.hits[k]=(mem.hits[k]||0)+1;
+    if(mem.hits[k]>=WRONG_NEED){wrongDrop([k]);wn="✓ 已從錯題本移出"}else wn="錯題本：再答對 "+(WRONG_NEED-mem.hits[k])+" 次就移出"}
+  wrongSave();
+  $("#exp").innerHTML=(wn?`<div class="kbd" style="margin-bottom:6px">📒 ${wn}</div>`:"")+(ok?`<b class="ok">正確！</b> `:`<b class="no">${i<0?"時間到。":"不對。"}</b> 正確答案：${right}<br>`)+q.exp+(q.after?`<br><span class="kbd">上方正在播放完整戰術。</span>`:q.c?`<br><span class="kbd">可以拖動上方時間軸再看一次關鍵瞬間。</span>`:"")+ruleBlock(q);
   $("#exp").classList.remove("hidden"); $("#nextBtn").classList.remove("hidden");
   $("#nextBtn").textContent=idx===deck.length-1?"看結果 →":"下一題 →";
   log.push({q,ok,picked:i>=0?q.order[i].t:"（逾時）",right});
-  const k=keyOf(q);
-  if(!ok&&!mem.wrong.includes(k))mem.wrong.push(k);
-  if(ok&&mode==="review")mem.wrong=mem.wrong.filter(x=>x!==k);
-  store.set("wrong",mem.wrong);
 }
 $("#nextBtn").onclick=next;
 function next(){ if(idx<deck.length-1){idx++;renderQ()} else finish() }
 function finish(){
   const pct=Math.round(correct/deck.length*100);
-  if(mode!=="review"&&(mem.best[mode]==null||pct>mem.best[mode])){mem.best[mode]=pct;store.set("best",mem.best)}
-  $("#resMode").textContent=(S.modes.find(m=>m.id===mode)||{name:"錯題複習"}).name+"　結果";
+  if(mode!=="review"&&mode!=="daily"&&(mem.best[mode]==null||pct>mem.best[mode])){mem.best[mode]=pct;store.set("best",mem.best)}
+  let dailyMsg="";
+  if(mode==="daily"){const D=mem.daily,t=dayStr();
+    if(D.last!==t){D.streak=dailyStreak()+1;D.last=t;D.best=Math.max(D.best||0,D.streak);store.set("daily",D);dailyMsg=`🔥 今日完成！已連續 ${D.streak} 天。`}
+    else dailyMsg=`今天已經完成過了（連續 ${D.streak} 天）。`}
+  $("#resMode").textContent=(S.modes.find(m=>m.id===mode)||{name:mode==="daily"?"每日 10 題":"錯題複習"}).name+"　結果";
   $("#resScore").textContent=pct+"%";
-  $("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+(pct>=90?"判得很穩，可以挑戰限時模式！":pct>=70?"不錯，再複習錯題就更扎實了。":"先看下面的解說，再練一次。");
+  $("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+(pct>=90?"判得很穩，可以挑戰限時模式！":pct>=70?"不錯，再複習錯題就更扎實了。":"先看下面的解說，再練一次。")+(dailyMsg?" "+dailyMsg:"");
   const by={};
   log.forEach(l=>{by[l.q.cat]=by[l.q.cat]||[0,0];by[l.q.cat][1]++;if(l.ok)by[l.q.cat][0]++});
   $("#resTable").innerHTML="<tr><th>類別</th><th>答對</th><th>正確率</th></tr>"+Object.entries(by).map(([c,[a,n]])=>`<tr><td>${c}</td><td>${a}/${n}</td><td>${Math.round(a/n*100)}%</td></tr>`).join("");
@@ -589,3 +619,5 @@ if(BDC){
     bdSave(); bdStop(); BD.cur=null; $("#bdMsg").textContent=""; $("#bdImpMsg").textContent="✅ 已儲存「"+t.name+"」，也會出現在學習頁和戰術動畫測驗裡。"; renderBoard()};
 }
 
+/* 載入完成後清掉已不存在的舊錯題（要等所有題庫函式都準備好） */
+pruneWrong();renderHome();

@@ -36,12 +36,19 @@ function mergeData(local, cloud, dirty) {
     const a = P(lv), b = P(cv);
     if (k === "best" && a && b && typeof a === "object") {
       const m = { ...b }; for (const [mk, x] of Object.entries(a)) m[mk] = Math.max(x ?? 0, m[mk] ?? 0); out[k] = JSON.stringify(m);
+    } else if ((k === "wrongAt" || k === "wrongRm") && a && b && typeof a === "object" && !Array.isArray(a)) {
+      const m = { ...b }; for (const [mk, x] of Object.entries(a)) m[mk] = Math.max(x || 0, m[mk] || 0); out[k] = JSON.stringify(m);
     } else if (k === "wrong" && Array.isArray(a) && Array.isArray(b)) {
       out[k] = JSON.stringify([...new Set([...b, ...a])]);
+    } else if (k === "daily" && a && b && typeof a === "object") {
+      out[k] = (b.last || "") > (a.last || "") ? cv : lv; /* 每日 10 題：以最近一次完成的為準 */
     } else if (k === "myTac" && Array.isArray(a) && Array.isArray(b)) {
       const ids = new Map(); [...b, ...a].forEach(t => t && t.id && ids.set(t.id, t)); out[k] = JSON.stringify([...ids.values()]);
     } else out[k] = lv;
   }
+  /* 錯題本：同一題在不同裝置「加入」與「移出」時，以最後一次為準 */
+  const rm = P(out.wrongRm || "{}"), at = P(out.wrongAt || "{}") || {}, w = P(out.wrong || "[]");
+  if (rm && typeof rm === "object" && !Array.isArray(rm) && Array.isArray(w)) out.wrong = JSON.stringify(w.filter(x => !(rm[x] > (at[x] || 0))));
   return out;
 }
 function summaryOf(appId) {
