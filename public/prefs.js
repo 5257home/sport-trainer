@@ -17,18 +17,18 @@
 
   const css = document.createElement("style");
   css.textContent = `
-html[data-theme=dark]{--bg:#14110f;--panel:#1e1a17;--panel2:#27221e;--line:#3a332d;--ink:#f3ece4;--mute:#a99d90;--orange:#f07c2a;--orange2:#ffb070;--tint:#2a221b;color-scheme:dark}
+html[data-theme=dark]{--bg:#0f1420;--panel:#171e2e;--panel2:#1f2840;--line:#2e3a55;--ink:#eef2fa;--mute:#9aa6bd;--tint:#2a221b;color-scheme:dark}
 html[data-theme=dark] body{background:var(--bg)!important}
-html[data-theme=dark] .card{background:linear-gradient(135deg,color-mix(in srgb,var(--acc,#e0661a) 22%,var(--panel)) 0,var(--panel) 55%)!important}
+html[data-theme=dark] .card{background:linear-gradient(135deg,color-mix(in srgb,var(--acc,#1e4fa3) 22%,var(--panel)) 0,var(--panel) 55%)!important}
 html[data-theme=dark] #installCard{background:var(--panel)!important}
 html[data-theme=dark] .tab.on{color:var(--bg)!important}
-html[data-theme=light]{--bg:#f7f5f1;--panel:#ffffff;--panel2:#f1ede6;--line:#e3ddd2;--ink:#231c14;--mute:#7a7064;--orange:#e0661a;--orange2:#a8490a;--good:#2f8a3b;--bad:#c0392b;--on:#ffffff;color-scheme:light}
+html[data-theme=light]{--bg:#f4f7fc;--panel:#ffffff;--panel2:#e9eff8;--line:#d5deec;--ink:#14213d;--mute:#5f6b80;--good:#2f8a3b;--bad:#c0392b;color-scheme:light}
 #uiBtn{all:unset;position:fixed;left:14px;bottom:14px;z-index:49;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--panel,#fff);border:1px solid var(--line,#ddd);color:var(--ink,#222);font-weight:700;font-size:15px;text-align:center;line-height:40px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 #uiPanel{position:fixed;left:14px;bottom:62px;z-index:49;background:var(--panel,#fff);border:1px solid var(--line,#ddd);color:var(--ink,#222);border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:14px;line-height:1.5}
 #uiPanel b{display:block;margin:4px 0;font-size:13px;color:var(--mute,#666)}
 #uiPanel .r{display:flex;gap:6px;margin-bottom:8px}
 #uiPanel button{all:unset;cursor:pointer;padding:5px 11px;border-radius:999px;border:1px solid var(--line,#ddd);font-size:14px}
-#uiPanel button.on{background:var(--orange,#e0661a);border-color:var(--orange,#e0661a);color:#fff;font-weight:700}
+#uiPanel button.on{background:var(--orange,#1e4fa3);border-color:var(--orange,#1e4fa3);color:#fff;font-weight:700}
 @media print{#uiBtn,#uiPanel{display:none}}`;
   document.head.appendChild(css);
 
