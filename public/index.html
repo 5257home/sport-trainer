@@ -53,6 +53,11 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
 .nr{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .nr a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2)}
 .nr a:hover{border-color:var(--orange)}.nr small{display:block;color:var(--mute)}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.gchip{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.86rem;color:var(--mute)}
+.gchip.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.ghead{font-size:1rem;margin:18px 0 8px;display:flex;align-items:center;gap:8px}.ghead:first-child{margin-top:0}
+.ghead small{color:var(--mute);font-weight:400}
 .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 </style>
 </head>
@@ -68,7 +73,8 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
     <button id="installX" style="all:unset;cursor:pointer;color:var(--mute);padding:4px 8px" aria-label="關閉">✕</button></div>
   <p class="sub" style="margin:-10px 0 14px"><a href="teams.html" style="color:var(--orange);font-weight:700;text-decoration:none">👥 我的球隊：建立或加入球隊、教練看球員成績 →</a>　<a href="rules.html" style="color:var(--orange);font-weight:700;text-decoration:none">📄 規則資料庫：各運動規則全文 PDF →</a></p>
   <p class="sub" id="tabDesc" style="margin:-8px 0 16px"></p>
-  <div class="grid" id="grid"></div>
+  <div class="gchips" id="gchips"></div>
+  <div id="grid"></div>
   <div class="feat" id="newRules">
     <h2>🆕 新規則專區：今年改了什麼？</h2>
     <p class="kbd" style="margin:0 0 10px;color:var(--mute);font-size:.86rem">各運動最新年度規則的變更，整理成練習題。點下去直接開始。</p>
@@ -95,19 +101,31 @@ const TABLES=[{"id": "basketball-table", "ic": "🏀", "name": "籃球", "desc":
 const COACHES=[{"id": "coach-basketball", "ic": "🏀", "name": "籃球", "desc": "臨場紀錄板（暫停、犯規、教練技術犯規提醒）、臨場決策、教練挑戰與板凳規則、練習規劃、數據判讀、戰術板", "live": true, "acc": "#e0661a", "tint": "#f5e8d6"}, {"id": "coach-volleyball", "ic": "🏐", "name": "排球", "desc": "製作中", "live": false, "acc": "#2b6cb0", "tint": "#e1eef9"}, {"id": "coach-football", "ic": "⚽", "name": "足球", "desc": "製作中", "live": false, "acc": "#2f8a3b", "tint": "#e0f0dc"}, {"id": "coach-baseball", "ic": "⚾", "name": "棒球", "desc": "製作中", "live": false, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "coach-softball", "ic": "🥎", "name": "壘球", "desc": "製作中", "live": false, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "coach-badminton", "ic": "🏸", "name": "羽球", "desc": "製作中", "live": false, "acc": "#1f8a6b", "tint": "#e0f1e9"}, {"id": "coach-tabletennis", "ic": "🏓", "name": "桌球", "desc": "製作中", "live": false, "acc": "#c0392b", "tint": "#e3e8f7"}];
 const TABS=[["ref","🧑‍⚖️ 裁判","判決、罰則、裁判手勢與規則解釋"],["player","🏃 球員","術語、戰術動畫、球員角度的規則與戰術情境"],["coach","🧑‍🏫 教練","臨場決策、教練與板凳規則、練習規劃、數據判讀與戰術設計"],["table","⏱️ 紀錄台","計時員、進攻計時員、記錄員：開錶停錶、24／14 秒、記錄表寫法與犯規代號"]];
 let tab="ref"; try{tab=localStorage.getItem("refHub:tab")||"ref"}catch(e){}
+/* 首頁分類：依球類分組 */
+const GROUPS=[["bb","🏀 籃球"],["fb","⚽ 足球"],["base","⚾ 棒壘球"],["team","🏐 排球・手球等團隊球類"],["racket","🏸 球拍類"],["other","🏒 其他"]];
+function groupOf(id){id=id.replace(/^(player|coach)-/,"").replace(/-table$/,"");
+  if(/basketball/.test(id))return "bb"; if(/football|futsal/.test(id))return "fb"; if(/baseball|softball/.test(id))return "base";
+  if(/volleyball|handball|dodgeball|tchoukball/.test(id))return "team"; if(/badminton|tabletennis|tennis|pickleball/.test(id))return "racket"; return "other"}
+let grp="all"; try{grp=localStorage.getItem("refHub:grp")||"all"}catch(e){}
 function draw(){
   document.getElementById("tabs").innerHTML=TABS.map(([k,n])=>`<button class="tab ${k===tab?"on":""}" data-k="${k}">${n}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.k;try{localStorage.setItem("refHub:tab",tab)}catch(e){};draw()});
   document.getElementById("tabDesc").textContent=TABS.find(t=>t[0]===tab)[2];
   const list=tab==="ref"?SPORTS:tab==="coach"?COACHES:tab==="table"?TABLES:PLAYERS;
-  document.getElementById("grid").innerHTML=list.map(s=>{
+  const card=s=>{
     let prog="";
     try{const d=JSON.parse(localStorage.getItem("refHub:"+s.id)||"null");
       if(d){const v=Object.values(d.best||{});prog=`<div class="prog">${v.length?"各模式最佳平均 "+Math.round(v.reduce((a,b)=>a+b,0)/v.length)+"%　":""}錯題 ${d.wrong} 題</div>`}}catch(e){}
     const st=`--acc:${s.acc};--tint:${s.tint}`;
     const inner=`<span class="badge ${s.live?"live":""}">${s.live?"已上線":"製作中"}</span><div class="ic">${s.ic}</div><h3>${s.name}</h3><p>${s.desc}</p>${prog}`;
     return s.live?`<a class="card" style="${st}" href="${s.id}.html">${inner}</a>`:`<div class="card soon" style="${st}">${inner}</div>`;
-  }).join("");
+  };
+  const groups=GROUPS.map(g=>[g,list.filter(s=>groupOf(s.id)===g[0])]).filter(([g,l])=>l.length);
+  if(!groups.some(([g])=>g[0]===grp))grp="all";
+  document.getElementById("gchips").innerHTML=groups.length>1?[["all","全部"],...groups.map(([g])=>g)].map(([k,n])=>`<button class="gchip ${k===grp?"on":""}" data-g="${k}">${n}</button>`).join(""):"";
+  document.querySelectorAll(".gchip").forEach(b=>b.onclick=()=>{grp=b.dataset.g;try{localStorage.setItem("refHub:grp",grp)}catch(e){};draw()});
+  document.getElementById("grid").innerHTML=groups.filter(([g])=>grp==="all"||g[0]===grp).map(([g,l])=>
+    `${groups.length>1?`<h2 class="ghead">${g[1]} <small>${l.length} 項</small></h2>`:""}<div class="grid">${l.map(card).join("")}</div>`).join("");
 }
 draw();
 /* 新規則專區：各頁的新規則模式（網址加 ?mode= 直接開始） */
