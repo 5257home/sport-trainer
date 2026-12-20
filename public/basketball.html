@@ -818,6 +818,17 @@ function renderSigbook(){
 }
 /* 手勢題的錯誤選項：優先從同一組手勢挑 */
 function sigOthers(name){const g=(SIGNALS.find(s=>s[1]===name)||[])[2];const same=shuffle(SIGNALS.filter(s=>s[1]!==name&&g&&s[2]===g)).map(s=>s[1]);const rest=shuffle(SIGNALS.filter(s=>s[1]!==name&&!same.includes(s[1]))).map(s=>s[1]);return [...same,...rest].slice(0,3);}
+
+/* ---------- 女子與兒童組差異 ---------- */
+SPORT.cats.push("女子與兒童組");
+(function(){const _al=SPORT.artLabel,_m={"EQ": "FIBA 器材規範 2026"};SPORT.artLabel=a=>_m[a]||_al(a);})();
+RULES["EQ"]=RULES["EQ"]||{t:"FIBA 器材規範：球",s:["男子比賽用 7 號球，女子比賽用 6 號球，兒童籃球（Mini Basketball）用 5 號或輕量 5 號球。", "籃框上緣離地 3,050 公釐（3.05 公尺）。"]};
+SCEN.push(
+ {cat:"女子與兒童組",art:["EQ"],q:"【女子】女子組比賽要用幾號球？",opts:["6 號球", "7 號球", "5 號球", "和男子一樣"],exp:"FIBA 器材規範：所有女子比賽使用 6 號球，男子比賽使用 7 號球。"},
+ {cat:"女子與兒童組",art:["EQ"],q:"【兒童】兒童籃球（Mini Basketball）比賽用球？",opts:["5 號或輕量 5 號球", "6 號球", "7 號球", "3 號球"],exp:"FIBA 器材規範：所有兒童籃球比賽使用 5 號或輕量 5 號球。"},
+ {cat:"女子與兒童組",art:["EQ"],q:"【女子】女子比賽的籃框高度和男子一樣嗎？",opts:["一樣，籃框上緣 3.05 公尺", "女子低 10 公分", "女子 2.9 公尺", "由賽會決定"],exp:"FIBA 器材規範：籃框上緣離地 3,050 公釐，女子比賽也一樣；差別在用球。"},
+ {cat:"女子與兒童組",art:["EQ"],q:"【女子】女子組的走步、犯規等判決規則跟男子組不同嗎？",opts:["相同，差別主要在用球", "女子組走步可多一步", "女子組不判技術犯規", "女子組沒有 3 秒"],exp:"國際籃球規則男女適用同一套判決規則；女子組主要差在使用 6 號球。"}
+);
 </script>
 <script src="engine-b.js"></script>
 <script>
