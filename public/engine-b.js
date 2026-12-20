@@ -161,17 +161,37 @@ function dailyCard(){
   const D=mem.daily,done=D.last===dayStr(),st=dailyStreak();
   return `<button class="mode daily" data-m="daily"><div class="ic">🔥</div><h3>每日 10 題</h3><p>${done?"今天已完成，明天再來保持連續紀錄！也可以再練一次。":"每天花 3 分鐘：錯題優先，再加上隨機題目。"}</p><div class="best">${st?`已連續 ${st} 天`:"今天開始第 1 天"}${D.best>1?`　最長 ${D.best} 天`:""}</div></button>`;
 }
-/* 模擬考：像正式筆試，一次最多 50 題、限時（每題 48 秒），中途不給答案，考完才看分數、各類別弱點與解說。
-   分 C／B／A 級：及格線 70／80／85，越高級進階題比例越高；A 級（及頁面設 EN_ALL 時每級）加考英文術語題（頁面提供 EN_TERMS：[英文, 中文]） */
-const EXAM_MAX=50,EXAM_SEC=48;let examEnd=0,eId=null;
-const EXAM_LV={exam:{lv:"C",pass:70,basic:.7},examB:{lv:"B",pass:80,basic:.5},examA:{lv:"A",pass:85,basic:.3}};
+/* 模擬考：像正式筆試，中途不給答案，交卷才看分數、各類別弱點與解說。
+   各運動、各級的題數、時間、及格線照協會實施計畫（EXAM_CFG，陣列依序為 C、B、A 級）；協會沒公告的用 EXAM_DEF，並在畫面上註明。
+   越高級進階題比例越高；英文術語題來自頁面的 EN_TERMS：[英文, 中文] */
+let examEnd=0,examTotal=0,eId=null;
+const EXAM_DEF={n:[50,50,50],min:[40,40,40],pass:[70,80,85],src:"這項運動的協會沒有公告筆試題數與時間，暫用預設：50 題、40 分鐘，及格 70／80／85 分（多數協會 C／B／A 級的標準）。"};
+const BB_SRC="依籃協 114 年裁判資格檢定實施計畫：C／B／A 級筆試都是 25 題（每題 4 分），A 級含英文試題 2 題，及格 70／80／85 分。作答時間協會沒有公告，暫定 50 分鐘（一節課）。";
+const FB_SRC="依足協 115 年裁判資格檢定實施計畫：C／B／A 級及格 70／75／80 分，學科包含規則筆試、影片判例與越位影片測驗。題數與時間沒有公告，暫定 50 題、40 分鐘（影片測驗這裡改用文字與圖片題）。";
+const EXAM_CFG={
+  "basketball":{n:[25,25,25],min:[50,50,50],en:[0,0,2],src:BB_SRC},
+  "basketball3x3":{n:[25,25,25],min:[50,50,50],en:[0,0,2],src:"3x3 裁判由籃協辦理，比照"+BB_SRC.replace("依","")},
+  "volleyball":{min:[50,60,60],en:[4,4,4],src:"依排協 114 年裁判資格檢定實施計畫：C 級筆試排 08:30–09:20（50 分鐘），B、A 級 14:00–15:00（60 分鐘），及格 70／80／85 分；題型含是非、選擇、填充、問答與排球術語英翻中。題數沒有公告，暫定 50 題（這裡都改成選擇題）。"},
+  "football":{pass:[70,75,80],src:FB_SRC},
+  "futsal":{pass:[70,75,80],src:FB_SRC.replace("足協","足協（五人制裁判也由足協辦理）")},
+  "pickleball":{min:[50,50,50],src:"依匹克球總會丙級裁判講習會計畫：學科檢定測驗排一節 50 分鐘，學、術科都要 70 分。題數沒有公告，暫定 50 題。總會的丙／乙／甲級對應這裡的 C／B／A 級。"},
+  "coach-basketball":{src:"依籃協 114 年教練資格檢定實施計畫：及格 70／80／85 分，C 級學科占 70%、術科 30%；筆試題數與時間沒有公告，暫用預設 50 題、40 分鐘。"},
+  "exam-common":{src:"共同科目不會單獨考，題目會混在各協會的教練、裁判筆試裡。這裡用預設：50 題、40 分鐘，及格 70／80／85 分。"},
+};
+const EXAM_LV={exam:{lv:"C",i:0,basic:.7},examB:{lv:"B",i:1,basic:.5},examA:{lv:"A",i:2,basic:.3}};
 const isEx=id=>!!EXAM_LV[id];
 const exName=id=>"模擬考・"+EXAM_LV[id].lv+" 級";
 const EN=(typeof EN_TERMS!=="undefined")?EN_TERMS:[];
+/* 這頁、這一級的考試設定 */
+function exCfg(id){const C={...EXAM_DEF,...(EXAM_CFG[S.id]||{})},i=EXAM_LV[id].i;
+  let avail=0;try{avail=allPool().filter(q=>!q.c).length}catch(e){}
+  let en=EN.length>=4?(C.en?C.en[i]:(i===2||(typeof EN_ALL!=="undefined"&&EN_ALL)?Math.round(C.n[i]*.08):0)):0;
+  const n=Math.min(C.n[i],avail+en);
+  return {n,min:C.min[i],pass:C.pass[i],en,short:n<C.n[i],full:C.n[i],src:C.src}}
 function enQ(){return EN.map(([e,z])=>({cat:"英文術語",key:"en:"+e,lv:"adv",q:`「${e}」的中文是？`,opts:[z,...shuffle(EN.filter(x=>x[1]!==z)).slice(0,3).map(x=>x[1])],exp:`${e}＝${z}。`}))}
 function examPool(id){
-  const L0=EXAM_LV[id],enOn=EN.length>=4&&(L0.lv==="A"||(typeof EN_ALL!=="undefined"&&EN_ALL));
-  const en=enOn?shuffle(enQ()).slice(0,4):[], max=EXAM_MAX-en.length;
+  const L0=EXAM_LV[id],K=exCfg(id);
+  const en=shuffle(enQ()).slice(0,K.en), max=K.n-en.length;
   const all=allPool().filter(q=>!q.c),nb=Math.round(Math.min(max,all.length)*L0.basic);
   /* 先依基礎／進階比例挑，再各類別平均 */
   const pick=(arr,n)=>{const by={};arr.forEach(q=>{(by[q.cat]=by[q.cat]||[]).push(q)});const L=Object.values(by).map(shuffle),out=[];
@@ -182,12 +202,13 @@ function examPool(id){
   return shuffle(out.concat(en));
 }
 function examCard(){
-  let n=0;try{n=Math.min(EXAM_MAX,allPool().filter(q=>!q.c).length)}catch(e){return ""} /* 題庫還沒載入完（第一次 renderHome）先不顯示 */
+  let n=0;try{n=allPool().filter(q=>!q.c).length}catch(e){return ""} /* 題庫還沒載入完（第一次 renderHome）先不顯示 */
   if(n<10)return "";
   const H=store.get("exam",[]);
-  const btn=id=>{const L=EXAM_LV[id],h=H.filter(x=>(x.lv||"C")===L.lv),last=h[0];
-    return `<button class="exlv" data-m="${id}"><b>${L.lv} 級</b><small>${L.pass} 分及格</small><small>${last?`上次 ${last.pct}${last.pct>=L.pass?" ✓":""}・最佳 ${Math.max(...h.map(x=>x.pct))}`:"還沒考過"}</small></button>`};
-  return `<div class="mode daily exam"><div class="ic">📝</div><h3>模擬考</h3><p>考照筆試練習：最多 ${EXAM_MAX} 題、每題 ${EXAM_SEC} 秒，各類別平均出題，交卷才看答案與弱點分析。級數越高，進階題越多${EN.length>=4?(typeof EN_ALL!=="undefined"&&EN_ALL?"；每級都加考英文術語":"；A 級加考英文術語"):""}。</p><div class="exlvs">${btn("exam")}${btn("examB")}${btn("examA")}</div></div>`;
+  const btn=id=>{const L=EXAM_LV[id],K=exCfg(id),h=H.filter(x=>(x.lv||"C")===L.lv),last=h[0];
+    return `<button class="exlv" data-m="${id}"><b>${L.lv} 級</b><small>${K.n} 題・${K.min} 分鐘</small><small>${K.pass} 分及格${K.en?`・含英文 ${K.en} 題`:""}</small><small>${last?`上次 ${last.pct}${last.pct>=K.pass?" ✓":""}・最佳 ${Math.max(...h.map(x=>x.pct))}`:"還沒考過"}</small></button>`};
+  const K=exCfg("exam");
+  return `<div class="mode daily exam"><div class="ic">📝</div><h3>模擬考</h3><p>考照筆試練習：題數、時間、及格線照協會規定，各類別平均出題，交卷才看答案與弱點分析。級數越高，進階題越多。</p><div class="exlvs">${btn("exam")}${btn("examB")}${btn("examA")}</div><p class="kbd" style="margin-top:8px;font-size:.78rem">📋 ${esc(K.src)}${K.short?`　（本頁題庫目前只有 ${K.n} 題可出，少於 ${K.full} 題）`:""}</p></div>`;
 }
 function examTick(){const t=$("#timer"),s=Math.max(0,Math.round((examEnd-Date.now())/1000));
   t.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");t.classList.toggle("low",s<=60);
@@ -244,7 +265,7 @@ function start(id){
   deck=pool.slice(0,n).map(q=>({...q,order:shuffle(q.opts.map((t,i)=>({t,ok:i===0})))}));
   idx=0;correct=0;log=[];
   show("quiz");
-  if(m.kind==="exam"){if(!deck.length){renderHome();show("home");return}examEnd=Date.now()+deck.length*EXAM_SEC*1000;$("#timer").classList.remove("hidden");eId=setInterval(examTick,1000)}
+  if(m.kind==="exam"){if(!deck.length){renderHome();show("home");return}examTotal=exCfg(id).min*60;examEnd=Date.now()+examTotal*1000;$("#timer").classList.remove("hidden");eId=setInterval(examTick,1000)}
   renderQ();if(m.kind==="exam")examTick();
 }
 function show(id){
@@ -354,9 +375,9 @@ function finish(){
   $("#resScore").textContent=pct+"%";
   $("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+(pct>=90?"判得很穩，可以挑戰限時模式！":pct>=70?"不錯，再複習錯題就更扎實了。":"先看下面的解說，再練一次。")+(dailyMsg?" "+dailyMsg:"");
   let examMsg="";
-  if(isEx(mode)){const L=EXAM_LV[mode],H=store.get("exam",[]),used=Math.min(deck.length*EXAM_SEC,Math.round((Date.now()-(examEnd-deck.length*EXAM_SEC*1000))/1000));
+  if(isEx(mode)){const L=EXAM_LV[mode],K=exCfg(mode),H=store.get("exam",[]),used=Math.min(examTotal,Math.round((Date.now()-(examEnd-examTotal*1000))/1000));
     H.unshift({pct,n:deck.length,lv:L.lv,at:Date.now()});store.set("exam",H.slice(0,30));const h=H.filter(x=>(x.lv||"C")===L.lv);
-    examMsg=`${pct>=L.pass?"✅ 達到 "+L.lv+" 級 "+L.pass+" 分及格線。":"❌ 未達 "+L.lv+" 級 "+L.pass+" 分及格線，先看下面最弱的類別。"} 用時 ${Math.floor(used/60)} 分 ${used%60} 秒。答錯的題目已收進錯題本。`+(h.length>1?` ${L.lv} 級近 ${Math.min(h.length,5)} 次：${h.slice(0,5).map(x=>x.pct).join("、")} 分。`:"")}
+    examMsg=`${pct>=K.pass?"✅ 達到 "+L.lv+" 級 "+K.pass+" 分及格線。":"❌ 未達 "+L.lv+" 級 "+K.pass+" 分及格線，先看下面最弱的類別。"} 用時 ${Math.floor(used/60)} 分 ${used%60} 秒。答錯的題目已收進錯題本。`+(h.length>1?` ${L.lv} 級近 ${Math.min(h.length,5)} 次：${h.slice(0,5).map(x=>x.pct).join("、")} 分。`:"")}
   if(examMsg)$("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+examMsg;
   const by={};
   log.forEach(l=>{by[l.q.cat]=by[l.q.cat]||[0,0];by[l.q.cat][1]++;if(l.ok)by[l.q.cat][0]++});
