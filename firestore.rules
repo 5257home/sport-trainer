@@ -167,6 +167,24 @@ service cloud.firestore {
       }
     }
 
+    // 使用者回饋：任何人（不用登入）都能送出；只有管理員能讀、標記已處理、刪除
+    function isAdmin() { return signedIn() && request.auth.token.email_verified == true
+      && request.auth.token.email in ['5257home@gmail.com']; }
+    match /feedback/{fid} {
+      allow create: if request.resource.data.keys().hasOnly(['type', 'msg', 'contact', 'page', 'title', 'qkey', 'qtext', 'answer', 'uid', 'name', 'ua', 'status', 'at'])
+        && request.resource.data.keys().hasAll(['type', 'msg', 'status', 'at', 'uid'])
+        && request.resource.data.type in ['bug', 'site', 'idea', 'other']
+        && request.resource.data.msg is string && request.resource.data.msg.size() > 0 && request.resource.data.msg.size() <= 2000
+        && request.resource.data.status == 'new' && request.resource.data.at == request.time
+        && (request.resource.data.uid == null || isMe(request.resource.data.uid))
+        && shortStr(request.resource.data.get('contact', ''), 100) && shortStr(request.resource.data.get('page', ''), 80)
+        && shortStr(request.resource.data.get('title', ''), 100) && shortStr(request.resource.data.get('qkey', ''), 300)
+        && shortStr(request.resource.data.get('qtext', ''), 1000) && shortStr(request.resource.data.get('answer', ''), 300)
+        && shortStr(request.resource.data.get('name', ''), 60) && shortStr(request.resource.data.get('ua', ''), 300);
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin() && changed().hasOnly(['status']) && request.resource.data.status in ['new', 'done'];
+    }
+
     // 其他路徑一律拒絕
     match /{path=**} {
       allow read, write: if false;

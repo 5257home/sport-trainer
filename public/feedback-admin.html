@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>使用者回饋（管理）</title>
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fc;--panel:#ffffff;--panel2:#e9eff8;--line:#d5deec;--ink:#14213d;--mute:#5f6b80;--orange:#1e4fa3;--bad:#c0392b;--good:#2f8a3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.4rem;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 16px;font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.chip{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.86rem;color:var(--mute)}
+.chip.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.item.done{opacity:.6}
+.meta{font-size:.8rem;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
+.msg{white-space:pre-wrap;margin:6px 0}
+.q{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:.85rem;margin:6px 0}
+.acts{display:flex;gap:8px;margin-top:8px}
+.acts button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:.84rem}
+.acts .del{color:var(--bad)}
+.note{color:var(--mute);font-size:.9rem}
+a{color:var(--orange)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="index.html">← 回首頁</a></p>
+  <h1>💬 使用者回饋</h1>
+  <p class="sub">網站上每一頁左下角的「💬 回饋」和題目的「🚩 回報這題有錯」送來的內容。只有管理員帳號看得到。</p>
+  <div class="bar" id="bar"></div>
+  <div id="list"><p class="note">載入中…</p></div>
+</div>
+<script>
+const TYPE={bug:"🚩 題目有錯",site:"🐞 網站問題",idea:"💡 建議",other:"💬 其他"};
+const esc=s=>String(s==null?"":s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+let rows=[],filt="new";
+function draw(){
+  const n=k=>rows.filter(r=>k==="all"||(k==="new"?r.status!=="done":r.status==="done")).length;
+  document.getElementById("bar").innerHTML=[["new","未處理"],["done","已處理"],["all","全部"]].map(([k,t])=>`<button class="chip ${k===filt?"on":""}" data-f="${k}">${t}（${n(k)}）</button>`).join("");
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;draw()});
+  const L=rows.filter(r=>filt==="all"||(filt==="new"?r.status!=="done":r.status==="done"));
+  document.getElementById("list").innerHTML=L.length?L.map(r=>`<div class="item ${r.status==="done"?"done":""}">
+    <div class="meta"><b>${TYPE[r.type]||esc(r.type)}</b><span>${r.at?new Date(r.at.seconds*1000).toLocaleString("zh-TW"):""}</span><span><a href="${esc(r.page)}">${esc(r.title||r.page)}</a></span>${r.name?`<span>👤 ${esc(r.name)}</span>`:""}${r.contact?`<span>📮 ${esc(r.contact)}</span>`:""}</div>
+    ${r.qtext?`<div class="q">${esc(r.qtext)}${r.answer?`<br>本站答案：${esc(r.answer)}`:""}<br><span class="note" style="font-size:.75rem">題目代號：${esc(r.qkey)}</span></div>`:""}
+    <div class="msg">${esc(r.msg)}</div>
+    <div class="acts"><button data-done="${r.id}">${r.status==="done"?"↩ 改回未處理":"✓ 標為已處理"}</button><button class="del" data-del="${r.id}">刪除</button></div></div>`).join(""):`<p class="note">沒有回饋。</p>`;
+  document.querySelectorAll("[data-done]").forEach(b=>b.onclick=async()=>{const r=rows.find(x=>x.id===b.dataset.done),F=RH.fb,st=r.status==="done"?"new":"done";
+    try{await F.updateDoc(F.doc(F.db,"feedback",r.id),{status:st});r.status=st;draw()}catch(e){alert("更新失敗："+(e.code||e.message))}});
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("確定刪除這則回饋？"))return;const F=RH.fb;
+    try{await F.deleteDoc(F.doc(F.db,"feedback",b.dataset.del));rows=rows.filter(x=>x.id!==b.dataset.del);draw()}catch(e){alert("刪除失敗："+(e.code||e.message))}});
+}
+document.addEventListener("rh:user",async e=>{
+  const u=e.detail,list=document.getElementById("list");
+  if(!u){list.innerHTML=`<p class="note">請先用右下角「用 Google 登入」，以管理員帳號登入。</p>`;return}
+  try{const F=RH.fb,snap=await F.getDocs(F.query(F.collection(F.db,"feedback"),F.orderBy("at","desc"),F.limit(300)));
+    rows=snap.docs.map(d=>({id:d.id,...d.data()}));draw()}
+  catch(err){list.innerHTML=err.code==="permission-denied"?`<p class="note">這個帳號（${esc(u.email)}）不是管理員，看不到回饋。</p>`:`<p class="note">載入失敗：${esc(err.code||err.message)}</p>`}
+});
+</script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

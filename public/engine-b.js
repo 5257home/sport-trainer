@@ -356,6 +356,7 @@ function answer(i){
     if(mem.hits[k]>=WRONG_NEED){wrongDrop([k]);wn="✓ 已從錯題本移出"}else wn="錯題本：再答對 "+(WRONG_NEED-mem.hits[k])+" 次就移出"}
   wrongSave();
   $("#exp").innerHTML=(wn?`<div class="kbd" style="margin-bottom:6px">📒 ${wn}</div>`:"")+(ok?`<b class="ok">正確！</b> `:`<b class="no">${i<0?"時間到。":"不對。"}</b> 正確答案：${right}<br>`)+q.exp+(q.after?`<br><span class="kbd">上方正在播放完整戰術。</span>`:q.c?`<br><span class="kbd">可以拖動上方時間軸再看一次關鍵瞬間。</span>`:"")+ruleBlock(q);
+  $("#exp").insertAdjacentHTML("beforeend",`<br><button class="fbq" id="fbqBtn">🚩 回報這題有錯</button>`);$("#fbqBtn").onclick=()=>fbReport(q,right);
   $("#exp").classList.remove("hidden"); $("#nextBtn").classList.remove("hidden");
   $("#nextBtn").textContent=idx===deck.length-1?"看結果 →":"下一題 →";
   log.push({q,ok,picked:i>=0?q.order[i].t:"（逾時）",right});
@@ -383,7 +384,8 @@ function finish(){
   log.forEach(l=>{by[l.q.cat]=by[l.q.cat]||[0,0];by[l.q.cat][1]++;if(l.ok)by[l.q.cat][0]++});
   $("#resTable").innerHTML="<tr><th>類別</th><th>答對</th><th>正確率</th></tr>"+Object.entries(by).sort((a,b)=>isEx(mode)?a[1][0]/a[1][1]-b[1][0]/b[1][1]:0).map(([c,[a,n]])=>`<tr><td>${c}</td><td>${a}/${n}</td><td>${Math.round(a/n*100)}%</td></tr>`).join("");
   const wrong=log.filter(l=>!l.ok);
-  $("#resReview").innerHTML=wrong.length?`<div class="label">答錯的題目</div>`+wrong.map(l=>`<details><summary>${l.q.q}</summary>${l.q.svg?`<div class="media">${l.q.svg}</div>`:""}<p>你的答案：${l.picked}<br>正確答案：<b>${l.right}</b></p><p class="kbd">${l.q.exp}</p>${ruleBlock(l.q)}</details>`).join(""):"";
+  $("#resReview").innerHTML=wrong.length?`<div class="label">答錯的題目</div>`+wrong.map(l=>`<details><summary>${l.q.q}</summary>${l.q.svg?`<div class="media">${l.q.svg}</div>`:""}<p>你的答案：${l.picked}<br>正確答案：<b>${l.right}</b></p><p class="kbd">${l.q.exp}</p>${ruleBlock(l.q)}<button class="fbq" data-fbi="${log.indexOf(l)}">🚩 回報這題有錯</button></details>`).join(""):"";
+  document.querySelectorAll("#resReview [data-fbi]").forEach(b=>b.onclick=()=>{const l=log[+b.dataset.fbi];fbReport(l.q,l.right)});
   show("result");
   if(HW&&mode===new URLSearchParams(location.search).get("mode"))submitHw(pct,correct,deck.length);
 }
@@ -401,6 +403,10 @@ document.addEventListener("keydown",e=>{
     else if(answered&&e.key==="Enter"&&!isEx(mode))next();
   }
 });
+
+/* 回報題目錯誤（feedback.js） */
+function fbReport(q,right){if(window.openFeedback)openFeedback({qkey:keyOf(q),qtext:String(q.q||""),answer:right||(q.opts||[])[0]||""})}
+window.fbContext=()=>{if(!$("#quiz").classList.contains("hidden")&&deck[idx]){const q=deck[idx];return answered?{qkey:keyOf(q),qtext:String(q.q||""),answer:(q.opts||[])[0]}:{}}return {}};
 
 /* ===================== 我的比賽影片 ===================== */
 const V={key:null,marks:[]};
