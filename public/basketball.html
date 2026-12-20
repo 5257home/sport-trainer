@@ -813,7 +813,7 @@ function renderSigbook(){
   $("#sigbookTabs").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{SBG=+b.dataset.g;renderSigbook()});
   const list=SIGNALS.filter(([d,n])=>{const k=SIGBOOK[n]||[9,"",""];return (SBG<0||k[0]===SBG)&&(!f||(n+d+k[1]).includes(f))});
   const SBK=Object.keys(SIGBOOK);list.sort((a,b)=>SBK.indexOf(a[1])-SBK.indexOf(b[1]));
-  $("#sigbookList").innerHTML=list.length?list.map(([d,n])=>{const k=SIGBOOK[n]||[9,"",""];return `<div class="sbcard"><div class="sbm">${sigMedia(n)}</div><h4>${esc(n)}</h4><p><b>怎麼比</b>${esc(d)}</p><p><b>什麼意思</b>${esc(k[1])}</p>${k[2]?`<p><b>對應規則</b>${S.artLabel(k[2])}</p>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的手勢。</p>`;
+  $("#sigbookList").innerHTML=list.length?list.map(([d,n])=>{const k=SIGBOOK[n]||[9,"",""];return `<div class="sbcard"><div class="sbm">${sigMedia(n)}</div><h4>${esc(n)}</h4><p><b>動作</b>${esc(d)}</p><p><b>意義</b>${esc(k[1])}</p>${k[2]?`<p><b>對應規則</b>${S.artLabel(k[2])}</p>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的手勢。</p>`;
   $("#sigbookConfuse").innerHTML=SIG_CONFUSE.map(([a,b,t])=>`<div class="sbpair"><div><div class="sbm">${sigMedia(a)}</div><h4>A　${esc(a)}</h4></div><div><div class="sbm">${sigMedia(b)}</div><h4>B　${esc(b)}</h4></div><p>${esc(t)}</p></div>`).join("");
 }
 /* 手勢題的錯誤選項：優先從同一組手勢挑 */
