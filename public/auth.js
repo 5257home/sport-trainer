@@ -67,6 +67,19 @@ function injectUI() {
   #rhBox button,#rhBox a{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;background:var(--ink,#222);color:var(--bg,#fff);font-weight:700;white-space:nowrap}
   #rhBox .rh-ghost{background:transparent;color:var(--mute,#666);border:1px solid var(--line,#ddd)}
   #rhBox .rh-st{color:var(--mute,#666);white-space:nowrap}
+  #rhBox .rh-tg{display:none}
+  /* 手機：收成右下角一顆小按鈕，點頭像才展開；沒登入只留「登入」按鈕 */
+  @media (max-width:560px){
+    #rhBox{padding:4px;gap:6px}
+    #rhBox:has(#rhIn) .rh-st,#rhBox:has(.rh-tg) .rh-st,#rhBox .rh-nm{display:none}
+    #rhBox.open .rh-st{display:inline}
+    #rhBox #rhIn{padding:7px 14px}
+    #rhBox:has(.rh-tg):not(.open)>:not(.rh-tg){display:none}
+    #rhBox:has(.rh-tg).open>img{display:none}
+    #rhBox .rh-tg{display:flex;align-items:center;justify-content:center;position:relative;width:32px;height:32px;padding:0;border-radius:50%;background:transparent;font-size:18px}
+    #rhBox .rh-tg img{width:32px;height:32px}
+    #rhBox .rh-dot{position:absolute;right:0;top:0;width:9px;height:9px;border-radius:50%;background:#c8202f}
+  }
   #rhWarn{position:fixed;left:0;right:0;top:0;z-index:60;background:#fff4d6;border-bottom:1px solid #e8c66a;padding:10px 14px;font-size:.9rem;color:#5a4300;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   #rhWarn button,#rhWarn a{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;background:#5a4300;color:#fff;font-weight:700}`;
   document.head.appendChild(css);
@@ -91,10 +104,12 @@ function renderBox(box, state) {
     const b = box.querySelector("#rhIn"); if (b) b.onclick = () => RH.signIn();
     return;
   }
-  box.innerHTML = `${u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : ""}<span class="rh-nm"></span><span class="rh-st">${state || "☁️ 已同步"}</span>
+  const pic = u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : "";
+  box.innerHTML = `<button class="rh-tg" aria-label="帳號選單" title="${esc(state || "已同步")}">${pic || "👤"}${state && state.startsWith("⚠️") ? '<i class="rh-dot"></i>' : ""}</button>${pic}<span class="rh-nm"></span><span class="rh-st">${state || "☁️ 已同步"}</span>
     <a href="teams.html" class="rh-ghost">👥 球隊</a><button id="rhOut" class="rh-ghost">登出</button>`;
   box.querySelector(".rh-nm").textContent = (u.displayName || "").split(" ")[0];
   box.querySelector("#rhOut").onclick = () => RH.signOut();
+  box.querySelector(".rh-tg").onclick = e => { e.stopPropagation(); box.classList.toggle("open") };
 }
 
 /* ---------- 主程式 ---------- */

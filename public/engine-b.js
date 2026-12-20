@@ -227,6 +227,10 @@ function renderHome(){
   if(!$("#lvChips")){const c=$("#countChips");c.insertAdjacentHTML("afterend",`<div class="label">難度</div><div class="row" id="lvChips"></div>`)}
   $("#lvChips").innerHTML=Object.entries(LV_NAMES).map(([k,n])=>`<button class="chip ${k===lvSel?"on":""}" data-lv="${k}">${n}</button>`).join("")+`<span class="kbd">基礎：手勢、術語、圖片與短情境；進階：判例、新規則、動畫與複雜情境</span>`;
   document.querySelectorAll("#lvChips .chip").forEach(c=>c.onclick=()=>{lvSel=c.dataset.lv;store.set("lv",lvSel);renderHome()});
+  if(!$("#quickBar")){$("#modeList").insertAdjacentHTML("beforebegin",`<div id="quickBar"><button id="qbWrong"></button><button id="qbSet">⚙️ 題數・類別・難度</button></div>`);
+    $("#qbWrong").onclick=()=>{if(mem.wrong.length)start("review");else $("#wrongCount").scrollIntoView({behavior:"smooth",block:"center"})};
+    $("#qbSet").onclick=()=>$("#countChips").scrollIntoView({behavior:"smooth",block:"start"})}
+  $("#qbWrong").textContent=mem.wrong.length?`📒 練習錯題（${mem.wrong.length}）`:"📒 錯題本（0）";$("#qbWrong").classList.toggle("has",!!mem.wrong.length);
   $("#wrongCount").textContent=`目前有 ${mem.wrong.length} 題錯題（連續答對 ${WRONG_NEED} 次才會移出）`;
   $("#reviewBtn").style.opacity=mem.wrong.length?1:.4;
 }
