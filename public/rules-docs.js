@@ -99,6 +99,9 @@
     teqball: { ic: "⚽", name: "台克球", docs: [
       X("FITEQ Official Rules and Regulations（2026，英文）", "台灣查不到台克球協會公告的中文規則；依國際台克球總會官方規則，含 2026-05-16 起的新制", "https://cdn.buttercms.com/7OwLcwmTbKSyWbX8lKSk", "FITEQ 國際台克球總會"),
     ]},
+    softtennis: { ic: "🎾", name: "軟式網球", docs: [
+      D("ctsta-soft-tennis-rules-2019-zh.pdf", "軟式網球國際規則（2019 年版，中文）", "中華民國軟式網球協會官網「比賽規則」頁公告的最新版；含競賽規則、裁判規則、營運規則", 76, 5.2, "https://www.softtennis.org.tw/02abso_05.php", "中華民國軟式網球協會"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -107,7 +110,7 @@
     "badminton": "badminton", "tabletennis": "tabletennis", "tennis": "tennis", "pickleball": "pickleball",
     "handball": "handball", "icehockey": "icehockey", "woodball": "woodball",
     "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
-    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball",
+    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file
