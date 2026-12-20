@@ -179,12 +179,14 @@ const EXAM_CFG={
   "coach-basketball":{src:"依籃協 114 年教練資格檢定實施計畫：及格 70／80／85 分，C 級學科占 70%、術科 30%；筆試題數與時間沒有公告，暫用預設 50 題、40 分鐘。"},
   "exam-common":{src:"共同科目不會單獨考，題目會混在各協會的教練、裁判筆試裡。這裡用預設：50 題、40 分鐘，及格 70／80／85 分。"},
 };
-const EXAM_LV={exam:{lv:"C",i:0,basic:.7},examB:{lv:"B",i:1,basic:.5},examA:{lv:"A",i:2,basic:.3}};
+/* 台灣沒有裁判證照考試的運動（沒有協會或協會不辦資格檢定）：模擬考不分級，只有一種 */
+const NO_LV=/^(teqball|footvolley|air-volleyball|kickball|lele-baseball|lele-football)$/.test(S.id);
+const EXAM_LV=NO_LV?{exam:{lv:"-",i:0,basic:.5}}:{exam:{lv:"C",i:0,basic:.7},examB:{lv:"B",i:1,basic:.5},examA:{lv:"A",i:2,basic:.3}};
 const isEx=id=>!!EXAM_LV[id];
-const exName=id=>"模擬考・"+EXAM_LV[id].lv+" 級";
+const exName=id=>NO_LV?"模擬考":"模擬考・"+EXAM_LV[id].lv+" 級";
 const EN=(typeof EN_TERMS!=="undefined")?EN_TERMS:[];
 /* 這頁、這一級的考試設定 */
-function exCfg(id){const C={...EXAM_DEF,...(EXAM_CFG[S.id]||{})},i=EXAM_LV[id].i;
+function exCfg(id){const C={...EXAM_DEF,...(EXAM_CFG[S.id]||{}),...(NO_LV?{src:"這項運動在台灣沒有裁判證照考試，所以模擬考不分級：50 題、40 分鐘，70 分及格，基礎與進階題各半。"}:{})},i=EXAM_LV[id].i;
   let avail=0;try{avail=allPool().filter(q=>!q.c).length}catch(e){}
   let en=EN.length>=4?(C.en?C.en[i]:(i===2||(typeof EN_ALL!=="undefined"&&EN_ALL)?Math.round(C.n[i]*.08):0)):0;
   const n=Math.min(C.n[i],avail+en);
@@ -207,9 +209,9 @@ function examCard(){
   if(n<10)return "";
   const H=store.get("exam",[]);
   const btn=id=>{const L=EXAM_LV[id],K=exCfg(id),h=H.filter(x=>(x.lv||"C")===L.lv),last=h[0];
-    return `<button class="exlv" data-m="${id}"><b>${L.lv} 級</b><small>${K.n} 題・${K.min} 分鐘</small><small>${K.pass} 分及格${K.en?`・含英文 ${K.en} 題`:""}</small><small>${last?`上次 ${last.pct}${last.pct>=K.pass?" ✓":""}・最佳 ${Math.max(...h.map(x=>x.pct))}`:"還沒考過"}</small></button>`};
+    return `<button class="exlv" data-m="${id}"><b>${NO_LV?"開始考試":L.lv+" 級"}</b><small>${K.n} 題・${K.min} 分鐘</small><small>${K.pass} 分及格${K.en?`・含英文 ${K.en} 題`:""}</small><small>${last?`上次 ${last.pct}${last.pct>=K.pass?" ✓":""}・最佳 ${Math.max(...h.map(x=>x.pct))}`:"還沒考過"}</small></button>`};
   const K=exCfg("exam");
-  return `<div class="mode daily exam"><div class="ic">📝</div><h3>模擬考</h3><p>考照筆試練習：題數、時間、及格線照協會規定，各類別平均出題，交卷才看答案與弱點分析。級數越高，進階題越多。</p><div class="exlvs">${btn("exam")}${btn("examB")}${btn("examA")}</div><p class="kbd" style="margin-top:8px;font-size:.78rem">📋 ${esc(K.src)}${K.short?`　（本頁題庫目前只有 ${K.n} 題可出，少於 ${K.full} 題）`:""}</p></div>`;
+  return `<div class="mode daily exam"><div class="ic">📝</div><h3>模擬考</h3><p>${NO_LV?"綜合測驗：各類別平均出題，中途不給答案，交卷才看分數與弱點分析。":"考照筆試練習：題數、時間、及格線照協會規定，各類別平均出題，交卷才看答案與弱點分析。級數越高，進階題越多。"}</p><div class="exlvs">${Object.keys(EXAM_LV).map(btn).join("")}</div><p class="kbd" style="margin-top:8px;font-size:.78rem">📋 ${esc(K.src)}${K.short?`　（本頁題庫目前只有 ${K.n} 題可出，少於 ${K.full} 題）`:""}</p></div>`;
 }
 function examTick(){const t=$("#timer"),s=Math.max(0,Math.round((examEnd-Date.now())/1000));
   t.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");t.classList.toggle("low",s<=60);
@@ -384,7 +386,7 @@ function finish(){
   let examMsg="";
   if(isEx(mode)){const L=EXAM_LV[mode],K=exCfg(mode),H=store.get("exam",[]),used=Math.min(examTotal,Math.round((Date.now()-(examEnd-examTotal*1000))/1000));
     H.unshift({pct,n:deck.length,lv:L.lv,at:Date.now()});store.set("exam",H.slice(0,30));const h=H.filter(x=>(x.lv||"C")===L.lv);
-    examMsg=`${pct>=K.pass?"✅ 達到 "+L.lv+" 級 "+K.pass+" 分及格線。":"❌ 未達 "+L.lv+" 級 "+K.pass+" 分及格線，先看下面最弱的類別。"} 用時 ${Math.floor(used/60)} 分 ${used%60} 秒。答錯的題目已收進錯題本。`+(h.length>1?` ${L.lv} 級近 ${Math.min(h.length,5)} 次：${h.slice(0,5).map(x=>x.pct).join("、")} 分。`:"")}
+    const LN=NO_LV?"":L.lv+" 級 ";examMsg=`${pct>=K.pass?"✅ 達到 "+LN+K.pass+" 分及格線。":"❌ 未達 "+LN+K.pass+" 分及格線，先看下面最弱的類別。"} 用時 ${Math.floor(used/60)} 分 ${used%60} 秒。答錯的題目已收進錯題本。`+(h.length>1?` ${LN}近 ${Math.min(h.length,5)} 次：${h.slice(0,5).map(x=>x.pct).join("、")} 分。`:"")}
   if(examMsg)$("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+examMsg;
   const by={};
   log.forEach(l=>{by[l.q.cat]=by[l.q.cat]||[0,0];by[l.q.cat][1]++;if(l.ok)by[l.q.cat][0]++});
