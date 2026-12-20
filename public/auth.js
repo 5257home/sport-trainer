@@ -12,6 +12,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const UA = navigator.userAgent || "";
 const IN_APP = /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(UA);
 const IS_LINE = /\bLine\//i.test(UA);
+RH.inApp = IN_APP;
 
 /* ---------- 本機資料：哪些 localStorage key 屬於哪個練習頁 ---------- */
 const belongs = (key, prefix) => key.startsWith(prefix) && !key.slice(prefix.length).includes(":");
@@ -200,7 +201,8 @@ async function main() {
           if (x.appId) {
             if (r.needPush) await RH.push(x.prefix, x.appId);
             const best = P(localStorage.getItem(x.prefix + "best") || "{}") || {}, wrong = (P(localStorage.getItem(x.prefix + "wrong") || "[]") || []).length;
-            origSet.call(localStorage, "refHub:" + x.appId, JSON.stringify({ wrong, best }));
+            const old = P(localStorage.getItem("refHub:" + x.appId) || "null") || {};
+            origSet.call(localStorage, "refHub:" + x.appId, JSON.stringify({ ...old, wrong, best, key: x.prefix }));
           }
         }
         if (typeof draw === "function") draw();

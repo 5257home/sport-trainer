@@ -58,7 +58,7 @@ function draw(){
 }
 document.addEventListener("rh:user",async e=>{
   const u=e.detail,list=document.getElementById("list");
-  if(!u){list.innerHTML=`<p class="note">請先用右下角「用 Google 登入」，以管理員帳號登入。</p>`;return}
+  if(!u){list.innerHTML=`<p class="note">請先用右下角「用 Google 登入」（手機在下方「我的」），以管理員帳號登入。</p>`;return}
   try{const F=RH.fb,snap=await F.getDocs(F.query(F.collection(F.db,"feedback"),F.orderBy("at","desc"),F.limit(300)));
     rows=snap.docs.map(d=>({id:d.id,...d.data()}));draw()}
   catch(err){list.innerHTML=err.code==="permission-denied"?`<p class="note">這個帳號（${esc(u.email)}）不是管理員，看不到回饋。</p>`:`<p class="note">載入失敗：${esc(err.code||err.message)}</p>`}

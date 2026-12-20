@@ -9,7 +9,7 @@ let selCats=new Set(S.cats), qCount=10;
 let deck=[], idx=0, correct=0, answered=false, log=[], mode=null, tId=null, tLeft=0;
 const store={
   get(k,d){try{const v=localStorage.getItem(S.storeKey+k);return v?JSON.parse(v):d}catch(e){return d}},
-  set(k,v){try{localStorage.setItem(S.storeKey+k,JSON.stringify(v));localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}}
+  set(k,v){try{localStorage.setItem(S.storeKey+k,JSON.stringify(v));localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best,name:document.title,key:S.storeKey}))}catch(e){}}
 };
 let mem={best:store.get("best",{}),wrong:store.get("wrong",[]),hits:store.get("wrongHits",{}),at:store.get("wrongAt",{}),rm:store.get("wrongRm",{}),daily:store.get("daily",{last:"",streak:0,best:0})};
 if(Array.isArray(mem.rm))mem.rm={};
@@ -24,12 +24,13 @@ async function submitHw(pct,ok,total){
   const el=$("#resMsg"),say=t=>{el.textContent+=" "+t};
   try{
     if(!window.RH||!RH.ready){say("📝 這頁沒有連上帳號系統，作業成績沒有送出。");return}
-    await RH.ready; if(!RH.user){say("📝 要先用右下角「用 Google 登入」，作業成績才能交給教練。");return}
+    await RH.ready; if(!RH.user){say("📝 要先用 Google 登入（電腦在右下角，手機在下方「我的」），作業成績才能交給教練。");return}
     const F=RH.fb,ref=F.doc(F.db,"teams",HW.tid,"hw",HW.hid,"done",RH.user.uid);
     const old=await F.getDoc(ref),o=old.exists()?old.data():null,tries=((o&&o.tries)||0)+1;
     const best=o&&o.score>pct?{score:o.score,correct:o.correct,total:o.total}:{score:pct,correct:ok,total};
     await F.setDoc(ref,{...best,tries,at:F.serverTimestamp(),displayName:RH.user.displayName||""});
     say(`📝 作業已交給教練（第 ${tries} 次，最佳 ${best.score}%）。`);
+    if(window.navBadgeRefresh)navBadgeRefresh();
   }catch(e){console.warn(e);say("📝 作業送出失敗："+(e.code||e.message)+"，請確認你還在這支球隊。")}
 }
 function wrongSave(){store.set("wrongHits",mem.hits);store.set("wrongAt",mem.at);store.set("wrongRm",mem.rm);store.set("wrong",mem.wrong)}
@@ -273,6 +274,7 @@ function start(id){
   renderQ();if(m.kind==="exam")examTick();
 }
 function show(id){
+  document.body.dataset.view=id;
   stopClip(); clearInterval(tId); if(id!=="quiz"&&eId){clearInterval(eId);eId=null} if(id!=="learn"&&typeof stopMini==="function")stopMini();if(id!=="board"&&typeof bdStop==="function")bdStop();
   if(id!=="vid"){const v=$("#vidEl");if(v)v.pause()}
   ["home","quiz","result","vid","rules","learn","board",...(typeof EXTRA_SECTIONS!=="undefined"?EXTRA_SECTIONS:[])].forEach(s=>{const el=$("#"+s);if(el)el.classList.toggle("hidden",s!==id)});window.scrollTo(0,0);
@@ -444,7 +446,7 @@ $("#clearMarks").onclick=()=>{if(!V.key)return;V.marks=[];store.set(V.key,[]);re
 $("#vidBack").onclick=()=>{renderHome();show("home")};
 
 /* 入口頁會讀取的進度摘要 */
-try{localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best}))}catch(e){}
+try{localStorage.setItem("refHub:"+S.id,JSON.stringify({wrong:mem.wrong.length,best:mem.best,name:document.title,key:S.storeKey}))}catch(e){}
 const _fin=finish;
 renderHome();
 

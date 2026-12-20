@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的｜運動訓練中心</title>
+<meta name="description" content="帳號、練習紀錄、模擬考成績與外觀設定。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="我的｜運動訓練中心">
+<meta property="og:description" content="帳號、練習紀錄、模擬考成績與外觀設定。">
+<meta property="og:url" content="https://sport-trainer.pages.dev/me.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<style>
+:root{--bg:#f4f7fc;--panel:#ffffff;--panel2:#e9eff8;--line:#d5deec;--ink:#14213d;--mute:#5f6b80;--orange:#1e4fa3;--orange2:#c8202f;--good:#2f8a3b;--bad:#c0392b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:28px 18px 90px}
+h1{font-size:1.5rem;font-weight:900;margin:0}
+h2{font-size:1.1rem;margin:0 0 10px}
+.sub{color:var(--mute);margin:4px 0 20px;font-size:.92rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:.9rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:5px 12px;font-size:.82rem}
+input[type=text],select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.code{font-family:ui-monospace,monospace;font-size:1.3rem;font-weight:800;letter-spacing:.15em;background:var(--panel2);padding:4px 12px;border-radius:8px}
+.kbd{color:var(--mute);font-size:.85rem}
+.msg{font-size:.9rem;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--panel2);font-size:.78rem;margin:1px}
+.tac{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.hidden{display:none}
+
+.list a.it,.list .it{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.list .it:last-child{border-bottom:0}
+.it .ic{font-size:1.4rem;width:32px;text-align:center;flex:none}.it .ic img{width:1.2em;height:1.2em}
+.it .tx{flex:1;min-width:0}.it .tx b{display:block}.it .tx small{display:block;color:var(--mute);font-size:.8rem}
+.it .go{color:var(--orange);font-weight:700;white-space:nowrap;font-size:.88rem}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:.9rem}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.av{width:48px;height:48px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;overflow:hidden;flex:none}.av img{width:100%;height:100%}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stat div{background:var(--panel2);border-radius:12px;padding:10px 4px}.stat b{display:block;font-size:1.3rem;color:var(--orange)}.stat small{color:var(--mute);font-size:.78rem}
+h2 .more{float:right;font-size:.82rem;font-weight:400}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>👤 我的</h1><p class="sub">帳號、練習紀錄與設定</p>
+  <div class="card" id="acct"><p class="kbd" style="margin:0">載入中…</p></div>
+  <div class="card"><h2>📊 我的練習</h2><div class="stat" id="sum"></div><div class="list" id="apps" style="margin-top:8px"></div></div>
+  <div class="card"><h2>📝 模擬考紀錄</h2><div class="list" id="exams"></div></div>
+  <div class="card"><h2>🎨 外觀</h2>
+    <div class="kbd" style="margin-bottom:6px">顏色</div><div class="seg" id="theme"></div>
+    <div class="kbd" style="margin:12px 0 6px">字體大小</div><div class="seg" id="font"></div></div>
+  <div class="card list">
+    <a class="it" href="#" id="fbLink"><span class="ic">💬</span><span class="tx"><b>意見回饋</b><small>題目有錯、網站問題或建議</small></span><span class="go">›</span></a>
+    <a class="it" href="index.html?tour=1"><span class="ic">👋</span><span class="tx"><b>新手導覽</b><small>再看一次網站怎麼用</small></span><span class="go">›</span></a>
+    <a class="it" href="rules.html"><span class="ic">📄</span><span class="tx"><b>規則資料庫</b><small>各運動規則全文 PDF</small></span><span class="go">›</span></a>
+  </div>
+</div>
+<script>
+/* 從首頁讀出所有練習頁的名稱與圖示（首頁是唯一的清單來源） */
+async function catalog(){
+  try{const t=await (await fetch("index.html")).text(),out={};
+    for(const v of ["SPORTS","PLAYERS","COACHES","TABLES"]){const m=t.match(new RegExp("const "+v+"=(\\[.*?\\]);\\n"));if(m)JSON.parse(m[1]).forEach(x=>{if(x.live)out[x.id]={...x,role:v}})}
+    out["exam-common"]=out["exam-common"]||{id:"exam-common",ic:"📚",name:"考照共同科目"};
+    const nr=t.match(/const NEW_RULES=(\[[\s\S]*?\]\]);/);
+    return {apps:out,newRules:nr?JSON.parse(nr[1]):[]};
+  }catch(e){return {apps:{},newRules:[]}}
+}
+const ROLE={SPORTS:"裁判",PLAYERS:"球員",COACHES:"教練",TABLES:"紀錄台"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const J=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const dayStr=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+/* 這台裝置練過的頁面：refHub:<頁面> 摘要 */
+function myApps(apps){const out=[];
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith("refHub:"))continue;
+    const id=k.slice(7),d=J(k);if(!d||typeof d!=="object"||!("wrong" in d))continue;
+    const a=apps[id];if(!a&&!d.name)continue;
+    const key=d.key||(a?"refTrainer:"+id+":":"");const v=Object.values(d.best||{});
+    out.push({id,ic:a?a.ic:"🏅",name:a?(a.name+(a.role&&a.role!=="SPORTS"?"・"+ROLE[a.role]:"")):String(d.name).replace(/｜.*$/,""),wrong:d.wrong||0,avg:v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length):null,
+      daily:J(key+"daily"),exam:J(key+"exam")||[],key})}
+  return out}
+
+function acct(){const u=window.RH&&RH.user,box=document.getElementById("acct");
+  if(u){box.innerHTML=`<div class="row" style="gap:12px;flex-wrap:nowrap"><div class="av">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:"👤"}</div>
+    <div style="flex:1;min-width:0"><b>${esc(u.displayName||"已登入")}</b><div class="kbd">☁️ 練習紀錄會自動同步到雲端，換手機也看得到</div></div></div>
+    <div class="row" style="margin-top:12px"><a class="btn sm" href="teams.html" style="text-decoration:none">👥 我的球隊</a><button class="btn sm ghost" id="out">登出</button></div>`;
+    document.getElementById("out").onclick=()=>RH.signOut();return}
+  box.innerHTML=window.RH&&RH.inApp?`<b>請用 Chrome 或 Safari 開啟</b><p class="kbd">LINE、Facebook 內建的瀏覽器不能用 Google 登入。請點右上角「⋯」，選「用瀏覽器開啟」。</p>`
+    :`<div class="row" style="gap:12px;flex-wrap:nowrap"><div class="av">👤</div><div style="flex:1"><b>還沒登入</b><div class="kbd">不登入也能練習，但紀錄只存在這支手機。登入後可以跨裝置同步、加入球隊、交作業。</div></div></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="in">用 Google 登入</button></div>`;
+  const b=document.getElementById("in");if(b)b.onclick=()=>{if(window.RH&&RH.signIn)RH.signIn();else b.textContent="登入元件載入中，請稍候再按"}}
+function prefs(){const P=window.UIPrefs;if(!P)return;const cur=P.get();
+  document.getElementById("theme").innerHTML=Object.entries(P.T_NAME).map(([k,n])=>`<button data-t="${k}" class="${k===cur.t?"on":""}">${n}</button>`).join("");
+  document.getElementById("font").innerHTML=Object.entries(P.FS_NAME).map(([k,n])=>`<button data-f="${k}" class="${k===cur.f?"on":""}">${n}</button>`).join("");
+  document.querySelectorAll("#theme button").forEach(b=>b.onclick=()=>{P.setTheme(b.dataset.t);prefs()});
+  document.querySelectorAll("#font button").forEach(b=>b.onclick=()=>{P.setFont(b.dataset.f);prefs()})}
+async function stats(){const {apps}=await catalog(),L=myApps(apps).sort((a,b)=>b.wrong-a.wrong||String(a.name).localeCompare(b.name,"zh-Hant"));
+  const W=L.reduce((s,x)=>s+x.wrong,0),st=Math.max(0,...L.map(x=>{const D=x.daily;if(!D)return 0;const y=new Date();y.setDate(y.getDate()-1);return D.last===dayStr()||D.last===dayStr(y)?D.streak:0}));
+  document.getElementById("sum").innerHTML=`<div><b>${L.length}</b><small>練過的項目</small></div><div><b>${W}</b><small>錯題</small></div><div><b>${st}</b><small>🔥 連續天數</small></div>`;
+  document.getElementById("apps").innerHTML=L.length?L.map(x=>`<a class="it" href="${esc(x.id)}.html${x.wrong?"?mode=review":""}"><span class="ic">${x.ic}</span><span class="tx"><b>${esc(x.name)}</b><small>${x.avg!=null?"各模式最佳平均 "+x.avg+"%・":""}錯題 ${x.wrong} 題</small></span><span class="go">${x.wrong?"練錯題 ›":"›"}</span></a>`).join("")
+    :`<p class="kbd">還沒有練習紀錄。到首頁選一項運動開始吧！</p>`;
+  const E=L.flatMap(x=>(x.exam||[]).map(e=>({...e,name:x.name,ic:x.ic,id:x.id}))).sort((a,b)=>b.at-a.at).slice(0,10);
+  document.getElementById("exams").innerHTML=E.length?E.map(e=>`<a class="it" href="${esc(e.id)}.html"><span class="ic">${e.ic}</span><span class="tx"><b>${esc(e.name)}・${esc(e.lv||"C")} 級</b><small>${new Date(e.at).toLocaleDateString("zh-TW")}・${e.n} 題</small></span><span class="go">${e.pct} 分</span></a>`).join("")
+    :`<p class="kbd">還沒考過模擬考。每個練習頁都有「📝 模擬考」。</p>`}
+document.getElementById("fbLink").onclick=e=>{e.preventDefault();if(window.openFeedback)openFeedback({type:"idea"})};
+acct();prefs();stats();
+document.addEventListener("rh:user",()=>{acct();stats()});
+</script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

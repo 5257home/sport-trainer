@@ -59,7 +59,8 @@ th{color:var(--mute);font-weight:500}
 
   <div class="card" id="needLogin">
     <h2>請先登入</h2>
-    <p class="kbd" id="needLoginTxt">用右下角的「用 Google 登入」登入後，就能建立或加入球隊。</p>
+    <p class="kbd" id="needLoginTxt">登入後，就能建立或加入球隊。</p>
+    <button class="btn" id="needLoginBtn" onclick="window.RH&&RH.signIn&&RH.signIn()">用 Google 登入</button>
   </div>
 
   <div id="main" class="hidden">
