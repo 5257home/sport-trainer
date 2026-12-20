@@ -23,7 +23,21 @@
   body[data-view=quiz] #tabBar,body[data-view=board] #tabBar{display:none}
   body[data-view=quiz],body[data-view=board]{padding-bottom:16px!important}
 }
-@media print{#tabBar{display:none!important}}`;
+#sideNav{display:none}
+@media (min-width:1100px){
+  #sideNav{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:212px;z-index:45;background:var(--panel,#fff);border-right:1px solid var(--line,#ddd);padding:18px 12px;box-sizing:border-box;overflow:auto}
+  #sideNav .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink,#222);font-weight:900;font-size:1.05rem;padding:4px 8px 16px}
+  #sideNav .brand img{width:30px;height:30px;border-radius:8px}
+  #sideNav a.sn{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink,#222);padding:9px 12px;border-radius:10px;font-weight:700;font-size:.95rem;position:relative}
+  #sideNav a.sn:hover{background:var(--panel2,#eef)}
+  #sideNav a.sn.on{background:var(--orange,#1e4fa3);color:#fff}
+  #sideNav .sep{height:1px;background:var(--line,#ddd);margin:10px 6px}
+  #sideNav .lbl{font-size:.75rem;color:var(--mute,#888);padding:4px 12px}
+  #sideNav .bd{margin-left:auto;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#c8202f;color:#fff;font-size:.72rem;line-height:20px;text-align:center}
+  body{padding-left:212px!important}
+  #uiBtn{left:226px!important}#uiPanel{left:226px!important}#fbBtn{left:274px!important}
+}
+@media print{#tabBar,#sideNav{display:none!important}}`;
   document.head.appendChild(css);
 
   const BKEY = "nav:badge";
@@ -34,12 +48,24 @@
     const a = bar.querySelector('[data-t="teams"]'); let el = a.querySelector(".bd");
     if (n > 0) { if (!el) { el = document.createElement("span"); el.className = "bd"; a.appendChild(el) } el.textContent = n > 99 ? "99+" : n; }
     else if (el) el.remove();
+    const sa = document.querySelector('#sideNav [data-t="teams"]');
+    if (sa) { let sb = sa.querySelector(".bd"); if (n > 0) { if (!sb) { sb = document.createElement("span"); sb.className = "bd"; sa.appendChild(sb) } sb.textContent = n > 99 ? "99+" : n } else if (sb) sb.remove(); }
   }
   function mount() {
     if (document.getElementById("tabBar")) return;
     const bar = document.createElement("nav"); bar.id = "tabBar"; bar.setAttribute("aria-label", "主選單");
     bar.innerHTML = TABS.map(([k, ic, n]) => `<a href="${k === "index" ? "index.html" : k + ".html"}" data-t="${k}" class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""}><span class="ti">${ic}</span>${n}</a>`).join("");
-    document.body.appendChild(bar); paint();
+    document.body.appendChild(bar);
+    /* 電腦版：左側固定選單，用上左右空白 */
+    const side = document.createElement("nav"); side.id = "sideNav"; side.setAttribute("aria-label", "側邊選單");
+    const link = (href, k, ic, n) => `<a class="sn${k === cur || k === page ? " on" : ""}" href="${href}" data-t="${k}"><span>${ic}</span>${n}</a>`;
+    side.innerHTML = `<a class="brand" href="index.html"><img src="icons/favicon.png" alt="">運動訓練中心</a>` +
+      TABS.map(([k, ic, n]) => link(k === "index" ? "index.html" : k + ".html", k, ic, n)).join("") +
+      `<div class="sep"></div><div class="lbl">更多</div>` +
+      link("rules.html", "rules", "📄", "規則資料庫") + link("exam-common.html", "exam-common", "📚", "考照共同科目") +
+      `<a class="sn" href="index.html?tour=1"><span>👋</span>新手導覽</a>`;
+    if (cur === "index" && page !== "index") side.querySelector('[data-t="index"]').classList.remove("on");
+    document.body.appendChild(side); paint();
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
 

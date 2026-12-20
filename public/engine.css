@@ -130,3 +130,15 @@ video{width:100%;border-radius:12px;margin-top:10px;background:#000}
   #quickBar button{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 6px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:.86rem;font-weight:700;color:var(--ink)}
   #quickBar button.has{border-color:var(--orange);color:var(--orange)}
 }
+
+/* 電腦版（寬螢幕）：版面加寬，首頁的模式在左、設定欄在右並固定 */
+@media (min-width:1100px){
+  .wrap{max-width:1180px}
+  #home:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+  #home>#modeList{grid-column:1}
+  #home>.card{grid-column:2;grid-row:1 / span 3;margin-top:0!important;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+  #home>.note,#home>p{grid-column:1}
+  .modes{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  #quiz,#result{max-width:880px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:1100px){.mode.daily.exam{grid-column:span 2}}

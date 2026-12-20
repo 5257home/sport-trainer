@@ -89,6 +89,11 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
 .tnav button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:700}
 .tnav .prev{color:var(--mute)}.tnav .next{background:var(--orange);color:#fff}
 .tnav .prev[disabled]{visibility:hidden}
+@media (min-width:1100px){.wrap{max-width:1240px}
+  /* 電腦版：項目少的分類並排，不留大片空白 */
+  #grid{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:flex-start}
+  .gsec .grid{grid-template-columns:repeat(var(--n),236px)}
+  .gsec .ghead{margin-top:14px}}
 </style>
 </head>
 <body>
@@ -160,7 +165,7 @@ function draw(){
   document.getElementById("gchips").innerHTML=groups.length>1?[["all","全部"],...groups.map(([g])=>g)].map(([k,n])=>`<button class="gchip ${k===grp?"on":""}" data-g="${k}">${n}</button>`).join(""):"";
   document.querySelectorAll(".gchip").forEach(b=>b.onclick=()=>{grp=b.dataset.g;try{localStorage.setItem("refHub:grp",grp)}catch(e){};draw()});
   document.getElementById("grid").innerHTML=groups.filter(([g])=>grp==="all"||g[0]===grp).map(([g,l])=>
-    `${groups.length>1?`<h2 class="ghead">${g[1]} <small>${l.length} 項</small></h2>${g[2]?`<p class="gnote">${g[2]}</p>`:""}`:""}<div class="grid">${l.map(card).join("")}</div>`).join("");
+    `<div class="gsec" style="--n:${Math.min(l.length,4)}">${groups.length>1?`<h2 class="ghead">${g[1]} <small>${l.length} 項</small></h2>${g[2]?`<p class="gnote">${g[2]}</p>`:""}`:""}<div class="grid">${l.map(card).join("")}</div></div>`).join("");
 }
 draw();
 /* 新規則專區：各頁的新規則模式（網址加 ?mode= 直接開始） */
