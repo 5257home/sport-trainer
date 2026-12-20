@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>藤球裁判判決訓練器</title>
+<meta name="description" content="依中華民國藤球協會公告的國際藤球規則（ISTAF 2024）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="藤球裁判判決訓練器">
+<meta property="og:description" content="依中華民國藤球協會公告的國際藤球規則（ISTAF 2024）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/sepaktakraw.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f6f5ef;--panel:#ffffff;--panel2:#efeadb;--line:#dcd3b8;--ink:#1d1a10;--mute:#5d5642;--orange:#b88a00;--orange2:#8c6900;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(242,194,0,.14),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#f2c200" stroke="#8c6900" stroke-width="2"/><g fill="none" stroke="#8c6900" stroke-width="2"><circle cx="24" cy="24" r="6"/><circle cx="24" cy="10" r="4"/><circle cx="24" cy="38" r="4"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><circle cx="11" cy="31" r="4"/><circle cx="37" cy="31" r="4"/></g></svg></div>
+    <div style="flex:1">
+      <h1>藤球裁判判決訓練器</h1>
+      <p class="sub">依中華民國藤球協會公告的國際藤球規則（ISTAF 2024）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。中華民國藤球協會官網「國際藤球規則（2024）」頁公告的是國際藤球總會（ISTAF）英文規則，沒有中文版；題目依三人制規則為主，另收雙人賽差異。圖片與動畫為示意圖。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">ISTAF 藤球規則 2024 重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="rules/istaf-sepaktakraw-law-2024-regu.pdf"><b>ISTAF Law of the Game 2024（三人制）</b><span>藤球協會公告的國際規則（英文 PDF）</span></a><a class="doc" href="rules/istaf-sepaktakraw-law-2024-doubles.pdf"><b>ISTAF Law of the Game 2024（雙人制）</b><span>Double Regu（英文 PDF）</span></a><a class="doc" href="https://www.ctstf.org.tw/OnePage.aspx?mid=53&id=34"><b>藤球協會：國際藤球規則（2024）</b><span>中華民國藤球協會官網</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 藤球內容包（依國際藤球總會 ISTAF Law of the Game 2024，中華民國藤球協會公告；自行改寫） ===================== */
+const SK_RULES="rules/istaf-sepaktakraw-law-2024-regu.pdf";
+const SPORT={
+  id:"sepaktakraw", name:"藤球", storeKey:"refTrainer:sepaktakraw:",
+  title:"藤球裁判判決訓練器", sub:"依中華民國藤球協會公告的國際藤球規則（ISTAF 2024）",
+  uniform:{shirt:"#1b1b1f",shirtD:"#0c0c0f",pants:"#1b1b1f",shorts:true,socks:"#1b1b1f",collar:"#e0e0e0",badge:"#f2c200",floor:"#2f6fb0",floor2:"#245a92"},
+  artLabel:a=>a==="sig"?"裁判手勢":a.startsWith("D")?"雙人賽規則 "+a.slice(1):"規則 "+a,
+  sigArt:["sig"],
+  cats:["發球站位","發球","觸球與犯規","過網與觸網","計分與換邊","換人與暫停","雙人賽","紀律"],
+  calls:["得分","失誤（對方得分）","重發／重打（Let）","警告","黃牌","紅牌（驅逐出場）","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷失誤、得分或重打"},
+   {id:"serve",kind:"cat",cats:["發球站位","發球"],ic:"🦶",name:"發球專練",desc:"發球圈、四分之一圓、拋球與 15 秒"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"sig",kind:"sig",ic:"✋",name:"裁判手勢",desc:"看手勢描述，說出代表的判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的藤球重點"},
+  ],
+  docsInline:`官方規則請見 <a href="${SK_RULES}">ISTAF Law of the Game 2024（三人制，英文 PDF）</a>。`,
+  overlays:{},
+};
+
+/* ---------- 球場（俯視，1 公尺 = 25 單位；球網在 x=200） ---------- */
+const SKCOURT=`<rect width="400" height="220" fill="#1a1613"/><rect x="10" y="14" width="380" height="192" fill="#3a7bd5" opacity=".5"/>
+ <rect x="32.5" y="34" width="335" height="152" fill="#2f6fb0" stroke="#fff" stroke-width="2"/>
+ <line x1="200" y1="34" x2="200" y2="186" stroke="#fff" stroke-width="1.5"/>
+ <path d="M177.5,34 A22.5,22.5 0 0,0 200,56.5 M222.5,34 A22.5,22.5 0 0,1 200,56.5 M177.5,186 A22.5,22.5 0 0,1 200,163.5 M222.5,186 A22.5,22.5 0 0,0 200,163.5" fill="none" stroke="#fff" stroke-width="1.5"/>
+ <circle cx="93.75" cy="110" r="7.5" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="306.25" cy="110" r="7.5" fill="none" stroke="#fff" stroke-width="1.5"/>
+ <line x1="200" y1="24" x2="200" y2="196" stroke="#e8e8e8" stroke-width="3.5" opacity=".85"/><circle cx="200" cy="24" r="3" fill="#aaa"/><circle cx="200" cy="196" r="3" fill="#aaa"/>
+ <text x="93.75" y="128" font-size="8" fill="#ddd" text-anchor="middle">發球圈</text>
+ <text x="110" y="216" font-size="9" fill="#ddd" text-anchor="middle">A 隊</text><text x="290" y="216" font-size="9" fill="#ddd" text-anchor="middle">B 隊</text>`;
+SPORT.bg={court:{vb:"0 0 400 220",svg:SKCOURT,pr:8,br:4,ball:"#f2c200"}};
+
+/* ---------- 情境題（三人制：發球員 Tekong、左右前鋒 Inside；A 隊發球） ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("發球站位",["9"],"主審報分前，A 隊發球員的支撐腳（不踢球的腳）要放在哪裡？",["發球圈內","底線後方","四分之一圓內","任何位置"],"發球員在主審報分前，不踢球的腳要放在發球圈內就預備位置；踢球腳可以自由擺放（9.2）。"),
+ q("發球站位",["9"],"發球時，A 隊兩名前鋒要站在哪裡？",["各自的四分之一圓內","網前任何位置","底線後方","發球圈旁"],"發球方的兩名前鋒必須在各自的四分之一圓內（9.3）。"),
+ q("發球站位",["9"],"發球時，接發球的 B 隊球員可以站在哪裡？",["己方場內任何位置","只能站後場","必須站在四分之一圓外","必須三人站一直線"],"接發球方可以站在己方場內任何位置（9.4）。"),
+ q("發球站位",["11.1"],"A 隊前鋒在隊友拋球發球時，腳踩到四分之一圓的線。",["失誤，B 隊得分","重新發球","警告","合法"],"拋球發球時，前鋒抬腳、踩到四分之一圓或中線、越過或碰到網，都是失誤（11.1.2）。"),
+ q("發球站位",["11.1"],"A 隊發球員踢到球之前，支撐腳就離地了。",["失誤，B 隊得分","合法","重發","警告"],"發球時，踢球腳觸球前支撐腳離地，或支撐腳完全踏出發球圈，都是失誤（11.1.4）。"),
+ q("發球站位",["11.1"],"A 隊發球員發球時，支撐腳有一部分壓在發球圈的線上，沒有完全踏出去。",["合法","失誤","重發","警告"],"只有支撐腳完全踏出發球圈才是失誤（11.1.4）。"),
+ q("發球",["10"],"2024 年版規則：發球權多久輪換一次？",["每 1 分輪換，不論哪一隊得分","得分方繼續發球","每 3 分輪換","每局輪換"],"不論哪一方得分，發球每一分輪換一次（10.3）。"),
+ q("發球",["10","11.1"],"主審還沒報分，A 隊前鋒就把球拋給發球員。",["重新拋球並警告；第二次再犯判失誤","直接判失誤","合法","B 隊得分並給黃牌"],"主審報分前拋球，要重新拋球並警告；再犯判失誤（10.11；11.1.10）。"),
+ q("發球",["11.1"],"主審報分後，A 隊前鋒拿著球拍了兩下，再拋給發球員。",["失誤，B 隊得分","合法","重新拋球","警告"],"主審報分後，負責拋球的前鋒玩球（往上拋、拍球、交給另一名前鋒等）是失誤（11.1.1）。"),
+ q("發球",["10","11.1"],"主審喊「Point」後，A 隊發球員超過 15 秒還沒就位，這是這場第二次。",["失誤，B 隊得分","警告","重發","合法"],"報分後發球員有 15 秒就位；第一次延遲給警告，第二次判失誤（10.9；11.1.3）。"),
+ q("發球",["10"],"A 隊發球擦網後落在 B 隊場內界線內。",["有效發球，比賽繼續","重發","失誤","B 隊得分"],"發球只要過網並落在對方場區界內，碰網與否都有效（10.13）。"),
+ q("發球",["11.1"],"A 隊發球員對拋來的球沒有踢，讓它落地。",["失誤，B 隊得分","重新拋球","重發","警告"],"發球員沒有踢拋來的球，是失誤（11.1.5）。"),
+ q("發球",["11.1"],"A 隊發出的球先碰到自己的前鋒才過網。",["失誤，B 隊得分","合法","重發","警告"],"發球的球在過網前碰到自己隊友，是失誤（11.1.6）。"),
+ q("發球",["11.2"],"主審報分後，B 隊球員大叫、揮手想干擾 A 隊發球。",["B 隊失誤，A 隊得分","重發","只給警告","不處理"],"報分後，發球方或接發球方故意喊叫、製造噪音或做手勢干擾對手，都是失誤（11.2.1）。"),
+
+ q("觸球與犯規",["11.3"],"B 隊連續觸球 4 次才把球送過網。",["失誤，A 隊得分","合法","重打","警告"],"同一方連續觸球不得超過 3 次（11.3.3）。"),
+ q("觸球與犯規",["11.3"],"B 隊球員救球時，球打到他的手臂。",["失誤，A 隊得分","合法","重打","只有故意才算"],"球碰到球員手臂就是失誤（11.3.4）。"),
+ q("觸球與犯規",["10"],"球無意中從 B 隊球員的胸口滾到大腿。",["算一次觸球","算兩次觸球","失誤","重打"],"球無意中從頸部以下的部位滾到另一個合法部位，稱「滾球」，只算一次觸球（10.4）。"),
+ q("觸球與犯規",["11.3"],"B 隊球員把球夾在兩腿之間停住。",["失誤，A 隊得分","合法","重打","警告"],"用手臂下、兩腿或身體夾住、停住球，是失誤（11.3.5）。"),
+ q("觸球與犯規",["11.1"],"A 隊球員倒鉤時用手撐地幫助踢球，手沒有碰到球。",["失誤，B 隊得分","合法，因為手沒碰到球","重打","警告"],"用手或手臂撐在其他物體或地面來幫助踢球，即使沒碰到球也是失誤（11.1.9）。"),
+ q("觸球與犯規",["11.3"],"球碰到體育館的天花板後掉回 B 隊場內。",["失誤","比賽繼續","重打","擊球方得分"],"球碰到屋頂、牆或網以外的任何物體，是失誤（11.3.7）。"),
+ q("觸球與犯規",["11.3"],"B 隊球員扶著裁判椅借力起跳踢球。",["失誤，A 隊得分","合法","重打","警告"],"借助外物支撐來踢球是失誤（11.3.8）。"),
+
+ q("過網與觸網",["11.3"],"A 隊球員在 B 隊那一側碰到球。",["失誤，B 隊得分","合法","重打","警告"],"在對方場區觸球是失誤（11.3.1）。"),
+ q("過網與觸網",["11.3"],"A 隊球員攔網時，在觸球之前腳已經越過網下方進入 B 隊場區。",["失誤，B 隊得分","合法（順勢動作）","重打","警告"],"觸球前身體任何部分越過網上或網下進入對方場區，不是順勢動作，是失誤（名詞解釋 21；11.3.2）。"),
+ q("過網與觸網",["11.3"],"A 隊球員空中踢球後，腳順勢越過網的上方，但沒有碰網。",["合法（順勢動作）","失誤","重打","警告"],"空中踢球或攔網之後的順勢動作讓身體越過網上或網下，是合法的（名詞解釋 21；11.3.2）。"),
+ q("過網與觸網",["11.3"],"比賽中，B 隊球員的鞋子掉落，碰到球網。",["失誤，A 隊得分","不算","重打","警告"],"身體或服裝（鞋子、球衣、頭帶等）碰到網、網柱、裁判椅，或掉進對方場區，是失誤（11.3.6）。"),
+ q("過網與觸網",["3"],"男子組網中央的高度是？",["1.52 公尺（網柱處 1.55 公尺）","1.42 公尺","2.24 公尺","1.07 公尺"],"網中央高度男子 1.52 公尺、女子 1.42 公尺；網柱處男子 1.55 公尺、女子 1.45 公尺（3.5）。"),
+
+ q("計分與換邊",["12"],"一局打到幾分獲勝？",["15 分","21 分","25 分","11 分"],"每局先得 15 分的一方獲勝（12.2）。"),
+ q("計分與換邊",["12"],"一局打到 14：14。",["先得 17 分者勝（Setting up to 17）","須領先 2 分","下一分決勝","打到 21 分"],"14：14 時，主審宣布「Setting up to seventeen」，先得 17 分者勝（12.3）。"),
+ q("計分與換邊",["10"],"第三局什麼時候換場？",["其中一隊得到 8 分時","局間","11 分時","不換場"],"每局開始前換場；第三局在其中一隊得到 8 分時換場（10.7、10.8）。"),
+ q("計分與換邊",["10"],"上一局由 B 隊接第一發球。下一局由誰先發球？",["B 隊","A 隊","重新擲硬幣","由主審指定"],"上一局接第一發球的一方，下一局先發球（10.6）。"),
+ q("計分與換邊",["12"],"一場比賽怎麼決定勝負？",["三局兩勝，局間休息 2 分鐘","五局三勝","一局決勝","兩局總分"],"三局兩勝，局與局之間休息 2 分鐘（12.4）。"),
+
+ q("換人與暫停",["7"],"每一隊（Regu）每局可以換人幾次？",["2 次，被換下的球員同一局可以再上場","1 次","3 次，換下不能再上","不限"],"每局每隊可換人 2 次，先前被換下的球員可在同一局再上場（7.3）。"),
+ q("換人與暫停",["13"],"誰可以喊暫停？",["只有領隊或教練，且在死球時","隊長","任何球員","主審"],"每局每隊一次暫停，不超過 1 分鐘；只有領隊或教練能在死球時喊暫停（13.1、13.2）。"),
+ q("換人與暫停",["7","14"],"B 隊已經用完 2 次換人，又有球員受傷，5 分鐘後仍無法繼續比賽。",["判這一局給 A 隊","可以再換一次人","兩人繼續打","重賽這一局"],"受傷可有 5 分鐘治療時間；無法繼續而已用完 2 次換人時，該局判給對手（14.2；7.7）。"),
+ q("換人與暫停",["7","5"],"比賽中 B 隊只剩 2 名球員可以上場（三人制）。",["不得繼續比賽，判 B 隊輸","兩人繼續打","暫停 10 分鐘","重賽"],"三人制任何一隊少於 3 人，不得繼續比賽，視為輸（7.8）。"),
+ q("換人與暫停",["14"],"主審無法判斷該給哪一隊得分。",["宣告重打（Let／Replay）","判發球方得分","判接球方得分","擲硬幣決定"],"主審無法判定得分方，或比賽中受到干擾須暫停時，宣告重打（14.5）。"),
+
+ q("雙人賽",["D9"],"雙人賽（Double Regu）的發球員要站在哪裡發球？",["底線後方任何位置，雙腳在底線後","發球圈內","四分之一圓內","場內任何位置"],"雙人賽發球員雙腳要在底線後方，可以在底線後任何位置發球（雙人賽 9.2、9.3）。"),
+ q("雙人賽",["D9"],"雙人賽由誰把球拋起來發球？",["發球員自己拋","隊友拋","主審拋","對手拋"],"雙人賽的發球員同時也是拋球者（雙人賽 9.4）。"),
+ q("雙人賽",["D10"],"雙人賽發球方的兩名球員怎麼輪流發球？",["每次輪到己隊發球就換人發","同一人發完一局","得分才換人","由教練決定"],"雙人賽發球每一分輪換；發球方兩名球員每次發球時輪流擔任發球員（雙人賽 10.3、10.4）。"),
+ q("雙人賽",["D9"],"雙人賽發球時，發球方的隊友在場內把手舉過肩膀擋住對手視線。",["不允許","合法","只要不碰網就可以","由主審決定"],"發球完成前，球員不得把手舉過肩或故意做干擾動作，以免擋住接發球方的視線（雙人賽 9.6）。"),
+
+ q("紀律",["15"],"比賽中，誰可以上前向主審詢問判決的理由？",["只有該隊隊長","教練","任何球員","領隊"],"比賽中只有隊長可以上前向主審要求解釋判決（15.2）。"),
+ q("紀律",["16"],"B 隊球員用言語向裁判表達不滿。",["黃牌（警告）","紅牌","失誤","不處理"],"以言語或動作對裁判表示異議，出示黃牌（16.1.2）。"),
+ q("紀律",["16"],"A 隊球員對對手吐口水。",["紅牌，驅逐出場","黃牌","失誤","警告"],"對對手或其他人吐口水，出示紅牌驅逐出場（16.2.3）。"),
+ q("紀律",["16"],"同一名球員在同一場比賽中拿到第二張黃牌。",["紅牌，驅逐出場","再警告一次","失誤","停賽一局"],"同一場比賽被出示第二張黃牌，出示紅牌驅逐出場（16.2.5）。"),
+ q("紀律",["7","16"],"B 隊球員被紅牌驅逐，B 隊這局還有換人次數。",["可以換人補上","不能補人，兩人繼續打","判 B 隊輸這一局","比賽結束"],"被紅牌驅逐時，若該局換人次數還沒用完，可以換人；已用完則該場判輸（7.9）。"),
+];
+
+/* ---------- 裁判手勢 ---------- */
+const SIGNALS=[
+ ["高舉黃色卡片","黃牌（警告）"],
+ ["高舉紅色卡片","紅牌（驅逐出場）"],
+];
+const FIGS={
+  "黃牌（警告）":ref([LD,{s:R0,e:[162,50],w:[170,4],p:"card:#ffd400",ang:4}]),
+  "紅牌（驅逐出場）":ref([LD,{s:R0,e:[162,50],w:[170,4],p:"card:#e02424",ang:4}]),
+};
+
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"sk:circle",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"T",p:H(93.75,96)},{k:"A",lab:"L",p:H(190,52)},{k:"A",lab:"R",p:H(190,170)}],m:[{t:0,k:"star",x:93.75,y:96,r:6},{t:0,k:"txt",x:110,y:28,s:"發球員的支撐腳完全踏出發球圈",sz:9}]},1),q:"A 隊發球員踢球時，支撐腳完全踏出了發球圈（星號處）。判決？",opts:["失誤，B 隊得分","合法","重發","警告"],exp:"支撐腳完全踏出發球圈是失誤（11.1.4）。",art:["11.1"]},
+ {key:"sk:quarter",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"T",p:H(93.75,110)},{k:"A",lab:"L",p:H(160,60)},{k:"A",lab:"R",p:H(190,170)}],m:[{t:0,k:"star",x:160,y:60,r:6},{t:0,k:"txt",x:120,y:28,s:"左前鋒站在四分之一圓外",sz:9}]},1),q:"A 隊發球時，左前鋒 L 站在四分之一圓外（如圖）。判決？",opts:["失誤，B 隊得分","合法","重發","只給警告"],exp:"發球方兩名前鋒必須在各自的四分之一圓內（9.3；11.1.2）。",art:["9","11.1"]},
+];
+
+/* ---------- 動畫片段 ---------- */
+const CLIPS=[
+ {key:"skc:four",q:"俯視視角。數數看 B 隊碰了幾次球才送過網。判決？",opts:["失誤：連續觸球超過 3 次","合法","重打","警告"],exp:"同一方連續觸球不得超過 3 次（11.3.3）。",art:["11.3"],
+  c:{bg:"court",dur:4.6,e:[{k:"B",lab:"T",p:H(300,110)},{k:"B",lab:"L",p:H(230,60)},{k:"B",lab:"R",p:H(230,160)},{k:"ball",p:[[0,300,104],[1,232,66],[2,232,152],[3,296,108],[4.6,120,110]]}],
+   m:[{t:0,k:"num",x:300,y:84,s:"1"},{t:1,k:"num",x:250,y:50,s:"2"},{t:2,k:"num",x:250,y:176,s:"3"},{t:3,k:"num",x:316,y:96,s:"4"}],caps:[[0,3,"B 隊三人傳來傳去"],[3,4.6,"第四次觸球才踢過網"]]}},
+ {key:"skc:net",q:"俯視視角。A 隊發球，看球怎麼過網。判決？",opts:["有效發球，比賽繼續","重發","失誤","B 隊得分"],exp:"發球過網並落在對方場區界內，碰網與否都有效（10.13）。",art:["10"],
+  c:{bg:"court",dur:2.6,e:[{k:"A",lab:"T",p:H(93.75,110)},{k:"ball",p:[[0,100,108],[1.2,200,104],[2.6,300,80]]}],
+   m:[{t:1.2,k:"star",x:200,y:104,r:5}],caps:[[0,1.2,"A 隊發球"],[1.2,1.6,"球擦到網"],[1.6,2.6,"落在 B 隊場內"]]}},
+];
+
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "1":{t:"球場",s:["13.4 × 6.1 公尺，與羽球雙打場同大；中線把球場分成兩半。","中線兩端畫半徑 0.9 公尺的四分之一圓；發球圈半徑 0.3 公尺，圓心距底線 2.45 公尺、距邊線 3.05 公尺。"]},
+ "3":{t:"球網",s:["網寬 0.7 公尺；網中央高度男子 1.52 公尺、女子 1.42 公尺；網柱處男子 1.55 公尺、女子 1.45 公尺。"]},
+ "4":{t:"藤球",s:["合成纖維單層編織，12 個孔、20 個交叉點。","周長男子 41～43 公分、女子 42～44 公分；重量男子 170～180 公克、女子 150～160 公克。"]},
+ "5":{t:"球員",s:["三人制每隊（Regu）3 人：後方的發球員（Tekong），前方左、右兩名前鋒（Inside）。","每隊最多 5 人（3 人＋2 名替補）；團體賽由 3 個 Regu 組成。"]},
+ "7":{t:"換人",s:["死球時出示換人卡；每局每隊可換 2 次，被換下的球員同一局可以再上場。","少於 3 人不得繼續比賽，視為輸。紅牌驅逐後，若換人次數未用完可補人。"]},
+ "9":{t:"發球時的站位",s:["發球員報分前把不踢球的腳放在發球圈內；前鋒在各自的四分之一圓內。","接發球方可在己方場內任何位置。"]},
+ "10":{t:"發球與比賽進行",s:["2024 年版：不論哪方得分，每 1 分輪換發球；14：14 後也每分輪換。","報分後 15 秒內要就位；報分前拋球要重拋並警告，再犯判失誤。","發球只要過網、落在對方界內，碰網也有效。","滾球（無意中從一個合法部位滾到另一個）只算一次觸球。","每局開始前換場；第三局一方得 8 分時換場。"]},
+ "11.1":{t:"發球方的失誤",s:["報分後前鋒玩球；拋球時前鋒抬腳、踩到四分之一圓或中線、碰網。","發球員觸球前支撐腳離地，或支撐腳完全踏出發球圈；發球員沒踢球。","球過網前碰到隊友、沒過網、落在界外；用手或手臂撐地幫助踢球。"]},
+ "11.2":{t:"雙方發球時的失誤",s:["報分後故意喊叫、製造噪音或做手勢干擾對手。"]},
+ "11.3":{t:"比賽中的失誤",s:["在對方場區觸球；觸球前身體越過網上或網下（順勢動作除外）。","連續觸球超過 3 次；球碰到手臂；用手臂、兩腿或身體夾住球。","身體或服裝碰網、網柱、裁判椅或掉進對方場區；球碰屋頂、牆等物體；借助外物踢球。"]},
+ "12":{t:"計分",s:["任何一方失誤，對方得 1 分；每局 15 分。","14：14 時先得 17 分者勝；三局兩勝，局間休息 2 分鐘。"]},
+ "13":{t:"暫停",s:["每局每隊一次，不超過 1 分鐘；只有領隊或教練能在死球時喊暫停。"]},
+ "14":{t:"暫停比賽與重打",s:["受傷可有 5 分鐘治療；無法繼續且換人用完，該局判給對手。","主審無法判定得分方，或比賽受到干擾，宣告重打（Let）。"]},
+ "15":{t:"紀律",s:["比賽中只有隊長可以上前向主審要求解釋判決。"]},
+ "16":{t:"罰則",s:["黃牌：不當行為、異議、重複犯規、拖延比賽、未經允許進出場。","紅牌：危險動作、暴力行為、吐口水、辱罵或不雅手勢、同場第二張黃牌。"]},
+ "D9":{t:"雙人賽：發球",s:["發球員雙腳在底線後，可在底線後任何位置發球，並自己拋球。","隊友雙腳保持不動；發球前不得把手舉過肩或故意干擾。"]},
+ "D10":{t:"雙人賽：發球輪換",s:["每 1 分輪換發球；發球方兩名球員每次發球時輪流擔任發球員。"]},
+ "sig":{t:"裁判手勢",s:["黃牌：警告；紅牌：驅逐出場。ISTAF 規則沒有另外規定得分手勢。"]},
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

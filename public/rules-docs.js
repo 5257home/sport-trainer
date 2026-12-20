@@ -102,6 +102,19 @@
     softtennis: { ic: "🎾", name: "軟式網球", docs: [
       D("ctsta-soft-tennis-rules-2019-zh.pdf", "軟式網球國際規則（2019 年版，中文）", "中華民國軟式網球協會官網「比賽規則」頁公告的最新版；含競賽規則、裁判規則、營運規則", 76, 5.2, "https://www.softtennis.org.tw/02abso_05.php", "中華民國軟式網球協會"),
     ]},
+    sepaktakraw: { ic: "🟡", name: "藤球", docs: [
+      D("istaf-sepaktakraw-law-2024-regu.pdf", "ISTAF Law of the Game 2024（三人制，英文）", "中華民國藤球協會官網「國際藤球規則（2024）」頁公告；協會未提供中文版", 21, 3.6, "https://www.ctstf.org.tw/OnePage.aspx?mid=53&id=34", "中華民國藤球協會"),
+      D("istaf-sepaktakraw-law-2024-doubles.pdf", "ISTAF Law of the Game 2024（雙人制，英文）", "Double Regu 規則；同一頁公告", 21, 2.6, "https://www.ctstf.org.tw/OnePage.aspx?mid=53&id=34", "中華民國藤球協會"),
+    ]},
+    kabaddi: { ic: "🤼", name: "卡巴迪", docs: [
+      D("ctkf-kabaddi-rules-aakf-zh.pdf", "卡巴迪規則（譯文，中英對照）", "中華民國卡巴迪運動協會官網「卡巴迪規則」頁公告的 AAKF 規則譯文（原為 Word 檔，轉為 PDF）", 22, 0.4, "https://www.ctkf.com.tw/OnePage.aspx?mid=2054", "中華民國卡巴迪運動協會"),
+    ]},
+    padel: { ic: "🎾", name: "配鬪球", docs: [
+      D("ctpa-padel-rules-2026-zh.pdf", "配鬪球 Padel 規則（中文翻譯）", "中華民國配鬪球協會 2026 年 5 月 20 日第一次翻譯修訂；原文為 FIP 規則", 19, 0.3, "https://taiwanpadel.com/%e9%85%8d%e9%ac%aa%e7%90%83padel%e8%a6%8f%e5%89%87-%e4%b8%ad%e6%96%87%e7%bf%bb%e8%ad%af/", "中華民國配鬪球協會"),
+    ]},
+    footvolley: { ic: "⚽", name: "足排球", docs: [
+      X("Footvolley Rules（英文）", "台灣查不到足排球協會或中文規則；依國際足排球規則", "https://footvolley.org/wp-content/uploads/2021/07/rules_en.pdf", "國際足排球（FIFV 體系）"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -110,7 +123,7 @@
     "badminton": "badminton", "tabletennis": "tabletennis", "tennis": "tennis", "pickleball": "pickleball",
     "handball": "handball", "icehockey": "icehockey", "woodball": "woodball",
     "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
-    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis",
+    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "footvolley": "footvolley",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file

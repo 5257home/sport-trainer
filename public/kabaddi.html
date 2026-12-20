@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡巴迪裁判判決訓練器</title>
+<meta name="description" content="依中華民國卡巴迪運動協會公告的卡巴迪規則（AAKF 規則譯文）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="卡巴迪裁判判決訓練器">
+<meta property="og:description" content="依中華民國卡巴迪運動協會公告的卡巴迪規則（AAKF 規則譯文）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/kabaddi.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f8f3ea;--panel:#ffffff;--panel2:#f1e5cf;--line:#e2cfa8;--ink:#23180a;--mute:#64543a;--orange:#c06a12;--orange2:#94500a;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(232,163,23,.14),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="3" fill="#c98b3a" stroke="#fff" stroke-width="1.5"/><line x1="24" y1="10" x2="24" y2="38" stroke="#fff" stroke-width="2"/><line x1="15" y1="12" x2="15" y2="36" stroke="#fff" stroke-width="1"/><line x1="33" y1="12" x2="33" y2="36" stroke="#fff" stroke-width="1"/><circle cx="30" cy="24" r="4" fill="#e64a19"/><circle cx="38" cy="18" r="3" fill="#1e88e5"/><circle cx="38" cy="30" r="3" fill="#1e88e5"/></svg></div>
+    <div style="flex:1">
+      <h1>卡巴迪裁判判決訓練器</h1>
+      <p class="sub">依中華民國卡巴迪運動協會公告的卡巴迪規則（AAKF 規則譯文）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華民國卡巴迪運動協會官網「卡巴迪規則」頁公告的 AAKF（亞洲卡巴迪總會）規則譯文；國內賽事可能另依競賽規程調整（例如襲擊時間、必勝襲擊等），請以各賽事規程為準。圖片與動畫為示意圖。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">卡巴迪規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="rules/ctkf-kabaddi-rules-aakf-zh.pdf"><b>卡巴迪規則（譯文）</b><span>中華民國卡巴迪運動協會公告（AAKF 規則中英對照）</span></a><a class="doc" href="https://www.ctkf.com.tw/OnePage.aspx?mid=2054"><b>協會：卡巴迪規則</b><span>中華民國卡巴迪運動協會官網</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 卡巴迪內容包（依中華民國卡巴迪運動協會公告之 AAKF 卡巴迪規則譯文，自行改寫） ===================== */
+const KB_RULES="rules/ctkf-kabaddi-rules-aakf-zh.pdf";
+const SPORT={
+  id:"kabaddi", name:"卡巴迪", storeKey:"refTrainer:kabaddi:",
+  title:"卡巴迪裁判判決訓練器", sub:"依中華民國卡巴迪運動協會公告的卡巴迪規則（AAKF 規則譯文）",
+  uniform:{shirt:"#1b1b1f",shirtD:"#0c0c0f",pants:"#1b1b1f",shorts:true,socks:"#1b1b1f",collar:"#e0e0e0",badge:"#e8a317",floor:"#c98b3a",floor2:"#b27a30"},
+  artLabel:a=>a==="sig"?"裁判手勢":a.startsWith("D")?"名詞解釋 "+a.slice(1):a.startsWith("P")?"比賽規則 "+a.slice(1):a.startsWith("M")?"競賽規則 "+a.slice(1):a.startsWith("O")?"裁判規定 "+a.slice(1):a,
+  sigArt:["sig"],
+  cats:["場地","襲擊與呼喊","出局與界外","抓人與犯規","得分線與計分","LONA 與復活","比賽進行與換人","平手與黃金襲擊","紀律與卡片"],
+  calls:["出局（Out）","不出局（Not Out）","技術分","得分線加分（Bonus）","LONA（+2 分）","命令退回","綠牌警告","黃牌（暫停 2 分鐘）","紅牌","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷出局、技術分與加分"},
+   {id:"raid",kind:"cat",cats:["襲擊與呼喊","得分線與計分"],ic:"🗣️",name:"襲擊專練",desc:"呼喊、攔截線、得分線與成功襲擊"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"sig",kind:"sig",ic:"✋",name:"裁判手勢",desc:"看手勢描述，說出代表的判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的卡巴迪重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${KB_RULES}">卡巴迪規則譯文（中華民國卡巴迪運動協會）</a>。`,
+  overlays:{},
+};
+
+/* ---------- 球場（俯視，男子組；1 公尺 = 26 單位；中線 x=200） ---------- */
+const KBCOURT=`<rect width="400" height="300" fill="#1a1613"/>
+ <rect x="31" y="20" width="338" height="260" fill="#c98b3a" stroke="#fff" stroke-width="2"/>
+ <rect x="31" y="20" width="338" height="26" fill="#b0752c"/><rect x="31" y="254" width="338" height="26" fill="#b0752c"/>
+ <line x1="31" y1="46" x2="369" y2="46" stroke="#fff" stroke-width="1.5"/><line x1="31" y1="254" x2="369" y2="254" stroke="#fff" stroke-width="1.5"/>
+ <line x1="200" y1="20" x2="200" y2="280" stroke="#fff" stroke-width="3"/>
+ <line x1="102.5" y1="46" x2="102.5" y2="254" stroke="#fff" stroke-width="1.5"/><line x1="297.5" y1="46" x2="297.5" y2="254" stroke="#fff" stroke-width="1.5"/>
+ <line x1="76.5" y1="46" x2="76.5" y2="254" stroke="#fff" stroke-width="1.2" stroke-dasharray="6 4"/><line x1="323.5" y1="46" x2="323.5" y2="254" stroke="#fff" stroke-width="1.2" stroke-dasharray="6 4"/>
+ <text x="102.5" y="268" font-size="8" fill="#fff" text-anchor="middle">攔截線</text><text x="297.5" y="268" font-size="8" fill="#fff" text-anchor="middle">攔截線</text>
+ <text x="66" y="40" font-size="8" fill="#fff" text-anchor="middle">得分線</text><text x="334" y="40" font-size="8" fill="#fff" text-anchor="middle">得分線</text>
+ <text x="200" y="14" font-size="8.5" fill="#ddd" text-anchor="middle">中線</text>
+ <text x="350" y="40" font-size="7.5" fill="#ffe7b0" text-anchor="end"></text>
+ <text x="115" y="294" font-size="9" fill="#ddd" text-anchor="middle">A 隊半場</text><text x="285" y="294" font-size="9" fill="#ddd" text-anchor="middle">B 隊半場</text>`;
+SPORT.bg={court:{vb:"0 0 400 300",svg:KBCOURT,pr:8,br:4,ball:"#ffffff"}};
+
+/* ---------- 情境題（A 隊襲擊者 A7 進攻 B 隊半場；B 隊為反襲擊者） ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("場地",["D2","D9"],"男子組的比賽場地多大？攔截線離中線多遠？",["13 × 10 公尺（含兩側邊區）；攔截線離中線 3.75 公尺","12 × 8 公尺；3 公尺","20 × 10 公尺；5 公尺","11 × 8 公尺；3.75 公尺"],"男子與少年組場地 13 × 10 公尺；攔截線離中線 3.75 公尺，女子、少女與青少年組為 3 公尺（名詞解釋 2、9）。"),
+ q("場地",["D10"],"得分線（Bonus line）在哪裡？",["攔截線往端線方向 1 公尺","中線旁 1 公尺","端線上","邊區內"],"得分線與攔截線平行，在攔截線往端線方向 1 公尺處（名詞解釋 10）。"),
+ q("場地",["D6","P4"],"兩側寬 1 公尺的邊區（Lobby），什麼時候算進比賽場地？",["發生接觸（觸碰或纏鬥）之後","一直都算","永遠不算","只有下半場算"],"邊區平時不算場內；發生觸碰或纏鬥（struggle）後，比賽場地才包含邊區（名詞解釋 6、19；比賽規則 4）。"),
+
+ q("襲擊與呼喊",["D12","P6"],"A7 踏進 B 隊半場之後，才開始喊「卡巴迪」。",["命令退回，B 隊得 1 技術分並取得襲擊權","合法","A7 出局","重新襲擊，不加分"],"襲擊者必須在碰到對方半場之前就開始呼喊；太晚開始要命令退回，對方得 1 技術分與襲擊機會（名詞解釋 12；比賽規則 6）。"),
+ q("襲擊與呼喊",["D14","P11"],"A7 在 B 隊半場裡換氣，呼喊中斷了。",["A7 出局","命令退回，不判出局","B 隊得技術分，A7 不出局","重新襲擊"],"呼喊必須在同一口氣內連續、清楚、大聲；在對方半場失去呼喊（斷氣）就出局（名詞解釋 11、14；比賽規則 11）。"),
+ q("襲擊與呼喊",["P5"],"A7 在 B 隊半場沒有喊規定的「卡巴迪」，改喊別的字。",["命令退回，B 隊得 1 技術分與襲擊機會，且不得追擊","A7 出局","合法","警告"],"沒有使用規定的呼喊，命令退回，對方得 1 技術分與襲擊機會；此時不得追擊（比賽規則 5）。"),
+ q("襲擊與呼喊",["P8"],"A 隊有兩名襲擊者同時進入 B 隊半場。",["全部命令退回，B 隊得 1 技術分與襲擊機會","兩人都出局","只有第二人出局","合法"],"一次只能有一名襲擊者進入對方半場；超過一人全部命令退回，對方得 1 技術分並取得襲擊機會（比賽規則 8）。"),
+ q("襲擊與呼喊",["P9"],"上一個襲擊結束後，A 隊超過 5 秒還沒派出襲擊者。",["A 隊失去這次襲擊機會，B 隊得 1 技術分","警告","重新計時","A 隊一名球員出局"],"一次襲擊結束後，對方要在 5 秒內派出襲擊者；超過 5 秒失去襲擊機會，對方得 1 技術分（比賽規則 9）。"),
+ q("襲擊與呼喊",["P7"],"不是 A 隊的襲擊順序，A 隊卻派人去襲擊。",["命令退回，B 隊得 1 技術分","合法","A 隊球員出局","重新開始"],"襲擊者不按順序出擊，命令退回並判對方 1 技術分（比賽規則 7）。"),
+ q("襲擊與呼喊",["P17"],"A7 襲擊時，A 隊場邊的隊友大聲提醒他「後面有人！」。",["B 隊得 1 技術分","合法","A7 出局","警告教練"],"襲擊者受到自己隊友的警告或指示，判對方 1 技術分（比賽規則 17）。"),
+ q("襲擊與呼喊",["D21"],"A7 越過攔截線後，一路呼喊著安全回到自己半場，沒有碰到任何人。",["成功襲擊，沒有人出局","A 隊得 1 分","B 隊得 1 分","A7 出局"],"襲擊者至少越過一次攔截線並呼喊著回到己方，就是成功襲擊；沒有碰到人就沒有人出局（名詞解釋 21）。"),
+ q("襲擊與呼喊",["D21"],"A7 沒有越過攔截線，也沒碰到任何人，就回到自己半場。",["襲擊不成功（A7 須越過攔截線）","成功襲擊","B 隊得技術分","重新襲擊"],"沒有觸碰時，襲擊者至少要越過攔截線一次並回到己方，才算成功襲擊（名詞解釋 21）。"),
+
+ q("出局與界外",["D15"],"A7 碰到 B3 後，呼喊著回到自己半場。",["B3 出局，A 隊得 1 分","A7 出局","沒有人出局","B 隊得 1 分"],"襲擊者在不違規的情況下觸碰反襲擊者，並呼喊著回到己方，被碰的反襲擊者出局（名詞解釋 15；競賽規則 3）。"),
+ q("出局與界外",["D16"],"B 隊抓住 A7，一直不讓他回去，直到他斷氣。",["A7 出局，B 隊得 1 分","A7 不出局","重新襲擊","B 隊得技術分"],"反襲擊者在不違規的情況下抓住襲擊者，讓他在斷氣或裁判鳴笛前回不了己方，就是抓住襲擊者，襲擊者出局（名詞解釋 16）。"),
+ q("出局與界外",["P3"],"還沒有任何接觸時，B5 一腳踩到邊線外的地面。",["B5 出局，裁判喊號碼，不鳴笛","不算","B 隊得技術分","重新襲擊"],"比賽中球員出界就出局；裁判喊出號碼宣告，不鳴笛，襲擊繼續（比賽規則 3）。"),
+ q("出局與界外",["P2"],"纏鬥中，B2 一隻手撐在界外地面，另一隻腳還踩在場內。",["不出局（身體仍有部分在場內）","B2 出局","A7 出局","重新襲擊"],"纏鬥時，只要身體仍有部分接觸場內，碰到界外地面不算出局（比賽規則 2）。"),
+ q("出局與界外",["P3"],"B4 已經出界，回來和隊友一起抓住了 A7。",["A7 不出局，B4 出局","A7 出局","兩人都出局","重新襲擊"],"已出界的反襲擊者抓住襲擊者，襲擊者判不出局，只有出界的反襲擊者出局（比賽規則 3）。"),
+ q("出局與界外",["P13"],"B 隊故意把 A7 推出界外。",["A7 不出局，推人的 B 隊球員出局","A7 出局","兩人都出局","重新襲擊"],"不得故意把對手推出或拉出界外；被推出者不出局，推（拉）人的一方出局（比賽規則 13）。"),
+ q("出局與界外",["P14"],"A7 襲擊還沒結束，B6 就踩進了 A 隊半場。",["B6 出局，A 隊得 1 分","合法","B 隊得技術分","重新襲擊"],"襲擊結束前，反襲擊者不得碰觸襲擊者的半場；違反者出局，對方得同樣分數（比賽規則 14）。"),
+
+ q("抓人與犯規",["P12"],"B 隊抓住 A7 時，摀住他的嘴不讓他喊。",["A7 不出局；可對犯規者處罰","A7 出局","重新襲擊","B 隊得 1 分"],"抓人時不得故意摀嘴、暴力擒抱、用腿剪夾或其他不正當方法；違反時判襲擊者不出局（比賽規則 12）。"),
+ q("抓人與犯規",["P18"],"B3 拉住 A7 的衣服和頭髮，把他留在場內。",["A7 不出局，B3 出局","A7 出局","兩人都出局","重新襲擊"],"只能抓四肢或軀幹；抓衣服或頭髮時，襲擊者不出局，違規的反襲擊者出局（比賽規則 18）。"),
+ q("抓人與犯規",["O3"],"B 隊用兩腿剪夾的方式抓住 A7。",["犯規：A7 不出局，可警告或判分","合法","A7 出局","重新襲擊"],"用腿剪夾抓住襲擊者是犯規，判襲擊者不出局，裁判可警告、判分、暫停或取消資格（比賽規則 12；裁判規定 3）。"),
+ q("抓人與犯規",["P10"],"A7 被抓住後掙脫，安全回到自己半場。B1 想追進 A 隊半場去碰他。",["不得追擊","可以追擊","只有喊卡巴迪才可追","由裁判決定"],"襲擊者從抓人中掙脫並安全回到己方，不得追擊；但襲擊者是碰到人後回到己方，則可以追擊（比賽規則 10）。"),
+ q("抓人與犯規",["D21"],"追擊（Pursuit）是什麼？",["反襲擊者呼喊著衝進對方半場，追碰回去的襲擊者","襲擊者追打反襲擊者","裁判追蹤比賽","教練換人"],"反襲擊者呼喊著、不違規地衝進對方半場追擊回去的襲擊者，稱為追擊（名詞解釋 21 註 3）。"),
+
+ q("得分線與計分",["M6"],"B 隊場上有 7 人，A7 越過得分線後安全回到己方。",["A 隊得 1 分（得分線加分）","沒有分數","B 隊得 1 分","A 隊得 2 分"],"場上至少 6 名反襲擊者時得分線才有效；越過得分線得 1 分（競賽規則 6）。"),
+ q("得分線與計分",["M6"],"B 隊場上只有 5 人，A7 越過得分線後回到己方。",["沒有得分線加分","A 隊得 1 分","B 隊得 1 分","A 隊得 2 分"],"對方場上至少 6 人時，得分線才有效（競賽規則 6）。"),
+ q("得分線與計分",["M6"],"A7 越過得分線後，又碰到 B2、B5 再回到己方。",["A 隊得 3 分（加分 1＋出局 2）","A 隊得 2 分","A 隊得 1 分","A 隊得 4 分"],"越過得分線後碰出一名或多名反襲擊者，得到出局人數的分數再加 1 分加分（競賽規則 6）。"),
+ q("得分線與計分",["M6"],"A7 越過得分線之後被 B 隊抓住。",["A 隊得 1 分加分，B 隊也得 1 分","只有 B 隊得 1 分","只有 A 隊得 1 分","都不得分"],"越過得分線後被抓，襲擊方得加分，對方也得 1 分（競賽規則 6）。"),
+ q("得分線與計分",["M6"],"A7 正在跨越得分線時就被 B 隊抓住。",["B 隊得 1 分，A 隊沒有加分","兩隊各 1 分","A 隊得 1 分","重新襲擊"],"正在跨越得分線時被抓，防守方得 1 分，不給加分（競賽規則 6）。"),
+ q("得分線與計分",["M6"],"A7 先碰到 B3，之後才越過得分線再回到己方。",["只算碰出 B3 的 1 分，沒有加分","A 隊得 2 分","A 隊得 1 分加分","不算分"],"要在碰觸或被抓之前越過得分線才有加分；碰觸或纏鬥後才越過不給加分（競賽規則 6）。"),
+ q("得分線與計分",["M6"],"裁判怎麼表示得分線加分？",["襲擊結束後，大拇指朝上指向得分隊","吹兩聲哨","舉綠牌","雙手交叉"],"得分線加分在襲擊結束後由裁判以大拇指朝上指向得分方表示（競賽規則 6）。"),
+
+ q("LONA 與復活",["P16","M3"],"A 隊把 B 隊全部碰出局，B 隊沒有人可以復活。",["A 隊得到出局分數，再加 LONA 2 分","只得出局分數","A 隊直接獲勝","比賽重新開始"],"把對方全部淘汰且無人可復活，稱為 LONA，除了出局分數外再加 2 分（比賽規則 16；競賽規則 3）。"),
+ q("LONA 與復活",["P16"],"LONA 之後，B 隊出局的球員要在多久內回到場上？",["10 秒內，否則對方得 1 技術分","1 分鐘內","30 秒內","不限"],"LONA 後全部出局的球員要在 10 秒內進場，否則對方得 1 技術分；超過 1 分鐘不進場，判對方獲勝（比賽規則 16）。"),
+ q("LONA 與復活",["P20"],"B 隊有 B2、B5、B1 依序出局。現在 A 隊有一人出局，B 隊誰先復活？",["B2（最先出局的）","B1（最後出局的）","由教練選","隨機"],"出局的球員依出局的順序復活（比賽規則 20）。"),
+ q("LONA 與復活",["P19"],"B 隊場上只剩 2 人，隊長宣布兩人出局，好讓全隊重新上場。",["A 隊得 2 分，再加 LONA 2 分","A 隊只得 2 分","不允許","B 隊被扣分"],"隊長為了讓全隊重新上場而宣布剩下球員出局時，對方得到與場上人數相同的分數，再加 LONA 2 分（比賽規則 19）。"),
+ q("LONA 與復活",["M6"],"得分線加分可以讓己方出局的球員復活嗎？",["不可以","可以，加 1 分復活 1 人","只有 LONA 時可以","由裁判決定"],"得分線加分不會讓球員復活（競賽規則 6）。"),
+
+ q("比賽進行與換人",["M1"],"每隊上場幾人？報名幾人？",["上場 7 人，報名 10～12 人","上場 6 人，報名 12 人","上場 5 人，報名 10 人","上場 7 人，報名 14 人"],"每隊最少 10 人、最多 12 人，7 人上場，其餘替補（競賽規則 1）。"),
+ q("比賽進行與換人",["M2"],"男子組比賽時間？",["上下半場各 20 分鐘，中場休息 5 分鐘","各 15 分鐘","各 30 分鐘","四節各 10 分鐘"],"男子與少年組上下半場各 20 分鐘；女子、少女與青少年組各 15 分鐘；中場休息 5 分鐘（競賽規則 2）。"),
+ q("比賽進行與換人",["M2"],"上半場時間到了，最後一次襲擊還沒結束。",["讓這次襲擊完成","立刻停止","這次襲擊不算","判防守方得分"],"每半場的最後一次襲擊，即使超過時間也可以完成（競賽規則 2）。"),
+ q("比賽進行與換人",["M4"],"每隊每半場可以請幾次暫停？",["2 次，每次 30 秒","1 次，每次 1 分鐘","3 次，每次 30 秒","不限"],"每隊每半場 2 次各 30 秒暫停，由隊長、教練或場上球員經裁判同意後請求（競賽規則 4）。"),
+ q("比賽進行與換人",["M4"],"暫停時，B 隊球員走出場外去拿水。",["A 隊得 1 技術分","合法","警告","B 隊失去下一次暫停"],"暫停時隊伍不得離開場地，違反者判對方 1 技術分（競賽規則 4）。"),
+ q("比賽進行與換人",["M5"],"出局（坐在座席區）的球員可以被替補球員換下嗎？",["不可以","可以","只有中場可以","只有暫停時可以"],"換人只能在暫停或中場休息時，經裁判同意；出局的球員不能被替換（競賽規則 5）。"),
+ q("比賽進行與換人",["M14"],"比賽前，球員在身上抹油。",["不允許","可以","只有手臂不行","比賽開始後才不行"],"身上不得塗抹油或其他柔滑物質；指甲要剪短，不得配戴飾品（競賽規則 12、14）。"),
+
+ q("平手與黃金襲擊",["M8"],"淘汰賽打成平手，延長賽怎麼進行？",["雙方 7 人，各由 5 名不同襲擊者輪流襲擊 5 次","加賽 5 分鐘","擲硬幣","直接黃金襲擊"],"淘汰賽平手時，雙方各派 7 人，交替進行 5 次由不同襲擊者執行的襲擊（競賽規則 8）。"),
+ q("平手與黃金襲擊",["M8"],"延長賽中，得分線在哪裡？",["攔截線同時當作得分線","照原本的得分線","沒有得分線","中線"],"延長賽在攔截線上進行，攔截線同時當作得分線，越過得 1 分；不適用出局與復活（競賽規則 8）。"),
+ q("平手與黃金襲擊",["M8"],"5 次襲擊之後仍然平手。",["重新擲硬幣，贏的一方進行黃金襲擊","再各襲擊 5 次","判先襲擊的一方勝","比賽重賽"],"5 次襲擊後仍平手，重新擲硬幣，贏方進行黃金襲擊；仍平手再由對方進行，先取得領先分者獲勝（競賽規則 8）。"),
+
+ q("紀律與卡片",["O4"],"裁判對教練出示綠牌。",["警告","暫停 2 分鐘","驅逐出場","技術分"],"綠牌為警告；同一人被出示兩次綠牌後，下一張直接是黃牌（裁判規定 4）。"),
+ q("紀律與卡片",["O4"],"B3 被出示黃牌。",["暫停比賽 2 分鐘","警告","驅逐出場","判對方 2 分"],"黃牌為暫停比賽 2 分鐘；兩次黃牌後下一張直接是紅牌（裁判規定 4）。"),
+ q("紀律與卡片",["O4"],"B 隊球員被停賽或取消資格，可以找人遞補嗎？",["不可以，該隊以較少人數比賽","可以","中場才可以","由裁判決定"],"被停賽或取消資格的球員不得替換，該隊以較少人數比賽（競賽規則 5）。"),
+ q("紀律與卡片",["O3"],"A7 用手指著裁判，要求判對方出局。",["屬於可處罰的違規（警告、判分等）","合法","A7 出局","不處理"],"襲擊者或反襲擊者用手指著裁判要求判決，裁判可警告、判分、暫停或取消資格（裁判規定 3）。"),
+];
+
+/* ---------- 裁判手勢 ---------- */
+const SIGNALS=[
+ ["襲擊結束後，大拇指朝上指向得分的一方","得分線加分（Bonus）"],
+ ["高舉綠色卡片","綠牌警告"],
+ ["高舉黃色卡片","黃牌（暫停比賽 2 分鐘）"],
+ ["高舉紅色卡片","紅牌（停賽或取消資格）"],
+];
+const FIGS={
+  "得分線加分（Bonus）":ref([LD,{s:R0,e:[180,96],w:[214,80],p:"thumb",ang:60}]),
+  "綠牌警告":ref([LD,{s:R0,e:[162,50],w:[170,4],p:"card:#2fae4a",ang:4}]),
+  "黃牌（暫停比賽 2 分鐘）":ref([LD,{s:R0,e:[162,50],w:[170,4],p:"card:#ffd400",ang:4}]),
+  "紅牌（停賽或取消資格）":ref([LD,{s:R0,e:[162,50],w:[170,4],p:"card:#e02424",ang:4}]),
+};
+
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"kb:bonus",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"7",p:H(334,150)},{k:"B",lab:"1",p:H(270,80)},{k:"B",lab:"2",p:H(270,120)},{k:"B",lab:"3",p:H(270,170)},{k:"B",lab:"4",p:H(250,220)},{k:"B",lab:"5",p:H(300,90)},{k:"B",lab:"6",p:H(300,200)}],m:[{t:0,k:"star",x:334,y:162,r:6},{t:0,k:"txt",x:115,y:150,s:"B 隊場上 6 人；A7 腳踩在得分線後",sz:9}]},1),q:"B 隊場上 6 人。A7 一隻腳踩在得分線與端線之間（星號），另一腳懸空，沒有碰到任何人，接著安全回到己方。判決？",opts:["A 隊得 1 分（得分線加分）","沒有分數","B 隊得 1 分","A 隊得 2 分"],exp:"踩在得分線與端線之間、身體沒碰到中線與得分線之間的地面，就算越過得分線；場上至少 6 人時得 1 分（名詞解釋 10；競賽規則 6）。",art:["D10","M6"]},
+ {key:"kb:lobby",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"7",p:H(260,150)},{k:"B",lab:"4",p:H(300,33)}],m:[{t:0,k:"star",x:300,y:33,r:6},{t:0,k:"txt",x:300,y:64,s:"還沒有任何接觸",sz:9}]},1),q:"還沒有任何接觸時，B4 站進了邊區（星號處）。判決？",opts:["B4 出局（邊區還不算場內）","合法","A 隊得技術分","重新襲擊"],exp:"邊區要在發生觸碰或纏鬥之後才算場內；在那之前踏進邊區就是出界，B4 出局（名詞解釋 6；比賽規則 3）。",art:["D6","P3"]},
+];
+
+/* ---------- 動畫片段 ---------- */
+const CLIPS=[
+ {key:"kbc:touch",q:"俯視視角。看 A7 襲擊的過程。判決？",opts:["B2 出局，A 隊得 1 分","A7 出局","沒有人出局","B 隊得 1 分"],exp:"襲擊者觸碰反襲擊者後呼喊著回到己方，被碰的反襲擊者出局（名詞解釋 15）。",art:["D15"],
+  c:{bg:"court",dur:4,e:[{k:"A",lab:"7",p:[[0,170,150],[1.4,280,124],[2,282,126],[3.4,180,150],[4,170,150]]},{k:"B",lab:"2",p:H(296,118)},{k:"B",lab:"4",p:H(300,190)}],
+   m:[{t:1.6,k:"star",x:290,y:120,r:5}],caps:[[0,1.4,"A7 喊著「卡巴迪」衝進去"],[1.4,2,"碰到 B2 的手"],[2,4,"一路喊著跑回中線"]]}},
+ {key:"kbc:breath",q:"俯視視角。注意字幕。判決？",opts:["A7 出局，B 隊得 1 分","B2 出局","A 隊得 1 分","重新襲擊"],exp:"在對方半場失去呼喊（斷氣）就出局（比賽規則 11）。",art:["P11"],
+  c:{bg:"court",dur:3.6,e:[{k:"A",lab:"7",p:[[0,170,150],[1.4,292,150],[3.6,250,150]]},{k:"B",lab:"2",p:H(320,120)},{k:"B",lab:"4",p:H(320,190)}],
+   m:[],caps:[[0,1.4,"A7 喊著「卡巴迪」衝進去"],[1.4,2.4,"越過攔截線"],[2.4,3.6,"還在 B 隊半場就換氣了"]]}},
+];
+
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "D2":{t:"場地尺寸",s:["男子與少年組 13 × 10 公尺；女子與少女組 12 × 8 公尺；青少年組 11 × 8 公尺（皆含兩側各 1 公尺邊區）。"]},
+ "D6":{t:"邊區（Lobby）",s:["場地兩側寬 1 公尺；發生觸碰或纏鬥後才算進比賽場地。"]},
+ "D9":{t:"攔截線（Baulk line）",s:["與中線平行；男子與少年組距中線 3.75 公尺，女子、少女與青少年組 3 公尺。"]},
+ "D10":{t:"得分線（Bonus line）",s:["在攔截線往端線方向 1 公尺；踩在得分線與端線之間、且身體沒碰到中線與得分線之間的地面，才算越過。"]},
+ "D12":{t:"呼喊與襲擊者",s:["在同一口氣內連續、清楚、大聲喊「卡巴迪」；碰到對方半場前就要開始喊。"]},
+ "D14":{t:"失去呼喊",s:["停止呼喊或換氣，就是失去呼喊；在對方半場失去呼喊即出局。"]},
+ "D15":{t:"使反襲擊者出局",s:["襲擊者不違規地觸碰反襲擊者（或被反襲擊者碰到），再呼喊著回到己方，對方出局。"]},
+ "D16":{t:"抓住襲擊者",s:["不違規地把襲擊者留在場內，直到他斷氣或裁判鳴笛，襲擊者出局。"]},
+ "D21":{t:"成功襲擊與追擊",s:["至少越過攔截線一次並呼喊著回到己方，是成功襲擊；有觸碰時不必越過攔截線。","追擊：反襲擊者呼喊著衝進對方半場追碰回去的襲擊者。"]},
+ "P2":{t:"界外",s:["身體碰到界外地面即出局；纏鬥時只要仍有部分接觸場內就不算。"]},
+ "P3":{t:"出界的處理",s:["出界者出局，裁判喊號碼宣告，不鳴笛。已出界的反襲擊者抓住襲擊者：襲擊者不出局，出界者出局。"]},
+ "P4":{t:"邊區的使用",s:["纏鬥開始後比賽場地包含邊區，只適用在反襲擊方的半場。"]},
+ "P5":{t:"規定呼喊",s:["沒有使用規定的呼喊：命令退回，對方得 1 技術分與襲擊機會，不得追擊。"]},
+ "P6":{t:"太晚開始呼喊",s:["命令退回，對方得 1 技術分與襲擊機會。"]},
+ "P7":{t:"襲擊順序",s:["不按順序出擊：命令退回，對方得 1 技術分。"]},
+ "P8":{t:"一次一名襲擊者",s:["超過一人進入對方半場：全部命令退回，對方得 1 技術分與襲擊機會。"]},
+ "P9":{t:"5 秒內出擊",s:["襲擊結束後，對方 5 秒內要派出襲擊者，否則失去機會，對方得 1 技術分。"]},
+ "P10":{t:"追擊限制",s:["掙脫後安全回到己方，不得追擊；碰到人後回到己方則可以追擊。"]},
+ "P11":{t:"斷氣出局",s:["襲擊者在對方半場失去呼喊，出局。"]},
+ "P12":{t:"不正當抓人",s:["摀嘴、暴力擒抱、用腿剪夾等：襲擊者判不出局，犯規者另受處罰。"]},
+ "P13":{t:"推人出界",s:["故意把對手推出或拉出界外：被推者不出局，推（拉）人者出局。"]},
+ "P14":{t:"碰觸襲擊方半場",s:["襲擊結束前，反襲擊者碰到襲擊方半場即出局，對方得同樣分數。"]},
+ "P16":{t:"LONA",s:["把對方全部淘汰且無人可復活，另加 2 分。","出局者 10 秒內要進場，否則對方得 1 技術分；1 分鐘內不進場判對方獲勝。"]},
+ "P17":{t:"隊友提示",s:["襲擊者受到隊友警告或指示，對方得 1 技術分。"]},
+ "P18":{t:"只能抓四肢與軀幹",s:["抓其他部位（含衣服、頭髮）：被抓者不出局，抓人者出局。"]},
+ "P19":{t:"隊長宣布出局",s:["剩 1～2 人時隊長宣布出局以讓全隊上場，對方得同人數分數，再加 LONA 2 分。"]},
+ "P20":{t:"復活順序",s:["對方有人出局時，己方出局球員依出局順序復活。"]},
+ "M1":{t:"隊伍",s:["每隊 10～12 人，7 人上場。"]},
+ "M2":{t:"比賽時間",s:["男子與少年組上下半場各 20 分鐘；女子、少女與青少年組各 15 分鐘；中場 5 分鐘並換場。","每半場最後一次襲擊可以完成。"]},
+ "M3":{t:"計分",s:["使對方一人出局得 1 分；LONA 另加 2 分；適用出局與復活。"]},
+ "M4":{t:"暫停",s:["每隊每半場 2 次，各 30 秒；暫停時離開場地，對方得 1 技術分。"]},
+ "M5":{t:"換人",s:["暫停或中場時經裁判同意，替補可重複換人；出局者、被停賽者不得替換。"]},
+ "M6":{t:"得分線加分",s:["對方場上至少 6 人才有效；越過得分線得 1 分，碰出的人另計分。","越過後被抓：雙方各得 1 分；正在跨越時被抓：只有防守方得 1 分。","須在碰觸或被抓之前越過；加分不能讓球員復活。"]},
+ "M8":{t:"淘汰賽平手",s:["雙方 7 人，攔截線兼得分線，各由 5 名不同襲擊者交替襲擊 5 次，不適用出局與復活。","仍平手：擲硬幣後進行黃金襲擊，先取得領先分者勝。"]},
+ "M14":{t:"裝備與身體",s:["指甲剪短、不戴飾品；不得在身上塗油；在軟墊上比賽必須穿鞋。"]},
+ "O3":{t:"可處罰的違規",s:["一再對判決表示意見、貶低裁判、用手指著裁判要求判決。","摀嘴掐喉、暴力擒抱、超過 5 秒才出擊、用腿剪夾、場外指導、阻止對方襲擊。"]},
+ "O4":{t:"卡片",s:["綠牌：警告（兩次後下一張為黃牌）。","黃牌：暫停比賽 2 分鐘（兩次後下一張為紅牌）。","紅牌：停賽或取消資格。"]},
+ "sig":{t:"裁判手勢",s:["得分線加分：襲擊結束後大拇指朝上指向得分方。","綠牌警告、黃牌暫停 2 分鐘、紅牌停賽或取消資格。"]},
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
