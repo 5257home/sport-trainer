@@ -103,3 +103,5 @@ video{width:100%;border-radius:12px;margin-top:10px;background:#000}
   header .hnav .chip{flex:1}
   header>a.chip{order:3}
 }
+
+.opt.picked{border-color:var(--orange);background:var(--panel2)}
