@@ -216,8 +216,58 @@ function examCard(){
 function examTick(){const t=$("#timer"),s=Math.max(0,Math.round((examEnd-Date.now())/1000));
   t.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");t.classList.toggle("low",s<=60);
   if(s<=0){clearInterval(eId);eId=null;finish()}}
+/* ===================== 📖 讀書模式 ===================== */
+/* 依類別：先讀相關條文重點，再看重點卡（題目＋答案＋解說，可翻面）；讀完一類再測驗那一類 */
+let STUDY_CAT=null;
+const studyMem=()=>store.get("study",{});
+function studyCats(){
+  const c=[...new Set(SCEN.map(q=>q.cat))].map(cat=>({cat,qs:SCEN.filter(q=>q.cat===cat)}));
+  if(SIGNALS.length)c.push({cat:"手勢",sig:true,qs:SIGNALS.map(([d,m])=>({q:d,ans:m,key:"sig:"+m}))});
+  if(GL.length)c.push({cat:"術語",gl:true,qs:GL.map(g=>({q:g.t+(g.en?"（"+g.en+"）":""),ans:g.d,exp:g.x||"",key:"gl:"+g.t}))});
+  return c;
+}
+const studyKey=q=>q.key||q.q;
+function studyCard(){
+  const C=studyCats(),M=studyMem(),all=C.reduce((n,c)=>n+c.qs.length,0),done=C.reduce((n,c)=>n+c.qs.filter(q=>M[studyKey(q)]).length,0);
+  if(!all)return "";
+  return `<button class="mode daily study" data-m="study"><div class="ic">📖</div><h3>讀書模式</h3><p>不考試，先讀懂：分類讀條文重點，再翻重點卡看「情境→判決→為什麼」。</p><div class="best">已讀懂 ${done} / ${all} 張</div></button>`;
+}
+function openStudy(){
+  if(!$("#study")){$("#home").insertAdjacentHTML("afterend",`<section id="study" class="hidden">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn ghost sm" id="studyBack">← 回練習首頁</button><span class="kbd" id="studyProg"></span></div>
+    <div class="row" id="studyCats" style="margin-bottom:12px"></div><div id="studyBody"></div></section>`);
+    $("#studyBack").onclick=()=>{renderHome();show("home")}}
+  const C=studyCats();if(!STUDY_CAT||!C.some(c=>c.cat===STUDY_CAT))STUDY_CAT=C[0].cat;
+  renderStudy();show("study");
+}
+function renderStudy(){
+  const C=studyCats(),M=studyMem(),c=C.find(x=>x.cat===STUDY_CAT);
+  const cnt=x=>x.qs.filter(q=>M[studyKey(q)]).length;
+  $("#studyCats").innerHTML=C.map(x=>`<button class="chip ${x.cat===STUDY_CAT?"on":""}" data-c="${esc(x.cat)}">${esc(x.cat)} ${cnt(x)}/${x.qs.length}</button>`).join("");
+  $("#studyCats").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{STUDY_CAT=b.dataset.c;renderStudy();window.scrollTo(0,0)});
+  const all=C.reduce((n,x)=>n+x.qs.length,0),done=C.reduce((n,x)=>n+cnt(x),0);
+  $("#studyProg").textContent=`全部已讀懂 ${done} / ${all}`;
+  /* 這一類相關的條文 */
+  const arts=[...new Set(c.qs.flatMap(q=>artsOf(q)))].filter(a=>RULES[a]);
+  let h=arts.length?`<div class="card" style="margin-bottom:12px"><div class="label" style="margin-top:0">📚 先讀：這一類的條文重點（${arts.length} 條）</div>`+
+    arts.map(a=>{const r=RULES[a];return `<details class="rcard"><summary><b>${S.artLabel(a)}</b>　${r.t}</summary><ul>${r.s.map(x=>`<li>${x}</li>`).join("")}</ul></details>`}).join("")+`</div>`:"";
+  h+=`<div class="label">🃏 重點卡：先自己想答案，再點「看答案」（${cnt(c)}/${c.qs.length} 已讀懂）</div><div class="scards">`+c.qs.map((q,i)=>{
+    const k=studyKey(q),ok=!!M[k],ans=q.ans||q.opts[0];
+    return `<div class="scard ${ok?"ok":""}" data-i="${i}"><div class="sq">${c.sig?"裁判做出這個手勢："+esc(q.q):esc(q.q).replace(/\n/g,"<br>")}</div>
+      <div class="sa hidden"><div class="sans">${c.sig?"代表：":c.gl?"意思：":"判決："}<b>${esc(ans)}</b></div>${q.exp?`<div class="kbd">${q.exp}</div>`:""}${c.sig||c.gl?"":ruleBlock(q)}</div>
+      <div class="row" style="margin-top:8px"><button class="chip sflip">👀 看答案</button><button class="chip sok ${ok?"on":""}">${ok?"✓ 已讀懂":"我懂了"}</button></div></div>`}).join("")+`</div>`;
+  const quiz=c.sig?S.modes.find(m=>m.kind==="sig"):c.gl?S.modes.find(m=>m.kind==="gloss"):S.modes.find(m=>m.kind==="scen");
+  if(quiz)h+=`<div class="row" style="margin-top:14px"><button class="btn" id="studyQuiz">讀完了，測驗「${esc(c.cat)}」→</button></div>`;
+  $("#studyBody").innerHTML=h;
+  $("#studyBody").querySelectorAll(".scard").forEach(el=>{const q=c.qs[+el.dataset.i],k=studyKey(q);
+    el.querySelector(".sflip").onclick=()=>{const a=el.querySelector(".sa");a.classList.toggle("hidden");el.querySelector(".sflip").textContent=a.classList.contains("hidden")?"👀 看答案":"🙈 蓋起來"};
+    el.querySelector(".sok").onclick=()=>{const m=studyMem();if(m[k])delete m[k];else m[k]=1;store.set("study",m);
+      const on=!!m[k];el.classList.toggle("ok",on);const b=el.querySelector(".sok");b.classList.toggle("on",on);b.textContent=on?"✓ 已讀懂":"我懂了";
+      const n=c.qs.filter(x=>m[studyKey(x)]).length;$("#studyCats").querySelector(`[data-c="${CSS.escape(c.cat)}"]`).textContent=`${c.cat} ${n}/${c.qs.length}`}});
+  const qb=$("#studyQuiz");if(qb)qb.onclick=()=>{if(!c.sig&&!c.gl&&S.cats.includes(c.cat)){selCats=new Set([c.cat])}start(quiz.id)};
+}
 function renderHome(){
-  $("#modeList").innerHTML=dailyCard()+examCard()+S.modes.map(m=>{
+  $("#modeList").innerHTML=dailyCard()+studyCard()+examCard()+S.modes.map(m=>{
     const b=mem.best[m.id];
     return `<button class="mode" data-m="${m.id}"><div class="ic">${m.ic}</div><h3>${m.name}${m.nw?'<span class="new">新</span>':""}</h3><p>${m.desc}</p>${b!=null&&!["vid","rules","learn","board","tool","sigbook"].includes(m.kind)?`<div class="best">最佳正確率 ${b}%</div>`:""}</button>`;
   }).join("");
@@ -246,6 +296,7 @@ function start(id){
   const m=S.modes.find(x=>x.id===id)||{kind:id==="daily"?"daily":isEx(id)?"exam":"review",name:isEx(id)?exName(id):undefined};
   if(typeof MODE_HOOKS!=="undefined"&&MODE_HOOKS[m.kind]){MODE_HOOKS[m.kind](m);return}
   if(m.kind==="vid"){show("vid");return}
+  if(id==="study"){openStudy();return}
   if(m.kind==="rules"){$("#ruleSearch").value="";renderRules();show("rules");return}
   if(m.kind==="board"){openBoard();return}
   if(m.kind==="learn"){LT=m.tab||"gl";$("#learnSearch").value="";renderLearn();show("learn");return}
@@ -279,7 +330,7 @@ function show(id){
   document.body.dataset.view=id;
   stopClip(); clearInterval(tId); if(id!=="quiz"&&eId){clearInterval(eId);eId=null} if(id!=="learn"&&typeof stopMini==="function")stopMini();if(id!=="board"&&typeof bdStop==="function")bdStop();
   if(id!=="vid"){const v=$("#vidEl");if(v)v.pause()}
-  ["home","quiz","result","vid","rules","learn","board",...(typeof EXTRA_SECTIONS!=="undefined"?EXTRA_SECTIONS:[])].forEach(s=>{const el=$("#"+s);if(el)el.classList.toggle("hidden",s!==id)});window.scrollTo(0,0);
+  ["home","quiz","result","vid","rules","learn","board","study",...(typeof EXTRA_SECTIONS!=="undefined"?EXTRA_SECTIONS:[])].forEach(s=>{const el=$("#"+s);if(el)el.classList.toggle("hidden",s!==id)});window.scrollTo(0,0);
 }
 
 /* 動畫播放器 */
@@ -749,6 +800,6 @@ if(new URLSearchParams(location.search).get("listmodes")&&parent!==window){
   try{parent.postMessage({type:"rhModes",app:S.id,modes:[["daily","每日 10 題"],...Object.keys(EXAM_LV).map(k=>[k,exName(k)]),...S.modes.filter(m=>!["vid","rules","learn","board","tool","sigbook"].includes(m.kind)).map(m=>[m.id,m.name])]},location.origin)}catch(e){}
 }
 (()=>{const q=new URLSearchParams(location.search),id=q.get("mode");if(!id||q.get("tac")||q.get("listmodes"))return;
-  if(id!=="daily"&&id!=="review"&&!isEx(id)&&!S.modes.some(m=>m.id===id))return;
+  if(id!=="daily"&&id!=="review"&&id!=="study"&&!isEx(id)&&!S.modes.some(m=>m.id===id))return;
   const n=q.get("n");if(n)qCount=n==="all"?"全部":Math.max(1,+n||10);
   start(id);})();

@@ -67,6 +67,7 @@ h2 .more{float:right;font-size:.82rem;font-weight:400}
   <h1>📝 練習</h1><p class="sub">今天要練什麼？</p>
   <div class="card list" id="cont"></div>
   <div class="card"><h2>🔥 每日 10 題</h2><div class="list" id="daily"></div></div>
+  <div class="card"><h2>📖 讀書模式</h2><p class="kbd" style="margin:0 0 4px">不考試，分類讀條文重點，再翻重點卡看「情境→判決→為什麼」。</p><div class="list" id="study"></div></div>
   <div class="card"><h2>🆕 新規則專區</h2><div class="list" id="nr"></div></div>
   <div class="card list">
     <a class="it" href="exam-common.html"><span class="ic">📚</span><span class="tx"><b>考照共同科目</b><small>運動禁藥、性平與兒少保護、運動傷害與急救等</small></span><span class="go">›</span></a>
@@ -109,6 +110,8 @@ function myApps(apps){const out=[];
   const D=L.length?L:[{id:"basketball",ic:"🏀",name:"籃球",daily:null}];
   document.getElementById("daily").innerHTML=D.map(x=>{const d=x.daily||{},done=d.last===today,st=(d.last===today||d.last===dayStr(y))?d.streak:0;
     return `<a class="it" href="${esc(x.id)}.html?mode=daily"><span class="ic">${x.ic}</span><span class="tx"><b>${esc(x.name)}</b><small>${done?"✅ 今天完成了":"今天還沒做"}${st?"・已連續 "+st+" 天":""}</small></span><span class="go">${done?"再練 ›":"開始 ›"}</span></a>`}).join("");
+  document.getElementById("study").innerHTML=D.map(x=>{const m=J(x.key+"study")||{},n=Object.keys(m).length;
+    return `<a class="it" href="${esc(x.id)}.html?mode=study"><span class="ic">${x.ic}</span><span class="tx"><b>${esc(x.name)}</b><small>${n?"已讀懂 "+n+" 張":"還沒開始讀"}</small></span><span class="go">讀 ›</span></a>`}).join("");
   document.getElementById("nr").innerHTML=newRules.map(([p,m,t,d])=>`<a class="it" href="${esc(p)}.html?mode=${esc(m)}"><span class="ic">🆕</span><span class="tx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="go">›</span></a>`).join("")||`<p class="kbd">載入失敗，請稍後再試。</p>`;
 })();
 </script>
