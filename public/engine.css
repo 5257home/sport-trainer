@@ -94,3 +94,12 @@ video{width:100%;border-radius:12px;margin-top:10px;background:#000}
 .mk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
 .mk .t{all:unset;cursor:pointer;font-family:Oswald;color:var(--orange2);min-width:62px}
 .mk .x{all:unset;cursor:pointer;color:var(--mute);margin-left:auto;padding:0 6px}
+
+/* 手機：標題佔滿整行，「所有運動」「規則全文」改排在標題下方 */
+@media (max-width:560px){
+  header{flex-wrap:wrap;gap:10px}
+  header h1{font-size:1.25rem}
+  header .hnav{flex-direction:row!important;width:100%;order:3}
+  header .hnav .chip{flex:1}
+  header>a.chip{order:3}
+}

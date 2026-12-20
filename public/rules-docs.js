@@ -126,7 +126,7 @@
       a.id = "rulesBtn"; a.className = "chip"; a.href = "rules.html#" + PAGE_SET[page];
       a.style.textDecoration = "none"; a.textContent = "📄 規則全文";
       /* 兩顆按鈕上下排，手機上標題才不會被擠窄 */
-      const col = document.createElement("div");
+      const col = document.createElement("div"); col.className = "hnav";
       col.style.cssText = "display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center;flex:none";
       back.parentNode.insertBefore(col, back);
       col.appendChild(back); col.appendChild(a);

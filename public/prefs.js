@@ -29,6 +29,7 @@ html[data-theme=light]{--bg:#f4f7fc;--panel:#ffffff;--panel2:#e9eff8;--line:#d5d
 #uiPanel .r{display:flex;gap:6px;margin-bottom:8px}
 #uiPanel button{all:unset;cursor:pointer;padding:5px 11px;border-radius:999px;border:1px solid var(--line,#ddd);font-size:14px}
 #uiPanel button.on{background:var(--orange,#1e4fa3);border-color:var(--orange,#1e4fa3);color:#fff;font-weight:700}
+body{padding-bottom:64px} /* 右下登入列與左下 Aa 不會蓋住頁尾內容 */
 @media print{#uiBtn,#uiPanel{display:none}}`;
   document.head.appendChild(css);
 
