@@ -66,13 +66,38 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
 .navbtn .ni{font-size:1.5rem}.navbtn b{display:block}.navbtn small{display:block;opacity:.88;font-size:.8rem}
 @media (max-width:560px){.navbtns{grid-template-columns:1fr 1fr;gap:8px}.navbtn{padding:10px 12px;gap:8px}.navbtn small{display:none}.navbtn .ni{font-size:1.25rem}}
 .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tourbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;border:1px solid var(--orange);color:var(--orange);font-size:.86rem;font-weight:700;background:var(--panel)}
+.tourbtn:hover{background:var(--orange);color:#fff}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.welcome{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--panel);border:2px dashed var(--orange);border-radius:14px;padding:12px 16px;margin:-8px 0 16px}
+.welcome .wt{flex:1;min-width:200px}.welcome .wt small{display:block;color:var(--mute)}
+.welcome .go{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;background:var(--orange);color:#fff;font-weight:700}
+.welcome .x{all:unset;cursor:pointer;color:var(--mute);padding:4px 8px}
+#tour{position:fixed;inset:0;z-index:60;background:rgba(10,16,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#tour[hidden]{display:none}
+.tbox{background:var(--panel);color:var(--ink);border-radius:18px;max-width:520px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:22px 22px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3);position:relative}
+.tbox .tic{font-size:2.4rem;line-height:1}
+.tbox h2{margin:8px 0 6px;font-size:1.25rem}
+.tbox ul{margin:0 0 10px;padding-left:20px;font-size:.94rem}.tbox li{margin:3px 0}
+.tbox .tx{all:unset;position:absolute;top:10px;right:12px;cursor:pointer;color:var(--mute);font-size:1.1rem;padding:4px 8px}
+.tacts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tacts a,.tacts button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:.88rem;color:var(--ink)}
+.tacts a:hover,.tacts button:hover{border-color:var(--orange)}
+.tnav{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.tdots{flex:1;display:flex;gap:5px}.tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--orange)}
+.tnav button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:700}
+.tnav .prev{color:var(--mute)}.tnav .next{background:var(--orange);color:#fff}
+.tnav .prev[disabled]{visibility:hidden}
 </style>
 </head>
 <body>
+<div id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle"><div class="tbox"><button class="tx" id="tourX" aria-label="關閉">✕</button><div id="tourBody"></div>
+  <div class="tnav"><button class="prev" id="tourPrev">← 上一步</button><span class="tdots" id="tourDots"></span><button class="next" id="tourNext">下一步 →</button></div></div></div>
 <div class="wrap">
-  <h1>🏟️ 運動訓練中心</h1>
+  <div class="hrow"><h1>🏟️ 運動訓練中心</h1><button class="tourbtn" id="tourBtn">👋 新手導覽</button></div>
   <p class="sub">裁判學判決，球員學戰術與術語，教練學臨場與帶隊；每項運動都依該運動國際總會的最新規則製作。</p>
   <div id="resume"></div>
+  <div id="welcome"></div>
   <div class="tabs" id="tabs"></div>
   <div id="installCard" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:-8px 0 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap">
     <span style="font-size:1.4rem">📲</span><span style="flex:1;min-width:200px"><b>加到手機桌面</b><br><span class="kbd" id="installTxt" style="color:var(--mute);font-size:.86rem">像 App 一樣從桌面直接開啟。</span></span>
@@ -100,7 +125,7 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
       <li>教練訓練另有：臨場紀錄板（暫停、犯規提醒）、臨場決策、練習規劃、數據判讀、可匯出給球員的戰術板</li>
     </ul>
   </div>
-  <p class="note">本中心為自學練習用；題目解說為規則重點的簡化說明，非官方原文。圖片與動畫為示意圖。正式執法前，請以各運動國際總會與國內協會公告的規則為準。</p>
+  <p class="note"><a href="#" id="tourLink" style="color:var(--orange)">👋 第一次用？看新手導覽</a>　本中心為自學練習用；題目解說為規則重點的簡化說明，非官方原文。圖片與動畫為示意圖。正式執法前，請以各運動國際總會與國內協會公告的規則為準。</p>
 </div>
 <script>
 const SPORTS=[{"id": "basketball", "ic": "🏀", "name": "籃球", "desc": "FIBA 2026 規則；情境、OBRI 判例、進攻計時器、手勢與動畫", "live": true, "acc": "#e0661a", "tint": "#f5e8d6"}, {"id": "basketball3x3", "ic": "🏀", "name": "3x3 籃球", "desc": "FIBA 3x3 2026 規則；半場一個籃框，出弧清球、12 秒、交球、全隊犯規", "live": true, "acc": "#c24e12", "tint": "#f5e8d6"}, {"id": "volleyball", "ic": "🏐", "name": "排球", "desc": "FIVB 2025–2028 規則；擊球、網前、輪轉、自由球員與手勢", "live": true, "acc": "#2b6cb0", "tint": "#e1eef9"}, {"id": "football", "ic": "⚽", "name": "足球", "desc": "IFAB 2026/27 規則；越位、犯規紀律、手球、恢復比賽與手勢", "live": true, "acc": "#2f8a3b", "tint": "#e0f0dc"}, {"id": "baseball-intl", "ic": "⚾", "name": "棒球・國際版", "desc": "WBSC 棒球規則 2025–2026；突破僵局、投球計時等國際規定", "live": true, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "baseball-tw", "ic": "⚾", "name": "棒球・國內版", "desc": "中華民國棒球規則＋黑豹旗規程（業餘）＋中華職棒 2026 修訂", "live": true, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "softball-intl", "ic": "🥎", "name": "壘球・國際版", "desc": "WBSC 快速壘球規則 2026–2029；提早離壘新認定等", "live": true, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "softball-tw", "ic": "🥎", "name": "壘球・國內版", "desc": "中華民國壘球協會 2026～2029 壘球規則＋協會盃規程", "live": true, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "badminton", "ic": "🏸", "name": "羽球", "desc": "BWF 規則；現行 21 分制與 2027 起 3×15 新制、發球、違例與重發", "live": true, "acc": "#1f8a6b", "tint": "#e0f1e9"}, {"id": "tabletennis", "ic": "🏓", "name": "桌球", "desc": "ITTF 2026 規則；發球、阻擋、輪換發球法、行為規定與手勢", "live": true, "acc": "#c0392b", "tint": "#e3e8f7"}, {"id": "tennis", "ic": "🎾", "name": "網球", "desc": "ITF 2026 規則；發球、腳誤、重發、得失分、計分換邊與行為規定", "live": true, "acc": "#5b2a86", "tint": "#ece4f4"}, {"id": "pickleball", "ic": "<img src=\"icons/pickleball.svg\" alt=\"\" style=\"width:1em;height:1em;vertical-align:-0.12em\">", "name": "匹克球", "desc": "USA Pickleball 2026 規則；發球、兩跳規則、廚房、司線與暫停", "live": true, "acc": "#0e7c86", "tint": "#dff1f2"}, {"id": "handball", "ic": "🤾", "name": "手球", "desc": "IHF 2025 規則；走步、球門區、7 公尺球、累進罰則與手勢", "live": true, "acc": "#b8336a", "tint": "#f6e3ec"}, {"id": "icehockey", "ic": "🏒", "name": "冰球", "desc": "IIHF 2026–27 規則；越位、死球、進球判定、罰則與爭球", "live": true, "acc": "#1b4f8a", "tint": "#e3edf6"}, {"id": "woodball", "ic": "<img src=\"icons/woodball.svg\" alt=\"\" style=\"width:1em;height:1em;vertical-align:-0.12em\">", "name": "木球", "desc": "IWbF 木球規則；開球、擊球動作、過門、界外、球碰球與罰桿", "live": true, "acc": "#8a5a2b", "tint": "#f3e9dc"}, {"id": "lele-baseball", "ic": "⚾", "name": "樂樂棒球", "desc": "中華民國樂樂棒球協會一般組規則；打擊座擊球、離壘、封殺與防守限制", "live": true, "acc": "#e07a1f", "tint": "#f7ead9"}, {"id": "lele-football", "ic": "⚽", "name": "樂樂足球", "desc": "足協國小樂樂足球簡易規則；罰球區內射門才得分、PK 區、定位球", "live": true, "acc": "#2f8a3a", "tint": "#e3efe0"}, {"id": "dodgeball", "ic": "<img src=\"icons/dodgeball.svg\" alt=\"\" style=\"width:1em;height:1em;vertical-align:-0.12em\">", "name": "躲避球", "desc": "躲避球協會國際躲避球規則；出局、補救接球、五次傳球與跳球", "live": true, "acc": "#1f5fbf", "tint": "#e6ecf7"}, {"id": "futsal", "ic": "⚽", "name": "五人制足球", "desc": "足協 2025/26 Futsal 規則；累積犯規、守門員 4 秒、踢球入場", "live": true, "acc": "#2f68a6", "tint": "#e2eaf4"}, {"id": "tchoukball", "ic": "<img src=\"icons/tchoukball.svg\" alt=\"\" style=\"width:1em;height:1em;vertical-align:-0.12em\">", "name": "巧固球", "desc": "FITB 巧固球規則；誰得分、3 步 3 秒 3 傳、禁區與不可攔截", "live": true, "acc": "#2f8a9c", "tint": "#e0eff2"}, {"id": "balloon-volleyball", "ic": "🎈", "name": "氣球排球", "desc": "氣球排球協會 2024 規則；六人都要觸球、十次以內、HP／AP 分級", "live": true, "acc": "#c2417f", "tint": "#f6e3ec"}, {"id": "air-volleyball", "ic": "🏐", "name": "氣排球", "desc": "國內氣排球競賽規程；局數分數、網高、男女人數與一般判決", "live": true, "acc": "#c99a12", "tint": "#f5ecd2"}, {"id": "kickball", "ic": "⚾", "name": "足壘球", "desc": "國內中小學常見規則；滾地投球、好壞球、接殺封殺與跑壘", "live": true, "acc": "#1f6b4a", "tint": "#e0efe5"}, {"id": "teqball", "ic": "⚽", "name": "台克球", "desc": "FITEQ 2026 規則；三次觸球、不可連續同部位、擦邊擦網、殺球出界與雙打", "live": true, "acc": "#e8551f", "tint": "#fbe7dd"}];
@@ -162,6 +187,47 @@ try{const L=JSON.parse(localStorage.getItem("refHub:last")||"null");
   if(inApp){btn.style.display="none";txt.textContent="請先用 Safari 或 Chrome 開啟這個網址，再加到主畫面。";showCard()}
   else if(iOS){btn.style.display="none";txt.innerHTML="在 Safari 按下方的 <b>分享</b> 按鈕（方框加向上箭頭），再選「<b>加入主畫面</b>」。";showCard()}
   else if(/Android/i.test(ua)){btn.style.display="none";txt.innerHTML="在 Chrome 按右上角 <b>⋮</b>，選「<b>安裝應用程式</b>」或「<b>加到主畫面</b>」。";setTimeout(()=>{if(!ev)showCard()},2500)}
+})();
+</script>
+<script>
+/* 新手導覽：第一次來的人看到歡迎卡，隨時可從標題旁的按鈕再打開 */
+(()=>{
+const KEY="refHub:tourSeen";
+const role=(k,t)=>`<button data-tab="${k}">${t}</button>`;
+const STEPS=[
+ {ic:"👋",t:"歡迎來到運動訓練中心",b:["這裡用情境題練習二十多種運動的規則，<b>不用註冊、不用登入</b>就能開始。","題目都依各運動國際總會或國內協會的最新規則製作。","接下來用 6 個步驟，帶你看這裡能做什麼。"]},
+ {ic:"🎭",t:"第 1 步：選你的角色",b:["首頁上方有四個分頁：","<b>裁判</b>：判決、罰則、裁判手勢。","<b>球員</b>：術語、戰術動畫、讀防守。","<b>教練</b>：臨場決策、暫停與犯規提醒、練習規劃、戰術板。","<b>紀錄台</b>：計時員、進攻計時員、記錄員的工作。"],
+  acts:role("ref","🧑‍⚖️ 裁判")+role("player","🏃 球員")+role("coach","🧑‍🏫 教練")+role("table","⏱️ 紀錄台")},
+ {ic:"🏀",t:"第 2 步：選一項運動",b:["用分類按鈕篩選：籃球、足球、棒壘球、排球、手持球類、球拍類、樂樂類等。","有籃球、3x3、排球、足球、棒壘球、羽球、桌球、網球、匹克球、手球、冰球、木球、躲避球、五人制足球、巧固球、樂樂棒球、樂樂足球、氣排球、足壘球等。","點運動卡片就進入練習頁，卡片上會顯示你的成績和錯題數。"]},
+ {ic:"📝",t:"第 3 步：開始練習",b:["<b>🔥 每日 10 題</b>：每天 3 分鐘，錯題優先出，會記錄連續天數。","<b>情境題測驗</b>：分入門和進階，每題都附規則依據。","<b>📕 錯題本</b>：答錯的題目自動收進去，連續答對 2 次才會移出。","<b>🆕 新規則專區</b>：今年規則改了什麼，整理成題目。"],
+  acts:`<a href="basketball.html?mode=daily">🔥 試試籃球每日 10 題</a>`},
+ {ic:"📗",t:"第 4 步：手勢圖鑑和規則全文",b:["籃球有 <b>手勢圖鑑</b>：72 個裁判手勢，多數有真人照片或動畫，附「什麼意思、對應哪條規則」。","每個運動都有 <b>📄 規則全文</b>，可以直接看官方規則 PDF。","首頁的「規則資料庫」把所有運動的規則放在一起。"],
+  acts:`<a href="basketball.html?mode=sigbook">📗 看手勢圖鑑</a><a href="rules.html">📄 規則資料庫</a>`},
+ {ic:"☁️",t:"第 5 步：登入後可以同步、組球隊",b:["按右下角「<b>用 Google 登入</b>」。不登入也能練，但紀錄只存在這台裝置。","登入後，換手機或電腦，成績和錯題都會跟著帳號走。","<b>👥 我的球隊</b>：建立或加入球隊，教練可以派作業、看隊員完成狀況、寫筆記、分享戰術動畫。","在 LINE、FB 裡開啟無法登入，請改用 Chrome 或 Safari。"],
+  acts:`<a href="teams.html">👥 我的球隊</a>`},
+ {ic:"📲",t:"第 6 步：小技巧",b:["<b>加到手機主畫面</b>：用起來像 App，也能離線練習。","左下角 <b>Aa</b>：切換深色模式、調整字體大小。","首頁會出現「<b>繼續上次練習</b>」，一鍵回到上次的地方。","想再看一次導覽，點標題旁的「👋 新手導覽」。"]}
+];
+const el=id=>document.getElementById(id),box=el("tour");let i=0,lastFocus=null;
+function render(){const S=STEPS[i];
+  el("tourBody").innerHTML=`<div class="tic">${S.ic}</div><h2 id="tourTitle">${S.t}</h2><ul>${S.b.map(x=>`<li>${x}</li>`).join("")}</ul>${S.acts?`<div class="tacts">${S.acts}</div>`:""}`;
+  el("tourDots").innerHTML=STEPS.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("");
+  el("tourPrev").disabled=i===0;el("tourNext").textContent=i===STEPS.length-1?"開始練習 ✓":"下一步 →";
+  el("tourBody").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{const t=document.querySelector(`.tab[data-k="${b.dataset.tab}"]`);if(t)t.click();close()});
+  el("tourBody").querySelectorAll("a").forEach(a=>a.addEventListener("click",seen));
+}
+function seen(){try{localStorage.setItem(KEY,"1")}catch(e){};el("welcome").innerHTML=""}
+function open(){i=0;lastFocus=document.activeElement;render();box.hidden=false;document.body.style.overflow="hidden";el("tourNext").focus()}
+function close(){box.hidden=true;document.body.style.overflow="";seen();if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+el("tourBtn").onclick=open;el("tourLink").onclick=e=>{e.preventDefault();open()};el("tourX").onclick=close;
+el("tourPrev").onclick=()=>{if(i>0){i--;render()}};
+el("tourNext").onclick=()=>{if(i<STEPS.length-1){i++;render()}else close()};
+box.onclick=e=>{if(e.target===box)close()};
+addEventListener("keydown",e=>{if(box.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowRight")el("tourNext").click();else if(e.key==="ArrowLeft")el("tourPrev").click()});
+/* 第一次來：沒看過導覽、也沒有任何練習紀錄 */
+let first=false;try{first=!localStorage.getItem(KEY)&&!localStorage.getItem("refHub:last")}catch(e){}
+if(first){el("welcome").innerHTML=`<div class="welcome"><span style="font-size:1.6rem">👋</span><span class="wt"><b>第一次來嗎？</b><small>花 1 分鐘看看這裡可以做什麼。</small></span><button class="go" id="wGo">看新手導覽</button><button class="x" id="wX" aria-label="不用了">✕</button></div>`;
+  el("wGo").onclick=open;el("wX").onclick=seen}
+if(new URLSearchParams(location.search).get("tour")==="1")open();
 })();
 </script>
 <script src="firebase-config.js"></script>
