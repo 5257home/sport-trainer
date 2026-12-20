@@ -93,6 +93,9 @@
     balloonVolleyball: { ic: "🎈", name: "氣球排球", docs: [
       D("ctfva-balloon-volleyball-rules-2024-zh.pdf", "氣球排球運動規則（2024 年 5 月修訂，中文）", "中華民國氣球排球協會官網「氣球排球介紹」頁提供的正式版規則", 8, 0.7, "https://ctfva.org/intro/", "中華民國氣球排球協會"),
     ]},
+    airVolleyball: { ic: "🏐", name: "氣排球", docs: [
+      X("中華民國排球協會 109 年第三屆氣排球競賽規程", "台灣查不到公開的氣排球協會規則全文；國內比賽依各賽會競賽規程", "https://www.ctvba.org.tw/files/articleAttr/20201109140419_QN4gb3aAAc.pdf", "中華民國排球協會"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -101,7 +104,7 @@
     "badminton": "badminton", "tabletennis": "tabletennis", "tennis": "tennis", "pickleball": "pickleball",
     "handball": "handball", "icehockey": "icehockey", "woodball": "woodball",
     "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
-    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball",
+    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file

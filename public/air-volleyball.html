@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>氣排球裁判判決訓練器</title>
+<meta name="description" content="整理自國內氣排球比賽競賽規程（中華民國排球協會、中華民國輕氣排球協會相關賽事）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="氣排球裁判判決訓練器">
+<meta property="og:description" content="整理自國內氣排球比賽競賽規程（中華民國排球協會、中華民國輕氣排球協會相關賽事）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/air-volleyball.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#fbf8ef;--panel:#ffffff;--panel2:#f5ecd2;--line:#e8d9a8;--ink:#2e2408;--mute:#6e5f36;--orange:#c99a12;--orange2:#9a750c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(201,154,18,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#ffe14d" stroke="#c99a12" stroke-width="2"/><path d="M24,5 Q14,24 24,43 M8,14 Q24,22 40,14 M8,34 Q24,26 40,34" fill="none" stroke="#3b82f6" stroke-width="2"/></svg></div>
+    <div style="flex:1">
+      <h1>氣排球裁判判決訓練器</h1>
+      <p class="sub">整理自國內氣排球比賽競賽規程（中華民國排球協會、中華民國輕氣排球協會相關賽事）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用。台灣目前查不到公開的氣排球協會規則全文，題目整理自國內氣排球比賽的競賽規程，以及排協審定的一般排球規則；各賽會的局數、分數、網高與人數規定不同，實際比賽以當次競賽規程為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">國內氣排球競賽規程重點（非協會規則全文）</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctvba.org.tw/files/articleAttr/20201109140419_QN4gb3aAAc.pdf"><b>中華民國排球協會 109 年第三屆氣排球競賽規程</b><span>中華民國排球協會（中文 PDF）</span></a><a class="doc" href="https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1617695092956.pdf"><b>110 年度全國氣排球錦標賽競賽規程</b><span>中華民國輕氣排球協會主辦（中文 PDF）</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 氣排球內容包（整理自國內氣排球比賽競賽規程；中華民國排球協會、中華民國輕氣排球協會相關賽事。非協會規則全文，自行改寫） ===================== */
+const AV_SRC="https://www.ctvba.org.tw/files/articleAttr/20201109140419_QN4gb3aAAc.pdf";
+const SPORT={
+  id:"air-volleyball", name:"氣排球", storeKey:"refTrainer:air-volleyball:",
+  title:"氣排球裁判判決訓練器", sub:"整理自國內氣排球比賽競賽規程（中華民國排球協會、中華民國輕氣排球協會相關賽事）",
+  uniform:{shirt:"#f2f2f2",shirtD:"#cfcfcf",pants:"#1f2a44",shorts:true,socks:"#f2f2f2",collar:"#1f2a44",badge:"#e0661a",floor:"#d0a46a",floor2:"#c0945a"},
+  artLabel:a=>a==="sig"?"裁判手勢":({"ctvba":"排協氣排球競賽規程","ctlvb":"輕氣排球協會相關賽事規程","fivb":"一般排球規則（排協審定）"})[a]||a,
+  sigArt:["sig"],
+  cats:["賽制與計分","人數與性別","網高與器材","暫停與換人","一般判決"],
+  calls:["得分","失分","界內","界外","觸網犯規","四次擊球","換發球","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷賽制、人數與一般判決"},
+   {id:"fmt",kind:"cat",cats:["賽制與計分","人數與性別","網高與器材","暫停與換人"],ic:"📋",name:"賽制專練",desc:"各賽會的局數、分數、網高、人數"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"國內賽會規程重點整理"},
+  ],
+  docsInline:`國內氣排球比賽的規則依各賽會競賽規程，例如 <a href="${AV_SRC}">中華民國排球協會第三屆氣排球競賽規程（PDF）</a>。實際比賽以當次規程為準。`,
+  overlays:{},
+};
+
+/* ---------- 球場（俯視示意） ---------- */
+const ACOURT=`<rect width="400" height="240" fill="#1a1613"/><rect x="30" y="40" width="340" height="160" fill="#d0a46a" stroke="#fff" stroke-width="2"/>
+ <line x1="143" y1="40" x2="143" y2="200" stroke="#fff" stroke-width="1.4"/><line x1="257" y1="40" x2="257" y2="200" stroke="#fff" stroke-width="1.4"/>
+ <line x1="200" y1="30" x2="200" y2="210" stroke="#333" stroke-width="3"/><line x1="200" y1="34" x2="200" y2="42" stroke="#e02424" stroke-width="4"/><line x1="200" y1="198" x2="200" y2="206" stroke="#e02424" stroke-width="4"/>
+ <text x="110" y="24" font-size="8.5" fill="#ddd" text-anchor="middle">球網（紅色為標誌桿）</text>
+ <text x="86" y="224" font-size="9" fill="#ffd166" text-anchor="middle">A 隊</text><text x="314" y="224" font-size="9" fill="#9cc3ff" text-anchor="middle">B 隊</text>`;
+SPORT.bg={
+  court:{vb:"0 0 400 240",svg:ACOURT,pr:9,br:8,ball:"#ffe14d"},
+};
+
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("賽制與計分",["ctvba"],"中華民國排球協會主辦的氣排球比賽（混合 5 人制），每局打到幾分？",["每局 25 分，決勝局 15 分","每局 21 分","每局 15 分","每局 11 分"],"排協氣排球競賽規程：採落地得分、三局兩勝，每局 25 分、決勝局 15 分。"),
+ q("賽制與計分",["ctlvb"],"全國氣排球錦標賽（輕氣排球協會主辦）每局打到幾分？",["前兩局 21 分，決勝局 15 分","每局 25 分","每局 15 分","一局 30 分"],"該規程：三局兩勝，前兩局每局 21 分，決勝局先得 15 分且領先 2 分者勝。"),
+ q("賽制與計分",["ctvba","ctlvb"],"比賽採什麼計分方式？",["落地得分（每球得分）","只有發球方能得分","攻擊成功才得分","由裁判評分"],"國內氣排球比賽皆採落地得分：每一球分出勝負，贏的一方就得分。"),
+ q("賽制與計分",["ctlvb"],"前兩局 21 分制的比賽，比數來到 20：20。",["要領先 2 分才結束這一局","先到 21 分就贏","打到 25 分為止","加賽一球"],"出現 Deuce 依國際排球規則，須領先 2 分才贏得該局。"),
+ q("賽制與計分",["ctlvb"],"決勝局什麼時候交換場地？",["一隊先得 8 分時","每 5 分","局中不換","10 分時"],"該規程：決勝局 8 分時雙方交換場地。"),
+ q("賽制與計分",["ctlvb"],"中華盃混合組氣排球「1 局 21 分、21 分不加分」，20：20 之後先拿到 21 分的一隊。",["直接獲勝，不必領先 2 分","要再領先 2 分","重打這一分","打到 25 分"],"該賽規程寫明「獲勝為 21 分不加分」，先拿 21 分即勝。各賽會規定不同，以規程為準。"),
+ q("賽制與計分",["ctlvb"],"中華盃混合組一局 21 分的比賽，什麼時候換邊？",["一隊得 10 分時","不換","15 分時","每局結束"],"該規程：1 局 21 分，10 分換邊。"),
+ q("賽制與計分",["ctvba","ctlvb"],"比賽前雙方可以練球多久？",["共同練球 3 分鐘","各練 5 分鐘","不能練","10 分鐘"],"兩項賽會規程都寫賽前共同練球 3 分鐘。"),
+
+ q("人數與性別",["ctvba","ctlvb"],"氣排球每隊場上幾人？",["5 人","6 人","4 人","7 人"],"國內氣排球比賽皆為下場 5 人。"),
+ q("人數與性別",["ctvba"],"排協主辦的混合 5 人制組，場上最多可以有幾名男生？",["2 名","3 名","不限","1 名"],"排協規程：比賽時場上男性球員最多二名。"),
+ q("人數與性別",["ctlvb"],"全國氣排球錦標賽（輕氣排球協會主辦）混合組，場上最多幾名男生？",["3 名","2 名","不限","1 名"],"該規程：混合組上場男性球員最多 3 名。不同賽會的限制不同。"),
+ q("人數與性別",["ctlvb"],"輔英盃混合組氣排球，對場上男女人數有限制嗎？",["不限男、女","男生最多 2 名","男生最多 3 名","女生至少 3 名"],"該規程：下場人數 5 人，不限男、女性球員。"),
+ q("人數與性別",["ctvba"],"排協氣排球混合 5 人制組，每隊最多報名幾人？",["8 人","10 人","12 人","5 人"],"排協規程：每隊報名人數上限 8 人。"),
+
+ q("網高與器材",["ctvba"],"排協混合 5 人制組的網高是多少？",["200 公分","243 公分","224 公分","155 公分"],"排協規程：比賽網高 200cm。"),
+ q("網高與器材",["ctlvb"],"全國氣排球錦標賽男子組網高？",["210 公分","200 公分","243 公分","190 公分"],"該規程：男子組 210cm、女子組 190cm、混合組 200cm。"),
+ q("網高與器材",["ctlvb"],"全國氣排球錦標賽女子組網高？",["190 公分","200 公分","224 公分","210 公分"],"該規程：女子組 190cm。"),
+ q("網高與器材",["ctvba","ctlvb"],"比賽服裝有什麼規定？",["同隊顏色一致，胸前背後有明顯號碼","隨意","只要號碼","只要同色褲子"],"規程：球隊服裝顏色應整齊一致，球衣胸前、背後均應有明顯號碼，隊長要有固定標誌。"),
+
+ q("暫停與換人",["ctvba"],"排協氣排球比賽，每局每隊可以請幾次暫停？",["2 次，每次 30 秒","1 次 1 分鐘","3 次","不能暫停"],"排協規程：每局每隊有兩次 30 秒暫停。"),
+ q("暫停與換人",["ctvba"],"排協氣排球比賽，每局每隊可以換幾人次？",["6 人次","5 人次","不限","3 人次"],"排協規程：每局每隊有六人次更換選手的權利。"),
+ q("暫停與換人",["ctlvb"],"全國氣排球錦標賽，每局每隊可以換幾人次？",["5 人次","6 人次","不限","2 人次"],"該規程：每局每隊 2 次 30 秒暫停、5 人次換人。"),
+ q("暫停與換人",["ctvba","ctlvb"],"局與局之間休息多久？",["1 分 30 秒","3 分鐘","5 分鐘","不休息"],"規程：局間休息 1 分半鐘。"),
+ q("暫停與換人",["ctvba"],"開賽前 10 分鐘還沒到場的隊伍。",["以棄權論","延後比賽","扣 5 分","罰款"],"排協規程：開賽前 10 分鐘內未到場進行比賽之隊伍，以棄權論。"),
+
+ q("一般判決",["fivb"],"球落地時壓到邊線。",["界內","界外","重打","由副審決定"],"球場界線屬於場區，球觸及界線即為界內（排球規則）。"),
+ q("一般判決",["fivb"],"A 隊擊球過網時，球從標誌桿外側飛過去。",["界外，B 隊得分","界內","重打","比賽繼續"],"球須從標誌桿之間的過網區通過，從標誌桿外側過網為界外（排球規則）。"),
+ q("一般判決",["fivb"],"A 隊第四次觸球才把球打過網。",["四次擊球犯規，B 隊得分","合法","重打","警告"],"每隊最多三次擊球把球回擊過網（排球規則）。"),
+ q("一般判決",["fivb"],"A3 攔網落地時腳整個踩過中線到 B 隊場區。",["犯規，B 隊得分","合法","警告","重打"],"整隻腳越過中線進入對方場區為犯規（排球規則）。"),
+ q("一般判決",["fivb"],"A4 在擊球動作中碰到球網上緣。",["觸網犯規，B 隊得分","合法","重打","警告"],"球員在擊球動作中觸及標誌桿之間的球網為犯規（排球規則）。"),
+ q("一般判決",["fivb"],"A 隊發球，A2 發球時腳踩到端線。",["發球犯規，B 隊得分並換發","合法","重發","警告"],"發球擊球時，發球員不得觸及場區（包括端線）（排球規則）。"),
+ q("一般判決",["fivb"],"B 隊贏得一球，取得發球權。B 隊要做什麼？",["順時針輪轉一個位置再發球","不用輪轉","逆時針輪轉","由教練決定"],"接發球隊獲得發球權時，球員須順時針輪轉一個位置（排球規則）。"),
+];
+
+/* ---------- 裁判手勢 ---------- */
+const SIGNALS=[];
+const FIGS={};
+
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"av:line",svg:sceneSVG({bg:"court",e:[{k:"ball",p:H(366,150)}],m:[{t:0,k:"txt",x:330,y:120,s:"球落在端線上",sz:10}]},1),q:"A 隊扣球，B 隊沒接到，球落地時壓到端線（如圖）。判決？",opts:["界內，A 隊得分","界外，B 隊得分","重打","由副審決定"],exp:"球觸及界線即為界內（排球規則）。",art:["fivb"]},
+ {key:"av:ant",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"4",p:H(170,60)},{k:"ball",p:[[0,176,56],[1,236,22]]}],m:[{t:0,k:"arrow",x:178,y:54,x2:232,y2:26},{t:0,k:"txt",x:276,y:60,s:"球從標誌桿外飛過",sz:10}]},1),q:"A4 回擊時，球從圖中路線（標誌桿外側）飛過網。判決？",opts:["界外，B 隊得分","界內","重打","比賽繼續"],exp:"球須從標誌桿之間通過，否則為界外（排球規則）。",art:["fivb"]},
+];
+
+/* ---------- 動畫片段 ---------- */
+const CLIPS=[
+ {key:"avc:four",q:"俯視視角。數一數 A 隊碰了幾次球才打過網。判決？",opts:["四次擊球犯規，B 隊得分","合法","重打","警告"],exp:"每隊最多三次擊球（排球規則）。",art:["fivb"],
+  c:{bg:"court",dur:4.6,e:[{k:"A",lab:"1",p:H(70,150)},{k:"A",lab:"2",p:H(110,90)},{k:"A",lab:"3",p:H(160,130)},{k:"A",lab:"4",p:H(170,70)},
+   {k:"ball",p:[[0,70,140],[1,110,80],[2,160,120],[3,170,60],[4.6,320,120]]}],
+   m:[{t:0,k:"num",x:50,y:56,s:"1"},{t:1,k:"num",x:70,y:56,s:"2"},{t:2,k:"num",x:90,y:56,s:"3"},{t:3,k:"num",x:110,y:56,s:"4"}],caps:[[0,3,"A 隊連續傳球"],[3,4.6,"A4 把球打過網"]]}},
+ {key:"avc:serve",q:"俯視視角。注意發球員的腳。判決？",opts:["發球踩線犯規，B 隊得分","合法發球","重發","警告"],exp:"發球擊球時發球員不得觸及場區，包括端線（排球規則）。",art:["fivb"],
+  c:{bg:"court",dur:2.2,e:[{k:"A",lab:"2",p:H(32,120)},{k:"ball",p:[[0,34,110],[0.6,34,104],[2.2,300,130]]}],
+   m:[{t:0.6,k:"txt",x:60,y:150,s:"腳踩在端線上",sz:10,c:"#ffd166"},{t:0.6,k:"star",x:32,y:128,r:6}],caps:[[0,0.6,"A2 準備發球"],[0.6,2.2,"擊球瞬間腳踩到端線"]]}},
+];
+
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "ctvba":{t:"中華民國排球協會 氣排球競賽規程（107～109 年）",s:["比賽規則：依據中華民國排球協會氣排球規則。","混合 5 人制，每隊報名上限 8 人，場上男性最多 2 名，網高 200 公分。","落地得分、三局兩勝，每局 25 分、決勝局 15 分；Deuce 依國際排球規則。","每局每隊兩次 30 秒暫停、六人次換人；局間休息 1 分半；賽前共同練球 3 分鐘。"]},
+ "ctlvb":{t:"中華民國輕氣排球協會相關賽事規程",s:["全國氣排球錦標賽：網高男 210、女 190、混合 200 公分；下場 5 人，混合組男性最多 3 名；三局兩勝，前兩局 21 分、決勝局 15 分；決勝局 8 分換場；每局 2 次 30 秒暫停、5 人次換人。","中華盃混合組：1 局 21 分、10 分換邊，21 分不加分。","輔英盃混合組：三局兩勝，21 分、決勝局 15 分；5 人不限男女；報名至多 10 人。","比賽規則依中華民國輕氣排球協會最新規則（協會規則全文目前查不到公開版本）。"]},
+ "fivb":{t:"一般排球規則（排協審定）",s:["球觸及界線為界內；須從標誌桿之間過網。","每隊最多三次擊球；擊球動作中觸網、整隻腳越過中線為犯規。","發球時不得踩線；取得發球權時順時針輪轉。","氣排球若另有規定（例如擊球方式），以該賽會規則為準。"]},
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

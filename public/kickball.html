@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>足壘球裁判判決訓練器</title>
+<meta name="description" content="整理自國內中小學足壘球比賽常見規則（各校規則不同，以比賽規程為準）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="足壘球裁判判決訓練器">
+<meta property="og:description" content="整理自國內中小學足壘球比賽常見規則（各校規則不同，以比賽規程為準）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/kickball.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f2f8f4;--panel:#ffffff;--panel2:#e0efe5;--line:#c4ddcc;--ink:#10291b;--mute:#4a6a55;--orange:#1f6b4a;--orange2:#164f37;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(31,107,74,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24,42 L42,24 L24,6 L6,24 Z" fill="#b5835a" stroke="#fff" stroke-width="2"/><circle cx="24" cy="26" r="9" fill="#e03c31" stroke="#8f1d16" stroke-width="1.5"/><path d="M17,22 Q24,26 31,22" fill="none" stroke="#fff" stroke-width="1.4"/></svg></div>
+    <div style="flex:1">
+      <h1>足壘球裁判判決訓練器</h1>
+      <p class="sub">整理自國內中小學足壘球比賽常見規則（各校規則不同，以比賽規程為準）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用。台灣沒有足壘球的全國協會規則，各校、各縣市比賽依自己的競賽規程；題目整理的是國內中小學比賽的常見規定，遇到各校不同的地方（如三振、滑壘、人數、局數）以你們的比賽規程為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">國內足壘球常見規則整理（非協會規則）</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><p class="kbd">沒有協會公告的官方規則文件。</p></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 足壘球內容包（台灣沒有足壘球協會；整理自國內中小學班際比賽常見規則，各校規則不同，自行改寫） ===================== */
+const SPORT={
+  id:"kickball", name:"足壘球", storeKey:"refTrainer:kickball:",
+  title:"足壘球裁判判決訓練器", sub:"整理自國內中小學足壘球比賽常見規則（各校規則不同，以比賽規程為準）",
+  uniform:{shirt:"#1f6b4a",shirtD:"#124a32",pants:"#2a2d33",shorts:true,socks:"#f2f2f2",collar:"#124a32",badge:"#ffd166",floor:"#5c9c45",floor2:"#4a8a38"},
+  artLabel:a=>a==="sig"?"裁判手勢":({"pitch":"投球","kick":"踢球與好壞球","out":"出局","run":"跑壘","game":"賽制與人數"})[a]||a,
+  sigArt:["sig"],
+  cats:["投球","踢球與好壞球","出局","跑壘","賽制與人數"],
+  calls:["好球","壞球","界外球","安打","出局","安全上壘","回原壘","四壞球保送","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷好壞球、出局與跑壘"},
+   {id:"out",kind:"cat",cats:["出局","跑壘"],ic:"🏃",name:"出局與跑壘",desc:"接殺、封殺、觸殺、離壘太早"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"sig",kind:"sig",ic:"✋",name:"裁判手勢",desc:"看手勢描述，說出代表的判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"常見足壘球規則整理"},
+  ],
+  docsInline:`台灣沒有足壘球的全國協會規則，各校、各縣市比賽依自己的競賽規程。這裡整理的是常見規定，實際比賽以規程為準。`,
+  overlays:{},
+};
+
+/* ---------- 球場（俯視示意，本壘在下） ---------- */
+const KBASE=(x,y)=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#fff" stroke="#333" stroke-width=".8" transform="rotate(45 ${x} ${y})"/>`;
+const KFIELD=`<rect width="400" height="300" fill="#1a1613"/><rect x="10" y="10" width="380" height="280" fill="#4f8a3a" opacity=".7"/>
+ <line x1="200" y1="262" x2="372" y2="90" stroke="#fff" stroke-width="2"/><line x1="200" y1="262" x2="28" y2="90" stroke="#fff" stroke-width="2"/>
+ <path d="M200,262 L290,172 L200,82 L110,172 Z" fill="#b5835a" opacity=".55" stroke="#fff" stroke-width="1.6"/>
+ <circle cx="200" cy="180" r="18" fill="#c99a6a" stroke="#fff" stroke-width="1.2"/><rect x="193" y="178" width="14" height="4" fill="#fff"/><text x="200" y="208" font-size="8.5" fill="#fff" text-anchor="middle">投手區</text>
+ <path d="M200,262 L262,200 M200,262 L138,200" stroke="#ffd166" stroke-width="1.4" stroke-dasharray="5 4"/>
+ <path d="M${200-6},262 L200,256 L${200+6},262 L${200+6},268 L${200-6},268 Z" fill="#fff" stroke="#333" stroke-width=".8"/>
+ ${KBASE(290,172)}${KBASE(200,82)}${KBASE(110,172)}
+ <text x="300" y="186" font-size="9" fill="#fff">一壘</text><text x="200" y="74" font-size="9" fill="#fff" text-anchor="middle">二壘</text><text x="84" y="186" font-size="9" fill="#fff">三壘</text><text x="200" y="284" font-size="9" fill="#fff" text-anchor="middle">本壘</text>
+ <text x="340" y="80" font-size="8.5" fill="#fff">界外</text><text x="44" y="80" font-size="8.5" fill="#fff">界外</text>`;
+SPORT.bg={
+  field:{vb:"0 0 400 300",svg:KFIELD,pr:8,br:6,ball:"#e03c31"},
+};
+
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("投球",["pitch"],"足壘球的投手怎麼投球？",["低手把球滾向本壘","高手丟球","踢給打者","彈地一次"],"投手以低手（腰部以下）鐘擺動作，把球沿地面滾向本壘。"),
+ q("投球",["pitch"],"投手投出的球在本壘前彈跳起來，離地很高。",["壞球","好球","界外球","重投不計"],"常見規定：滾地球離地太高（例如超過 20 公分）或彈跳，判壞球。"),
+ q("投球",["pitch"],"投手投球時雙腳都離開了投手板。",["不合規定，應判壞球或重投","合法","打者出局","投手警告"],"常見規定：投球時投手至少一腳要踩在投手板上；違反時多判壞球。"),
+ q("投球",["pitch"],"球還沒被踢出，內野手就跑進投手區。",["守備違規，應制止並依規程處理（多判壞球）","合法","打者出局","比賽繼續"],"常見規定：球被踢出前，內野手不得進入投手區。"),
+
+ q("踢球與好壞球",["kick"],"打者把球踢到一壘線外側的地上。",["界外球","安打","出局","壞球"],"球停在或落在界外區，判界外球；兩好球前算一個好球。"),
+ q("踢球與好壞球",["kick"],"兩好球後，打者把球踢成界外。",["依常見規定：三振出局","界外球不算","保送","重踢"],"常見校內規定：兩好球後再踢成界外判三振出局（與棒壘球不同，各校規定不一）。"),
+ q("踢球與好壞球",["kick"],"打者對滾過本壘的好球沒有踢。",["好球","壞球","界外球","保送"],"在有效範圍的投球，打者沒踢、踢空或踢成界外，都算好球。"),
+ q("踢球與好壞球",["kick"],"打者累計四個壞球。",["保送上一壘","出局","再投一球","對方得分"],"四壞球保送打者上一壘。"),
+ q("踢球與好壞球",["kick"],"打者用手把滾來的球推出去。",["不合規定，打者出局","安打","界外球","重踢"],"足壘球只能用腳踢球，用手擊球不合規定。"),
+ q("踢球與好壞球",["kick"],"打者跑到踢球區外面去踢球。",["打者出局","好球","壞球","重踢"],"常見規定：須在有效踢球區內踢球，區外踢球判出局。"),
+
+ q("出局",["out"],"打者踢出高飛球，被中外野手在落地前接住。",["打者接殺出局","安打","界外球","重踢"],"球在落地前被守備員接住，打者出局。"),
+ q("出局",["out"],"打者踢出滾地球，游擊手傳一壘，一壘手踩壘在打者到達前接到球。",["打者封殺出局","安全上壘","重來","打者回本壘"],"守備員持球踩壘早於打者到達，打者被封殺出局。"),
+ q("出局",["out"],"跑者離壘後在兩壘之間，被持球的守備員碰到身體。",["觸殺出局","安全","回原壘","重來"],"跑者不在壘上時被持球的守備員觸及，判觸殺出局。"),
+ q("出局",["out","run"],"高飛球被接殺時，一壘跑者已經跑到二壘附近，沒有回壘。守備員把球傳回一壘踩壘。",["一壘跑者出局（雙殺）","安全","跑者可留在二壘","重來"],"高飛球被接殺後，跑者必須回原壘；守備方持球踩原壘，跑者出局。"),
+ q("出局",["out"],"界外高飛球在落地前被捕手接住。",["打者接殺出局","界外球，再踢","好球","壞球"],"界外飛球在落地前被接住，打者仍然接殺出局。"),
+ q("出局",["run","out"],"跑者為了上壘故意衝撞守備員。",["跑者出局，其他跑者回原壘","安全上壘","守備妨礙","比賽繼續"],"常見規定：跑者不得故意衝撞守備員，違者出局，其他跑者回原壘。"),
+ q("出局",["out"],"一出局，打者踢出滾地球，三壘跑者往本壘跑，捕手持球踩本壘早於跑者到達。滿壘情況。",["三壘跑者封殺出局","安全得分","回三壘","重來"],"滿壘時跑者被迫進壘，持球踩下一個壘即可封殺。"),
+
+ q("跑壘",["run"],"投手還沒投球，一壘跑者就先離壘往二壘跑。",["離壘太早，跑者回原壘（或依規程出局）","盜壘成功","安全","比賽繼續"],"常見規定：球被踢出前跑者不得離壘；盜壘不被允許，判回原壘。"),
+ q("跑壘",["run"],"打者跑過一壘後馬上回頭，守備員還沒觸殺他。",["安全，可跑過一壘","出局","回本壘","重踢"],"跑過一壘（不轉向二壘）是允許的，回壘途中未被觸殺則安全。"),
+ q("跑壘",["run"],"跑者從二壘跑回本壘時，沒踩三壘直接切過去。",["漏踩壘，守備方申訴可判出局","得分有效","回二壘","比賽繼續"],"跑者必須依序踩壘，漏踩壘經守備方持球踩壘或觸殺申訴可判出局。"),
+ q("跑壘",["run"],"跑者在本壘附近用滑壘的方式衝進本壘。",["依常見校內規定：滑壘判出局","得分","安全","重來"],"為了安全，許多校內比賽規定不得滑壘，滑壘判出局（各校規定不同）。"),
+ q("跑壘",["run"],"球已經回到投手區，跑者還停在兩壘之間。",["跑者要盡快回到壘包，否則可被觸殺出局","可以繼續停著","自動安全","自動出局"],"常見規定：球回到投手區後，跑者須迅速進到下一壘或回原壘。"),
+ q("跑壘",["run"],"球滾過死球線（界外的停止線）。",["比賽暫停，跑者依裁判判定進到壘包","繼續跑","打者出局","重踢"],"常見規定：球越過死球線即停止比賽，跑者須就壘。"),
+
+ q("賽制與人數",["game"],"常見的國小足壘球每隊上場幾人？",["10 人左右，常規定男女人數","5 人","15 人","不限"],"常見校內規則：每隊 10 人上場，並規定男、女生人數；以規程為準。"),
+ q("賽制與人數",["game"],"攻守什麼時候交換？",["三人出局","每 5 分鐘","每踢 10 球","得 3 分"],"每半局三人出局即攻守交換。"),
+ q("賽制與人數",["game"],"跑者怎樣才算得 1 分？",["依序踩一、二、三壘，安全回到本壘","踢到外野","跑到二壘","接殺對方"],"跑者依序通過一、二、三壘並安全回到本壘，得 1 分。"),
+ q("賽制與人數",["game"],"可以穿什麼鞋子比賽？",["一般運動鞋，不可穿釘鞋","足球釘鞋","金屬釘鞋","拖鞋"],"常見規定：禁止金屬釘鞋與足球釘鞋，穿一般運動鞋。"),
+];
+
+/* ---------- 裁判手勢 ---------- */
+const SIGNALS=[
+ ["右手握拳舉起，向下用力一揮","出局"],
+ ["兩手臂向兩側水平伸直","安全上壘"],
+];
+const FIGS={
+  "出局":ref([LD,{s:R0,e:[166,56],w:[150,14],p:"fist",ang:-20}]),
+  "安全上壘":ref([{s:L0,e:[74,98],w:[40,98],p:"flat",ang:-90},{s:R0,e:[166,98],w:[200,98],p:"flat",ang:90}],"","-40 -44 320 342"),
+};
+
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"kb:foul",svg:sceneSVG({bg:"field",e:[{k:"ball",p:H(330,150)}],m:[{t:0,k:"star",x:330,y:150,r:7},{t:0,k:"txt",x:320,y:130,s:"球停在這裡",sz:10}]},1),q:"打者踢出的球停在星號處（一壘線外）。判決？",opts:["界外球","安打","打者出局","壞球"],exp:"球停在界外區為界外球。",art:["kick"]},
+ {key:"kb:force",svg:sceneSVG({bg:"field",e:[{k:"A",lab:"打",p:H(268,194)},{k:"B",lab:"1",p:H(288,172)},{k:"ball",p:H(294,168)}],m:[{t:0,k:"txt",x:250,y:150,s:"一壘手已持球踩壘",sz:10}]},1),q:"打者（橘）還沒到一壘，一壘手（藍）已經持球踩在一壘上。判決？",opts:["打者封殺出局","安全上壘","重踢","回本壘"],exp:"守備員持球踩壘早於打者到達，封殺出局。",art:["out"]},
+];
+
+/* ---------- 動畫片段 ---------- */
+const CLIPS=[
+ {key:"kbc:fly",q:"俯視視角。看球有沒有落地。判決？",opts:["接殺出局","安打","界外球","重踢"],exp:"球在落地前被守備員接住，打者出局。",art:["out"],
+  c:{bg:"field",dur:2.6,e:[{k:"A",lab:"打",p:[[0,206,258],[2.6,250,214]]},{k:"B",lab:"8",p:[[0,200,40],[1.8,214,56],[2.6,214,56]]},{k:"ball",p:[[0,200,256],[1.8,214,58],[2.6,214,58]]}],
+   m:[{t:1.8,k:"star",x:214,y:56,r:7}],caps:[[0,1.8,"打者踢出高飛球"],[1.8,2.6,"中外野手在空中接住"]]}},
+ {key:"kbc:early",q:"俯視視角。注意一壘跑者什麼時候離壘。判決？",opts:["離壘太早，跑者回原壘","盜壘成功","安全","打者出局"],exp:"球被踢出前跑者不得離壘（常見規定）。",art:["run"],
+  c:{bg:"field",dur:2.4,e:[{k:"A",lab:"跑",p:[[0,290,172],[1.0,270,148],[2.4,250,126]]},{k:"B",lab:"1",p:H(200,180)},{k:"ball",p:[[0,200,178],[1.2,200,178],[2.4,200,250]]}],
+   m:[{t:0.8,k:"txt",x:300,y:140,s:"球還沒投出",sz:10,c:"#ffd166"}],caps:[[0,1.2,"跑者先往二壘跑"],[1.2,2.4,"投手這時才投球"]]}},
+];
+
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "pitch":{t:"投球",s:["投手低手把球滾向本壘，投球時一腳踩在投手板上。","滾地球離地太高或彈跳，判壞球。","球被踢出前，內野手不得進入投手區。"]},
+ "kick":{t:"踢球與好壞球",s:["只能用腳踢，須在有效踢球區內。","沒踢、踢空、踢成界外算好球；四壞球保送。","兩好球後踢成界外，很多校內比賽判三振（各校不同）。"]},
+ "out":{t:"出局",s:["接殺：球落地前被接住（界外飛球也算）。","封殺：被迫進壘時，守備員持球先踩壘。","觸殺：跑者離壘時被持球守備員碰到。","高飛被接殺，跑者須回原壘，否則可被踩壘出局。"]},
+ "run":{t:"跑壘",s:["球被踢出前不得離壘；不可盜壘。","可跑過一壘；須依序踩壘，漏踩可被申訴出局。","不得故意衝撞守備員；很多校內比賽禁止滑壘。","球回到投手區或越過死球線，跑者要就壘。"]},
+ "game":{t:"賽制與人數",s:["三人出局攻守交換；依序踩壘回本壘得 1 分。","上場人數、男女人數、局數、提前結束（扣倒）規定依各校規程。","穿一般運動鞋，不可穿釘鞋。"]},
+ "sig":{t:"裁判手勢",s:["出局：握拳向下揮；安全：雙臂向兩側伸直。"]},
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
