@@ -96,6 +96,9 @@
     airVolleyball: { ic: "🏐", name: "氣排球", docs: [
       X("中華民國排球協會 109 年第三屆氣排球競賽規程", "台灣查不到公開的氣排球協會規則全文；國內比賽依各賽會競賽規程", "https://www.ctvba.org.tw/files/articleAttr/20201109140419_QN4gb3aAAc.pdf", "中華民國排球協會"),
     ]},
+    teqball: { ic: "⚽", name: "台克球", docs: [
+      X("FITEQ Official Rules and Regulations（2026，英文）", "台灣查不到台克球協會公告的中文規則；依國際台克球總會官方規則，含 2026-05-16 起的新制", "https://cdn.buttercms.com/7OwLcwmTbKSyWbX8lKSk", "FITEQ 國際台克球總會"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -104,7 +107,7 @@
     "badminton": "badminton", "tabletennis": "tabletennis", "tennis": "tennis", "pickleball": "pickleball",
     "handball": "handball", "icehockey": "icehockey", "woodball": "woodball",
     "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
-    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball",
+    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台克球裁判判決訓練器</title>
+<meta name="description" content="依國際台克球總會（FITEQ）官方規則，含 2026 年 5 月生效的規則修訂">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="台克球裁判判決訓練器">
+<meta property="og:description" content="依國際台克球總會（FITEQ）官方規則，含 2026 年 5 月生效的規則修訂">
+<meta property="og:url" content="https://sport-trainer.pages.dev/teqball.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f6fb;--panel:#ffffff;--panel2:#e3eaf6;--line:#c9d6ec;--ink:#111a2e;--mute:#4e5d78;--orange:#e8551f;--orange2:#b8400f;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(232,85,31,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6,30 Q24,18 42,30 L42,34 Q24,22 6,34 Z" fill="#f2f2f2" stroke="#999" stroke-width="1.2"/><rect x="22.5" y="20" width="3" height="10" fill="#9ad0ff" stroke="#3a6fa0" stroke-width=".6"/><line x1="12" y1="33" x2="12" y2="44" stroke="#555" stroke-width="2"/><line x1="36" y1="33" x2="36" y2="44" stroke="#555" stroke-width="2"/><circle cx="34" cy="11" r="7" fill="#fff" stroke="#222" stroke-width="1.2"/><path d="M34,7 L37,9.5 L36,13 L32,13 L31,9.5 Z" fill="#222"/></svg></div>
+    <div style="flex:1">
+      <h1>台克球裁判判決訓練器</h1>
+      <p class="sub">依國際台克球總會（FITEQ）官方規則，含 2026 年 5 月生效的規則修訂</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代國際台克球總會官方規則。台灣目前查不到台克球協會公告的中文規則，題目依 FITEQ 公開的英文官方規則（2026 年版，與沙灘台克球共用的條文為主）及 2026 年 5 月 16 日生效的修訂。圖片與動畫為示意圖。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">FITEQ 台克球官方規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://cdn.buttercms.com/7OwLcwmTbKSyWbX8lKSk"><b>FITEQ Official Rules and Regulations（2026）</b><span>國際台克球總會官方規則（英文 PDF）</span></a><a class="doc" href="https://www.prnewswire.com/in/news-releases/fiteq-introduces-new-rule-changes-in-teqball-for-2026-302716625.html"><b>FITEQ 2026 規則修訂公告</b><span>每 2 分換發、擦邊重打、殺球出界（英文）</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 台克球內容包（依國際台克球總會 FITEQ 官方規則與 2026 規則修訂，自行改寫） ===================== */
+const TQ_RULES="https://cdn.buttercms.com/7OwLcwmTbKSyWbX8lKSk";
+const SPORT={
+  id:"teqball", name:"台克球", storeKey:"refTrainer:teqball:",
+  title:"台克球裁判判決訓練器", sub:"依國際台克球總會（FITEQ）官方規則，含 2026 年 5 月生效的規則修訂",
+  uniform:{shirt:"#1b1b1f",shirtD:"#0c0c0f",pants:"#1b1b1f",shorts:true,socks:"#1b1b1f",collar:"#e0e0e0",badge:"#ff5a1f",floor:"#3a7bd5",floor2:"#2f6bc5"},
+  artLabel:a=>a==="sig"?"裁判手勢":"第 "+a+" 條",
+  sigArt:["sig"],
+  cats:["發球","觸球","失分犯規","擦網與擦邊","殺球出界","計分與賽制","雙打"],
+  calls:["得分","失分","重發","發球失誤","雙發失誤","重打","黃牌","紅牌（判給對方一分）","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷得分、失誤與重打"},
+   {id:"touch",kind:"cat",cats:["觸球","失分犯規"],ic:"⚽",name:"觸球專練",desc:"三次觸球、同部位、碰桌、手球"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球桌圖做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"sig",kind:"sig",ic:"✋",name:"裁判手勢",desc:"看手勢描述，說出代表的判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的台克球重點"},
+  ],
+  docsInline:`官方規則請見 <a href="${TQ_RULES}">FITEQ Official Rules and Regulations（英文 PDF）</a>。`,
+  overlays:{},
+};
+
+/* ---------- 球場（俯視示意，1 公尺 = 40 px） ---------- */
+const TQCOURT=`<rect width="400" height="240" fill="#1a1613"/><rect x="20" y="20" width="360" height="200" fill="#3a7bd5"/>
+ <line x1="60" y1="20" x2="60" y2="220" stroke="#fff" stroke-width="1.4" stroke-dasharray="6 4"/><line x1="340" y1="20" x2="340" y2="220" stroke="#fff" stroke-width="1.4" stroke-dasharray="6 4"/>
+ <line x1="200" y1="20" x2="200" y2="220" stroke="#fff" stroke-width="1" opacity=".5"/>
+ <rect x="140" y="90" width="120" height="60" rx="6" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+ <path d="M146,96 Q170,120 146,144 M254,96 Q230,120 254,144" fill="none" stroke="#ccc" stroke-width="1"/>
+ <rect x="198" y="86" width="4" height="68" fill="#9ad0ff" stroke="#3a6fa0" stroke-width=".8"/>
+ <text x="60" y="234" font-size="8.5" fill="#ddd" text-anchor="middle">發球線</text><text x="340" y="234" font-size="8.5" fill="#ddd" text-anchor="middle">發球線</text>
+ <text x="200" y="80" font-size="8.5" fill="#fff" text-anchor="middle">球網</text>
+ <text x="100" y="40" font-size="9" fill="#ffd166" text-anchor="middle">A 方</text><text x="300" y="40" font-size="9" fill="#9cc3ff" text-anchor="middle">B 方</text>`;
+SPORT.bg={
+  court:{vb:"0 0 400 240",svg:TQCOURT,pr:9,br:6,ball:"#ffffff"},
+};
+
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("發球",["10"],"A 第一次發球失誤。",["還有第二次發球機會","B 得分","換 B 發球","重打"],"每次發球有兩次機會，連續兩次失誤才是雙發失誤（10）。"),
+ q("發球",["10"],"A 第一、第二次發球都失誤。",["雙發失誤，B 得 1 分","再給一次","重打","警告"],"連續兩次發球失誤為雙發失誤，對方得分（10）。"),
+ q("發球",["10"],"A 第二次發球時用腳背把球發過網。",["發球失誤：第二發不能用腳","合法","重發","B 得分並警告"],"發球可用手、手臂以外的部位觸球一次；第二次發球另外不能用腳（10）。"),
+ q("發球",["10"],"A 第一次發球用腳發，球落在 B 方桌面。",["合法","失誤，不能用腳","重發","B 得分"],"第一次發球可以用手和手臂以外的任何部位，包括腳（10）。"),
+ q("發球",["10"],"A 發球時雙腳都踩在發球線前面。",["發球失誤","合法","重發","警告"],"發球觸球時至少一個身體部位要在發球線後方觸地（10）。"),
+ q("發球",["10"],"A 發球時球碰到網，再落到 B 方桌面。",["發球失誤","合法","重發不計","B 得分並換發"],"發球時球觸網為發球失誤（10；28）。"),
+ q("發球",["10"],"裁判示意後，A 拖了 7 秒才發球。",["發球失誤（超過 5 秒）","合法","警告後重發","B 得分並警告"],"裁判示意後，發球員須在 5 秒內發球（10）。"),
+ q("發球",["10"],"2026 年新規定：每幾分換發球？",["每 2 分","每 4 分","每 5 分","每局換一次"],"2026 年 5 月 16 日起，每 2 分換一次發球（10.1.9）。"),
+ q("發球",["10"],"A 發球的球第一次落在自己這邊的桌面。",["發球失誤","合法","重發","B 得分並警告"],"發球必須先落在對方的桌面（10）。"),
+
+ q("觸球",["9"],"A 用胸部停球、大腿顛一下、再用頭把球頂過去。",["合法（三次觸球，部位都不同）","四次觸球犯規","同部位犯規","重打"],"每次回擊最多觸球三次，不可用手和手臂（9）。"),
+ q("觸球",["9"],"A 觸球四次才把球回到對方桌面。",["失分（超過三次）","合法","重打","警告"],"每次回擊最多觸球三次，含無意的觸球（9；20）。"),
+ q("觸球",["23"],"A 用右腳連續顛兩下，再把球踢過去。",["失分：同一人同部位連續觸球","合法","重打","警告"],"同一名球員不得連續兩次以同一身體部位觸球（23）。"),
+ q("觸球",["24"],"A 上一球用頭回擊，這一球又用頭直接回擊。",["失分：連續兩次以同部位回擊","合法","重打","警告"],"同一方不得連續兩次以同一身體部位回擊（24）。"),
+ q("觸球",["9"],"A 用兩腿把球夾住一下再踢出。",["失分：不可持球","合法","重打","算兩次觸球"],"不得持球或用身體部位夾、帶球（9；20）。"),
+ q("觸球",["9"],"A 不小心讓球碰到肩膀，再用頭回擊。",["合法（肩膀算身體部位，計入觸球）","手臂觸球犯規","重打","失分"],"肩膀可以觸球；無意的觸球也要算在三次觸球內（9；20）。"),
+
+ q("失分犯規",["25"],"A 救球時大腿碰到球桌。",["A 失分","合法","重打","警告"],"觸碰球桌（包括衣物、裝備）即失分（25）。"),
+ q("失分犯規",["26"],"A 跑位時撞到 B。",["A 失分","B 失分","重打","警告"],"觸碰對手即失分（26）。"),
+ q("失分犯規",["27"],"A 用手把球撥回對方桌面。",["A 失分（手球）","合法","重打","警告"],"用手或手臂觸球即失分（27）。"),
+ q("失分犯規",["18"],"A 回擊時身體越過球網的延長線。",["A 失分（違規攻擊）","合法","重打","警告"],"回擊時身體部位或觸球點越過球網延長線，為違規攻擊（18）。"),
+ q("失分犯規",["8"],"A 回擊的球在 B 方桌面彈了兩次，B 沒碰到。",["A 得分","B 得分","重打","擦網重打"],"球在對方桌面彈兩次，該方失分（8）。"),
+ q("失分犯規",["16"],"A 回擊的球打到 B 方桌子的側面（桌面下方）再往下掉。",["A 失分（側邊球）","B 失分","重打","擦邊重打"],"球打到桌子側面、桌面以下再往下掉為側邊球，打球方失分（16）。"),
+ q("失分犯規",["19"],"A 的球從球網延長線外側繞過，落到 B 方桌面。",["A 失分（違規回擊）","合法","重打","B 失分"],"球在落到對方桌面前，從球網上緣延長線以下或旁邊通過，為違規回擊（19）。"),
+
+ q("擦網與擦邊",["28"],"比賽中 A 的回擊擦到網，落在 B 方桌面彈一次。",["合法，比賽繼續","重打","A 失分","B 失分"],"比賽中擦網後彈一次是合法回擊（28）。"),
+ q("擦網與擦邊",["28"],"比賽中 A 的回擊擦網後，在 B 方桌面彈了兩次。",["A 得分","重打","B 得分","A 失分"],"擦網後在對方桌面彈兩次，回擊方得分（28）。"),
+ q("擦網與擦邊",["28"],"比賽中 A 的回擊擦網後在 B 方桌面連彈三次以上。",["重打，不計分","A 得分","B 得分","A 失分"],"擦網後彈三次以上或滾過網，重打不計分（28；14）。"),
+ q("擦網與擦邊",["15"],"比賽中 A 的球打到 B 方桌緣（擦邊），彈到地上。",["重打","A 得分","B 得分","A 失分"],"擦邊球重打（15）。2026 年起：在第一發後發生，重打第一發；在第二發後發生，重打第二發。"),
+ q("擦網與擦邊",["15"],"A 發球連續兩次都擦邊。",["發球失誤","再重發","A 得分","重打第二發"],"發球時連續兩次擦邊算發球失誤（15）。"),
+
+ q("殺球出界",["17"],"2026 年新規定：每局每位球員（或每組）可以有幾次「殺球出界」？",["2 次","1 次","3 次","不限"],"每局可有兩次把球殺出比賽區域的殺球，超過的就失分；每局重新計算（17）。"),
+ q("殺球出界",["17"],"A 這一局已經用掉 2 次殺球出界，又殺了一球飛出比賽區域。",["A 失分","合法，算得分","重打","警告"],"每局超過兩次殺球出界，該球失分（17）。"),
+ q("殺球出界",["17"],"上一局 A 用掉 2 次殺球出界。新的一局 A 還有幾次？",["2 次（每局重算）","0 次","1 次","整場只有 2 次"],"殺球出界次數每局重新計算（17）。"),
+
+ q("計分與賽制",["6"],"一局打到幾分？",["12 分","11 分","21 分","15 分"],"每局 12 分，三局兩勝（6）。"),
+ q("計分與賽制",["6","12"],"第一局比分 11：11，A 再得一分。",["A 以 12：11 贏得第一局","要領先 2 分","打到 15 分","重打"],"第一局可以 12：11 結束（12）。"),
+ q("計分與賽制",["6","12"],"決勝局 11：11，A 再得一分 12：11。",["還沒結束，決勝局要領先 2 分","A 贏","重打","延長 1 分鐘"],"決勝局必須領先 2 分才贏（6）。"),
+ q("計分與賽制",["12"],"決勝局什麼時候換邊？",["領先方得到 6、12、18 分時","每 4 分","不換","局中換一次"],"每局結束換邊；決勝局在領先方 6、12、18 分時再換邊（12）。"),
+ q("計分與賽制",["29"],"一場三局兩勝的比賽，每方可以請幾次暫停？",["1 次，1 分鐘","每局 1 次","2 次 30 秒","不能暫停"],"三局兩勝的比賽每方一次 1 分鐘暫停，用「T」手勢請求（29）。"),
+ q("計分與賽制",["29"],"受傷暫停每次多久？",["3 分鐘，每場最多兩次","1 分鐘","10 分鐘，不限次","沒有受傷暫停"],"受傷暫停 3 分鐘，每場最多兩次，其中一次可延長到 10 分鐘（29）。"),
+ q("計分與賽制",["34"],"A 第一次出現違反運動精神的行為。",["黃牌警告","紅牌，判給 B 一分","直接取消資格","不處理"],"第一次違反運動精神給黃牌警告；第二次或嚴重違規給紅牌並判給對方一分（34）。"),
+
+ q("雙打",["13"],"雙打時，A1 自己觸球三次就把球回過去，整個來回 A2 都沒碰到球。",["A 方失分：雙打要傳給隊友","合法","重打","警告"],"雙打一方在回擊中必須把球傳給隊友，不能由同一人包辦（13）。"),
+ q("雙打",["10"],"雙打發球時，接發球方不是接發球員的那一人先碰到球。",["發球方得分","合法","重發","接發方得分"],"雙打只有接發球員可以先觸球，另一人先碰則發球方得分（10.4.2）。"),
+ q("雙打",["23"],"雙打時 A1 用頭傳給 A2，A2 也用頭回擊過去。",["合法：隊友可以用同一部位傳接","失分：同部位","重打","警告"],"同一人不可連續以同部位觸球，但隊友之間傳球可以用同一部位（23）。"),
+];
+
+/* ---------- 裁判手勢 ---------- */
+const SIGNALS=[
+ ["高舉黃色卡片","黃牌警告"],
+ ["高舉紅色卡片，判給對方一分","紅牌（判給對方一分）"],
+];
+const FIGS={
+  "黃牌警告":ref([LD,{s:R0,e:[162,50],w:[170,4],p:"card:#ffd400",ang:4}]),
+  "紅牌（判給對方一分）":ref([LD,{s:R0,e:[162,50],w:[170,4],p:"card:#e02424",ang:4}]),
+};
+
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"tq:serve",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"A",p:H(90,120)},{k:"ball",p:[[0,96,112],[1,230,110]]}],m:[{t:0,k:"arrow",x:98,y:112,x2:226,y2:110},{t:0,k:"txt",x:90,y:150,s:"A 在發球線前發球",sz:10}]},1),q:"A 在圖中位置（發球線前）發球。判決？",opts:["發球失誤","合法","重發","B 得分並警告"],exp:"發球時至少一個身體部位要在發球線後方觸地（10）。",art:["10"]},
+ {key:"tq:table",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"A",p:H(150,154)}],m:[{t:0,k:"star",x:150,y:148,r:6},{t:0,k:"txt",x:120,y:190,s:"A 的膝蓋碰到桌子",sz:10}]},1),q:"A 救球時膝蓋碰到球桌（星號處）。判決？",opts:["A 失分","合法","重打","警告"],exp:"觸碰球桌即失分（25）。",art:["25"]},
+];
+
+/* ---------- 動畫片段 ---------- */
+const CLIPS=[
+ {key:"tqc:four",q:"俯視視角。數數看 A 碰了幾次球。判決？",opts:["失分：超過三次觸球","合法","重打","同部位犯規"],exp:"每次回擊最多觸球三次（9）。",art:["9"],
+  c:{bg:"court",dur:4.4,e:[{k:"A",lab:"A",p:H(100,120)},{k:"ball",p:[[0,104,100],[1,104,108],[2,104,100],[3,104,108],[4.4,230,118]]}],
+   m:[{t:0,k:"num",x:60,y:60,s:"1"},{t:1,k:"num",x:80,y:60,s:"2"},{t:2,k:"num",x:100,y:60,s:"3"},{t:3,k:"num",x:120,y:60,s:"4"}],caps:[[0,3,"A：胸、大腿、頭、腳"],[3,4.4,"把球踢回對方桌面"]]}},
+ {key:"tqc:net",q:"俯視視角。A 的回擊擦網，數數看在 B 方桌面彈了幾次。判決？",opts:["A 得分（擦網後彈兩次）","重打","B 得分","A 失分"],exp:"比賽中擦網後在對方桌面彈兩次，回擊方得分（28）。",art:["28"],
+  c:{bg:"court",dur:2.8,e:[{k:"A",lab:"A",p:H(110,120)},{k:"B",lab:"B",p:H(310,120)},{k:"ball",p:[[0,116,118],[0.9,200,112],[1.4,224,116],[1.9,240,120],[2.8,262,126]]}],
+   m:[{t:0.9,k:"star",x:200,y:112,r:5},{t:1.4,k:"num",x:224,y:100,s:"1"},{t:1.9,k:"num",x:244,y:100,s:"2"}],caps:[[0,0.9,"A 回擊"],[0.9,1.4,"球擦到網"],[1.4,2.8,"在 B 方桌面彈了兩次"]]}},
+];
+
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "1":{t:"球桌與球網",s:["球桌長 3 公尺、寬 1.5 公尺（含網 1.7 公尺），含網高 90 公分；桌面呈弧形。","球網為壓克力，厚 2 公分，高出桌面 14 公分。"]},
+ "3":{t:"球",s:["5 號球，周長 67～69 公分、重 370～400 公克。"]},
+ "6":{t:"計分",s:["每局 12 分，三局兩勝；決勝局須領先 2 分。"]},
+ "8":{t:"失分",s:["球在對方桌面彈兩次，該方失分。"]},
+ "9":{t:"觸球",s:["每次回擊最多三次觸球（含無意觸球），不可用手和手臂，不可持球。"]},
+ "10":{t:"發球",s:["拋球後在空中觸球一次，不可用手、手臂；第二發也不可用腳。","兩次機會，連續失誤為雙發失誤；裁判示意後 5 秒內發球。","觸球時至少一個身體部位在發球線後觸地；球須先落在對方桌面，觸網為失誤。","2026 年起每 2 分換發；雙打只有接發球員可先觸球。"]},
+ "12":{t:"局與換邊",s:["第一局可 12：11 結束；決勝局 12：12 後每分換發。","每局換邊，決勝局在領先方 6、12、18 分時換邊。"]},
+ "13":{t:"雙打",s:["每 2 分輪換；回擊中須傳給隊友。"]},
+ "15":{t:"擦邊球",s:["擦邊球重打；2026 年起依第一發或第二發重打。","發球連續兩次擦邊為失誤。"]},
+ "16":{t:"側邊球",s:["球打到桌子側面、桌面以下再往下掉，打球方失分。"]},
+ "17":{t:"殺球出界（2026 年修訂）",s:["每局每位（每組）可有兩次殺球出界，超過即失分，每局重算。"]},
+ "18":{t:"違規攻擊",s:["回擊時身體或觸球點越過球網延長線。"]},
+ "19":{t:"違規回擊",s:["球從球網上緣延長線以下或旁邊通過。"]},
+ "23":{t:"連續觸球",s:["同一人不可連續以同部位觸球；隊友間傳球可用同部位。"]},
+ "24":{t:"重複回擊",s:["同一方不可連續兩次以同部位回擊。"]},
+ "25":{t:"觸桌",s:["碰到球桌（含衣物裝備）即失分。"]},
+ "26":{t:"觸碰對手",s:["碰到對手即失分。"]},
+ "27":{t:"手球",s:["用手或手臂觸球即失分。"]},
+ "28":{t:"擦網",s:["發球擦網為失誤；比賽中擦網彈一次合法，彈兩次回擊方得分，三次以上或滾過網重打。"]},
+ "29":{t:"暫停與休息",s:["熱身 1 分鐘、局間 1 分鐘；三局兩勝每方一次 1 分鐘暫停。","受傷暫停 3 分鐘，每場最多兩次，一次可延至 10 分鐘。"]},
+ "34":{t:"罰則",s:["黃牌警告；紅牌判給對方一分；嚴重者取消比賽或資格。"]},
+ "sig":{t:"裁判手勢",s:["黃牌：警告；紅牌：判給對方一分。"]},
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
