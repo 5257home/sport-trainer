@@ -58,6 +58,7 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
 .gchip.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
 .ghead{font-size:1rem;margin:18px 0 8px;display:flex;align-items:center;gap:8px}.ghead:first-child{margin-top:0}
 .ghead small{color:var(--mute);font-weight:400}
+.gnote{margin:-4px 0 10px;color:var(--mute);font-size:.85rem}
 .navbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 14px}
 .navbtn{display:flex;gap:10px;align-items:center;text-decoration:none;color:#fff;border-radius:14px;padding:12px 16px;font-size:1rem;box-shadow:0 3px 10px rgba(20,33,61,.15);transition:.15s}
 .navbtn:hover{transform:translateY(-2px);filter:brightness(1.07)}
@@ -131,7 +132,7 @@ function draw(){
   document.getElementById("gchips").innerHTML=groups.length>1?[["all","全部"],...groups.map(([g])=>g)].map(([k,n])=>`<button class="gchip ${k===grp?"on":""}" data-g="${k}">${n}</button>`).join(""):"";
   document.querySelectorAll(".gchip").forEach(b=>b.onclick=()=>{grp=b.dataset.g;try{localStorage.setItem("refHub:grp",grp)}catch(e){};draw()});
   document.getElementById("grid").innerHTML=groups.filter(([g])=>grp==="all"||g[0]===grp).map(([g,l])=>
-    `${groups.length>1?`<h2 class="ghead">${g[1]} <small>${l.length} 項${g[2]?"・"+g[2]:""}</small></h2>`:""}<div class="grid">${l.map(card).join("")}</div>`).join("");
+    `${groups.length>1?`<h2 class="ghead">${g[1]} <small>${l.length} 項</small></h2>${g[2]?`<p class="gnote">${g[2]}</p>`:""}`:""}<div class="grid">${l.map(card).join("")}</div>`).join("");
 }
 draw();
 /* 新規則專區：各頁的新規則模式（網址加 ?mode= 直接開始） */
