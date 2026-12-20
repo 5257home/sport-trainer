@@ -161,20 +161,33 @@ function dailyCard(){
   const D=mem.daily,done=D.last===dayStr(),st=dailyStreak();
   return `<button class="mode daily" data-m="daily"><div class="ic">🔥</div><h3>每日 10 題</h3><p>${done?"今天已完成，明天再來保持連續紀錄！也可以再練一次。":"每天花 3 分鐘：錯題優先，再加上隨機題目。"}</p><div class="best">${st?`已連續 ${st} 天`:"今天開始第 1 天"}${D.best>1?`　最長 ${D.best} 天`:""}</div></button>`;
 }
-/* 模擬考：像正式筆試，一次最多 50 題、限時（每題 48 秒），中途不給答案，考完才看分數、各類別弱點與解說 */
-const EXAM_MAX=50,EXAM_SEC=48,EXAM_PASS=70;let examEnd=0,eId=null;
-const examName="模擬考";
-function examPool(){
-  const by={};allPool().filter(q=>!q.c).forEach(q=>{(by[q.cat]=by[q.cat]||[]).push(q)});
-  const L=Object.values(by).map(shuffle),out=[];
-  while(out.length<EXAM_MAX&&L.some(l=>l.length))L.forEach(l=>{if(l.length&&out.length<EXAM_MAX)out.push(l.pop())});
-  return out;
+/* 模擬考：像正式筆試，一次最多 50 題、限時（每題 48 秒），中途不給答案，考完才看分數、各類別弱點與解說。
+   分 C／B／A 級：及格線 70／80／85，越高級進階題比例越高；A 級（及頁面設 EN_ALL 時每級）加考英文術語題（頁面提供 EN_TERMS：[英文, 中文]） */
+const EXAM_MAX=50,EXAM_SEC=48;let examEnd=0,eId=null;
+const EXAM_LV={exam:{lv:"C",pass:70,basic:.7},examB:{lv:"B",pass:80,basic:.5},examA:{lv:"A",pass:85,basic:.3}};
+const isEx=id=>!!EXAM_LV[id];
+const exName=id=>"模擬考・"+EXAM_LV[id].lv+" 級";
+const EN=(typeof EN_TERMS!=="undefined")?EN_TERMS:[];
+function enQ(){return EN.map(([e,z])=>({cat:"英文術語",key:"en:"+e,lv:"adv",q:`「${e}」的中文是？`,opts:[z,...shuffle(EN.filter(x=>x[1]!==z)).slice(0,3).map(x=>x[1])],exp:`${e}＝${z}。`}))}
+function examPool(id){
+  const L0=EXAM_LV[id],enOn=EN.length>=4&&(L0.lv==="A"||(typeof EN_ALL!=="undefined"&&EN_ALL));
+  const en=enOn?shuffle(enQ()).slice(0,4):[], max=EXAM_MAX-en.length;
+  const all=allPool().filter(q=>!q.c),nb=Math.round(Math.min(max,all.length)*L0.basic);
+  /* 先依基礎／進階比例挑，再各類別平均 */
+  const pick=(arr,n)=>{const by={};arr.forEach(q=>{(by[q.cat]=by[q.cat]||[]).push(q)});const L=Object.values(by).map(shuffle),out=[];
+    while(out.length<n&&L.some(l=>l.length))L.forEach(l=>{if(l.length&&out.length<n)out.push(l.pop())});return out};
+  const B=all.filter(q=>lvOf(q)==="basic"),A=all.filter(q=>lvOf(q)!=="basic");
+  let out=pick(B,nb);out=out.concat(pick(A,max-out.length));
+  if(out.length<max){const k=new Set(out.map(keyOf));out=out.concat(pick(all.filter(q=>!k.has(keyOf(q))),max-out.length))}
+  return shuffle(out.concat(en));
 }
 function examCard(){
   let n=0;try{n=Math.min(EXAM_MAX,allPool().filter(q=>!q.c).length)}catch(e){return ""} /* 題庫還沒載入完（第一次 renderHome）先不顯示 */
-  const H=store.get("exam",[]);if(n<10)return "";
-  const last=H[0];
-  return `<button class="mode daily" data-m="exam"><div class="ic">📝</div><h3>${examName}</h3><p>考照筆試練習：${n} 題、限時 ${Math.round(n*EXAM_SEC/60)} 分鐘，各類別平均出題，交卷才看答案與弱點分析。</p><div class="best">${last?`上次 ${last.pct} 分${last.pct>=EXAM_PASS?" ✓":""}　最佳 ${Math.max(...H.map(h=>h.pct))} 分`:`${EXAM_PASS} 分及格（C 級標準）`}</div></button>`;
+  if(n<10)return "";
+  const H=store.get("exam",[]);
+  const btn=id=>{const L=EXAM_LV[id],h=H.filter(x=>(x.lv||"C")===L.lv),last=h[0];
+    return `<button class="exlv" data-m="${id}"><b>${L.lv} 級</b><small>${L.pass} 分及格</small><small>${last?`上次 ${last.pct}${last.pct>=L.pass?" ✓":""}・最佳 ${Math.max(...h.map(x=>x.pct))}`:"還沒考過"}</small></button>`};
+  return `<div class="mode daily exam"><div class="ic">📝</div><h3>模擬考</h3><p>考照筆試練習：最多 ${EXAM_MAX} 題、每題 ${EXAM_SEC} 秒，各類別平均出題，交卷才看答案與弱點分析。級數越高，進階題越多${EN.length>=4?(typeof EN_ALL!=="undefined"&&EN_ALL?"；每級都加考英文術語":"；A 級加考英文術語"):""}。</p><div class="exlvs">${btn("exam")}${btn("examB")}${btn("examA")}</div></div>`;
 }
 function examTick(){const t=$("#timer"),s=Math.max(0,Math.round((examEnd-Date.now())/1000));
   t.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");t.classList.toggle("low",s<=60);
@@ -184,7 +197,7 @@ function renderHome(){
     const b=mem.best[m.id];
     return `<button class="mode" data-m="${m.id}"><div class="ic">${m.ic}</div><h3>${m.name}${m.nw?'<span class="new">新</span>':""}</h3><p>${m.desc}</p>${b!=null&&!["vid","rules","learn","board","tool","sigbook"].includes(m.kind)?`<div class="best">最佳正確率 ${b}%</div>`:""}</button>`;
   }).join("");
-  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));
+  document.querySelectorAll(".mode[data-m],.exlv").forEach(b=>b.onclick=()=>start(b.dataset.m));
   $("#countChips").innerHTML=[10,20,"全部"].map(n=>`<button class="chip ${n===qCount?"on":""}" data-n="${n}">${n}${n==="全部"?"":" 題"}</button>`).join("");
   document.querySelectorAll("#countChips .chip").forEach(c=>c.onclick=()=>{qCount=c.dataset.n==="全部"?"全部":+c.dataset.n;renderHome()});
   $("#catChips").innerHTML=S.cats.map(c=>`<button class="chip ${selCats.has(c)?"on":""}" data-c="${c}">${c}</button>`).join("");
@@ -202,7 +215,7 @@ $("#clearWrong").onclick=()=>{if(!mem.wrong.length||!confirm("確定清空全部
 /* ===================== 出題 ===================== */
 function start(id){
   mode=id;
-  const m=S.modes.find(x=>x.id===id)||{kind:id==="daily"?"daily":id==="exam"?"exam":"review",name:id==="exam"?examName:undefined};
+  const m=S.modes.find(x=>x.id===id)||{kind:id==="daily"?"daily":isEx(id)?"exam":"review",name:isEx(id)?exName(id):undefined};
   if(typeof MODE_HOOKS!=="undefined"&&MODE_HOOKS[m.kind]){MODE_HOOKS[m.kind](m);return}
   if(m.kind==="vid"){show("vid");return}
   if(m.kind==="rules"){$("#ruleSearch").value="";renderRules();show("rules");return}
@@ -222,7 +235,7 @@ function start(id){
     const all=allPool(), w=shuffle(all.filter(q=>mem.wrong.includes(keyOf(q)))).slice(0,5), wk=new Set(w.map(keyOf));
     pool=[...w,...shuffle(all.filter(q=>!wk.has(keyOf(q))&&!q.c))].slice(0,10);
   }
-  else if(m.kind==="exam") pool=examPool();
+  else if(m.kind==="exam") pool=examPool(id);
   else pool=allPool().filter(q=>mem.wrong.includes(keyOf(q)));
   if(lvSel!=="all"&&m.kind!=="review"&&m.kind!=="daily"&&m.kind!=="exam"){const f=pool.filter(q=>lvOf(q)===lvSel);if(f.length)pool=f}
   pool=shuffle(pool);
@@ -297,8 +310,8 @@ function renderQ(){
   if(m.kind==="blitz"){
     tLeft=10; $("#timer").classList.remove("hidden"); tick();
     tId=setInterval(()=>{tLeft--;tick();if(tLeft<=0){clearInterval(tId);answer(-1)}},1000);
-  } else if(mode!=="exam") $("#timer").classList.add("hidden");
-  if(mode==="exam")$("#progTxt").textContent=`${idx+1} / ${deck.length}`;
+  } else if(!isEx(mode)) $("#timer").classList.add("hidden");
+  if(isEx(mode))$("#progTxt").textContent=`${idx+1} / ${deck.length}`;
 }
 function tick(){const t=$("#timer");t.textContent=tLeft+"s";t.classList.toggle("low",tLeft<=3)}
 function answer(i){
@@ -312,7 +325,7 @@ function answer(i){
   });
   const right=q.order.find(o=>o.ok).t;
   const k=keyOf(q);let wn="";
-  if(mode==="exam"){ /* 模擬考：不顯示對錯，直接下一題 */
+  if(isEx(mode)){ /* 模擬考：不顯示對錯，直接下一題 */
     if(!ok)wrongAdd(k);else if(mem.wrong.includes(k)){mem.hits[k]=(mem.hits[k]||0)+1;if(mem.hits[k]>=WRONG_NEED)wrongDrop([k])}
     wrongSave();log.push({q,ok,picked:i>=0?q.order[i].t:"（未作答）",right});
     document.querySelectorAll(".opt").forEach((b,j)=>{if(j===i)b.classList.add("picked")});
@@ -330,32 +343,32 @@ $("#nextBtn").onclick=next;
 function next(){ if(idx<deck.length-1){idx++;renderQ()} else finish() }
 function finish(){
   if(eId){clearInterval(eId);eId=null}
-  if(mode==="exam")for(let j=log.length;j<deck.length;j++){const q=deck[j];log.push({q,ok:false,picked:"（未作答）",right:q.order.find(o=>o.ok).t})}
+  if(isEx(mode))for(let j=log.length;j<deck.length;j++){const q=deck[j];log.push({q,ok:false,picked:"（未作答）",right:q.order.find(o=>o.ok).t})}
   const pct=Math.round(correct/deck.length*100);
-  if(mode!=="review"&&mode!=="daily"&&mode!=="exam"&&(mem.best[mode]==null||pct>mem.best[mode])){mem.best[mode]=pct;store.set("best",mem.best)}
+  if(mode!=="review"&&mode!=="daily"&&!isEx(mode)&&(mem.best[mode]==null||pct>mem.best[mode])){mem.best[mode]=pct;store.set("best",mem.best)}
   let dailyMsg="";
   if(mode==="daily"){const D=mem.daily,t=dayStr();
     if(D.last!==t){D.streak=dailyStreak()+1;D.last=t;D.best=Math.max(D.best||0,D.streak);store.set("daily",D);dailyMsg=`🔥 今日完成！已連續 ${D.streak} 天。`}
     else dailyMsg=`今天已經完成過了（連續 ${D.streak} 天）。`}
-  $("#resMode").textContent=(S.modes.find(m=>m.id===mode)||{name:mode==="daily"?"每日 10 題":mode==="exam"?examName:"錯題複習"}).name+"　結果";
+  $("#resMode").textContent=(S.modes.find(m=>m.id===mode)||{name:mode==="daily"?"每日 10 題":isEx(mode)?exName(mode):"錯題複習"}).name+"　結果";
   $("#resScore").textContent=pct+"%";
   $("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+(pct>=90?"判得很穩，可以挑戰限時模式！":pct>=70?"不錯，再複習錯題就更扎實了。":"先看下面的解說，再練一次。")+(dailyMsg?" "+dailyMsg:"");
   let examMsg="";
-  if(mode==="exam"){const H=store.get("exam",[]),used=Math.round((Date.now()-(examEnd-deck.length*EXAM_SEC*1000))/1000);
-    H.unshift({pct,n:deck.length,at:Date.now()});store.set("exam",H.slice(0,10));
-    examMsg=`${pct>=EXAM_PASS?"✅ 達到 "+EXAM_PASS+" 分及格線（C 級標準；B 級 80、A 級 85）。":"❌ 未達 "+EXAM_PASS+" 分及格線，先看下面最弱的類別。"} 用時 ${Math.floor(Math.min(used,deck.length*EXAM_SEC)/60)} 分 ${Math.min(used,deck.length*EXAM_SEC)%60} 秒。答錯的題目已收進錯題本。`+(H.length>1?` 近 ${Math.min(H.length,5)} 次：${H.slice(0,5).map(h=>h.pct).join("、")} 分。`:"")}
+  if(isEx(mode)){const L=EXAM_LV[mode],H=store.get("exam",[]),used=Math.min(deck.length*EXAM_SEC,Math.round((Date.now()-(examEnd-deck.length*EXAM_SEC*1000))/1000));
+    H.unshift({pct,n:deck.length,lv:L.lv,at:Date.now()});store.set("exam",H.slice(0,30));const h=H.filter(x=>(x.lv||"C")===L.lv);
+    examMsg=`${pct>=L.pass?"✅ 達到 "+L.lv+" 級 "+L.pass+" 分及格線。":"❌ 未達 "+L.lv+" 級 "+L.pass+" 分及格線，先看下面最弱的類別。"} 用時 ${Math.floor(used/60)} 分 ${used%60} 秒。答錯的題目已收進錯題本。`+(h.length>1?` ${L.lv} 級近 ${Math.min(h.length,5)} 次：${h.slice(0,5).map(x=>x.pct).join("、")} 分。`:"")}
   if(examMsg)$("#resMsg").textContent=`答對 ${correct} / ${deck.length} 題。`+examMsg;
   const by={};
   log.forEach(l=>{by[l.q.cat]=by[l.q.cat]||[0,0];by[l.q.cat][1]++;if(l.ok)by[l.q.cat][0]++});
-  $("#resTable").innerHTML="<tr><th>類別</th><th>答對</th><th>正確率</th></tr>"+Object.entries(by).sort((a,b)=>mode==="exam"?a[1][0]/a[1][1]-b[1][0]/b[1][1]:0).map(([c,[a,n]])=>`<tr><td>${c}</td><td>${a}/${n}</td><td>${Math.round(a/n*100)}%</td></tr>`).join("");
+  $("#resTable").innerHTML="<tr><th>類別</th><th>答對</th><th>正確率</th></tr>"+Object.entries(by).sort((a,b)=>isEx(mode)?a[1][0]/a[1][1]-b[1][0]/b[1][1]:0).map(([c,[a,n]])=>`<tr><td>${c}</td><td>${a}/${n}</td><td>${Math.round(a/n*100)}%</td></tr>`).join("");
   const wrong=log.filter(l=>!l.ok);
   $("#resReview").innerHTML=wrong.length?`<div class="label">答錯的題目</div>`+wrong.map(l=>`<details><summary>${l.q.q}</summary>${l.q.svg?`<div class="media">${l.q.svg}</div>`:""}<p>你的答案：${l.picked}<br>正確答案：<b>${l.right}</b></p><p class="kbd">${l.q.exp}</p>${ruleBlock(l.q)}</details>`).join(""):"";
   show("result");
   if(HW&&mode===new URLSearchParams(location.search).get("mode"))submitHw(pct,correct,deck.length);
 }
-$("#againBtn").onclick=()=>mode==="exam"?start("exam"):start(mode==="review"&&!mem.wrong.length?S.modes[0].id:mode);
+$("#againBtn").onclick=()=>isEx(mode)?start(mode):start(mode==="review"&&!mem.wrong.length?S.modes[0].id:mode);
 $("#homeBtn").onclick=()=>{renderHome();show("home")};
-$("#quitBtn").onclick=()=>{if(mode==="exam"&&log.length&&!confirm("要離開模擬考嗎？這次作答不會計分。"))return;renderHome();show("home")};
+$("#quitBtn").onclick=()=>{if(isEx(mode)&&log.length&&!confirm("要離開模擬考嗎？這次作答不會計分。"))return;renderHome();show("home")};
 $("#rulesBack").onclick=()=>{renderHome();show("home")};
 $("#ruleSearch").oninput=e=>renderRules(e.target.value);
 document.addEventListener("keydown",e=>{
@@ -364,7 +377,7 @@ document.addEventListener("keydown",e=>{
     if(e.key===" "&&P.c){e.preventDefault();togglePlay();return}
     const optsOpen=!$("#opts").classList.contains("hidden");
     if(!answered&&optsOpen&&/^[1-4]$/.test(e.key))answer(+e.key-1);
-    else if(answered&&e.key==="Enter"&&mode!=="exam")next();
+    else if(answered&&e.key==="Enter"&&!isEx(mode))next();
   }
 });
 
@@ -698,9 +711,9 @@ pruneWrong();renderHome();
 /* 網址帶 ?mode=模式代號（可加 &n=題數）會直接開始該模式：首頁的「繼續上次練習」、新規則專區與教練作業都用這個 */
 /* 球隊頁要列出本頁可指派的練習模式時，用隱藏框架開 ?listmodes=1 */
 if(new URLSearchParams(location.search).get("listmodes")&&parent!==window){
-  try{parent.postMessage({type:"rhModes",app:S.id,modes:[["daily","每日 10 題"],["exam",examName],...S.modes.filter(m=>!["vid","rules","learn","board","tool","sigbook"].includes(m.kind)).map(m=>[m.id,m.name])]},location.origin)}catch(e){}
+  try{parent.postMessage({type:"rhModes",app:S.id,modes:[["daily","每日 10 題"],...Object.keys(EXAM_LV).map(k=>[k,exName(k)]),...S.modes.filter(m=>!["vid","rules","learn","board","tool","sigbook"].includes(m.kind)).map(m=>[m.id,m.name])]},location.origin)}catch(e){}
 }
 (()=>{const q=new URLSearchParams(location.search),id=q.get("mode");if(!id||q.get("tac")||q.get("listmodes"))return;
-  if(id!=="daily"&&id!=="review"&&id!=="exam"&&!S.modes.some(m=>m.id===id))return;
+  if(id!=="daily"&&id!=="review"&&!isEx(id)&&!S.modes.some(m=>m.id===id))return;
   const n=q.get("n");if(n)qCount=n==="all"?"全部":Math.max(1,+n||10);
   start(id);})();

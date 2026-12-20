@@ -105,3 +105,7 @@ video{width:100%;border-radius:12px;margin-top:10px;background:#000}
 }
 
 .opt.picked{border-color:var(--orange);background:var(--panel2)}
+.mode.exam{cursor:default}
+.exlvs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.exlv{all:unset;cursor:pointer;text-align:center;padding:8px 4px;border-radius:12px;border:1px solid var(--orange);background:var(--panel);color:var(--ink)}
+.exlv:hover{background:var(--panel2)}.exlv b{display:block;color:var(--orange);font-size:1.05rem}.exlv small{display:block;font-size:.74rem;color:var(--mute);line-height:1.35}
