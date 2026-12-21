@@ -18,7 +18,7 @@ const WRONG_NEED=2;
 function wrongAdd(k){if(!mem.wrong.includes(k))mem.wrong.push(k);mem.hits[k]=0;mem.at[k]=Date.now();delete mem.rm[k]}
 function wrongDrop(keys){const t=Date.now();keys.forEach(k=>{delete mem.hits[k];delete mem.at[k];mem.rm[k]=t});mem.wrong=mem.wrong.filter(x=>!keys.includes(x));
   const e=Object.entries(mem.rm);if(e.length>800)mem.rm=Object.fromEntries(e.sort((x,y)=>y[1]-x[1]).slice(0,800))}
-/* 教練指派的作業：網址帶 &hw=球隊.作業，做完自動把成績交給球隊（要登入） */
+/* 教練指派的作業：網址帶 &hw=團隊.作業，做完自動把成績交給團隊（要登入） */
 const HW=(()=>{const v=new URLSearchParams(location.search).get("hw"),m=v&&v.match(/^([A-Za-z0-9_-]{1,40})\.([A-Za-z0-9_-]{1,40})$/);return m?{tid:m[1],hid:m[2]}:null})();
 async function submitHw(pct,ok,total){
   const el=$("#resMsg"),say=t=>{el.textContent+=" "+t};
@@ -31,7 +31,7 @@ async function submitHw(pct,ok,total){
     await F.setDoc(ref,{...best,tries,at:F.serverTimestamp(),displayName:RH.user.displayName||""});
     say(`📝 作業已交給教練（第 ${tries} 次，最佳 ${best.score}%）。`);
     if(window.navBadgeRefresh)navBadgeRefresh();
-  }catch(e){console.warn(e);say("📝 作業送出失敗："+(e.code||e.message)+"，請確認你還在這支球隊。")}
+  }catch(e){console.warn(e);say("📝 作業送出失敗："+(e.code||e.message)+"，請確認你還在這個團隊。")}
 }
 function wrongSave(){store.set("wrongHits",mem.hits);store.set("wrongAt",mem.at);store.set("wrongRm",mem.rm);store.set("wrong",mem.wrong)}
 const $=s=>document.querySelector(s);
@@ -795,7 +795,7 @@ if(BDC){
 /* 載入完成後清掉已不存在的舊錯題（要等所有題庫函式都準備好） */
 pruneWrong();renderHome();
 /* 網址帶 ?mode=模式代號（可加 &n=題數）會直接開始該模式：首頁的「繼續上次練習」、新規則專區與教練作業都用這個 */
-/* 球隊頁要列出本頁可指派的練習模式時，用隱藏框架開 ?listmodes=1 */
+/* 團隊頁要列出本頁可指派的練習模式時，用隱藏框架開 ?listmodes=1 */
 if(new URLSearchParams(location.search).get("listmodes")&&parent!==window){
   try{parent.postMessage({type:"rhModes",app:S.id,modes:[["daily","每日 10 題"],...Object.keys(EXAM_LV).map(k=>[k,exName(k)]),...S.modes.filter(m=>!["vid","rules","learn","board","tool","sigbook"].includes(m.kind)).map(m=>[m.id,m.name])]},location.origin)}catch(e){}
 }

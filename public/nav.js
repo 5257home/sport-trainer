@@ -1,12 +1,12 @@
-/* 手機版底部選單：首頁、練習、球隊、我的（螢幕寬度 560px 以下才出現）
+/* 手機版底部選單：首頁、練習、團隊、我的（螢幕寬度 560px 以下才出現）
    - 由 prefs.js 自動載入，每一頁都有，不用另外加 script
    - 手機上原本的浮動按鈕（Aa、💬、登入列）收進「我的」頁
-   - 球隊的紅色數字＝還沒做的作業＋沒看過的公告（登入後才算，10 分鐘更新一次） */
+   - 團隊的紅色數字＝還沒做的作業＋沒看過的公告（登入後才算，10 分鐘更新一次） */
 (function () {
   const q = new URLSearchParams(location.search);
   if (q.get("embed") === "1" || q.get("listmodes") || window !== window.top) return;
   const page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
-  const TABS = [["index", "🏠", "首頁"], ["practice", "📝", "練習"], ["teams", "👥", "球隊"], ["me", "👤", "我的"]];
+  const TABS = [["index", "🏠", "首頁"], ["practice", "📝", "練習"], ["teams", "👥", "團隊"], ["me", "👤", "我的"]];
   const cur = TABS.some(t => t[0] === page) ? page : (page === "feedback-admin" ? "me" : "index");
   const css = document.createElement("style");
   css.textContent = `
@@ -69,7 +69,7 @@
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
 
-  /* 球隊紅色數字：未完成作業（沒過期）＋比上次打開球隊頁更新的公告 */
+  /* 團隊紅色數字：未完成作業（沒過期）＋比上次打開團隊頁更新的公告 */
   const seenKey = uid => "nav:postsSeen:" + uid;
   async function count(force) {
     const u = window.RH && RH.user, F = window.RH && RH.fb; if (!u || !F) { paint(); return }
@@ -97,7 +97,7 @@
         } catch (e) { }
       }
       localStorage.setItem(BKEY, JSON.stringify({ uid: u.uid, n, at: Date.now() }));
-    } catch (e) { console.warn("[選單] 球隊通知更新失敗", e) }
+    } catch (e) { console.warn("[選單] 團隊通知更新失敗", e) }
     paint();
   }
   document.addEventListener("rh:user", e => { if (e.detail) count(page === "teams"); else paint() });

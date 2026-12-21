@@ -5,12 +5,12 @@
 <script src="prefs.js"></script>
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我的球隊｜運動訓練中心</title>
-<meta name="description" content="建立或加入球隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，球員看公告和戰術。">
+<title>我的團隊｜運動訓練中心</title>
+<meta name="description" content="建立或加入團隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，球員看公告和戰術。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
-<meta property="og:title" content="我的球隊｜運動訓練中心">
-<meta property="og:description" content="建立或加入球隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，球員看公告和戰術。">
+<meta property="og:title" content="我的團隊｜運動訓練中心">
+<meta property="og:description" content="建立或加入團隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，球員看公告和戰術。">
 <meta property="og:url" content="https://sport-trainer.pages.dev/teams.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -54,13 +54,13 @@ th{color:var(--mute);font-weight:500}
 <body>
 <div class="wrap">
   <div class="row" style="justify-content:space-between">
-    <div><h1>👥 我的球隊</h1><p class="sub">建立或加入球隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，球員看公告和戰術。</p></div>
+    <div><h1>👥 我的團隊</h1><p class="sub">建立或加入團隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，球員看公告和戰術。</p></div>
     <a class="btn ghost" href="index.html" style="text-decoration:none;display:inline-block;margin-bottom:14px">← 回首頁</a>
   </div>
 
   <div class="card" id="needLogin">
     <h2>請先登入</h2>
-    <p class="kbd" id="needLoginTxt">登入後，就能建立或加入球隊。</p>
+    <p class="kbd" id="needLoginTxt">登入後，就能建立或加入團隊。</p>
     <button class="btn" id="needLoginBtn" onclick="window.RH&&RH.signIn&&RH.signIn()">用 Google 登入</button>
   </div>
 
@@ -69,13 +69,13 @@ th{color:var(--mute);font-weight:500}
 
     <div class="row" style="gap:14px;align-items:stretch">
       <div class="card" style="flex:1;min-width:260px">
-        <h2>🙋 加入球隊</h2>
+        <h2>🙋 加入團隊</h2>
         <div class="row"><input type="text" id="joinCode" maxlength="6" placeholder="教練給你的 6 碼加入碼" style="text-transform:uppercase;width:200px"><button class="btn" id="joinBtn">加入</button></div>
         <div class="msg" id="joinMsg"></div>
       </div>
       <div class="card" style="flex:1;min-width:260px">
-        <h2>🧑‍🏫 建立球隊（成為總教練／負責人）</h2>
-        <div class="row"><input type="text" id="newName" maxlength="40" placeholder="球隊名稱，例如：XX 高中男籃" style="width:220px">
+        <h2>🧑‍🏫 建立團隊（成為總教練／負責人）</h2>
+        <div class="row"><input type="text" id="newName" maxlength="40" placeholder="團隊名稱，例如：XX 高中男籃" style="width:220px">
           <select id="newSport"><option value="basketball">籃球</option><option value="basketball3x3">3x3 籃球</option><option value="volleyball">排球</option><option value="football">足球</option><option value="baseball">棒球</option><option value="softball">壘球</option><option value="badminton">羽球</option><option value="tabletennis">桌球</option><option value="tennis">網球</option><option value="softtennis">軟式網球</option><option value="pickleball">匹克球</option><option value="handball">手球</option><option value="icehockey">冰球</option><option value="woodball">木球</option><option value="lele-baseball">樂樂棒球</option><option value="lele-football">樂樂足球</option><option value="dodgeball">躲避球</option><option value="futsal">五人制足球</option><option value="tchoukball">巧固球</option><option value="balloon-volleyball">氣球排球</option><option value="air-volleyball">氣排球</option><option value="kickball">足壘球</option><option value="teqball">台克球</option><option value="sepaktakraw">藤球</option><option value="footvolley">足排球</option><option value="padel">配鬪球</option><option value="beach-volleyball">沙灘排球</option><option value="sandpaper">砂板桌球</option><option value="kabaddi">卡巴迪</option><option value="athletics">田徑</option><option value="swimming">游泳</option><option value="taekwondo">跆拳道</option><option value="judo">柔道</option><option value="karate">空手道</option><option value="tugofwar">拔河</option><option value="archery">射箭</option><option value="weightlifting">舉重</option><option value="rugby">橄欖球</option><option value="gateball">槌球</option><option value="korfball">合球</option><option value="golf">高爾夫</option><option value="bowling">保齡球</option><option value="billiards">撞球</option><option value="hockey">曲棍球</option><option value="squash">壁球</option><option value="wrestling">角力</option><option value="fencing">擊劍</option><option value="boxing">拳擊</option><option value="wushu">武術（散打）</option><option value="shooting">射擊</option><option value="gymnastics">體操</option><option value="rowing">划船</option><option value="canoe">輕艇</option><option value="canoe-slalom">激流輕艇</option><option value="trackcycling">場地自由車</option><option value="carom">開侖撞球（三顆星）</option><option value="beachsoccer">沙灘足球</option><option value="powerlifting">健力</option><option value="poomsae">跆拳道品勢</option><option value="wushu-taolu">武術套路</option><option value="shotgun">射擊飛靶</option><option value="beach-handball">沙灘手球</option><option value="slowpitch">慢速壘球</option><option value="snooker">司諾克</option><option value="beachsprint">海岸划船</option><option value="waterpolo">水球</option><option value="netball">籃網球</option><option value="floorball">地板曲棍球</option><option value="flagfootball">腰旗美式足球</option><option value="ultimate">極限飛盤</option><option value="curling">冰壺</option><option value="cycling">自由車</option><option value="dragonboat">龍舟</option><option value="rollerskating">滑輪溜冰（競速）</option><option value="diving">跳水</option><option value="triathlon">鐵人三項</option><option value="equestrian">馬術</option><option value="sailing">帆船</option><option value="skateboarding">滑板</option><option value="climbing">運動攀登</option><option value="breaking">霹靂舞</option><option value="surfing">衝浪</option><option value="speedskating">競速滑冰</option><option value="shorttrack">短道競速滑冰</option><option value="figureskating">花式滑冰</option><option value="alpineskiing">高山滑雪</option><option value="crosscountry">越野滑雪</option><option value="skijumping">跳台滑雪</option><option value="nordiccombined">北歐兩項</option><option value="biathlon">冬季兩項</option><option value="snowboard">單板滑雪</option><option value="freestyleski">自由式滑雪</option><option value="luge">雪橇（無舵雪橇）</option><option value="bobsleigh">有舵雪橇</option><option value="skeleton">俯式冰橇</option><option value="skimo">滑雪登山</option><option value="modernpentathlon">現代五項</option><option value="artisticswimming">藝術游泳</option><option value="openwater">公開水域游泳</option><option value="rhythmic">韻律體操</option><option value="trampoline">彈翻床</option><option value="bmx">BMX 小輪車</option><option value="mtb">登山車</option><option value="lacrosse">袋棍球（六人制）</option><option value="cricket">板球（T20）</option><option value="baseball5">Baseball5（五人制棒球）</option><optgroup label="♿ 帕運項目"><option value="para-wheelchair-basketball">輪椅籃球</option><option value="para-sitting-volleyball">坐式排球</option><option value="para-boccia">地板滾球</option><option value="para-wheelchair-tennis">輪椅網球</option><option value="para-tabletennis">帕拉桌球</option><option value="para-goalball">盲人門球</option><option value="para-blind-football">盲人足球</option><option value="para-badminton">帕拉羽球</option><option value="para-bowling">帕拉保齡球</option><option value="para-archery">帕拉射箭</option><option value="para-shooting">帕拉射擊</option><option value="para-powerlifting">帕拉健力</option><option value="para-athletics">帕拉田徑</option><option value="para-swimming">帕拉游泳</option><option value="para-judo">視障柔道</option><option value="para-taekwondo">帕拉跆拳道</option><option value="para-wheelchair-fencing">輪椅擊劍</option><option value="para-curling">輪椅冰壺</option><option value="para-triathlon">帕拉鐵人三項</option><option value="para-dance">輪椅舞蹈</option><option value="para-wheelchair-rugby">輪椅橄欖球</option><option value="para-icehockey">帕拉冰球</option><option value="para-alpineskiing">帕拉高山滑雪</option><option value="para-crosscountry">帕拉越野滑雪</option><option value="para-biathlon">帕拉冬季兩項</option><option value="para-snowboard">帕拉單板滑雪</option><option value="para-rowing">帕拉划船</option><option value="para-canoe">帕拉輕艇</option><option value="para-cycling">帕拉自由車</option><option value="para-equestrian">帕拉馬術</option><option value="para-climbing">帕拉攀岩</option></optgroup></select><button class="btn" id="createBtn">建立</button></div>
         <div class="msg" id="createMsg"></div>
       </div>
@@ -91,7 +91,7 @@ th{color:var(--mute);font-weight:500}
         <tr><td>寫球員備註（球員看不到）</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
         <tr><td>編背號、位置；發布戰術</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
         <tr><td>移出球員</td><td>✅</td><td>✅（球員、隊長）</td><td>—</td><td>—</td></tr>
-        <tr><td>指派身分、自訂身分、球隊設定、轉移、刪除球隊</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>指派身分、自訂身分、團隊設定、轉移、刪除團隊</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
       </table></div>
       <p class="kbd">總教練可以自訂身分（例如副隊長、球經），每個自訂身分會套用上面其中一欄的權限。</p>
     </details>
@@ -136,8 +136,8 @@ const date=ms=>ms?new Date(ms).toLocaleDateString("zh-TW"):"—";
 const roleTag=(r,title)=>`<span class="role ${esc(r||"player")}">${esc(title||ROLE_NAME[r]||"球員")}</span>`;
 const LEVEL_NAME={assistant:"助理教練級",captain:"隊長級",player:"球員級"};
 function newCode(){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";const r=crypto.getRandomValues(new Uint32Array(6));for(const x of r)s+=A[x%A.length];return s}
-const openTab={};      /* 每個球隊目前打開的分頁 */
-const cache={};        /* 每個球隊載入的資料 */
+const openTab={};      /* 每個團隊目前打開的分頁 */
+const cache={};        /* 每個團隊載入的資料 */
 
 /* ---------- 載入 ---------- */
 async function loadTeam(tid){
@@ -146,7 +146,7 @@ async function loadTeam(tid){
   const t={id:tid,...ts.data()};
   const isOwner=t.coachUid===u.uid;
   let members=(await F.getDocs(F.collection(db,"teams",tid,"members"))).docs.map(x=>({uid:x.id,...x.data()}));
-  /* 舊球隊：總教練還沒在名單裡，補上 */
+  /* 舊團隊：總教練還沒在名單裡，補上 */
   if(isOwner&&!members.some(m=>m.uid===u.uid)){
     const me={displayName:u.displayName||"",role:"head",number:"",position:"",joinedAt:F.serverTimestamp()};
     await F.setDoc(F.doc(db,"teams",tid,"members",u.uid),me).catch(()=>{});
@@ -187,7 +187,7 @@ async function refresh(){
   const list=[];
   for(const tid of ids){try{const x=await loadTeam(tid);if(x){cache[tid]=x;list.push(x)}}catch(e){console.warn(e)}}
   list.sort((a,b)=>(ROLE_ORDER[a.role]??3)-(ROLE_ORDER[b.role]??3));
-  $("#teams").innerHTML=list.length?list.map(teamCard).join(""):`<div class="card"><p class="kbd" style="margin:0">你還沒有加入任何球隊。輸入加入碼加入，或建立一支新球隊。</p></div>`;
+  $("#teams").innerHTML=list.length?list.map(teamCard).join(""):`<div class="card"><p class="kbd" style="margin:0">你還沒有加入任何團隊。輸入加入碼加入，或建立一支新團隊。</p></div>`;
   bind();
 }
 async function rerender(tid){const x=await loadTeam(tid);if(!x){refresh();return}cache[tid]=x;const el=document.getElementById("team-"+tid);if(el){el.outerHTML=teamCard(x);bind()}}
@@ -203,7 +203,7 @@ function teamCard(x){
   return `<div class="card" id="team-${esc(t.id)}">
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">${SPORT_ICON[t.sport]||"🏅"} ${esc(t.name)} ${roleTag(x.role,x.title)}</h2>
       <span class="kbd">${x.members.length} 人${t.open===false?"・🔒 暫停加入":""}</span></div>
-    ${x.staff?`<div class="row" style="margin-top:6px">加入碼：<span class="code">${esc(t.joinCode)}</span><span class="kbd">${t.open===false?"目前暫停加入，到「設定」開放。":"把這組碼給球員，在本頁「加入球隊」輸入。"}</span></div>`:""}
+    ${x.staff?`<div class="row" style="margin-top:6px">加入碼：<span class="code">${esc(t.joinCode)}</span><span class="kbd">${t.open===false?"目前暫停加入，到「設定」開放。":"把這組碼給球員，在本頁「加入團隊」輸入。"}</span></div>`:""}
     <div class="tabs">${tabs.map(([k,n])=>`<button class="tab ${k===cur?"on":""}" data-tab="${esc(t.id)}|${k}">${n}</button>`).join("")}</div>
     ${body}
     <div class="msg" id="m-${esc(t.id)}"></div></div>`;
@@ -264,17 +264,17 @@ function viewRoster(x){
       <td class="kbd">${date(tsMs(m.joinedAt))}</td>
       <td>${canKick(m)?`<button class="btn sm ghost" data-kick="${tid}|${u}">移出</button>`:""}</td></tr>`}).join("")}</table></div>
     <div class="row" style="margin-top:10px">${x.staff?`<button class="btn sm" data-saveroster="${tid}">儲存背號／位置</button>`:""}
-      ${x.isOwner?"":`<button class="btn sm ghost" data-leave="${tid}">退出球隊</button>`}</div>`;
+      ${x.isOwner?"":`<button class="btn sm ghost" data-leave="${tid}">退出團隊</button>`}</div>`;
 }
 function statCells(apps,s){return apps.map(a=>{const v=((s&&s.apps)||{})[a];return `<td>${v?`${v.avg!=null?v.avg+"%":"—"}／${v.wrong??0}`:"—"}</td>`}).join("")}
-/* 只顯示球隊運動的練習（例如籃球隊：籃球裁判、球員、教練、紀錄台）；舊球隊沒設定運動就全部顯示 */
+/* 只顯示團隊運動的練習（例如籃球隊：籃球裁判、球員、教練、紀錄台）；舊團隊沒設定運動就全部顯示 */
 const appBase=a=>a.replace(/^(player|coach)-/,"").replace(/-table$/,"").replace(/-(intl|tw)$/,"");
 const teamApp=(x,a)=>!x.t.sport||appBase(a)===x.t.sport;
 function viewStats(x){
   const me=RH.user.uid, tid=esc(x.t.id);
   if(!x.seeStats){
     const s=x.stats[me], apps=Object.keys((s&&s.apps)||{}).filter(a=>teamApp(x,a));
-    return apps.length?`<p class="kbd">這是你同步給球隊的練習摘要，教練和隊長也看得到。</p><table><tr><th>練習</th><th>平均最佳</th><th>錯題</th></tr>
+    return apps.length?`<p class="kbd">這是你同步給團隊的練習摘要，教練和隊長也看得到。</p><table><tr><th>練習</th><th>平均最佳</th><th>錯題</th></tr>
       ${apps.map(a=>{const v=s.apps[a];return `<tr><td>${esc(APP_NAMES[a]||a)}</td><td>${v.avg!=null?v.avg+"%":"—"}</td><td>${v.wrong??0}</td></tr>`}).join("")}</table>
       <p class="kbd">最近練習：${when(tsMs(s.lastAt))}</p>`:`<p class="kbd">你還沒有練習紀錄。到任何練習頁作答後，成績會自動同步到這裡。</p>`;
   }
@@ -306,8 +306,8 @@ function roleSelect(x,m){
 }
 function viewSettings(x){
   const t=x.t,tid=esc(t.id),others=x.members.filter(m=>m.uid!==RH.user.uid);
-  return `<div class="row"><span style="width:90px">球隊名稱</span><input type="text" id="rn-${tid}" maxlength="40" value="${esc(t.name)}" style="width:240px"><button class="btn sm" data-rename="${tid}">儲存</button></div>
-    <div class="row" style="margin-top:10px"><span style="width:90px">加入球隊</span><span>${t.open===false?"🔒 暫停中，新球員無法加入":"✅ 開放中"}</span><button class="btn sm ghost" data-open="${tid}|${t.open===false?1:0}">${t.open===false?"開放加入":"暫停加入"}</button></div>
+  return `<div class="row"><span style="width:90px">團隊名稱</span><input type="text" id="rn-${tid}" maxlength="40" value="${esc(t.name)}" style="width:240px"><button class="btn sm" data-rename="${tid}">儲存</button></div>
+    <div class="row" style="margin-top:10px"><span style="width:90px">加入團隊</span><span>${t.open===false?"🔒 暫停中，新球員無法加入":"✅ 開放中"}</span><button class="btn sm ghost" data-open="${tid}|${t.open===false?1:0}">${t.open===false?"開放加入":"暫停加入"}</button></div>
     <div class="row" style="margin-top:10px"><span style="width:90px">加入碼</span><span class="code">${esc(t.joinCode)}</span><button class="btn sm ghost" data-newcode="${tid}">換一組新的</button><span class="kbd">舊的碼會失效，已加入的人不受影響。</span></div>
     <p class="kbd" style="margin-top:14px">要指派助理教練或隊長，到「名單」分頁改身分欄。</p>
     <h3 style="font-size:.95rem;margin:18px 0 4px">🏷️ 自訂身分</h3>
@@ -321,8 +321,8 @@ function viewSettings(x){
     ${others.length?`<div class="row"><select id="tf-${tid}"><option value="">選擇新的總教練…</option>${others.map(m=>`<option value="${esc(m.uid)}">${esc(m.displayName||"（未命名）")}（${esc(m.title||ROLE_NAME[m.role]||"球員")}）</option>`).join("")}</select>
       <button class="btn sm ghost" data-transfer="${tid}">轉移</button></div>
       <p class="kbd">轉移後對方會成為總教練，擁有全部權限；你會變成助理教練，之後無法自己拿回，要請新的總教練再轉回給你。</p>`
-    :`<p class="kbd">要先有其他人加入球隊，才能轉移給他。</p>`}
-    <div class="row" style="margin-top:14px"><button class="btn sm ghost" style="color:var(--bad)" data-del="${tid}">刪除球隊</button></div>`;
+    :`<p class="kbd">要先有其他人加入團隊，才能轉移給他。</p>`}
+    <div class="row" style="margin-top:14px"><button class="btn sm ghost" style="color:var(--bad)" data-del="${tid}">刪除團隊</button></div>`;
 }
 
 /* ---------- 觀看戰術：跳出影片視窗 ---------- */
@@ -442,16 +442,16 @@ document.addEventListener("rh:user",async e=>{
       const c=await F.getDoc(F.doc(db,"joinCodes",code)); if(!c.exists()){m.textContent="❌ 找不到這組加入碼，請跟教練確認。";return}
       const tid=c.data().teamId;
       try{await F.setDoc(F.doc(db,"teams",tid,"members",u.uid),{displayName:u.displayName||"",code,role:"player",number:"",position:"",joinedAt:F.serverTimestamp()})}
-      catch(e){m.textContent=e.code==="permission-denied"?"❌ 無法加入：這支球隊目前暫停加入，或你已經在隊上。":"❌ 加入失敗："+(e.code||e.message);return}
+      catch(e){m.textContent=e.code==="permission-denied"?"❌ 無法加入：這個團隊目前暫停加入，或你已經在隊上。":"❌ 加入失敗："+(e.code||e.message);return}
       await F.setDoc(F.doc(db,"users",u.uid),{teams:F.arrayUnion(tid)},{merge:true});
       /* 立刻把現有成績摘要送一次 */
       for(const app of Object.keys(APP_NAMES)){if(!localStorage.getItem("refHub:"+app))continue;
         const pre=app==="basketball"?"refTrainer:":"refTrainer:"+app+":"; localStorage.setItem("__dirty:"+pre,"1"); await RH.push(pre,app)}
-      m.textContent="✅ 已加入球隊！"; $("#joinCode").value=""; refresh();
+      m.textContent="✅ 已加入團隊！"; $("#joinCode").value=""; refresh();
     }catch(e){m.textContent="❌ 加入失敗："+(e.code||e.message)}
   };
   $("#createBtn").onclick=async()=>{
-    const name=$("#newName").value.trim().slice(0,40), m=$("#createMsg"); if(!name){m.textContent="請輸入球隊名稱。";return}
+    const name=$("#newName").value.trim().slice(0,40), m=$("#createMsg"); if(!name){m.textContent="請輸入團隊名稱。";return}
     try{
       let code=null; for(let i=0;i<5;i++){const c=newCode(); if(!(await F.getDoc(F.doc(db,"joinCodes",c))).exists()){code=c;break}}
       if(!code){m.textContent="❌ 產生加入碼失敗，請再試一次。";return}
@@ -463,12 +463,12 @@ document.addEventListener("rh:user",async e=>{
       m.textContent="✅ 已建立，加入碼是 "+code; $("#newName").value=""; refresh();
     }catch(e){m.textContent="❌ 建立失敗："+(e.code||e.message)}
   };
-  refresh().catch(err=>{console.warn(err);$("#teams").innerHTML=`<div class="card"><p class="kbd">載入球隊失敗：${esc(err.code||err.message)}</p></div>`});
+  refresh().catch(err=>{console.warn(err);$("#teams").innerHTML=`<div class="card"><p class="kbd">載入團隊失敗：${esc(err.code||err.message)}</p></div>`});
 });
 </script>
 <script type="module" src="auth.js"></script>
 <script>
-if(!window.FIREBASE_CONFIG){document.getElementById("needLoginTxt").textContent="網站管理者還沒完成 Firebase 設定（firebase-config.js），目前無法使用球隊功能。"}
+if(!window.FIREBASE_CONFIG){document.getElementById("needLoginTxt").textContent="網站管理者還沒完成 Firebase 設定（firebase-config.js），目前無法使用團隊功能。"}
 </script>
 </body>
 </html>

@@ -51,7 +51,7 @@ body{padding-bottom:64px} /* 右下登入列與左下 Aa 不會蓋住頁尾內�
     document.body.append(btn, panel);
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
-  /* 手機版底部選單（首頁、練習、球隊、我的） */
+  /* 手機版底部選單（首頁、練習、團隊、我的） */
   if (!document.querySelector('script[src="nav.js"]')) { const n = document.createElement("script"); n.src = "nav.js"; n.defer = true; document.head.appendChild(n); }
   addEventListener("storage", e => { if (e.key === KEY_T || e.key === KEY_F) apply() });
 })();
