@@ -97,6 +97,28 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
   #grid{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:flex-start}
   .gsec .grid{grid-template-columns:repeat(var(--n),236px)}
   .gsec .ghead{margin-top:14px}}
+.smode{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);margin:0 0 12px}
+.smode button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--mute);text-align:center;white-space:nowrap}
+.smode button.on{background:var(--panel);color:var(--orange);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.gchip.fav{border-color:#d9a400}.gchip.fav.on{background:#d9a400;border-color:#d9a400}
+.gchip.edit{border-style:dashed}
+.favhint{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:.9rem}
+.favhint .t{flex:1;min-width:200px}.favhint button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;background:var(--orange);color:#fff;font-weight:700}
+.favhint .x{background:none;color:var(--mute);padding:4px 6px}
+#favDlg{position:fixed;inset:0;z-index:65;background:rgba(10,16,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#favDlg[hidden]{display:none}
+#favDlg .fb{background:var(--panel);color:var(--ink);border-radius:18px;width:100%;max-width:640px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#favDlg .fh{padding:18px 20px 8px}#favDlg .fh h2{margin:0;font-size:1.15rem}#favDlg .fh p{margin:4px 0 0;color:var(--mute);font-size:.86rem}
+#favDlg .fl{overflow:auto;padding:4px 20px 8px}
+#favDlg .fg{font-size:.85rem;color:var(--mute);margin:12px 0 6px;font-weight:700}
+#favDlg .fo{display:flex;flex-wrap:wrap;gap:6px}
+#favDlg .fo label{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.9rem;user-select:none}
+#favDlg .fo input{display:none}#favDlg .fo label.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+#favDlg .fa{display:flex;gap:8px;align-items:center;padding:12px 20px;border-top:1px solid var(--line)}
+#favDlg .fa span{flex:1;color:var(--mute);font-size:.86rem}
+#favDlg .fa button{all:unset;cursor:pointer;padding:8px 18px;border-radius:999px;font-weight:700}
+#favDlg .fa .ok{background:var(--orange);color:#fff}#favDlg .fa .cl{color:var(--mute)}
+.favempty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -107,6 +129,7 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
   <p class="sub">裁判學判決，球員學戰術與術語，教練學臨場與帶隊；每項運動都依該運動國際總會的最新規則製作。</p>
   <div id="resume"></div>
   <div id="welcome"></div>
+  <div class="smode" id="smode"></div>
   <div class="tabs" id="tabs"></div>
   <div id="installCard" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:-8px 0 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap">
     <span style="font-size:1.4rem">📲</span><span style="flex:1;min-width:200px"><b>加到手機桌面</b><br><span class="kbd" id="installTxt" style="color:var(--mute);font-size:.86rem">像 App 一樣從桌面直接開啟。</span></span>
@@ -115,6 +138,7 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
   <div class="navbtns"><a class="navbtn blue" href="teams.html"><span class="ni">👥</span><span><b>我的球隊</b><small>建立或加入球隊、教練看成績與派作業</small></span></a>
     <a class="navbtn red" href="rules.html"><span class="ni">📄</span><span><b>規則資料庫</b><small>各運動規則全文 PDF</small></span></a></div>
   <p class="sub" id="tabDesc" style="margin:-8px 0 16px"></p>
+  <div id="favHint"></div>
   <div class="gchips" id="gchips"></div>
   <div id="grid"></div>
   <div class="feat" id="newRules">
@@ -150,25 +174,65 @@ function groupOf(id){if(id==="exam-common")return "common";if(/^para-/.test(id))
   if(/^lele-|^kickball/.test(id))return "lele"; if(/basketball/.test(id))return "bb"; if(/football|futsal|teqball|footvolley|sepaktakraw/.test(id))return "fb"; if(/baseball|softball/.test(id))return "base";
   if(/volleyball/.test(id))return "vb"; if(/handball|dodgeball|tchoukball/.test(id))return "hand"; if(/badminton|tabletennis|tennis|pickleball|padel|sandpaper/.test(id))return "racket"; if(/kabaddi/.test(id))return "other"; return "club"}
 let grp="all"; try{grp=localStorage.getItem("refHub:grp")||"all"}catch(e){}
+/* 一般運動／帕拉林匹克運動 切換；我的主要項目（只存在這台裝置） */
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+let smode=LS("refHub:smode")==="para"?"para":"gen";
+const baseOf=id=>id.replace(/^(player|coach)-/,"").replace(/-table$/,"");
+let favs=new Set((()=>{try{return JSON.parse(LS("refHub:favs")||"[]")}catch(e){return []}})());
+if(favs.size&&!LS("refHub:grp"))grp="fav";
+const isPara=id=>/^para-/.test(id);
 function draw(){
-  document.getElementById("tabs").innerHTML=TABS.map(([k,n])=>`<button class="tab ${k===tab?"on":""}" data-k="${k}">${n}</button>`).join("");
-  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.k;try{localStorage.setItem("refHub:tab",tab)}catch(e){};draw()});
-  document.getElementById("tabDesc").textContent=TABS.find(t=>t[0]===tab)[2];
-  const list=tab==="ref"?SPORTS:tab==="coach"?COACHES:tab==="table"?TABLES:PLAYERS;
+  document.getElementById("smode").innerHTML=[["gen","🏅 一般運動"],["para","♿ 帕拉林匹克運動"]].map(([k,n])=>`<button class="${k===smode?"on":""}" data-s="${k}">${n}</button>`).join("");
+  document.querySelectorAll("#smode button").forEach(b=>b.onclick=()=>{smode=b.dataset.s;LS("refHub:smode",smode);draw()});
+  const paraTabs=new Set(["ref",...[["player",PLAYERS],["coach",COACHES],["table",TABLES]].filter(([k,L])=>L.some(x=>isPara(x.id))).map(([k])=>k)]);
+  const tabs=smode==="para"?TABS.filter(t=>paraTabs.has(t[0])):TABS;
+  if(!tabs.some(t=>t[0]===tab))tab="ref";
+  document.getElementById("tabs").innerHTML=tabs.length>1?tabs.map(([k,n])=>`<button class="tab ${k===tab?"on":""}" data-k="${k}">${n}</button>`).join(""):"";
+  document.getElementById("tabs").style.display=tabs.length>1?"":"none";
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.k;LS("refHub:tab",tab);draw()});
+  document.getElementById("tabDesc").textContent=smode==="para"?"身心障礙運動（帕拉林匹克運動）的裁判練習；規則依國際總會與中華帕拉林匹克總會公告的版本。":TABS.find(t=>t[0]===tab)[2];
+  const list=(tab==="ref"?SPORTS:tab==="coach"?COACHES:tab==="table"?TABLES:PLAYERS).filter(s=>smode==="para"?isPara(s.id):!isPara(s.id));
   const card=s=>{
     let prog="";
     try{const d=JSON.parse(localStorage.getItem("refHub:"+s.id)||"null");
       if(d){const v=Object.values(d.best||{});prog=`<div class="prog">${v.length?"各模式最佳平均 "+Math.round(v.reduce((a,b)=>a+b,0)/v.length)+"%　":""}錯題 ${d.wrong} 題</div>`}}catch(e){}
     const st=`--acc:${s.acc};--tint:${s.tint}`;
-    const inner=`<span class="badge ${s.live?"live":""}">${s.live?"已上線":"製作中"}</span><div class="ic">${s.ic}</div><h3>${s.name}</h3><p>${s.desc}</p>${prog}`;
+    const inner=`<span class="badge ${s.live?"live":""}">${s.live?"已上線":"製作中"}</span><div class="ic">${s.ic}</div><h3>${favs.has(baseOf(s.id))?"⭐ ":""}${s.name}</h3><p>${s.desc}</p>${prog}`;
     return s.live?`<a class="card" style="${st}" href="${s.id}.html">${inner}</a>`:`<div class="card soon" style="${st}">${inner}</div>`;
   };
   const groups=GROUPS.map(g=>[g,list.filter(s=>groupOf(s.id)===g[0])]).filter(([g,l])=>l.length);
-  if(!groups.some(([g])=>g[0]===grp))grp="all";
-  document.getElementById("gchips").innerHTML=groups.length>1?[["all","全部"],...groups.map(([g])=>g)].map(([k,n])=>`${k==="para"?`<span class="gsep"></span>`:""}<button class="gchip ${k===grp?"on":""} ${k==="para"?"para":""}" data-g="${k}">${n}</button>`).join(""):"";
-  document.querySelectorAll(".gchip").forEach(b=>b.onclick=()=>{grp=b.dataset.g;try{localStorage.setItem("refHub:grp",grp)}catch(e){};draw()});
-  document.getElementById("grid").innerHTML=groups.filter(([g])=>grp==="all"||g[0]===grp).map(([g,l])=>
-    `${g[0]==="para"&&grp==="all"?`<div class="parasep">以下為帕運項目（身心障礙運動）</div>`:""}<div class="gsec" style="--n:${Math.min(l.length,4)}">${groups.length>1?`<h2 class="ghead">${g[1]} <small>${l.length} 項</small></h2>${g[2]?`<p class="gnote">${g[2]}</p>`:""}`:""}<div class="grid">${l.map(card).join("")}</div></div>`).join("");
+  const favList=list.filter(s=>favs.has(baseOf(s.id)));
+  const modeFavs=[...favs].filter(b=>smode==="para"?isPara(b):!isPara(b));
+  if(grp==="fav"&&!modeFavs.length)grp="all";
+  if(grp!=="fav"&&!groups.some(([g])=>g[0]===grp))grp="all";
+  const chips=[...(modeFavs.length?[["fav",`⭐ 我的項目`]]:[]),["all","全部"],...(groups.length>1?groups.map(([g])=>g):[])];
+  document.getElementById("gchips").innerHTML=chips.map(([k,n])=>`<button class="gchip ${k===grp?"on":""} ${k==="fav"?"fav":""}" data-g="${k}">${n}</button>`).join("")+
+    `<button class="gchip edit" id="favEdit">⭐ ${modeFavs.length?"修改我的項目":"選擇我的項目"}</button>`;
+  document.querySelectorAll(".gchip[data-g]").forEach(b=>b.onclick=()=>{grp=b.dataset.g;LS("refHub:grp",grp);draw()});
+  document.getElementById("favEdit").onclick=openFav;
+  document.getElementById("favHint").innerHTML=!modeFavs.length&&!LS("refHub:favHintX")?`<div class="favhint"><span style="font-size:1.4rem">⭐</span><span class="t"><b>運動很多？</b>勾選你主要練習的項目，首頁就只顯示它們（隨時可以切回全部）。</span><button id="fhGo">選擇我的項目</button><button class="x" id="fhX" aria-label="關閉">✕</button></div>`:"";
+  if(document.getElementById("fhGo")){document.getElementById("fhGo").onclick=openFav;document.getElementById("fhX").onclick=()=>{LS("refHub:favHintX","1");draw()}}
+  const sec=(g,l)=>`<div class="gsec" style="--n:${Math.min(l.length,4)}">${g?`<h2 class="ghead">${g[1]} <small>${l.length} 項</small></h2>${g[2]?`<p class="gnote">${g[2]}</p>`:""}`:""}<div class="grid">${l.map(card).join("")}</div></div>`;
+  document.getElementById("grid").innerHTML=grp==="fav"
+    ?(favList.length?sec(null,favList):`<div class="favempty">你選的項目在「${TABS.find(t=>t[0]===tab)[1]}」分頁還沒有內容。可以換其他分頁，或按「全部」看所有項目。</div>`)
+    :groups.filter(([g])=>grp==="all"||g[0]===grp).map(([g,l])=>sec(groups.length>1?g:null,l)).join("");
+}
+/* 選擇我的項目 */
+function openFav(){
+  let d=document.getElementById("favDlg");
+  if(!d){d=document.createElement("div");d.id="favDlg";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.hidden=true}}
+  const all=[...SPORTS,...PLAYERS,...COACHES,...TABLES].filter(s=>s.live&&(smode==="para"?isPara(s.id):!isPara(s.id)));
+  const seen=new Map();all.forEach(s=>{const b=baseOf(s.id);if(!seen.has(b))seen.set(b,SPORTS.find(x=>x.id===b)||s)});
+  const sel=new Set(favs);
+  const byG=GROUPS.map(g=>[g,[...seen.entries()].filter(([b,s])=>groupOf(b)===g[0])]).filter(([g,l])=>l.length);
+  d.innerHTML=`<div class="fb"><div class="fh"><h2>⭐ 選擇我的主要項目</h2><p>勾選後，首頁的「⭐ 我的項目」只顯示這些運動；裁判、球員、教練、紀錄台分頁都適用。只存在這台裝置。</p></div>
+    <div class="fl">${byG.map(([g,l])=>`<div class="fg">${g[1]}</div><div class="fo">${l.map(([b,s])=>`<label class="${sel.has(b)?"on":""}"><input type="checkbox" value="${b}" ${sel.has(b)?"checked":""}>${s.ic} ${s.name}</label>`).join("")}</div>`).join("")}</div>
+    <div class="fa"><span id="favN"></span><button class="cl" id="favCancel">取消</button><button class="ok" id="favOk">完成</button></div></div>`;
+  const cnt=()=>document.getElementById("favN").textContent=`已選 ${[...sel].filter(b=>seen.has(b)).length} 項`;cnt();
+  d.querySelectorAll(".fo input").forEach(i=>i.onchange=()=>{i.checked?sel.add(i.value):sel.delete(i.value);i.parentNode.classList.toggle("on",i.checked);cnt()});
+  document.getElementById("favCancel").onclick=()=>{d.hidden=true};
+  document.getElementById("favOk").onclick=()=>{favs=sel;LS("refHub:favs",JSON.stringify([...favs]));const has=[...favs].some(b=>seen.has(b));grp=has?"fav":"all";LS("refHub:grp",grp);d.hidden=true;draw()};
+  d.hidden=false;
 }
 draw();
 /* 新規則專區：各頁的新規則模式（網址加 ?mode= 直接開始） */

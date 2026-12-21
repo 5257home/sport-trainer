@@ -267,16 +267,19 @@ function viewRoster(x){
       ${x.isOwner?"":`<button class="btn sm ghost" data-leave="${tid}">退出球隊</button>`}</div>`;
 }
 function statCells(apps,s){return apps.map(a=>{const v=((s&&s.apps)||{})[a];return `<td>${v?`${v.avg!=null?v.avg+"%":"—"}／${v.wrong??0}`:"—"}</td>`}).join("")}
+/* 只顯示球隊運動的練習（例如籃球隊：籃球裁判、球員、教練、紀錄台）；舊球隊沒設定運動就全部顯示 */
+const appBase=a=>a.replace(/^(player|coach)-/,"").replace(/-table$/,"").replace(/-(intl|tw)$/,"");
+const teamApp=(x,a)=>!x.t.sport||appBase(a)===x.t.sport;
 function viewStats(x){
   const me=RH.user.uid, tid=esc(x.t.id);
   if(!x.seeStats){
-    const s=x.stats[me], apps=Object.keys((s&&s.apps)||{});
+    const s=x.stats[me], apps=Object.keys((s&&s.apps)||{}).filter(a=>teamApp(x,a));
     return apps.length?`<p class="kbd">這是你同步給球隊的練習摘要，教練和隊長也看得到。</p><table><tr><th>練習</th><th>平均最佳</th><th>錯題</th></tr>
       ${apps.map(a=>{const v=s.apps[a];return `<tr><td>${esc(APP_NAMES[a]||a)}</td><td>${v.avg!=null?v.avg+"%":"—"}</td><td>${v.wrong??0}</td></tr>`}).join("")}</table>
       <p class="kbd">最近練習：${when(tsMs(s.lastAt))}</p>`:`<p class="kbd">你還沒有練習紀錄。到任何練習頁作答後，成績會自動同步到這裡。</p>`;
   }
   const players=x.members.filter(m=>m.role!=="head"&&m.role!=="assistant");
-  const apps=[...new Set(players.flatMap(m=>Object.keys((x.stats[m.uid]||{}).apps||{})))];
+  const apps=[...new Set(players.flatMap(m=>Object.keys((x.stats[m.uid]||{}).apps||{})))].filter(a=>teamApp(x,a));
   const stale=players.filter(m=>days(tsMs((x.stats[m.uid]||{}).lastAt))>=7).length;
   return `<p class="kbd">${players.length} 位球員，${stale?`<b class="stale">${stale} 位超過 7 天沒練習</b>`:"大家這週都有練習 👍"}。格子內是「平均最佳分數／錯題數」。</p>
     ${players.length?`<div style="overflow-x:auto"><table><tr><th>球員</th><th>最近練習</th>${apps.map(a=>`<th>${esc(APP_NAMES[a]||a)}</th>`).join("")}${x.staff?"<th>教練備註</th>":""}</tr>
