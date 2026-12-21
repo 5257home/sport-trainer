@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>視障柔道裁判判決訓練器</title>
+<meta name="description" content="依中華帕拉林匹克總會公告的 IBSA 柔道規則（2022–2024）中文版">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="視障柔道裁判判決訓練器">
+<meta property="og:description" content="依中華帕拉林匹克總會公告的 IBSA 柔道規則（2022–2024）中文版">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-judo.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#e0e6f5;--line:#bfcbea;--ink:#0c1a3a;--mute:#4a5677;--orange:#1d3f8f;--orange2:#142d68;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(29,63,143,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1d3f8f"/><text x="24" y="31" font-size="22" text-anchor="middle">🥋</text></svg></div>
+    <div style="flex:1">
+      <h1>視障柔道裁判判決訓練器</h1>
+      <p class="sub">依中華帕拉林匹克總會公告的 IBSA 柔道規則（2022–2024）中文版</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華帕拉林匹克總會「國際規則」頁公告的 IBSA 柔道規則 2022–2024 中文版（視障柔道）。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">IBSA 視障柔道規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 帕拉柔道內容包（依中華帕拉林匹克總會公告之 IBSA 柔道規則 2022–2024 中文版，自行改寫） ===================== */
+const PK_RULES="rules/ctpc-judo-2022-2024-zh.pdf";
+const AL={"cls": "J1／J2 等級", "grip": "開始的組手", "shido": "指導（Shido）", "out": "場外", "ref": "裁判程序"};
+const SPORT={
+  id:"para-judo", name:"帕拉柔道", storeKey:"refTrainer:para-judo:",
+  title:"視障柔道裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的 IBSA 柔道規則（2022–2024）中文版",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["等級", "組手與開始", "指導與場外", "裁判程序"],
+  calls:["Hajime 開始", "Maté 暫停", "Shido 指導", "繼續", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"grip",kind:"cat",cats:["組手與開始"],ic:"🤝",name:"組手開始",desc:"兩人先抓好再開始"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"視障柔道規則重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${PK_RULES}">IBSA 柔道規則 2022–2024 中文版（中華帕拉林匹克總會）</a>；一般柔道規則（IJF）仍適用。`,
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("等級",["cls"],"J1 選手的柔道服背後有什麼標記？",["直徑 7 公分的紅色圓圈", "藍色方塊", "黃色星星", "沒有標記"],"J1（全盲）選手柔道服背後有 7 公分紅色圓圈。"),
+ q("等級",["cls"],"J1 和 J2 通常會互相對戰嗎？",["不會，分開比賽", "會", "只有決賽會", "由抽籤決定"],"J1 全盲、J2 弱視，一般分開比賽。"),
+ q("組手與開始",["grip"],"視障柔道比賽怎麼開始？",["雙方先抓好組手，裁判才喊 Hajime", "像一般柔道先分開再開始", "由選手自行開始", "裁判吹哨"],"視障柔道從雙方都抓好組手的狀態開始。"),
+ q("組手與開始",["grip"],"開始時的標準組手是？",["一手抓對方袖子，一手抓對方另一側衣領", "雙手抓腰帶", "雙手抓衣領", "一手抓褲子"],"一手抓袖、另一手抓對側衣領（鎖骨到胸骨下端之間）。"),
+ q("組手與開始",["grip"],"開始時選手的手抓在對方脖子上。判決？",["不合規定，須抓在鎖骨到胸骨下端之間", "合法", "直接 Shido 兩次", "Hansoku-make"],"衣領組手不可抓脖子或肩膀。"),
+ q("組手與開始",["ref", "grip"],"J1 選手要怎麼到開始位置？",["由主審帶到開始位置", "自己走過去", "由教練帶", "由對手帶"],"主審引導 J1 選手到開始位置，Maté 後也會帶回。"),
+ q("組手與開始",["grip"],"主審喊 Hajime 前，選手偷偷換了組手。判決？",["Shido", "合法", "Hansoku-make", "重新開始不處罰"],"Hajime 前改變組手會被判 Shido。"),
+ q("指導與場外",["shido"],"比賽中一方放掉一隻手，又沒有立即進攻。判決？",["Shido", "合法", "Maté 後重來不處罰", "Ippon"],"只用單手抓時必須立即進攻，否則 Shido。"),
+ q("指導與場外",["ref"],"比賽中雙方都失去組手。主審怎麼做？",["喊 Maté，重新組手", "讓比賽繼續", "給雙方 Shido", "判和局"],"組手全部脫開時主審喊 Maté，重新從組手開始。"),
+ q("指導與場外",["shido"],"選手把手臂往後拉，避免讓對手抓到。判決？",["Shido", "合法", "Hansoku-make", "Waza-ari 給對方"],"故意拉開手臂逃避組手會被判 Shido。"),
+ q("指導與場外",["out"],"J1 選手不小心一隻腳踩出場外。判決？",["不處罰", "Shido", "Hansoku-make", "對手得分"],"J1 選手出場不處罰，除非是倒退走出或一再出場。"),
+ q("指導與場外",["out"],"J2 選手一隻腳踩出場外。判決？",["算出場（依一般規則處理）", "不處罰", "只看雙腳", "直接 Hansoku-make"],"J2 選手一隻腳出界就算出場。"),
+ q("裁判程序",["ref"],"主審喊 Jogai（場外）時要怎麼喊？",["從場中央大聲喊", "小聲提醒", "只比手勢", "由副審喊"],"主審要從場中央大聲喊 Jogai，讓視障選手聽見。"),
+ q("裁判程序",["ref"],"主審判得分時，除了手勢還要做什麼？",["口頭宣布 SHIRO 或 AO 及分數", "吹哨", "只比手勢", "舉牌"],"主審要口頭宣布白方（SHIRO）或藍方（AO）及得分，讓選手知道。"),
+ q("裁判程序",["ref"],"開始時選手姿勢太彎（彎腰防守）。主審處理？",["一場可糾正一次，之後再犯 Shido", "直接 Hansoku-make", "不處理", "給對方 Waza-ari"],"主審每場可以糾正姿勢一次；被糾正後再犯就 Shido。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"cls": {
+"t": "J1／J2 等級",
+"s": [
+"J1：全盲，柔道服背後 7 公分紅色圓圈。",
+"J2：弱視。一般不互相對戰。"
+]
+},
+"grip": {
+"t": "開始的組手",
+"s": [
+"雙方抓好組手後主審喊 Hajime。",
+"一手抓袖、另一手抓對側衣領（鎖骨至胸骨下端），不可抓脖子或肩膀；手臂不可伸直；身體直立。",
+"主審引導 J1 到開始位置。"
+]
+},
+"shido": {
+"t": "指導（Shido）",
+"s": [
+"Hajime 前改變組手、開始時迴避組手、姿勢彎腰、腳位錯誤、糾正後再犯。",
+"單手抓卻不立即進攻；拉開手臂逃避組手。"
+]
+},
+"out": {
+"t": "場外",
+"s": [
+"J1 出場不處罰（倒退走出或一再出場除外）。",
+"J2 一隻腳出界就算出場。"
+]
+},
+"ref": {
+"t": "裁判程序",
+"s": [
+"組手全部脫開喊 Maté，重新組手開始；Maté 後帶 J1 回位。",
+"主審在場中央大聲喊 Jogai；口頭宣布 SHIRO／AO 與分數。",
+"主審每場可糾正姿勢一次。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

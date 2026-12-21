@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輪椅冰壺裁判判決訓練器</title>
+<meta name="description" content="依中華帕拉林匹克總會公告的世界冰壺規則（2023 年 7 月）中文版，輪椅冰壺 R14 與一般規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="輪椅冰壺裁判判決訓練器">
+<meta property="og:description" content="依中華帕拉林匹克總會公告的世界冰壺規則（2023 年 7 月）中文版，輪椅冰壺 R14 與一般規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-curling.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f2f8fc;--panel:#ffffff;--panel2:#dfedf7;--line:#b9d6ec;--ink:#0b2436;--mute:#47647a;--orange:#2a7ab0;--orange2:#1d5a83;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(42,122,176,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#2a7ab0"/><text x="24" y="31" font-size="22" text-anchor="middle">🥌</text></svg></div>
+    <div style="flex:1">
+      <h1>輪椅冰壺裁判判決訓練器</h1>
+      <p class="sub">依中華帕拉林匹克總會公告的世界冰壺規則（2023 年 7 月）中文版，輪椅冰壺 R14 與一般規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華帕拉林匹克總會「國際規則」頁公告的世界冰壺規則（2023 年 7 月）中文版，以輪椅冰壺 R14 為主。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">輪椅冰壺規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 輪椅冰壺內容包（依中華帕拉林匹克總會公告之 2023 年 7 月世界冰壺規則中文版（輪椅冰壺 R14），自行改寫） ===================== */
+const PK_RULES="rules/ctpc-curling-2023-zh.pdf";
+const AL={"deliv": "R14 投擲", "sweep": "R14 刷冰", "team": "R14 隊伍組成", "fgz": "R6 自由防守區", "score": "計分", "time": "C6 思考時間", "stone": "石壺與場地"};
+const SPORT={
+  id:"para-curling", name:"輪椅冰壺", storeKey:"refTrainer:para-curling:",
+  title:"輪椅冰壺裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的世界冰壺規則（2023 年 7 月）中文版，輪椅冰壺 R14 與一般規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["投擲", "隊伍與賽制", "自由防守區", "計分與時間"],
+  calls:["有效", "移除該壺", "放回原位", "重投", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"deliv",kind:"cat",cats:["投擲"],ic:"🥌",name:"輪椅投擲",desc:"Hog 線、推石桿、腳不碰冰"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"輪椅冰壺規則重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${PK_RULES}">世界冰壺規則中文版（中華帕拉林匹克總會）</a>，輪椅冰壺在 R14、輪椅混雙在 R15。`,
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("投擲",["deliv"],"輪椅冰壺投擲時，輪椅要怎樣？",["靜止不動", "可以慢慢往前滑", "由隊友推動", "可以轉向"],"石壺必須從靜止的輪椅擲出。"),
+ q("投擲",["deliv"],"輪椅冰壺可以用什麼投擲？",["手或核准的推石桿", "腳", "掃把", "只能用手"],"可以傳統手臂／手放壺，或使用符合規定的推石桿。"),
+ q("投擲",["deliv"],"石壺在投擲端 Hog 線之後才離開推石桿。判決？",["違規，移除該壺並把被撞的壺放回", "有效", "重投", "警告"],"石壺必須在到達投擲端 Hog 線前清楚離手；投擲違規時移除該壺，被移動的壺由對方放回原位。"),
+ q("投擲",["deliv"],"投擲時選手的腳碰到冰面。判決？",["違規", "合法", "只要沒過 Hog 線就合法", "警告"],"投擲時腳不能接觸冰面，輪椅的輪子必須直接接觸冰面。"),
+ q("投擲",["deliv"],"石壺擲出後沒有到達投擲端的 Hog 線就停下。怎麼處理？",["可以拿回來重新投擲", "移除", "算有效", "換對手投"],"石壺到達投擲端 Hog 線才算進入比賽；沒到的可以拿回重投。"),
+ q("投擲",["sweep"],"隊友在石壺前面刷冰幫它滑遠。判決？",["違規，輪椅冰壺不允許刷冰", "合法", "只有 T 線後可以", "只有隊長可以"],"輪椅冰壺不允許刷冰。"),
+ q("投擲",["deliv"],"從 hack 到大本營最外緣之間投擲時，石壺要在哪裡？",["中心線上", "任何位置", "輪椅線外", "邊線旁"],"在 hack 與大本營外緣之間投擲時石壺須在中心線上；在大本營外緣到 Hog 線之間投擲時，整顆壺須在輪椅線範圍內。"),
+ q("隊伍與賽制",["team"],"WCF 輪椅冰壺隊伍的組成規定？",["四名投擲員，且包括男女兩種性別", "四名男選手", "三名選手即可", "不限性別人數"],"每隊在冰上須有四人投擲，且整個賽程都包含男女兩性；違反將喪失資格。"),
+ q("隊伍與賽制",["team"],"輪椅冰壺一場比賽有幾局？",["8 局", "10 局", "6 局", "4 局"],"輪椅冰壺每場 8 局。"),
+ q("隊伍與賽制",["team"],"輪椅混合雙人冰壺的隊伍？",["一男一女兩人，不能有替補", "兩男兩女", "三人", "不限性別"],"輪椅混雙由一男一女組成，不允許替補，也不允許刷冰。"),
+ q("隊伍與賽制",["team"],"選手可以使用電動輪椅比賽嗎？",["只有日常生活需要用電動輪椅的人才可以", "都可以", "都不可以", "只有決賽可以"],"除非日常活動需要使用電動輪椅，否則不允許。"),
+ q("自由防守區",["fgz"],"自由防守區（FGZ）在哪裡？",["得分端 T 線與 Hog 線之間，不含大本營", "大本營內", "投擲端", "整條冰道"],"大本營以外、得分端 T 線與 Hog 線之間的區域。"),
+ q("自由防守區",["fgz"],"一局第 3 壺把對方在自由防守區的壺撞出界。判決？",["移除投出的壺，被撞的壺放回原位", "有效", "重投", "對方得 1 分"],"第 6 壺之前，不能把對方在 FGZ 的壺撞出界；違反時移除投出的壺，被移動的壺放回。"),
+ q("自由防守區",["fgz"],"一局第 7 壺把對方 FGZ 的壺撞出界。判決？",["有效", "移除投出的壺", "重投", "放回原位"],"FGZ 保護只到第 6 壺之前，第 7 壺起可以撞出。"),
+ q("自由防守區",["fgz"],"一般冰壺的「不扣分投擲（no-tick）」規則適用輪椅冰壺嗎？",["不適用", "適用", "只在加局適用", "只在決賽適用"],"不扣分投擲規則不適用於輪椅冰壺與混雙。"),
+ q("計分與時間",["score"],"一局結束後怎麼計分？",["大本營內比對方最近的壺更接近圓心的每一顆壺各得 1 分", "大本營內每顆壺各 1 分", "只有最接近的壺得 1 分", "兩隊都得分"],"只有一隊得分：大本營內比對方最近壺更靠近圓心的壺，每顆 1 分。"),
+ q("計分與時間",["time"],"輪椅冰壺每隊整場的思考時間是？",["38 分鐘", "30 分鐘", "22 分鐘", "不限"],"輪椅冰壺 8 局 38 分鐘；輪椅混雙 30 分鐘。"),
+ q("計分與時間",["time"],"輪椅冰壺加局時，每隊每局有多少思考時間？",["6 分鐘", "4 分 30 秒", "3 分鐘", "2 分鐘"],"輪椅冰壺加局每局 6 分鐘思考時間。"),
+ q("計分與時間",["stone"],"石壺的重量範圍？",["17.24–19.96 公斤（38–44 磅）", "10–15 公斤", "20–25 公斤", "沒有規定"],"石壺不重於 19.96 公斤（44 磅）、不輕於 17.24 公斤（38 磅）。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"deliv": {
+"t": "輪椅冰壺投擲（R14）",
+"s": [
+"石壺從靜止的輪椅擲出；腳不碰冰，輪子直接接觸冰面。",
+"hack 到大本營外緣間投擲：壺在中心線上；大本營外緣到 Hog 線間：整顆壺在輪椅線範圍內。",
+"可用手或核准的推石桿；須在投擲端 Hog 線前清楚離手。",
+"到達投擲端 Hog 線才算進入比賽，沒到可重投。",
+"投擲違規：移除該壺，被移動的壺由對方放回。"
+]
+},
+"sweep": {
+"t": "刷冰",
+"s": [
+"輪椅冰壺與輪椅混雙都不允許刷冰。"
+]
+},
+"team": {
+"t": "隊伍組成與賽制",
+"s": [
+"四人投擲，整個賽程含男女兩性（違反喪失資格）。",
+"每場 8 局。",
+"輪椅混雙：一男一女、無替補。",
+"非日常需要不可用電動輪椅。"
+]
+},
+"fgz": {
+"t": "自由防守區（R6）",
+"s": [
+"得分端 T 線與 Hog 線之間（不含大本營）。",
+"第 6 壺前不可把對方 FGZ 內的壺撞出界；違反則移除投出的壺並放回被撞的壺。",
+"不扣分投擲（no-tick）規則不適用輪椅冰壺。"
+]
+},
+"score": {
+"t": "計分",
+"s": [
+"大本營內（含觸邊）比對方最近壺更靠近圓心的壺，每顆得 1 分。"
+]
+},
+"time": {
+"t": "思考時間（C6）",
+"s": [
+"輪椅冰壺 38 分鐘；輪椅混雙 30 分鐘。",
+"加局每局：輪椅冰壺 6 分鐘、輪椅混雙 4 分 30 秒。"
+]
+},
+"stone": {
+"t": "石壺",
+"s": [
+"重量 17.24–19.96 公斤（38–44 磅）。",
+"輪椅賽事在冰道兩端，Hog 線到最近圓圈外緣之間有兩條平行中心線的輪椅線。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

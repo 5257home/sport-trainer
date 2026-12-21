@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輪椅橄欖球裁判判決訓練器</title>
+<meta name="description" content="依世界輪椅橄欖球總會（WWR）2026 國際規則英文版自行整理（台灣查不到中文版規則）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="輪椅橄欖球裁判判決訓練器">
+<meta property="og:description" content="依世界輪椅橄欖球總會（WWR）2026 國際規則英文版自行整理（台灣查不到中文版規則）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-wheelchair-rugby.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f9f5f2;--panel:#ffffff;--panel2:#efe5de;--line:#dccabd;--ink:#22140a;--mute:#634e40;--orange:#6b4226;--orange2:#4d2f1b;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(107,66,38,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#6b4226"/><text x="24" y="31" font-size="20" text-anchor="middle">♿🏉</text></svg></div>
+    <div style="flex:1">
+      <h1>輪椅橄欖球裁判判決訓練器</h1>
+      <p class="sub">依世界輪椅橄欖球總會（WWR）2026 國際規則英文版自行整理（台灣查不到中文版規則）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。台灣查不到協會公告的輪椅橄欖球中文規則（中華帕拉林匹克總會規則頁也沒有），題目依世界輪椅橄欖球總會 2026 國際規則英文版自行整理；正式比賽以英文原文為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">WWR 2026 輪椅橄欖球規則重點（英文規則自行整理）</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://worldwheelchair.rugby/wheelchair-rugby-rules/"><b>World Wheelchair Rugby 規則頁</b><span>2026 國際規則（英文）與修訂摘要</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 輪椅橄欖球內容包（依世界輪椅橄欖球總會 WWR 2026 國際規則英文版自行整理，自行改寫） ===================== */
+const PK_RULES="https://worldwheelchair.rugby/wheelchair-rugby-rules/";
+const AL={"35": "第 35 條 分級點數", "50": "第 50 條 比賽時間", "68": "第 68 條 得分（Try）", "time": "第 75、79–83 條 時間限制", "key": "第 80、91 條 禁區", "foul": "第 86–96 條 犯規", "pen": "第 88、98、103 條 罰則", "chair": "第 24–31 條 輪椅", "sub": "第 56、70 條 暫停與替補"};
+const SPORT={
+  id:"para-wheelchair-rugby", name:"輪椅橄欖球", storeKey:"refTrainer:para-wheelchair-rugby:",
+  title:"輪椅橄欖球裁判判決訓練器", sub:"依世界輪椅橄欖球總會（WWR）2026 國際規則英文版自行整理（台灣查不到中文版規則）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["得分與時間", "禁區", "犯規與罰則", "球員與輪椅"],
+  calls:["得分", "違例（換發球）", "犯規（罰時）", "技術犯規", "比賽繼續", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"time",kind:"cat",cats:["得分與時間"],ic:"⏱️",name:"時間限制",desc:"8 秒、12 秒、40 秒"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"輪椅橄欖球規則重點"},
+  ],
+  docsInline:`台灣查不到協會公告的中文規則，條文請見 <a href="${PK_RULES}">世界輪椅橄欖球總會規則頁（英文，2026 年版）</a>；以英文版為準。`,
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("得分與時間",["68"],"輪椅橄欖球怎樣才算得分（Try）？",["持球者兩個輪子越過對方得分線（在兩根標柱之間）", "把球丟進籃框", "一個輪子越線", "把球放在地上"],"持球球員兩個輪子觸及對方得分線外、兩柱之間的區域，得 1 分。"),
+ q("得分與時間",["time"],"持球球員要多久內傳球或運球一次？",["8 秒", "10 秒", "12 秒", "40 秒"],"持球者至少每 8 秒要傳球或運球（拍一下）一次（第 79 條）。"),
+ q("得分與時間",["time"],"從後場把球帶進前場的時限？",["12 秒", "8 秒", "24 秒", "40 秒"],"12 秒內要把球推進前場（第 75 條）。"),
+ q("得分與時間",["time"],"控球隊伍多久內要得分？",["40 秒", "30 秒", "24 秒", "60 秒"],"40 秒計時器：控球隊須在 40 秒內得分（第 83 條）。"),
+ q("得分與時間",["time"],"界外發球時，哨聲後多久內要把球發出並被場上球員碰到？",["8 秒", "5 秒", "10 秒", "12 秒"],"發界外球須在 8 秒內出手並被場上球員觸及（第 81 條）。"),
+ q("得分與時間",["time"],"球已經進到前場，進攻方又把球傳回後場。判決？",["違例（回場），對方發球", "合法", "犯規罰時", "重新開始"],"把球帶回後場是違例（第 73 條）。"),
+ q("得分與時間",["50"],"一場比賽的時間是？",["4 節，每節 8 分鐘", "2 個半場，各 20 分鐘", "4 節，每節 10 分鐘", "3 節，每節 15 分鐘"],"4 節各 8 分鐘；延長賽每節 3 分鐘（第 50 條）。"),
+ q("禁區",["key"],"對方控球時，防守隊最多可以有幾人在自己禁區內？",["3 人", "2 人", "4 人", "不限"],"防守禁區最多 3 人，第 4 人進入是犯規（第 91 條）。"),
+ q("禁區",["key"],"進攻球員在對方禁區內停留了 10 秒。判決？",["違例（禁區超過 8 秒）", "合法", "犯規罰時", "技術犯規"],"進攻隊球員不可在對方禁區內超過 8 秒（第 80 條）。"),
+ q("犯規與罰則",["foul"],"A 用輪椅撞 B 輪椅後軸後方，使 B 的輪椅打轉。判決？",["犯規（Spinning）", "合法碰撞", "違例", "技術犯規"],"撞擊對方輪椅後軸後方使其旋轉、危及安全是 Spinning 犯規（第 96 條）。"),
+ q("犯規與罰則",["foul"],"A 從正面用輪椅撞 B 的輪椅前方，B 沒有受到危險。判決？",["合法，比賽繼續", "Spinning 犯規", "Charging", "技術犯規"],"輪椅之間在後軸前方的碰撞是允許的。"),
+ q("犯規與罰則",["foul"],"A 用手抓住 B 的輪椅不讓他走。判決？",["Holding 犯規", "合法", "違例", "不處理"],"抓住或靠在對手身上（輪椅）阻礙對手是 Holding（第 92 條）。"),
+ q("犯規與罰則",["foul"],"A 高速撞擊一名靜止、沒參與這次攻防的球員。判決？",["Charging 犯規", "合法", "Spinning", "違例"],"以過大速度或力量撞擊靜止或未參與的球員，有受傷風險，是 Charging（第 89 條）。"),
+ q("犯規與罰則",["pen"],"防守方一般犯規，犯規球員怎麼處罰？",["進罰區 30 秒（對方得分即可出來）", "罰 1 分鐘", "直接驅逐", "給對方罰球"],"防守一般犯規罰 30 秒；對方得分則提前釋放（判罰得分除外）（第 88 條）。"),
+ q("犯規與罰則",["pen"],"防守犯規阻止了對方明顯的得分機會。判決？",["判給對方罰則得分（Penalty Try）", "罰 30 秒", "警告", "違例"],"明顯阻止得分時，可改判罰則得分（第 88 條）。"),
+ q("犯規與罰則",["pen"],"同一場比賽一名球員被判第二次惡意犯規（Flagrant）。結果？",["取消比賽資格", "再罰 30 秒", "警告", "沒有影響"],"同場第二次惡意犯規即取消資格（第 103 條）。"),
+ q("球員與輪椅",["35"],"場上 4 名球員的分級點數總和上限是？",["8.0 分", "7.0 分", "10 分", "不限"],"場上總點數不超過 8 分（第 35 條）。"),
+ q("球員與輪椅",["35"],"場上有一名分級 2.0 的女性球員。點數上限變成？",["9.0 分", "8.5 分", "8.0 分", "10 分"],"2.0–3.5 的女性球員每人加 1.0 分；0.5–1.5 的女性每人加 0.5 分（2026 年規則）。"),
+ q("球員與輪椅",["chair"],"輪椅座位側欄高度上限是？",["53 公分", "60 公分", "45 公分", "不限"],"輪椅高度（量到座位側欄）不超過 53 公分；主輪直徑不超過 70 公分（第 26–27 條）。"),
+ q("球員與輪椅",["sub"],"每隊每半場有幾次 60 秒暫停？",["3 次", "2 次", "4 次", "1 次"],"每半場 3 次 60 秒暫停，不可累積；延長賽每節 1 次（第 56 條）。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"35": {
+"t": "分級點數",
+"s": [
+"每隊場上最多 4 人；點數總和 ≦8 分。",
+"女性 0.5–1.5 分者每人 +0.5；2.0–3.5 分者每人 +1.0（2026）。"
+]
+},
+"50": {
+"t": "比賽時間",
+"s": [
+"4 節各 8 分鐘；第 1、3 節後休 3 分鐘，中場休 10 分鐘。",
+"延長賽每節 3 分鐘。"
+]
+},
+"68": {
+"t": "得分（Try）",
+"s": [
+"持球者兩個輪子越過對方得分線（兩柱之間），得 1 分。"
+]
+},
+"time": {
+"t": "時間限制",
+"s": [
+"持球者每 8 秒要傳或運球一次。",
+"8 秒內發界外球。",
+"12 秒內進前場；不可把球帶回後場。",
+"40 秒內得分。"
+]
+},
+"key": {
+"t": "禁區",
+"s": [
+"防守隊最多 3 人在自己禁區，第 4 人犯規。",
+"進攻隊球員不可在對方禁區超過 8 秒。"
+]
+},
+"foul": {
+"t": "犯規",
+"s": [
+"Spinning：撞對方輪椅後軸後方使其旋轉。",
+"Charging：以過大力量撞擊靜止或未參與的球員。",
+"Holding：抓住或靠在對手身上阻礙。",
+"不當用手：故意的手或手臂接觸。",
+"輪椅之間在後軸前方的碰撞允許。"
+]
+},
+"pen": {
+"t": "罰則",
+"s": [
+"防守一般犯規：進罰區 30 秒，對方得分可提前出來；明顯阻止得分可判罰則得分。",
+"進攻犯規：失去球權。",
+"技術犯規 30 秒；惡意犯規連續三次罰則；同場第二次惡意犯規取消資格。"
+]
+},
+"chair": {
+"t": "輪椅",
+"s": [
+"高度（座位側欄）≦53 公分；主輪直徑 ≦70 公分；坐墊 ≦10 公分。",
+"防翻輪兩輪間距 ≧40 公分、離地 ≦2 公分。"
+]
+},
+"sub": {
+"t": "暫停與替補",
+"s": [
+"每半場 3 次 60 秒暫停（不累積），延長賽每節 1 次；只有教練可請求。",
+"任何死球可替補（得分後的那次死球除外）；受罰球員不可替換。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

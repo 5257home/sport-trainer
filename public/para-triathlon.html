@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帕拉鐵人三項裁判判決訓練器</title>
+<meta name="description" content="依中華帕拉林匹克總會公告的世界鐵人三項競賽規則中文版（帕拉鐵人三項第 17 章）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="帕拉鐵人三項裁判判決訓練器">
+<meta property="og:description" content="依中華帕拉林匹克總會公告的世界鐵人三項競賽規則中文版（帕拉鐵人三項第 17 章）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-triathlon.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#fdf6ee;--panel:#ffffff;--panel2:#f9e8d3;--line:#f0cfa7;--ink:#2e1803;--mute:#6f5233;--orange:#e07a10;--orange2:#a85a0b;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🚴</text></svg></div>
+    <div style="flex:1">
+      <h1>帕拉鐵人三項裁判判決訓練器</h1>
+      <p class="sub">依中華帕拉林匹克總會公告的世界鐵人三項競賽規則中文版（帕拉鐵人三項第 17 章）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華帕拉林匹克總會「國際規則」頁公告的世界鐵人三項競賽規則中文版第 17 章（帕拉鐵人三項）。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">帕拉鐵人三項規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 帕拉鐵人三項內容包（依中華帕拉林匹克總會公告之世界鐵人三項競賽規則（2022）中文版帕拉章節，自行改寫） ===================== */
+const PK_RULES="rules/ctpc-triathlon-2022-zh.pdf";
+const AL={"cls": "17 運動等級", "vi": "17.17 視障與導引員", "bike": "17.12 自行車", "ptwc": "17.14–15 PTWC", "run": "17.16 跑步", "swim": "17.11、17.13 游泳", "gen": "一般規則"};
+const SPORT={
+  id:"para-triathlon", name:"帕拉鐵人三項", storeKey:"refTrainer:para-triathlon:",
+  title:"帕拉鐵人三項裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的世界鐵人三項競賽規則中文版（帕拉鐵人三項第 17 章）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["等級", "視障與導引員", "自行車", "游泳與跑步"],
+  calls:["合法", "時間處罰", "取消資格", "警告", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"vi",kind:"cat",cats:["視障與導引員"],ic:"🦯",name:"導引員規則",desc:"繫繩、距離、雙人自行車"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"帕拉鐵人三項規則重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${PK_RULES}">世界鐵人三項競賽規則中文版（中華帕拉林匹克總會）</a>，帕拉鐵人三項在第 17 章。`,
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("等級",["cls"],"PTWC 是哪一類選手？",["輪椅使用者", "視障", "下肢截肢站立", "上肢障礙"],"PTWC1、PTWC2 是輪椅使用者，PTWC1 障礙較重。"),
+ q("等級",["cls"],"PTVI1、PTVI2、PTVI3 怎麼比？",["一起比賽（PTVI 組），用補償時間", "分三組各自比", "只有 PTVI1 能比", "與 PTS 合併"],"PTVI 三個等級一起比；以間隔出發或補償時間處理。"),
+ q("等級",["cls"],"PTS2 到 PTS5 的數字越大代表？",["障礙越輕", "障礙越重", "年紀越大", "距離越長"],"PTS2 嚴重障礙、PTS5 輕度障礙。"),
+ q("等級",["gen"],"帕奧與世錦賽的帕拉鐵人三項用什麼距離？",["短距離（Sprint），時限 2 小時", "標準距離", "超級短距離", "長距離"],"國際主要帕拉賽事採短距離，時間限制 2 小時。"),
+ q("視障與導引員",["vi"],"PTVI 選手的導引員要符合什麼條件？",["同性別、同國籍", "任何人皆可", "必須是教練", "必須是異性"],"每位選手要有一位同性別、同國籍的導引員，每場只限一名。"),
+ q("視障與導引員",["vi"],"游泳時選手和導引員要怎麼連接？",["繫繩，兩人頭部距離不超過 1.5 公尺", "牽手", "不需要連接", "用浮板"],"游泳時必須用繫繩連接，距離不超過 1.5 公尺。"),
+ q("視障與導引員",["vi"],"跑步時選手和導引員的距離上限是？",["0.5 公尺", "1.5 公尺", "3 公尺", "不限"],"游泳以外的階段距離不超過 0.5 公尺。"),
+ q("視障與導引員",["vi"],"跑步時用的繫繩要是什麼材質？",["無彈性", "有彈性", "金屬", "沒有規定"],"跑步繫繩必須無彈性、不儲存能量。"),
+ q("視障與導引員",["vi"],"PTVI 選手在自行車段要騎什麼？",["與導引員一起騎雙人自行車", "自己騎一般自行車", "手搖車", "不騎，改跑步"],"PTVI 選手和導引員必須使用雙人自行車。"),
+ q("視障與導引員",["vi"],"導引員在跑步時拉著選手往前衝。判決？",["違規，導引員不得拉、推選手", "合法", "只扣時間", "只要選手先過線就合法"],"導引員不得拉、推或以任何方式推進選手；可協助跌倒的選手站起但不能帶他前進。"),
+ q("視障與導引員",["vi"],"PTVI1 選手在什麼時候必須戴黑色眼罩或眼鏡？",["整場比賽（游泳到轉換區 1 自行車位置可換成騎跑用眼鏡）", "只有游泳", "只有跑步", "不用戴"],"PTVI1 全程戴黑色眼罩／眼鏡，到了轉換區 1 的自行車位置才可以換。"),
+ q("視障與導引員",["vi"],"PTVI 選手可以帶導盲犬比賽嗎？",["不可以", "可以", "只限跑步段", "只限練習"],"任何時候都不允許使用導盲犬。"),
+ q("自行車",["bike"],"帕拉鐵人三項的自行車段可以跟車（尾隨）嗎？",["不可以，屬非跟車賽事", "可以", "只限 PTVI", "只限 PTWC"],"帕拉鐵人三項為禁止跟車的賽事。"),
+ q("自行車",["bike"],"選手同時用手和腳驅動自行車。判決？",["取消資格", "合法", "只扣時間", "警告"],"可以用手或腳驅動，但不能同時使用兩者，違反取消資格。"),
+ q("自行車",["ptwc"],"PTWC 選手的自行車段要用什麼車？",["仰臥式手搖車", "一般自行車", "雙人自行車", "競速輪椅"],"PTWC 自行車段使用仰臥姿勢的手搖車，並須裝後照鏡。"),
+ q("自行車",["ptwc"],"PTWC 選手離開轉換區 1 時沒有完全停在線前。判決？",["時間處罰", "合法", "取消資格", "警告"],"PTWC 出轉換區 1 和進轉換區 2 都要完全停下；前輪停在線上或線後要罰時間。"),
+ q("游泳與跑步",["ptwc"],"PTWC 選手的跑步段用什麼？",["競速輪椅", "手搖車", "步行", "一般輪椅"],"PTWC 跑步段必須使用競速輪椅，坐在上面時必須戴頭盔。"),
+ q("游泳與跑步",["ptwc"],"PTWC 跑步段怎麼判定完成比賽？",["主導輪軸心到達終點線垂直面", "選手軀幹", "輪椅最前端", "後輪"],"PTWC 以主導輪軸心到達終點線判定。"),
+ q("游泳與跑步",["run"],"PTS 選手可以在跑步段使用跑步刀片嗎？",["可以，但要裝在義肢上", "不可以", "可以直接綁在腳上", "只能在自行車段用"],"跑步刀片只有安裝在義肢上才允許。"),
+ q("游泳與跑步",["swim"],"水溫 25 度時選手穿防寒衣游泳。判決？",["不允許，水溫 24.6 度以上禁穿", "允許", "只限 PTWC", "只限 PTVI"],"水溫 24.6°C 以上不允許穿防寒衣。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"cls": {
+"t": "運動等級",
+"s": [
+"PTWC1、PTWC2：輪椅（一起比）。",
+"PTS2–PTS5：肢體障礙站立，數字越大越輕。",
+"PTVI1–3：視障（一起比，用補償時間）。"
+]
+},
+"vi": {
+"t": "視障與導引員",
+"s": [
+"同性別同國籍導引員，每場一名；不可導盲犬。",
+"游泳：繫繩連接，距離 ≦1.5 公尺。其他階段 ≦0.5 公尺。",
+"自行車：雙人自行車。跑步：無彈性繫繩。",
+"導引員不得拉、推選手；可協助跌倒者站起但不能帶他前進。",
+"PTVI1 全程戴黑色眼罩／眼鏡。"
+]
+},
+"bike": {
+"t": "自行車",
+"s": [
+"非跟車賽事。",
+"人力驅動，手或腳擇一，同時使用取消資格。",
+"兩套獨立煞車；不可使用減阻罩。"
+]
+},
+"ptwc": {
+"t": "PTWC",
+"s": [
+"自行車：仰臥式手搖車，須裝後照鏡，頭盔全程扣好。",
+"出轉換區 1、進轉換區 2 要完全停在線前，否則罰時間。",
+"跑步：競速輪椅，坐著時戴頭盔；以主導輪軸心到達終點判定。"
+]
+},
+"run": {
+"t": "PTS 跑步",
+"s": [
+"義肢只用在缺陷肢體上；跑步刀片須裝在義肢上。"
+]
+},
+"swim": {
+"t": "游泳",
+"s": [
+"水溫 24.6°C 以上禁穿防寒衣。",
+"PTWC 游泳可用最多 3 條非浮力綁帶，寬 ≦10 公分。"
+]
+},
+"gen": {
+"t": "一般規則",
+"s": [
+"國際主要帕拉賽事採短距離，時限 2 小時。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

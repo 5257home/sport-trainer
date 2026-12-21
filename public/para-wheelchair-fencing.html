@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輪椅擊劍裁判判決訓練器</title>
+<meta name="description" content="依中華帕拉林匹克總會公告的國際輪椅擊劍競賽規則（2022 年 10 月 v04）中文版">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="輪椅擊劍裁判判決訓練器">
+<meta property="og:description" content="依中華帕拉林匹克總會公告的國際輪椅擊劍競賽規則（2022 年 10 月 v04）中文版">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-wheelchair-fencing.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f5f5f8;--panel:#ffffff;--panel2:#e6e7ee;--line:#cbcdd9;--ink:#171925;--mute:#585c6e;--orange:#4a4f63;--orange2:#33374a;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(74,79,99,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#4a4f63"/><text x="24" y="31" font-size="22" text-anchor="middle">🤺</text></svg></div>
+    <div style="flex:1">
+      <h1>輪椅擊劍裁判判決訓練器</h1>
+      <p class="sub">依中華帕拉林匹克總會公告的國際輪椅擊劍競賽規則（2022 年 10 月 v04）中文版</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華帕拉林匹克總會「國際規則」頁公告的國際輪椅擊劍競賽規則（2022 年 10 月 v04）中文版。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">輪椅擊劍規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 輪椅擊劍內容包（依中華帕拉林匹克總會公告之國際輪椅擊劍競賽規則（2022 年 10 月版）中文版，自行改寫） ===================== */
+const PK_RULES="rules/ctpc-wheelchair-fencing-2022-zh.pdf";
+const AL={"frame": "輪椅與固定架", "pos": "姿勢與距離", "play": "開始與停止", "foot": "腳離開腳踏板", "target": "有效部位", "time": "比賽時間與分數", "card": "處罰"};
+const SPORT={
+  id:"para-wheelchair-fencing", name:"輪椅擊劍", storeKey:"refTrainer:para-wheelchair-fencing:",
+  title:"輪椅擊劍裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的國際輪椅擊劍競賽規則（2022 年 10 月 v04）中文版",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["輪椅與姿勢", "比賽進行", "有效部位", "時間與處罰"],
+  calls:["有效擊中", "無效", "黃牌", "紅牌", "黑牌", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"chair",kind:"cat",cats:["輪椅與姿勢"],ic:"♿",name:"輪椅與姿勢",desc:"固定架、擊劍距離、腳踏板"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"輪椅擊劍規則重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${PK_RULES}">國際輪椅擊劍競賽規則中文版（中華帕拉林匹克總會）</a>。`,
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("輪椅與姿勢",["frame"],"輪椅擊劍比賽時，輪椅怎麼擺？",["固定在地上的框架上", "可以自由前後移動", "由助手扶著", "只要煞車就好"],"輪椅擊劍場地有固定輪椅的框架，比賽中輪椅不能移動。"),
+ q("輪椅與姿勢",["pos"],"擊劍距離由誰決定？",["由兩位選手依手臂長度量測後同意", "由裁判直接決定", "固定 1 公尺", "由抽籤決定"],"雙方輪流伸臂用劍尖觸對方前臂（或肘）來量距離；手臂較短者可選擇介於兩者之間的距離，同意後不能再改。"),
+ q("輪椅與姿勢",["pos"],"擊劍距離量好、雙方同意之後，一方想再調整。判決？",["不能再改", "可以隨時改", "每回合可改一次", "裁判同意就可改"],"一旦雙方同意，擊劍距離就不能更改。"),
+ q("輪椅與姿勢",["foot"],"選手把腳從腳踏板移到地板上撐著出劍得分。判決？",["處罰並取消這一劍", "有效", "只警告不取消", "重新量距離"],"腳離開腳踏板利用地板取得優勢會被處罰，所得分數取消（除非分級員核准）。"),
+ q("輪椅與姿勢",["foot"],"選手出劍時臀部稍微離開座椅。判決？",["允許，不能因此暫停", "處罰", "取消這一劍", "警告"],"臀部離開座面是被允許的，也不能作為暫停比賽的理由。"),
+ q("比賽進行",["play"],"裁判喊「開始」前，A 選手先出劍刺中。判決？",["無效", "有效", "A 得分但警告", "重新量距離"],"只有「開始」口令後的動作有效。"),
+ q("比賽進行",["play"],"B 選手在裁判喊「停」前自己先停下來，結果被 A 刺中。判決？",["A 的擊中有效", "無效", "重新開始", "雙方都不得分"],"在「停」之前自行停頓而被擊中，這一擊有效。"),
+ q("比賽進行",["play"],"比賽中 A 選手轉身背對對手。判決？",["處罰；若 A 已擊中則取消", "合法", "只警告", "B 得 2 分"],"比賽中禁止背對對手，犯規者擊中的一劍取消並受處罰。"),
+ q("比賽進行",["frame"],"選手進攻時因輪椅沒固定好而失去平衡。裁判怎麼做？",["立即喊停，不處罰任何一方", "處罰失去平衡的選手", "比賽繼續", "判對方得分"],"因攻擊或輪椅未固定好導致失去平衡，裁判立即喊停且不處罰；故意失去平衡則要處罰。"),
+ q("有效部位",["target"],"鈍劍的有效部位是？",["軀幹（不含四肢與頭部）", "腰部以上全身", "全身", "只有胸口"],"鈍劍有效部位為軀幹，不含四肢和頭部。"),
+ q("有效部位",["target"],"輪椅擊劍銳劍的有效部位是？",["髖骨頂端水平線以上的身體（含此線以上的輪椅部分）", "全身含腳", "只有軀幹", "只有手臂"],"輪椅銳劍有效部位為髖骨頂端水平線以上；擊中在輪椅或架子的非有效部位要取消。"),
+ q("有效部位",["target"],"為什麼銳劍比賽選手要穿導電圍裙？",["蓋住腰部以下的非有效部位", "保暖", "代表國籍", "防止受傷"],"柔性導電圍裙覆蓋非有效部位並接地，不得遮住有效部位。"),
+ q("有效部位",["target"],"比賽中用不持劍的手擋住自己的有效部位。判決？",["處罰；違規者的擊中取消", "合法", "只警告", "對手得 2 分"],"用其他部位遮擋或替代有效部位會受處罰，其擊中取消。"),
+ q("時間與處罰",["time"],"小組賽打到幾分或幾分鐘結束？",["5 分或 3 分鐘", "15 分或 9 分鐘", "10 分或 5 分鐘", "3 分或 2 分鐘"],"小組賽先得 5 分或有效時間 3 分鐘結束。"),
+ q("時間與處罰",["time"],"淘汰賽打到幾分結束？",["15 分（或三回合各 3 分鐘）", "5 分", "10 分", "45 分"],"淘汰賽先得 15 分，或三個 3 分鐘回合（中間休息 1 分鐘）結束。"),
+ q("時間與處罰",["time"],"淘汰賽時間到雙方平分。接下來？",["先抽籤決定優先權，再打 1 分鐘決勝一劍", "直接抽籤決勝", "再打 3 分鐘", "雙方都晉級"],"平分時先抽籤決定 1 分鐘後仍平手的勝者，再打最長 1 分鐘的決勝一劍。"),
+ q("時間與處罰",["card"],"紅牌代表什麼？",["對手得 1 分", "警告", "驅逐出場", "沒有影響"],"黃牌警告、紅牌罰一分（給對手）、黑牌驅逐出場。"),
+ q("時間與處罰",["time"],"團體賽先到幾分獲勝？",["45 分", "15 分", "30 分", "25 分"],"團體接力每段 5 分，先到 45 分的隊伍獲勝。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"frame": {
+"t": "輪椅與固定架",
+"s": [
+"輪椅固定在框架上，比賽中不能移動。",
+"因攻擊或輪椅未固定導致失去平衡：立即喊停，不處罰；故意失去平衡或故意鬆開固定要處罰。"
+]
+},
+"pos": {
+"t": "姿勢與擊劍距離",
+"s": [
+"坐在座位中央，臀部朝前，雙腳放在腳踏板上（分級員核准除外）。",
+"雙方伸臂量距離，手臂較短者可選擇；同意後不能更改。"
+]
+},
+"play": {
+"t": "開始與停止",
+"s": [
+"「開始」後的動作才有效；「停」後的動作無效。",
+"在「停」前自行停頓被擊中仍有效。",
+"禁止背對對手。"
+]
+},
+"foot": {
+"t": "腳離開腳踏板",
+"s": [
+"腳離開腳踏板利用地板取得優勢：處罰並取消所得分數。",
+"臀部離開座面允許，不構成暫停理由。"
+]
+},
+"target": {
+"t": "有效部位",
+"s": [
+"鈍劍：軀幹（不含四肢、頭部）。",
+"銳劍：髖骨頂端水平線以上（含此線以上的輪椅部分），下方以導電圍裙覆蓋。",
+"軍刀：髖骨頂端水平線以上。",
+"遮擋或替代有效部位：處罰並取消其擊中。"
+]
+},
+"time": {
+"t": "比賽時間與分數",
+"s": [
+"小組賽：5 分或 3 分鐘。",
+"淘汰賽：15 分或三個 3 分鐘回合；平分先抽籤再打 1 分鐘決勝一劍。",
+"團體賽：先到 45 分。"
+]
+},
+"card": {
+"t": "處罰",
+"s": [
+"黃牌：警告；紅牌：對手得 1 分；黑牌：驅逐出場。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

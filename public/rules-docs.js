@@ -140,6 +140,48 @@
     paraBlindFootball: { ic: "⚽", name: "盲人足球", docs: [
       X("IBSA Football Laws of the Game 2026（英文）", "台灣查不到協會公告的中文規則；依國際盲人運動總會官方規則（德國球會轉載原檔）", "https://fcstpauli-blindenfussball.de/media/bmonuoof/2026-ibsa-football-laws-of-the-game_20260108111642669.pdf", "IBSA"),
     ]},
+    paraBadminton: { ic: "🏸", name: "帕拉羽球", docs: [
+      D("ctb-badminton-laws-zh.pdf", "羽球規則與執法指引（中文，2025/11/17 版）", "中華民國羽球協會；肢障羽球規定為規則中的斜體條文（1.1.1、5.2、9.1.3.1、9.1.4.1、9.1.6.1、13.3.4.1、13.3.10、13.4.6、16.5.3）", 60, 2.0, "https://www.ctb.org.tw/information.asp?id=186", "中華民國羽球協會"),
+    ]},
+    paraBowling: { ic: "🎳", name: "帕拉保齡球", docs: [
+      D("ctpc-bowling-2023-zh.pdf", "2023 國際帕拉保齡球規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告", 18, 0.7, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraArchery: { ic: "🏹", name: "帕拉射箭", docs: [
+      D("ctpc-archery-2025-zh.pdf", "2025 世界射箭規則（帕拉射箭，中文版）", "中華帕拉林匹克總會「國際規則」頁公告；帕拉射箭在第 21 章", 56, 3.7, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraShooting: { ic: "🎯", name: "帕拉射擊", docs: [
+      D("ctpc-shooting-2026-2028-zh.pdf", "2026–2028 帕拉射擊規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告", 41, 1.5, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraPowerlifting: { ic: "🏋️", name: "帕拉健力", docs: [
+      D("ctpc-powerlifting-2025-zh.pdf", "2025 世界帕拉健力規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；臥舉", 59, 0.9, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraAthletics: { ic: "🏃", name: "帕拉田徑", docs: [
+      D("ctpc-athletics-2024-zh.pdf", "2024 世界帕拉田徑規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告", 173, 3.7, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraSwimming: { ic: "🏊", name: "帕拉游泳", docs: [
+      D("ctpc-swimming-2024-zh.pdf", "2024 世界帕拉游泳規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告", 64, 0.9, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraJudo: { ic: "🥋", name: "視障柔道", docs: [
+      D("ctpc-judo-2022-2024-zh.pdf", "IBSA 柔道規則 2022–2024（中文版）", "中華帕拉林匹克總會「國際規則」頁公告", 16, 1.1, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraTaekwondo: { ic: "🦶", name: "帕拉跆拳道", docs: [
+      D("ctpc-taekwondo-2023-zh.pdf", "2023 世界帕拉跆拳道競賽規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；對打", 52, 0.7, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraWheelchairFencing: { ic: "🤺", name: "輪椅擊劍", docs: [
+      D("ctpc-wheelchair-fencing-2022-zh.pdf", "國際輪椅擊劍競賽規則（2022 年 10 月 v04，中文版）", "中華帕拉林匹克總會「國際規則」頁公告；技術規則", 42, 1.4, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraCurling: { ic: "🥌", name: "輪椅冰壺", docs: [
+      D("ctpc-curling-2023-zh.pdf", "世界冰壺規則（2023 年 7 月，中文版）", "中華帕拉林匹克總會「國際規則」頁公告；輪椅冰壺在 R14、R15", 70, 1.3, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraTriathlon: { ic: "🚴", name: "帕拉鐵人三項", docs: [
+      D("ctpc-triathlon-2022-zh.pdf", "世界鐵人三項競賽規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；帕拉鐵人三項在第 17 章", 157, 2.3, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraDance: { ic: "💃", name: "輪椅舞蹈", docs: [
+      D("ctpc-dance-2018-zh.pdf", "世界帕拉舞蹈運動規則（2018，中文版）", "中華帕拉林匹克總會「國際規則」頁公告", 25, 0.9, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraWheelchairRugby: { ic: "🏉", name: "輪椅橄欖球", docs: [
+      X("Wheelchair Rugby International Rules 2026（英文）", "台灣查不到協會公告的中文規則；依世界輪椅橄欖球總會官方規則（2026/1/1 生效）", "https://worldwheelchair.rugby/wheelchair-rugby-rules/", "World Wheelchair Rugby"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -150,6 +192,7 @@
     "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
     "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "beach-volleyball": "beachVolleyball", "sandpaper": "tabletennis", "footvolley": "footvolley",
     "para-wheelchair-basketball": "paraWheelchairBasketball", "para-sitting-volleyball": "paraSittingVolleyball", "para-boccia": "paraBoccia", "para-wheelchair-tennis": "paraWheelchairTennis", "para-tabletennis": "paraTabletennis", "para-goalball": "paraGoalball", "para-blind-football": "paraBlindFootball",
+    "para-badminton": "paraBadminton", "para-bowling": "paraBowling", "para-archery": "paraArchery", "para-shooting": "paraShooting", "para-powerlifting": "paraPowerlifting", "para-athletics": "paraAthletics", "para-swimming": "paraSwimming", "para-judo": "paraJudo", "para-taekwondo": "paraTaekwondo", "para-wheelchair-fencing": "paraWheelchairFencing", "para-curling": "paraCurling", "para-triathlon": "paraTriathlon", "para-dance": "paraDance", "para-wheelchair-rugby": "paraWheelchairRugby",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file

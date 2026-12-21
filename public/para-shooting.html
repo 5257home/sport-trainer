@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帕拉射擊裁判判決訓練器</title>
+<meta name="description" content="依中華帕拉林匹克總會公告的 2026–2028 世界帕拉射擊規則中文版">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="帕拉射擊裁判判決訓練器">
+<meta property="og:description" content="依中華帕拉林匹克總會公告的 2026–2028 世界帕拉射擊規則中文版">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-shooting.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f6fa;--panel:#ffffff;--panel2:#e1e8f2;--line:#c3d0e2;--ink:#111d2e;--mute:#4d5d73;--orange:#3d5a80;--orange2:#2b4060;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(61,90,128,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#3d5a80"/><text x="24" y="31" font-size="22" text-anchor="middle">🎯</text></svg></div>
+    <div style="flex:1">
+      <h1>帕拉射擊裁判判決訓練器</h1>
+      <p class="sub">依中華帕拉林匹克總會公告的 2026–2028 世界帕拉射擊規則中文版</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華帕拉林匹克總會「國際規則」頁公告的 2026–2028 帕拉射擊規則中文版。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">2026–2028 帕拉射擊規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 帕拉射擊內容包（依中華帕拉林匹克總會公告之 2026–2028 帕拉射擊規則中文版，自行改寫） ===================== */
+const PK_RULES="rules/ctpc-shooting-2026-2028-zh.pdf";
+const AL={"cls": "運動等級與項目", "sh2": "SH2 與裝填員", "vi": "視障射擊", "pen": "判罰", "coach": "教練指導", "chair": "輪椅與椅凳"};
+const SPORT={
+  id:"para-shooting", name:"帕拉射擊", storeKey:"refTrainer:para-shooting:",
+  title:"帕拉射擊裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的 2026–2028 世界帕拉射擊規則中文版",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["等級與項目", "SH2 與視障", "判罰", "教練與裝備"],
+  calls:["合法", "警告", "扣 2 分", "取消資格", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"pen",kind:"cat",cats:["判罰"],ic:"🟨",name:"判罰練習",desc:"黃牌、綠牌扣分、紅牌"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"帕拉射擊規則重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${PK_RULES}">2026–2028 帕拉射擊規則中文版（中華帕拉林匹克總會）</a>。`,
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("等級與項目",["cls"],"SH1 和 SH2 的差別是？",["SH1 能自己托槍；SH2 必須用核准的槍架", "SH1 是視障；SH2 是輪椅", "SH1 用手槍；SH2 用步槍", "沒有差別"],"SH1 能自己持槍；SH2 手臂無法支撐槍枝重量，必須用核准的彈簧槍架。"),
+ q("等級與項目",["cls"],"項目代號 R 和 P 代表什麼？",["R＝步槍、P＝手槍", "R＝輪椅、P＝站姿", "R＝資格賽、P＝決賽", "R＝男子、P＝女子"],"R1–R9 是步槍項目，P1–P5 是手槍項目。"),
+ q("等級與項目",["vi"],"VIS 和 VIP 是什麼項目？",["視障 10 公尺步槍立姿與臥姿", "輪椅手槍", "混合團體", "飛靶"],"VIS／VIP 是視障 10 公尺氣步槍立姿／臥姿。"),
+ q("SH2 與視障",["sh2"],"SH2 選手可以有誰協助裝填？",["裝填員（背心 L 字）", "教練", "任何隊友", "不能有人協助"],"SH2 可以有裝填員，穿 L 字背心，選手可以和裝填員說話。"),
+ q("SH2 與視障",["sh2"],"SH2 選手射擊時沒有使用槍架。判決？",["違規", "合法", "只要分數夠就合法", "只在決賽違規"],"SH2 必須使用核准的彈簧槍架。"),
+ q("SH2 與視障",["vi"],"視障選手在決賽中可以不戴眼罩嗎？",["不行，資格賽和決賽都要戴全遮眼罩", "決賽可以不戴", "只要閉眼就好", "由選手自己決定"],"視障選手在資格賽與決賽都必須戴全遮光眼罩。"),
+ q("SH2 與視障",["vi"],"視障選手的音訊瞄準聲音大到 1 公尺外的人也聽得到。判決？",["違規，聲音只能經耳機", "合法", "只要不影響別人就合法", "警告後可繼續"],"音訊裝置的聲音只能透過耳機，1 公尺外不能聽見。"),
+ q("SH2 與視障",["vi"],"視障決賽喊「LOAD」後，選手要在幾秒內完成裝填？",["10 秒", "30 秒", "5 秒", "沒有限制"],"視障決賽在「LOAD」口令後 10 秒內裝填。"),
+ q("SH2 與視障",["vi"],"視障選手的協助人員穿什麼字母的背心？",["A", "L", "C", "V"],"視障協助員穿 A（Assistant）背心；SH2 裝填員是 L。"),
+ q("判罰",["pen"],"選手第一次被發現公開違規（例如姿勢不合規定）。處理？",["黃牌警告", "直接扣 2 分", "取消資格", "不處理"],"公開違規第一次是黃牌警告；第二次扣 2 分（綠牌）；再犯取消資格（紅牌）。"),
+ q("判罰",["pen"],"已被警告過的選手同一場再犯同樣的公開違規。處理？",["扣 2 分（綠牌）", "再警告一次", "取消資格", "不處理"],"第二次違規扣 2 分。"),
+ q("判罰",["pen"],"裁判發現選手偷偷改裝槍枝（隱藏的違規）。處理？",["取消資格", "黃牌警告", "扣 2 分", "要求改回後繼續"],"隱藏的違規直接取消資格。"),
+ q("教練與裝備",["coach"],"比賽進行中，教練主動走到選手身邊口頭指導。判決？",["違規，比賽中只有選手要求並經裁判允許才行", "合法", "只要說話小聲就合法", "只要不碰選手就合法"],"準備時間與試射可口頭指導；比賽中只有在選手要求、裁判允許下才可以。"),
+ q("教練與裝備",["coach"],"R7、R8 決賽中，教練可以在什麼時候口頭指導？",["換靶時", "任何時候", "不可以", "每發之間"],"R7/R8 決賽只能在換靶時口頭指導。"),
+ q("教練與裝備",["chair"],"輪椅選手比賽結束後要怎麼離開射擊位置？",["自己離開，不需他人協助（可用煞車）", "由裁判推離", "由教練推離", "留在原位"],"選手必須能不靠他人協助離開射擊位置。"),
+ q("教練與裝備",["chair"],"使用射擊椅凳時，座面傾斜度上限？",["5 度", "15 度", "10 度", "不限"],"椅凳座面傾斜不得超過 5 度。"),
+ q("教練與裝備",["chair"],"高椅凳選手射擊時雙腳踩在椅凳底座上。判決？",["違規，腳不能碰椅凳底座", "合法", "只限 SH2", "只限決賽"],"使用高椅凳時腳不得碰到椅凳底座（底座上限 60×60 公分）。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"cls": {
+"t": "運動等級與項目",
+"s": [
+"SH1：可自行持槍；SH2：須用核准彈簧槍架。",
+"R1–R9 步槍、P1–P5 手槍、VIS/VIP 視障步槍立/臥姿、另有混合團體。"
+]
+},
+"sh2": {
+"t": "SH2 與裝填員",
+"s": [
+"SH2 可有裝填員（L 背心），選手可與裝填員交談。",
+"必須使用核准槍架。"
+]
+},
+"vi": {
+"t": "視障射擊",
+"s": [
+"資格賽與決賽都戴全遮眼罩。",
+"音訊裝置聲音只能經耳機，1 公尺外不可聽見。",
+"協助員穿 A 背心。",
+"決賽「LOAD」後 10 秒內裝填。"
+]
+},
+"pen": {
+"t": "判罰",
+"s": [
+"公開違規：第一次黃牌警告 → 第二次扣 2 分（綠牌）→ 第三次取消資格（紅牌）。",
+"隱藏違規：直接取消資格。"
+]
+},
+"coach": {
+"t": "教練指導",
+"s": [
+"準備與試射期間可口頭指導。",
+"比賽中只有選手要求並經裁判允許才可。",
+"R7/R8 決賽只能在換靶時口頭指導。"
+]
+},
+"chair": {
+"t": "輪椅與椅凳",
+"s": [
+"選手須能不靠他人離開射擊位置（可用煞車）。",
+"椅凳座面傾斜 ≦5 度；高椅凳底座 ≦60×60 公分，腳不可碰底座。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

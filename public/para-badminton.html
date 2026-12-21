@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帕拉羽球裁判判決訓練器</title>
+<meta name="description" content="依中華民國羽球協會羽球規則中文版的肢障羽球條文（斜體條文）與中華帕拉林匹克總會公告的帕拉羽球規章">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="帕拉羽球裁判判決訓練器">
+<meta property="og:description" content="依中華民國羽球協會羽球規則中文版的肢障羽球條文（斜體條文）與中華帕拉林匹克總會公告的帕拉羽球規章">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-badminton.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f2f9f7;--panel:#ffffff;--panel2:#dff0eb;--line:#b9ddd3;--ink:#0b2a23;--mute:#45685f;--orange:#1b7f6b;--orange2:#135c4e;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(27,127,107,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1b7f6b"/><text x="24" y="31" font-size="20" text-anchor="middle">♿🏸</text></svg></div>
+    <div style="flex:1">
+      <h1>帕拉羽球裁判判決訓練器</h1>
+      <p class="sub">依中華民國羽球協會羽球規則中文版的肢障羽球條文（斜體條文）與中華帕拉林匹克總會公告的帕拉羽球規章</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。帕拉羽球的規則就是羽球規則中的肢障羽球條文，題目依中華民國羽球協會公告的羽球規則中文版，並參考中華帕拉林匹克總會公告的帕拉羽球規章。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">肢障羽球條文重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="rules/ctb-badminton-laws-zh.pdf"><b>羽球規則中文版（中華民國羽球協會）</b><span>肢障羽球規定為其中斜體條文</span></a><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 帕拉羽球內容包（依中華民國羽球協會羽球規則中文版之肢障羽球條文與中華帕拉林匹克總會公告之帕拉羽球規章，自行改寫） ===================== */
+const PK_RULES="rules/ctb-badminton-laws-zh.pdf";
+const AL={"court": "規則 1、9.1.3", "chair": "規則 5", "serve": "規則 9", "fault": "規則 13", "let": "規則 14", "rest": "規則 16", "cls": "運動等級"};
+const SPORT={
+  id:"para-badminton", name:"帕拉羽球", storeKey:"refTrainer:para-badminton:",
+  title:"帕拉羽球裁判判決訓練器", sub:"依中華民國羽球協會羽球規則中文版的肢障羽球條文（斜體條文）與中華帕拉林匹克總會公告的帕拉羽球規章",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["場地與發球", "輪椅規定", "犯規與重發", "等級與其他"],
+  calls:["好球", "界外", "犯規", "重發", "發球違例", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"chair",kind:"cat",cats:["場地與發球", "輪椅規定"],ic:"♿",name:"輪椅羽球專屬",desc:"半場、腋下發球、臀部離座等和一般羽球不同的地方"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"肢障羽球條文重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${PK_RULES}">羽球規則中文版（中華民國羽球協會）</a>，肢障羽球的規定是其中的斜體條文；一般羽球規則請到「羽球」頁練習。`,
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("場地與發球",["court"],"輪椅羽球單打使用的比賽區域是？",["半個球場（中線到單打邊線），前發球線以前不算", "整個單打場地", "整個雙打場地", "只有前發球線以前"],"輪椅羽球單打只用半邊場地，而且網前到前發球線之間是界外（規則 1.1.1、附圖 D）。"),
+ q("場地與發球",["court"],"輪椅羽球比賽中，球落在網前與前發球線之間的區域。判決？",["界外", "界內", "重發", "由主審決定"],"輪椅羽球的比賽區域不含網前到前發球線之間（附圖 D、E），落在那裡算界外。"),
+ q("場地與發球",["court"],"站立組 SL3 單打使用什麼場地？",["半個球場（附圖 F）", "標準單打場地", "輪椅單打場地", "整個雙打場地"],"站立級肢障羽球 SL3 單打用半面場地（規則 1.1.2、附圖 F）；其他站立組單打和雙打都用標準場地。"),
+ q("場地與發球",["court"],"SL4 選手的單打比賽用哪種場地？",["標準單打場地", "半個球場", "輪椅單打場地", "前發球線以後的半場"],"附圖 F 的半場只用於 SL3 單打；其他站立組都用標準場地（附圖 A）。"),
+ q("場地與發球",["serve"],"輪椅羽球發球時，發球員擊球瞬間球在胸前、高於腋窩。判決？",["發球違例", "合法", "重發", "警告"],"輪椅羽球發球擊球瞬間，整顆球必須低於發球員的腋窩（規則 9.1.6.1）。"),
+ q("場地與發球",["serve"],"輪椅羽球發球開始後，接發球員先把輪椅往前推了一下。判決？",["接發球員違例", "合法", "重發", "發球員違例"],"從開始發球到發出球，發球員與接發球員的輪椅都必須固定不動（規則 9.1.4.1）。"),
+ q("場地與發球",["serve"],"發球員擊球後，輪椅因為揮拍的反作用力自然往後滑了一點。判決？",["合法", "發球違例", "重發", "警告"],"規則 9.1.4.1 例外：發球員輪椅因反作用力自然移動不算違例。"),
+ q("輪椅規定",["chair"],"輪椅羽球選手可以用什麼方式固定在輪椅上？",["彈性皮帶繞過腰部或大腿", "用繩子把雙手綁在扶手", "坐墊下加彈簧", "不得使用任何固定"],"選手的身體可以用彈性皮帶固定在輪椅上（規則 5.2.1）。"),
+ q("輪椅規定",["chair", "fault"],"選手擊球瞬間，臀部和軀幹整個抬離座椅去救高球。判決？",["犯規", "合法", "重發", "只要沒碰網就合法"],"擊球瞬間軀幹沒有任何部分接觸座位就是犯規（規則 13.4.6.1）。"),
+ q("輪椅規定",["chair", "fault"],"比賽中，選手的一隻腳滑下腳踏板碰到地面。判決？",["犯規", "合法", "重發", "只有發球時才犯規"],"雙足須固定在腳踏板上；比賽中雙足任何部分碰地、或與腳踏板的固定鬆脫都是犯規（規則 5.2.3、13.4.6）。"),
+ q("輪椅規定",["chair"],"輪椅可以加裝什麼？",["向後伸出的支撐輪（防翻輪）", "電動馬達", "變速齒輪", "向前傾的座椅"],"輪椅可裝後方支撐輪；不可裝電子或齒輪輔助移動，座椅框架不能向前傾（規則 5.2.2 與器材規定）。"),
+ q("犯規與重發",["fault"],"輪椅雙打中，球碰到 A 選手的輪椅輪子後落地。判決？",["A 方犯規（輪椅視為身體）", "重發", "不算，繼續比賽", "B 方犯規"],"肢障羽球中整個輪椅或拐杖都視為球員身體的一部分（規則 13.3.4.1），球觸身就是犯規。"),
+ q("犯規與重發",["fault", "let"],"輪椅羽球比賽中，回擊的球被網纏住停在網頂。判決？",["擊球方犯規", "重發", "界內", "對方犯規"],"一般羽球回擊停在網頂是重發，但輪椅羽球規定這是犯規（規則 13.3.10、14.2.3.1.1）。"),
+ q("犯規與重發",["let"],"一般站立組比賽中，回擊的球被網纏住停在網頂。判決？",["重發", "擊球方犯規", "界內", "對方犯規"],"站立組依一般規則判重發（規則 14.2.3.1）；只有輪椅羽球改判犯規。"),
+ q("犯規與重發",["fault"],"站立組選手使用拐杖，球打到拐杖上。判決？",["該選手犯規", "重發", "不算", "對方犯規"],"拐杖視為球員身體的一部分（規則 13.3.4.1）。"),
+ q("等級與其他",["rest"],"輪椅羽球選手比賽中可以有一次額外休息，是為了什麼？",["導尿", "換球拍", "教練指導", "修理輪椅"],"輪椅羽球選手為了導尿可以在一場比賽中有一次額外休息（規則 16.5.3），需經核准。"),
+ q("等級與其他",["cls"],"下列哪一個是輪椅羽球的等級？",["WH1", "SL3", "SU5", "SH6"],"WH1、WH2 為輪椅組；SL3、SL4 下肢站立組；SU5 上肢；SH6 身材矮小。"),
+ q("等級與其他",["cls"],"SH6 是哪一類選手？",["身材矮小的選手", "輪椅選手", "上肢障礙選手", "視障選手"],"SH6 為身材矮小（Short stature）等級。"),
+ q("等級與其他",["cls"],"SU5 選手的障礙主要在哪裡？",["上肢", "下肢", "視力", "身材"],"SU5 是上肢障礙的站立組等級。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"court": {
+"t": "場地",
+"s": [
+"輪椅單打：半個球場（中線到單打邊線），網前到前發球線之間不算比賽區域（附圖 D）。",
+"輪椅雙打：使用附圖 E 的區域，網前到前發球線之間也不算。",
+"站立組 SL3 單打用半面場地（附圖 F）；其他站立組單打、雙打用標準場地。"
+]
+},
+"chair": {
+"t": "輪椅與拐杖",
+"s": [
+"可以使用輪椅或拐杖。",
+"身體可用彈性皮帶固定在輪椅上（腰部或大腿）。",
+"雙足須固定在腳踏板上。",
+"可裝後方支撐輪；不可裝電子或齒輪輔助移動；座椅框架不能前傾。"
+]
+},
+"serve": {
+"t": "發球",
+"s": [
+"輪椅：從開始發球到發出球，雙方輪椅都必須固定不動（發球員因反作用力自然移動除外）。",
+"輪椅：擊球瞬間整顆球必須低於發球員腋窩。",
+"站立組使用替代的發球規定（9.1.6 a、b）。"
+]
+},
+"fault": {
+"t": "犯規",
+"s": [
+"整個輪椅或拐杖視為身體的一部分，球觸及即犯規。",
+"輪椅羽球：球被網纏住停在網頂或過網後被網纏住是犯規。",
+"輪椅羽球：擊球瞬間軀幹沒有任何部分接觸座位、雙足與腳踏板固定鬆脫、比賽中雙足碰地，都是犯規。"
+]
+},
+"let": {
+"t": "重發",
+"s": [
+"一般情況下回擊的球停在網頂或過網後被網纏住是重發；輪椅羽球則改判犯規。"
+]
+},
+"rest": {
+"t": "連續比賽與休息",
+"s": [
+"輪椅羽球選手為了導尿，一場比賽中可有一次額外休息（須經核准）。"
+]
+},
+"cls": {
+"t": "運動等級",
+"s": [
+"WH1、WH2：輪椅。",
+"SL3、SL4：下肢障礙站立。",
+"SU5：上肢障礙。",
+"SH6：身材矮小。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

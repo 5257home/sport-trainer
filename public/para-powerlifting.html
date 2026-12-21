@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帕拉健力裁判判決訓練器</title>
+<meta name="description" content="依中華帕拉林匹克總會公告的 2025 世界帕拉健力技術規則中文版（臥舉）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="帕拉健力裁判判決訓練器">
+<meta property="og:description" content="依中華帕拉林匹克總會公告的 2025 世界帕拉健力技術規則中文版（臥舉）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-powerlifting.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f6f6f6;--panel:#ffffff;--panel2:#e8e8e8;--line:#cfcfcf;--ink:#141414;--mute:#555555;--orange:#3b3b3b;--orange2:#222222;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(59,59,59,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#3b3b3b"/><text x="24" y="31" font-size="22" text-anchor="middle">🏋️</text></svg></div>
+    <div style="flex:1">
+      <h1>帕拉健力裁判判決訓練器</h1>
+      <p class="sub">依中華帕拉林匹克總會公告的 2025 世界帕拉健力技術規則中文版（臥舉）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華帕拉林匹克總會「國際規則」頁公告的 2025 世界帕拉健力規則中文版。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">2025 帕拉健力規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 帕拉健力內容包（依中華帕拉林匹克總會公告之 2025 世界帕拉健力規則中文版，自行改寫） ===================== */
+const PK_RULES="rules/ctpc-powerlifting-2025-zh.pdf";
+const AL={"att": "試舉", "cmd": "口令", "good": "有效試舉", "nolift": "無效試舉", "dec": "判定與挑戰", "wt": "量級與過磅"};
+const SPORT={
+  id:"para-powerlifting", name:"帕拉健力", storeKey:"refTrainer:para-powerlifting:",
+  title:"帕拉健力裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的 2025 世界帕拉健力技術規則中文版（臥舉）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["試舉與重量", "口令與動作", "判定與挑戰", "量級與其他"],
+  calls:["有效（白燈）", "無效（紅燈）", "重舉", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"lift",kind:"cat",cats:["口令與動作"],ic:"🏋️",name:"動作判定",desc:"看動作判有效或無效"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"帕拉健力規則重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${PK_RULES}">2025 帕拉健力規則中文版（中華帕拉林匹克總會）</a>。`,
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("試舉與重量",["att"],"帕拉健力比賽的項目是？",["只有臥舉", "蹲舉、臥舉、硬舉", "挺舉與抓舉", "臥舉與硬舉"],"帕拉健力只比臥舉。"),
+ q("試舉與重量",["att"],"每位選手有幾次正式試舉？",["3 次", "1 次", "5 次", "不限"],"每人 3 次試舉；破紀錄可能再有第 4 次。"),
+ q("試舉與重量",["att"],"第一次試舉的最低重量是？",["25 公斤", "20 公斤", "40 公斤", "沒有下限"],"第一次試舉至少 25 公斤，重量以整公斤計。"),
+ q("試舉與重量",["att"],"成功的試舉後，下一次至少要加多少？",["1 公斤", "2.5 公斤", "5 公斤", "可以不加"],"成功後下一次至少加 1 公斤；沒申報就自動加 1 公斤。"),
+ q("試舉與重量",["att"],"唱名後，選手要在多久內開始？",["2 分鐘", "1 分鐘", "30 秒", "3 分鐘"],"唱名後 2 分鐘內要接到開始口令。"),
+ q("口令與動作",["cmd"],"主裁判喊「Start」時手勢是？",["手臂向下揮", "手臂向後揮", "舉起手臂", "拍手"],"「Start」手臂向下；「Rack」手臂向後。"),
+ q("口令與動作",["cmd", "nolift"],"選手在裁判喊「Start」前就開始放下槓鈴。判決？",["無效試舉", "有效", "重舉", "警告"],"未等口令就開始屬無效。"),
+ q("口令與動作",["good"],"選手放下槓鈴到胸部後，正確做法是？",["在胸前靜止不動再推起", "碰胸立刻彈起", "停在胸前上方不碰胸", "碰到肚子再推"],"槓鈴要在胸前靜止不動，再推起。"),
+ q("口令與動作",["nolift"],"槓鈴碰到胸部後往下沉，再推起。判決？",["無效試舉", "有效", "重舉", "只要推起就有效"],"槓鈴在胸前下沉或彈起都是無效。"),
+ q("口令與動作",["nolift"],"推起時左手先打直，右手稍慢才鎖住。判決？",["無效（雙肘要同時鎖直）", "有效", "重舉", "只扣分"],"雙肘要同時鎖直，不平均鎖臂是無效。"),
+ q("口令與動作",["good"],"試舉過程中，選手的臀部必須？",["一直貼在臥舉椅上", "可以抬起一點", "只在推起時貼著", "沒有規定"],"背、肩、臀部與伸直的腿（腳跟）全程要貼在椅上。"),
+ q("口令與動作",["good"],"選手使用反握（正反手）。判決？",["不允許，要用閉鎖式正握", "允許", "只限下肢截肢選手", "主裁判決定"],"必須閉鎖式握法，不可反握；握距不超過 81 公分。"),
+ q("口令與動作",["nolift"],"推起後還沒聽到「Rack」，選手就把槓鈴放回架上。判決？",["無效試舉", "有效", "重舉", "警告"],"要等「Rack」口令才可放回。"),
+ q("判定與挑戰",["dec"],"三位裁判亮燈：2 白 1 紅。結果？",["有效試舉", "無效試舉", "重舉", "由主裁判決定"],"2 或 3 盞白燈＝有效。"),
+ q("判定與挑戰",["dec"],"教練想對判決提出挑戰，要在多久內？",["1 分鐘內", "5 分鐘內", "比賽結束後", "不能挑戰"],"判定後 1 分鐘內可提出挑戰（以影像覆核），只能針對自己選手被判無效的試舉。"),
+ q("判定與挑戰",["dec"],"教練可以挑戰對手被判有效的試舉嗎？",["不行，只能挑戰自己的無效試舉", "可以", "只限決賽", "只限破紀錄時"],"挑戰只限自己選手被判無效（No Lift）的試舉。"),
+ q("量級與其他",["wt"],"帕拉健力每個性別有幾個量級？",["10 個", "8 個", "7 個", "12 個"],"男女各 10 個量級。"),
+ q("量級與其他",["wt"],"選手過磅時體重不在報名的量級內。結果？",["取消該量級資格", "改到其他量級比賽", "扣分後照常比賽", "隔天重新過磅"],"一名選手只能參加一個量級，過磅不符即失格。"),
+ q("量級與其他",["att"],"誰可以在臥舉椅上幫選手上下和綁帶？",["隊職員", "對手", "觀眾", "沒有人"],"隊職員可以協助選手上下平台和綁帶。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"att": {
+"t": "試舉",
+"s": [
+"只比臥舉；3 次試舉，破紀錄可有第 4 次。",
+"重量以整公斤計，第一次至少 25 公斤；成功後至少加 1 公斤（沒申報自動加 1）。",
+"唱名後 2 分鐘內要接到開始口令。",
+"隊職員可協助上下平台與綁帶。"
+]
+},
+"cmd": {
+"t": "口令",
+"s": [
+"Start：手臂向下；Rack：手臂向後。"
+]
+},
+"good": {
+"t": "有效試舉",
+"s": [
+"背、肩、臀、伸直的腿與腳跟全程貼在椅上。",
+"閉鎖式握法（不可反握），握距 ≦81 公分。",
+"鎖肘取槓，控制下放，在胸前靜止不動，推直後雙肘同時鎖住，等 Rack 口令。"
+]
+},
+"nolift": {
+"t": "無效試舉",
+"s": [
+"口令前開始。",
+"槓鈴在胸前下沉或彈起。",
+"雙肘未同時鎖直。",
+"槓鈴碰到槓架、未等 Rack 就放回等。"
+]
+},
+"dec": {
+"t": "判定與挑戰",
+"s": [
+"3 位裁判亮燈：2–3 白燈有效，2–3 紅燈無效。",
+"判定後 1 分鐘內可挑戰，只限自己選手的無效試舉。"
+]
+},
+"wt": {
+"t": "量級與過磅",
+"s": [
+"男女各 10 個量級。",
+"一名選手只能參加一個量級；過磅不符即失格。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
