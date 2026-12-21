@@ -74,7 +74,7 @@ async function open(opt={}){
     if(step===1){
       d.innerHTML=`<div class="pb"><div class="ph"><div class="st">${opt.first?"第 1 步，共 2 步":"我的身份"}</div><h2>${opt.first?"👋 歡迎！你是哪一種身份？":"我的身份"}</h2><p>可以複選。首頁只會顯示你選的身份分頁。</p></div>
         <div class="pl"><div class="roles">${ROLES.map(([k,ic,n,t])=>`<button class="role ${roles.has(k)?"on":""}" data-r="${k}" aria-pressed="${roles.has(k)}"><span class="ic">${ic}</span><span><b>${n}</b><small>${t}</small><small class="cnt">${(()=>{const L=(lists[k]||[]).filter(x=>x.live);return L.length<=3?"目前有："+L.map(x=>x.name).join("、")+"（其他運動即將推出）":"目前有 "+L.length+" 項運動"})()}</small></span></button>`).join("")}</div>
-        <p class="note">球員、教練、紀錄台的內容目前以籃球最完整，其他運動陸續製作中。</p></div>
+        <p class="note">球員、教練版目前有籃球、排球、足球，紀錄台目前只有籃球，其他運動陸續製作中。</p></div>
         <div class="pa"><span>${roles.size?`已選 ${roles.size} 種身份`:"至少選一種"}</span>${opt.first?`<button class="cl" id="pSkip">先略過，看全部</button>`:`<button class="cl" id="pCancel">取消</button>`}<button class="ok" id="pNext" ${roles.size?"":"disabled"}>下一步 →</button></div></div>`;
       d.querySelectorAll(".role").forEach(b=>b.onclick=()=>{const k=b.dataset.r;roles.has(k)?roles.delete(k):roles.add(k);render()});
       document.getElementById("pNext").onclick=()=>{if(roles.size){step=2;render()}};
