@@ -291,6 +291,36 @@
     skimo: { ic: "🏔️", name: "滑雪登山", docs: [
       X("ISMF（英文）", "台灣查不到協會公告的中文規則；依 ISMF 規則（英文）", "https://www.ismf-ski.org/", "ISMF"),
     ]},
+    modernpentathlon: { ic: "🤺", name: "現代五項", docs: [
+      X("UIPM 文件（英文）", "台灣查不到協會公告的中文規則；依 UIPM 競賽規則（英文）", "https://www.uipmworld.org/documents", "UIPM"),
+    ]},
+    artisticswimming: { ic: "🏊", name: "藝術游泳", docs: [
+      X("World Aquatics 規則（英文）", "台灣查不到協會公告的中文規則；依 World Aquatics 藝術游泳規則（英文）", "https://www.worldaquatics.com/rules/competition-regulations", "World Aquatics"),
+    ]},
+    openwater: { ic: "🌊", name: "公開水域游泳", docs: [
+      X("World Aquatics 規則（英文）", "台灣查不到協會公告的中文規則；依 World Aquatics 公開水域規則（英文）", "https://www.worldaquatics.com/rules/competition-regulations", "World Aquatics"),
+    ]},
+    rhythmic: { ic: "🎀", name: "韻律體操", docs: [
+      X("FIG 評分規則（英文）", "台灣查不到協會公告的中文規則；依 FIG 韻律體操評分規則（英文）", "https://www.gymnastics.sport/site/rules/", "FIG 評分規則"),
+    ]},
+    trampoline: { ic: "🤸", name: "彈翻床", docs: [
+      X("FIG 評分規則（英文）", "台灣查不到協會公告的中文規則；依 FIG 彈翻床評分規則（英文）", "https://www.gymnastics.sport/site/rules/", "FIG 評分規則"),
+    ]},
+    bmx: { ic: "🚲", name: "BMX 小輪車", docs: [
+      X("UCI 規則（英文）", "台灣查不到協會公告的中文規則；依 UCI BMX 規則（英文）", "https://www.uci.org/regulations/3MyLDDrwJCJJ0BGGOFzOat", "UCI"),
+    ]},
+    mtb: { ic: "🚵", name: "登山車", docs: [
+      X("UCI 規則（英文）", "台灣查不到協會公告的中文規則；依 UCI 登山車規則（英文）", "https://www.uci.org/regulations/3MyLDDrwJCJJ0BGGOFzOat", "UCI"),
+    ]},
+    lacrosse: { ic: "🥍", name: "袋棍球（六人制）", docs: [
+      X("World Lacrosse 規則（英文）", "台灣查不到協會公告的中文規則；依 World Lacrosse Sixes 規則（英文）", "https://worldlacrosse.sport/the-game/rules/", "World Lacrosse"),
+    ]},
+    cricket: { ic: "🏏", name: "板球（T20）", docs: [
+      X("MCC 板球規則（英文）", "台灣查不到協會公告的中文規則；依 ICC／MCC 板球規則（英文）", "https://www.lords.org/mcc/the-laws-of-cricket", "MCC 板球規則"),
+    ]},
+    baseball5: { ic: "⚾", name: "Baseball5（五人制棒球）", docs: [
+      X("WBSC 文件（英文）", "台灣查不到協會公告的中文規則；依 WBSC Baseball5 規則（英文）", "https://www.wbsc.org/en/documents", "WBSC"),
+    ]},
     paraWheelchairBasketball: { ic: "🏀", name: "輪椅籃球", docs: [
       D("ctpc-wheelchair-basketball-2024-zh.pdf", "2024 國際輪椅籃球規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；IWBF 規則與輪椅規格（2025/2/3 版）", 122, 2.4, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
     ]},
@@ -370,6 +400,18 @@
     paraSnowboard: { ic: "🏂", name: "帕拉單板滑雪", docs: [
       X("Para Snowboard 規則（英文）", "台灣查不到協會公告的中文規則；依帕拉單板滑雪規則（英文）", "https://www.paralympic.org/snowboard/rules", "Para Snowboard"),
     ]},
+    paraRowing: { ic: "🚣", name: "帕拉划船", docs: [
+      X("World Rowing 規則（英文）", "台灣查不到協會公告的中文規則；依 World Rowing 帕拉划船規則（英文）", "https://worldrowing.com/technical/rules/", "World Rowing"),
+    ]},
+    paraCanoe: { ic: "🛶", name: "帕拉輕艇", docs: [
+      X("ICF 規則（英文）", "台灣查不到協會公告的中文規則；依 ICF 帕拉輕艇規則（英文）", "https://www.canoeicf.com/rules", "ICF"),
+    ]},
+    paraCycling: { ic: "🚴", name: "帕拉自由車", docs: [
+      X("UCI 規則（英文）", "台灣查不到協會公告的中文規則；依 UCI 帕拉自由車規則（英文）", "https://www.uci.org/regulations/3MyLDDrwJCJJ0BGGOFzOat", "UCI"),
+    ]},
+    paraEquestrian: { ic: "🏇", name: "帕拉馬術", docs: [
+      X("FEI 帕拉馬術規則（英文）", "台灣查不到協會公告的中文規則；依 FEI 帕拉馬術規則（英文）", "https://inside.fei.org/fei/regulations/para-equestrian", "FEI 帕拉馬術規則"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -384,9 +426,11 @@
     "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe",
     "waterpolo": "waterpolo", "netball": "netball", "floorball": "floorball", "flagfootball": "flagfootball", "ultimate": "ultimate", "curling": "curling", "cycling": "cycling", "dragonboat": "dragonboat",
     "rollerskating": "rollerskating", "diving": "diving", "triathlon": "triathlon", "equestrian": "equestrian", "sailing": "sailing", "skateboarding": "skateboarding", "climbing": "climbing", "breaking": "breaking", "surfing": "surfing", "speedskating": "speedskating", "shorttrack": "shorttrack", "figureskating": "figureskating", "alpineskiing": "alpineskiing", "crosscountry": "crosscountry", "skijumping": "skijumping", "nordiccombined": "nordiccombined", "biathlon": "biathlon", "snowboard": "snowboard", "freestyleski": "freestyleski", "luge": "luge", "bobsleigh": "bobsleigh", "skeleton": "skeleton", "skimo": "skimo",
+    "modernpentathlon": "modernpentathlon", "artisticswimming": "artisticswimming", "openwater": "openwater", "rhythmic": "rhythmic", "trampoline": "trampoline", "bmx": "bmx", "mtb": "mtb", "lacrosse": "lacrosse", "cricket": "cricket", "baseball5": "baseball5",
     "para-wheelchair-basketball": "paraWheelchairBasketball", "para-sitting-volleyball": "paraSittingVolleyball", "para-boccia": "paraBoccia", "para-wheelchair-tennis": "paraWheelchairTennis", "para-tabletennis": "paraTabletennis", "para-goalball": "paraGoalball", "para-blind-football": "paraBlindFootball",
     "para-badminton": "paraBadminton", "para-bowling": "paraBowling", "para-archery": "paraArchery", "para-shooting": "paraShooting", "para-powerlifting": "paraPowerlifting", "para-athletics": "paraAthletics", "para-swimming": "paraSwimming", "para-judo": "paraJudo", "para-taekwondo": "paraTaekwondo", "para-wheelchair-fencing": "paraWheelchairFencing", "para-curling": "paraCurling", "para-triathlon": "paraTriathlon", "para-dance": "paraDance", "para-wheelchair-rugby": "paraWheelchairRugby",
     "para-icehockey": "paraIcehockey", "para-alpineskiing": "paraAlpineskiing", "para-crosscountry": "paraCrosscountry", "para-biathlon": "paraBiathlon", "para-snowboard": "paraSnowboard",
+    "para-rowing": "paraRowing", "para-canoe": "paraCanoe", "para-cycling": "paraCycling", "para-equestrian": "paraEquestrian",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file
