@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跆拳道裁判判決訓練器</title>
+<meta name="description" content="依中華民國跆拳道協會公告的世界跆拳道（WT）競賽規則及解釋（2026 年 6 月 1 日生效，中英對照）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="跆拳道裁判判決訓練器">
+<meta property="og:description" content="依中華民國跆拳道協會公告的世界跆拳道（WT）競賽規則及解釋（2026 年 6 月 1 日生效，中英對照）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/taekwondo.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#f9e6e8;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#b8202f;--orange2:#8a1622;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(184,32,47,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#b8202f"/><text x="24" y="31" font-size="22" text-anchor="middle">🦵</text></svg></div>
+    <div style="flex:1">
+      <h1>跆拳道裁判判決訓練器</h1>
+      <p class="sub">依中華民國跆拳道協會公告的世界跆拳道（WT）競賽規則及解釋（2026 年 6 月 1 日生效，中英對照）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華民國跆拳道協會官網「跆拳道規則」頁公告的 WT 競賽規則及解釋說明（2026 年 6 月 1 日生效）；對打（Kyorugi）為主。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">WT 跆拳道對打規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 跆拳道內容包（依中華民國跆拳道協會公告之 WT 競賽規則 2026-06-01 中英對照版，自行改寫） ===================== */
+const AL={"time": "第 7 條 比賽時間", "area": "第 3 條 競賽場地", "zone": "第 12 條 得分區域", "pts": "第 12 條 有效得分", "spin": "第 12 條 解釋 轉身技術", "pss": "第 13 條 計分", "gj": "第 14 條 違規行為（Gam-jeom）", "pass": "第 14 條 解釋 消極行為", "gold": "第 15 條 黃金回合與優勢判定", "cmd": "第 10、11 條 口令與程序"};
+const SPORT={
+  id:"taekwondo", name:"跆拳道", storeKey:"refTrainer:taekwondo:",
+  title:"跆拳道裁判判決訓練器", sub:"依中華民國跆拳道協會公告的世界跆拳道（WT）競賽規則及解釋（2026 年 6 月 1 日生效，中英對照）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["比賽時間與賽制", "有效得分", "扣分判罰", "黃金回合與優勢", "裁判程序"],
+  calls:["Shi-jak 開始", "Kal-yeo 暫停", "Gam-jeom 扣分", "Keu-man 結束", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"score",kind:"cat",cats:["有效得分"],ic:"🎯",name:"有效得分",desc:"正拳、踢擊、轉身踢各幾分"},
+   {id:"gj",kind:"cat",cats:["扣分判罰"],ic:"🟨",name:"扣分判罰",desc:"什麼行為要判 Gam-jeom"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"WT 跆拳道對打規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：WT 競賽規則及解釋說明（2026 年 6 月 1 日生效，中英對照）。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("比賽時間與賽制",["time"],"WT 規則下，一般對打比賽每回合幾分鐘、共幾回合？",["2 分鐘、3 回合", "3 分鐘、2 回合", "2 分鐘、2 回合", "1 分鐘、5 回合"],"第 7 條：一般為 2 分鐘 3 回合，回合間休息 1 分鐘。"),
+ q("比賽時間與賽制",["time"],"三回合結束時總分平手，接下來怎麼做？",["休息 1 分鐘後打 1 分鐘黃金回合", "直接優勢判定", "比 PSS 點擊次數", "重賽第三回合"],"三回合總分平手，進行 1 分鐘黃金回合。"),
+ q("比賽時間與賽制",["time"],"三戰二勝制的比賽，第三回合打完還要打黃金回合嗎？",["不打，每回合平手依第 15 條決定該回合勝者", "要打 1 分鐘", "要打 2 分鐘", "由教練決定"],"三戰二勝制不舉行黃金回合。"),
+ q("比賽時間與賽制",["time"],"回合之間的休息時間是多久？",["1 分鐘", "30 秒", "2 分鐘", "不休息"],"回合間休息 1 分鐘。"),
+ q("比賽時間與賽制",["area"],"方形競賽區的大小是？",["8 公尺×8 公尺", "10 公尺×10 公尺", "6 公尺×6 公尺", "12 公尺×12 公尺"],"第 3 條：方形競賽區 8×8 公尺。"),
+ q("比賽時間與賽制",["time"],"技術代表可以把比賽時間改成下列哪一種？",["5 分鐘一回合（每人一次 30 秒暫停）", "4 分鐘兩回合", "10 分鐘一回合", "3 分鐘四回合"],"可改為 1 分鐘×3、1 分 30 秒×3、2 分鐘×2 或 5 分鐘×1。"),
+ q("有效得分",["pts", "zone"],"選手以有效正拳擊中對手軀幹護具，得幾分？",["1 分", "2 分", "3 分", "不得分"],"正拳擊中軀幹 1 分。"),
+ q("有效得分",["pts"],"有效踢擊擊中軀幹護具，得幾分？",["2 分", "1 分", "3 分", "4 分"],"踢擊軀幹 2 分。"),
+ q("有效得分",["pts"],"有效踢擊擊中頭部，得幾分？",["3 分", "2 分", "4 分", "5 分"],"踢擊頭部 3 分。"),
+ q("有效得分",["pts", "spin"],"有效轉身踢擊中頭部，得幾分？",["6 分", "5 分", "4 分", "3 分"],"轉身踢分數加倍：頭部 6 分。"),
+ q("有效得分",["pts", "spin"],"有效轉身踢擊中軀幹，得幾分？",["4 分", "3 分", "2 分", "5 分"],"轉身踢分數加倍：軀幹 4 分。"),
+ q("有效得分",["spin"],"選手做後踢，但頭和肩膀沒有轉動。這記踢擊怎麼計？",["不算轉身技術，不加倍", "仍算轉身踢加倍", "不得分", "扣分"],"後踢要有頭部及肩膀的轉動才算轉身技術。"),
+ q("有效得分",["zone"],"頭部得分區域是指？",["下顎底線以上、頭盔包覆的整個頭部", "整個脖子以上含頸部", "只有臉部", "只有頭盔頂部"],"頭部：下顎底線以上頭盔範圍。"),
+ q("有效得分",["pts"],"紅方被判一次 Gam-jeom，青方怎麼計分？",["青方加 1 分", "紅方扣 1 分", "青方加 2 分", "只記錄不加分"],"1 次 Gam-jeom＝對手加 1 分。"),
+ q("有效得分",["pts", "pass"],"回合最後 10 秒內，紅方因逃避對手被判 Gam-jeom。青方得幾分？",["2 分", "1 分", "3 分", "0 分"],"最後 10 秒內因消極行為被判 Gam-jeom，對手得 2 分。"),
+ q("有效得分",["pts"],"選手抓住對手後馬上踢中得分。分數算不算？",["不算，主審判違規並取消得分", "算", "算一半", "由副審決定"],"以違規行為得分，主審宣告判罰並取消得分。"),
+ q("有效得分",["pss"],"三位副審的設置下，正拳要幾位副審確認才得分？",["兩位以上", "一位", "三位全部", "主審決定"],"三位副審時，有效得分需兩位以上副審確認。"),
+ q("有效得分",["pss"],"選手對 PSS 電子護具判給的軀幹分數不服，可以申請錄像審議嗎？",["不行，PSS 計分不得申請錄像審議", "可以", "只有決賽可以", "由教練現場改分"],"PSS 的計分不得提出錄像審議（頭部被擊中卻未得分的情形除外）。"),
+ q("扣分判罰",["gj"],"選手一隻腳踏出邊界線。判決？",["Gam-jeom", "不處罰，要雙腳才算", "直接判輸", "口頭警告"],"足部任何部位踏出邊界線即判 Gam-jeom。"),
+ q("扣分判罰",["gj"],"紅方把青方推出邊界線。誰被判罰？",["紅方（推人者）", "青方（出界者）", "雙方都判", "都不判"],"因對手違規而出界者，判罰違規的對手。"),
+ q("扣分判罰",["gj"],"選手被正常踢擊後失去平衡倒地。要判倒地嗎？",["要，倒地判 Gam-jeom（除非是對手違規造成）", "不判", "判對手", "重新開始"],"倒地判 Gam-jeom；若因對手違規而倒，改判對手。"),
+ q("扣分判罰",["gj"],"選手抬起前腳在空中阻擋超過 3 秒。判決？",["Gam-jeom", "不處罰", "口頭提醒", "對手得 3 分"],"抬腳在空中超過 3 秒阻止對手攻擊，判 Gam-jeom。"),
+ q("扣分判罰",["gj"],"選手攻擊對手大腿。判決？",["Gam-jeom（攻擊腰部以下）", "對手得 1 分", "不處罰", "直接取消資格"],"攻擊腰部以下判 Gam-jeom。"),
+ q("扣分判罰",["gj"],"主審喊 Kal-yeo 後，選手又踢了一腳。判決？",["Gam-jeom", "得分有效", "不處罰", "重新開始"],"宣告 Kal-yeo 後攻擊對手判 Gam-jeom。"),
+ q("扣分判罰",["gj"],"選手用拳頭打對手的頭。判決？",["Gam-jeom", "得 1 分", "得 3 分", "不處罰"],"以手攻擊頭部是違規行為。"),
+ q("扣分判罰",["pass"],"雙方 3 秒都沒有攻擊，主審喊 Gong-gyeok 後，紅方仍往後退。判決？",["紅方 Gam-jeom", "雙方都判", "不處罰", "青方 Gam-jeom"],"3 秒無攻擊喊 Gong-gyeok，之後仍不攻擊或後退者判扣分。"),
+ q("扣分判罰",["pass"],"選手要求暫停來調整護具。主審怎麼處理？",["給予 Gam-jeom", "允許，不處罰", "允許，由教練處理", "判輸"],"要求暫停調整防護裝備也要判 Gam-jeom。"),
+ q("扣分判罰",["gj"],"一名選手在比賽中累計被判 10 次 Gam-jeom。結果？",["主審宣告其扣分敗（PUN）", "繼續比賽", "只扣分", "改判和局"],"被判 10 次 Gam-jeom，主審宣告裁判處分敗。"),
+ q("扣分判罰",["gj"],"三戰二勝制中，選手在一個回合被判 5 次扣分。結果？",["對手贏得該回合", "直接輸掉整場", "繼續比賽", "重打該回合"],"三戰二勝制一回合 5 次扣分，對手獲勝該回合。"),
+ q("扣分判罰",["gj"],"近身時，選手用腳底推踢對手軀幹。判決？",["Gam-jeom", "得 2 分", "不處罰", "得 1 分"],"近身時以足內側或足底攻擊軀幹判 Gam-jeom。"),
+ q("黃金回合與優勢",["gold"],"進入黃金回合時，前三回合的分數怎麼處理？",["不列入計算", "帶入黃金回合", "只算扣分", "算一半"],"黃金回合中前三回合分數不列入。"),
+ q("黃金回合與優勢",["gold"],"黃金回合中，怎樣就獲勝？",["先得 2 分，或對手被判 2 次扣分", "先得 1 分", "先得 3 分", "時間到分數高者"],"黃金回合先得 2 分或對手被判 2 次扣分者勝。"),
+ q("黃金回合與優勢",["gold"],"黃金回合 1 分鐘打完，雙方都沒得到 2 分。第一個比較標準是？",["黃金回合以正拳得 1 分者", "PSS 點擊次數", "體重較輕者", "前三回合總分"],"第一標準：黃金回合中以正拳得 1 分者。"),
+ q("黃金回合與優勢",["gold"],"黃金回合結束，雙方都沒用正拳得分。接著比什麼？",["黃金回合中 PSS 紀錄的點擊次數", "前三回合勝回合數", "扣分數", "裁判直接判定"],"第二標準：PSS 點擊次數較高者。"),
+ q("黃金回合與優勢",["gold"],"三戰二勝制某回合平手，第一個判定標準是？",["轉身技術得分較多者", "PSS 點擊次數", "扣分較少者", "裁判判定"],"三戰二勝制回合平手，先比轉身得分。"),
+ q("黃金回合與優勢",["gold", "cmd"],"主審宣告優勢判定（Woo-se-girok）後，副審要在幾秒內填寫優勢記分卡？",["10 秒", "30 秒", "1 分鐘", "3 秒"],"副審應於 10 秒內在優勢記分卡上填寫。"),
+ q("裁判程序",["cmd"],"主審宣告比賽開始的口令是？",["Shi-jak", "Kal-yeo", "Keu-man", "Kye-sok"],"開始為 Shi-jak。"),
+ q("裁判程序",["cmd"],"主審暫停比賽的口令是？",["Kal-yeo", "Shi-jak", "Keu-man", "Gam-jeom"],"暫停為 Kal-yeo，繼續為 Kye-sok。"),
+ q("裁判程序",["cmd"],"回合時間到但主審還沒喊 Keu-man，此時選手踢中得分。算不算？",["不算，時間到該回合即視為結束", "算", "由副審決定", "算一半"],"即使主審未宣告 Keu-man，時間結束回合即結束（但仍可給扣分）。"),
+ q("裁判程序",["cmd"],"時間結束後，主審發現選手在最後一刻有違規。還能給扣分嗎？",["可以，仍可判罰並記錄", "不行", "只能口頭警告", "要重打"],"比賽時間終了，仍可給予扣分判罰。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"time": {
+"t": "第 7 條 比賽時間",
+"s": [
+"一般為每回合 2 分鐘、共 3 回合，回合間休息 1 分鐘。",
+"三回合總分平手 → 休息 1 分鐘後進行 1 分鐘黃金回合。",
+"三戰二勝制：三回合各 2 分鐘，不打黃金回合；每回合平手依第 15 條判定該回合勝者。",
+"技術代表可改為 1 分鐘×3、1 分 30 秒×3、2 分鐘×2 或 5 分鐘×1。"
+]
+},
+"area": {
+"t": "第 3 條 競賽場地",
+"s": [
+"方形競賽區 8 公尺×8 公尺；也可用八角形（直徑 8 公尺，每邊約 3.3 公尺）。"
+]
+},
+"zone": {
+"t": "第 12 條 得分區域",
+"s": [
+"軀幹：軀幹護具的青色或紅色部分。",
+"頭部：下顎底線以上、頭盔包覆的整個頭部。"
+]
+},
+"pts": {
+"t": "第 12 條 有效得分",
+"s": [
+"正拳擊中軀幹 1 分；踢擊軀幹 2 分；踢擊頭部 3 分。",
+"有效轉身踢分數加倍：軀幹 4 分、頭部 6 分。",
+"對手被判 1 次 Gam-jeom，我方得 1 分。",
+"每回合最後 10 秒內因消極（出界、倒地、逃避）被判 Gam-jeom，對手得 2 分。",
+"比賽得分＝三回合總和；三戰二勝制則比勝回合數。",
+"以違規行為得到的分數要取消。"
+]
+},
+"spin": {
+"t": "第 12 條 解釋 轉身技術",
+"s": [
+"後踢（Dwichagi）要有頭部和肩膀的轉動，才算轉身技術而加分。"
+]
+},
+"pss": {
+"t": "第 13 條 計分",
+"s": [
+"原則上以電子護具計分系統（PSS）判定；正拳由 PSS 測力、副審確認。",
+"轉身踢的加分由副審按分。",
+"三位副審時要兩位以上確認；兩位副審時兩位都要確認。",
+"PSS 的得分不能申請錄像審議；但頭部被踢到卻沒得分時，可依規定申請。"
+]
+},
+"gj": {
+"t": "第 14 條 違規行為（Gam-jeom）",
+"s": [
+"逾越邊界線（一腳出界即算）；倒地；規避或拖延比賽；抓、推對手。",
+"抬腳阻擋、踢對手的腳阻止攻擊、腳在空中連踢 4 次以上、抬腳超過 3 秒阻擋。",
+"攻擊腰部以下；Kal-yeo 後攻擊；用手攻擊頭部；用膝蓋；攻擊倒地的對手。",
+"近身時用足內側或足底攻擊軀幹、近身攻擊頭盔後方。",
+"選手或教練行為失當。",
+"被判 10 次 Gam-jeom → 裁判處分（PUN）敗；三戰二勝制一回合 5 次扣分即輸該回合。"
+]
+},
+"pass": {
+"t": "第 14 條 解釋 消極行為",
+"s": [
+"雙方 3 秒都沒有攻擊，主審喊 Gong-gyeok（攻擊）；之後仍不攻擊或後退的一方判扣分。",
+"轉身背對躲避、彎腰低於腰部或蹲下躲避、只為耗時間的後退，都要扣分。",
+"假裝受傷、要求暫停調整護具也要扣分。"
+]
+},
+"gold": {
+"t": "第 15 條 黃金回合與優勢判定",
+"s": [
+"黃金回合前三回合的分數不算。",
+"先得 2 分，或對手被判 2 次扣分者獲勝。",
+"1 分鐘結束仍未分出：①黃金回合以正拳得 1 分者 ②PSS 點擊次數多者 ③前三回合勝回合數多者 ④四回合扣分較少者 ⑤裁判依內容做優勢判定。",
+"三戰二勝制回合平手：轉身得分多者 → 高難度技術得分多者 → PSS 踢擊點數多者 → 裁判判定。"
+]
+},
+"cmd": {
+"t": "第 10、11 條 口令與程序",
+"s": [
+"開始 Shi-jak；暫停 Kal-yeo；繼續 Kye-sok；結束 Keu-man。",
+"比賽結束時，即使主審沒喊 Keu-man，該回合也視為已結束；時間到後仍可給扣分。",
+"優勢判定時主審宣告 Woo-se-girok，副審 10 秒內在優勢記分卡上填寫。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

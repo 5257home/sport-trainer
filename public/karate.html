@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空手道裁判判決訓練器</title>
+<meta name="description" content="依世界空手道聯盟（WKF）組手與型競賽規則 2024">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="空手道裁判判決訓練器">
+<meta property="og:description" content="依世界空手道聯盟（WKF）組手與型競賽規則 2024">
+<meta property="og:url" content="https://sport-trainer.pages.dev/karate.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#f9e9e7;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#c0392b;--orange2:#8e2a20;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(192,57,43,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#c0392b"/><text x="24" y="31" font-size="22" text-anchor="middle">👊</text></svg></div>
+    <div style="flex:1">
+      <h1>空手道裁判判決訓練器</h1>
+      <p class="sub">依世界空手道聯盟（WKF）組手與型競賽規則 2024</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依世界空手道聯盟（WKF）2024 年組手與型競賽規則整理；中華民國空手道協會官網公告的中譯本為 2019 年版，部分條文已修訂，以最新英文版為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">WKF 空手道規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 空手道內容包（依 WKF 組手、型競賽規則 2024（英文），自行改寫） ===================== */
+const AL={"pts": "組手 第 8 條 得分", "win": "組手 勝負", "senshu": "組手 先取（Senshu）", "pen": "組手 第 9–10 條 禁止行為與罰則", "jogai": "組手 出界（Jogai）", "kata": "型 第 4–5 條 評分", "kfail": "型 第 5.8 條 失格", "kfault": "型 第 5.7 條 缺點（扣分不失格）"};
+const SPORT={
+  id:"karate", name:"空手道", storeKey:"refTrainer:karate:",
+  title:"空手道裁判判決訓練器", sub:"依世界空手道聯盟（WKF）組手與型競賽規則 2024",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["組手得分", "組手勝負", "組手犯規", "型（Kata）"],
+  calls:["Yuko 1 分", "Waza-ari 2 分", "Ippon 3 分", "Chui 警告", "Hansoku 取消資格", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"kumite",kind:"cat",cats:["組手得分", "組手勝負", "組手犯規"],ic:"🥊",name:"組手",desc:"得分、先取、犯規"},
+   {id:"kata",kind:"cat",cats:["型（Kata）"],ic:"🧘",name:"型（Kata）",desc:"七位裁判打分與失格"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"WKF 空手道規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：WKF 組手與型競賽規則（英文）、空手道協會 2019 中譯本。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("組手得分",["pts"],"選手以直拳（Tsuki）打中對手腹部，符合得分標準。得幾分？",["Yuko（1 分）", "Waza-ari（2 分）", "Ippon（3 分）", "不得分"],"直拳、打擊得 Yuko 1 分。"),
+ q("組手得分",["pts"],"選手以中段踢擊得分。得幾分？",["Waza-ari（2 分）", "Yuko（1 分）", "Ippon（3 分）", "不得分"],"中段踢擊為 Waza-ari 2 分。"),
+ q("組手得分",["pts"],"選手以上段踢擊（踢頭）得分。得幾分？",["Ippon（3 分）", "Waza-ari（2 分）", "Yuko（1 分）", "反則"],"上段踢擊為 Ippon 3 分。"),
+ q("組手得分",["pts"],"選手把對手摔倒，對手背部著地，選手立即打出控制良好的直拳。得幾分？",["Ippon（3 分）", "Yuko（1 分）", "Waza-ari（2 分）", "不得分"],"對手腳以外部位觸地時打出的技術得 Ippon。"),
+ q("組手得分",["pts"],"選手單膝跪地（Hiza-gamae）時被對手打出直拳。算 Ippon 嗎？",["不算，單膝跪地攻擊是例外，依一般技術計分", "算 Ippon", "不得分", "算 Waza-ari"],"Hiza-gamae 是例外，不適用倒地 Ippon。"),
+ q("組手得分",["pts"],"下列哪一項「不是」WKF 的六個得分標準？",["技術的華麗程度", "良好姿勢", "殘心（Zanshin）", "正確距離"],"六標準：良好姿勢、運動家態度、有力執行、殘心、時機、正確距離。"),
+ q("組手勝負",["win"],"成人組手比賽時間是？",["3 分鐘", "2 分鐘", "4 分鐘", "5 分鐘"],"成人組手 3 分鐘實際比賽時間。"),
+ q("組手勝負",["win"],"比賽進行中，紅方領先 8 分。結果？",["紅方立即獲勝", "繼續打到時間結束", "領先 10 分才結束", "由主審決定"],"領先 8 分立即獲勝。"),
+ q("組手勝負",["senshu"],"什麼是先取（Senshu）？",["第一個沒有被對手同時得分的得分", "第一個 Ippon", "第一次警告", "比賽開始先出手的人"],"先取＝第一個未被對手同時得分的得分。"),
+ q("組手勝負",["win", "senshu"],"時間到雙方 4:4，紅方持有先取。結果？",["紅方獲勝", "旗判", "延長賽", "比 Ippon 數"],"平手時先取持有者獲勝。"),
+ q("組手勝負",["senshu"],"剩 10 秒時，持有先取的選手逃出場外被警告。先取怎麼處理？",["取消", "保留", "對手得到先取", "變成 Ippon"],"剩不到 15 秒因逃避比賽被警告，先取取消。"),
+ q("組手勝負",["win"],"時間到 0:0、也沒有先取。怎麼決定勝負？",["旗判（Hantei）", "延長賽", "抽籤", "比體重"],"平手且無先取、Ippon/Waza-ari 相同時以旗判決定。"),
+ q("組手勝負",["win"],"組手比賽場上有幾位副審？",["4 位", "2 位", "3 位", "5 位"],"一位主審、四位副審。"),
+ q("組手犯規",["jogai"],"選手一隻腳踩出比賽區。判決？",["出界（Jogai），依罰則警告", "不處罰", "直接 Hansoku", "對手得 1 分"],"腳或任何部位觸及場外地面即 Jogai。"),
+ q("組手犯規",["jogai"],"選手被對手推出場外。算出界嗎？",["不算", "算", "雙方都算", "主審決定"],"被推出或摔出不算 Jogai。"),
+ q("組手犯規",["pen"],"選手用開掌攻擊對手臉部。判決？",["禁止行為，給予警告罰則", "Yuko", "Waza-ari", "合法"],"開掌攻擊臉部屬禁止行為。"),
+ q("組手犯規",["pen"],"主審喊 Wakarete（分開）後，選手又出拳。判決？",["禁止行為，警告罰則", "得分有效", "不處罰", "Ippon"],"Wakarete 後、Tsuzukete 前的技術屬禁止行為。"),
+ q("組手犯規",["pen"],"選手用雙手抓住對手道服不放（不是為了摔倒踢腿）。判決？",["禁止行為", "合法", "得分", "只在 10 秒內合法"],"雙手抓（除了抓住踢來的腿摔倒）屬禁止行為。"),
+ q("組手犯規",["pen"],"選手攻擊時完全不顧自身安全，被對手反擊打中。這叫？",["Mubobi（不顧自身安全）", "Jogai", "Senshu", "Kiken"],"Mubobi 是禁止行為。"),
+ q("組手犯規",["pen"],"警告的順序是？",["Chui → Hansoku Chui → Hansoku", "Hansoku → Chui", "Shikkaku → Chui", "Kiken → Hansoku"],"Chui（最多三次）→ Hansoku Chui → Hansoku。"),
+ q("組手犯規",["pen"],"選手被叫名卻沒有出場。判什麼？",["Kiken", "Hansoku", "Shikkaku", "Chui"],"叫名未出場、放棄或無法繼續為 Kiken。"),
+ q("組手犯規",["pen"],"選手不服從主審並出現惡意行為，損害空手道聲譽。判什麼？",["Shikkaku（整個賽事取消資格）", "Chui", "Kiken", "Hansoku Chui"],"Shikkaku 是整個賽事取消資格。"),
+ q("型（Kata）",["kata"],"WKF 型比賽有幾位裁判打分？",["7 位", "5 位", "3 位", "9 位"],"型比賽 7 位裁判。"),
+ q("型（Kata）",["kata"],"7 位裁判的分數怎麼計算？",["去掉最高與最低分，取 5 個分數", "全部平均", "去掉最高與最低各兩個", "只取中間值"],"去掉最高和最低分，用 5 個分數計算。"),
+ q("型（Kata）",["kata"],"被接受的型最低分是幾分？",["5.0", "0.0", "1.0", "6.0"],"分數 5.0–10.0；5.0 是被接受的型最低分，0.0 代表失格。"),
+ q("型（Kata）",["kata"],"選手第三輪想演練第二輪的型。可以嗎？",["不行，每輪要不同的型", "可以", "決賽才不行", "由教練決定"],"每輪要演不同的型；第 6、7 輪才可重複，且不能連續。"),
+ q("型（Kata）",["kfail"],"選手演練時明顯停頓了一下才繼續。判決？",["失格", "扣分", "不影響", "重新演練"],"明顯停頓或中止屬失格。"),
+ q("型（Kata）",["kfail"],"選手報了一個型，實際演練另一個型。判決？",["失格", "扣分", "只要演完就好", "重新演練"],"報的型和實際演練不同即失格。"),
+ q("型（Kata）",["kfault", "kfail"],"選手輕微晃了一下但沒有移動腳步。判決？",["缺點，扣分但不失格", "失格", "不影響", "重新演練"],"輕微失去平衡屬缺點；完全失衡需修正步伐或跌倒才失格。"),
+ q("型（Kata）",["kfail"],"選手演練中腰帶掉落。判決？",["失格", "扣分", "不影響", "暫停後繼續"],"腰帶掉落屬失格。"),
+ q("型（Kata）",["kfault"],"選手報型名後過了 40 秒才做出第一個動作。判決？",["缺點（浪費時間，超過 35 秒）", "失格", "不影響", "重新開始"],"報名後超過 35 秒才開始第一個技術屬缺點。"),
+ q("型（Kata）",["kfail"],"選手開始前沒有敬禮。判決？",["失格", "扣分", "不影響", "口頭提醒"],"開始或結束沒有敬禮屬失格。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"pts": {
+"t": "組手 第 8 條 得分",
+"s": [
+"Yuko（1 分）：上段或中段的直拳（Tsuki）、打擊（Uchi）。",
+"Waza-ari（2 分）：中段踢擊。",
+"Ippon（3 分）：上段踢擊；或對手腳以外的身體部位觸地時打出的技術（單膝跪地攻擊 Hiza-gamae 例外）。",
+"六個得分標準：良好姿勢、運動家態度、有力的執行、殘心（Zanshin）、時機、正確距離。"
+]
+},
+"win": {
+"t": "組手 勝負",
+"s": [
+"成人組手 3 分鐘實際比賽時間。",
+"領先 8 分立即獲勝；時間到分數高者勝。",
+"平手依序：先取（Senshu）→ Ippon、Waza-ari 較多者 → 旗判（Hantei）。",
+"一位主審、四位副審（各持紅、藍旗）；旗判由四位副審與主審投票。"
+]
+},
+"senshu": {
+"t": "組手 先取（Senshu）",
+"s": [
+"第一個沒有被對手同時得分的得分。",
+"剩不到 15 秒時，持有先取的選手因逃避比賽（出界、抱住、逃跑等）被警告，先取取消。",
+"錄影審議發現對手同時得分，先取取消。"
+]
+},
+"pen": {
+"t": "組手 第 9–10 條 禁止行為與罰則",
+"s": [
+"警告：Chui（最多三次）→ Hansoku Chui（取消資格警告）→ Hansoku（該場取消資格）。",
+"Shikkaku：整個賽事取消資格（不服從主審、惡意、損害空手道聲譽）。",
+"Kiken：叫名未出場、不能繼續、放棄或醫師決定退出。",
+"禁止：過度接觸、攻擊喉部、攻擊手臂腿部鼠蹊與關節、開掌攻擊臉部、Wakarete 後攻擊、危險摔投、假裝受傷、出界、Mubobi（不顧自身安全）、逃避、消極、抱摔扭打、雙手抓、單手抓不立即攻擊、頭膝肘攻擊、挑釁或不禮貌。"
+]
+},
+"jogai": {
+"t": "組手 出界（Jogai）",
+"s": [
+"腳或身體任何部位觸及比賽區外的地面。",
+"被對手推出或摔出、或得分後才離場，不算。"
+]
+},
+"kata": {
+"t": "型 第 4–5 條 評分",
+"s": [
+"7 位裁判；去掉最高與最低分，取 5 個分數。",
+"分數 5.0–10.0，每 0.1 一級；5.0 是被接受的型的最低分，0.0 代表失格。",
+"只能演練 WKF 正式型名單中的型。",
+"每輪要演不同的型（至少準備 5 個）；第 6、7 輪可重複，但不能連續兩輪同一個。"
+]
+},
+"kfail": {
+"t": "型 第 5.8 條 失格",
+"s": [
+"未報型名、報的型和實際演練不同。",
+"開始或結束沒有敬禮；開始時沒有面向裁判。",
+"明顯停頓或中止；漏做、多做或大幅改變動作。",
+"完全失去平衡需修正步伐或跌倒；腰帶掉落。",
+"型＋分解超過 5 分鐘。"
+]
+},
+"kfault": {
+"t": "型 第 5.7 條 缺點（扣分不失格）",
+"s": [
+"輕微失去平衡；動作不正確或不完整。",
+"團體型動作不同步。",
+"發出聲音提示、做作、不當的呼氣（很嚴重）。",
+"浪費時間：報名後超過 35 秒才開始第一個技術。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

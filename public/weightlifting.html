@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>舉重裁判判決訓練器</title>
+<meta name="description" content="依中華民國舉重協會公告的 IWF 技術與競賽規則 TCRR 2026（中英文版）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="舉重裁判判決訓練器">
+<meta property="og:description" content="依中華民國舉重協會公告的 IWF 技術與競賽規則 TCRR 2026（中英文版）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/weightlifting.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#ececec;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#3b3b3b;--orange2:#1f1f1f;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(59,59,59,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#3b3b3b"/><text x="24" y="31" font-size="22" text-anchor="middle">🏋️</text></svg></div>
+    <div style="flex:1">
+      <h1>舉重裁判判決訓練器</h1>
+      <p class="sub">依中華民國舉重協會公告的 IWF 技術與競賽規則 TCRR 2026（中英文版）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華民國舉重協會官網公告的 IWF 技術與競賽規則（TCRR 2026，中英文版）；如中英文有出入以英文為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">IWF 舉重規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 舉重內容包（依中華民國舉重協會公告之 IWF TCRR 2026 中英文版，自行改寫） ===================== */
+const AL={"lifts": "第 2 條 舉法", "bad": "第 2.5 條 違規動作（所有舉法）", "badcj": "第 2.5.3–2.5.4 條 上膊與上挺", "inc": "第 2.6 條 未完成姿勢", "ref": "第 3.3.6 條 裁判燈與判決", "wt": "第 6.6 條 重量與順序", "clock": "第 6.6.7–6.6.12 條 時間與重量變更", "tie": "名次判定"};
+const SPORT={
+  id:"weightlifting", name:"舉重", storeKey:"refTrainer:weightlifting:",
+  title:"舉重裁判判決訓練器", sub:"依中華民國舉重協會公告的 IWF 技術與競賽規則 TCRR 2026（中英文版）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["比賽方式", "違規動作", "裁判與判決", "叫號與時間"],
+  calls:["白燈（成功）", "紅燈（失敗）", "放下（Down）", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"foul",kind:"cat",cats:["違規動作"],ic:"🚫",name:"違規動作",desc:"哪些動作會被判失敗"},
+   {id:"clock",kind:"cat",cats:["叫號與時間"],ic:"⏱️",name:"叫號與時間",desc:"60 秒、120 秒與更改重量"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"IWF 舉重規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：IWF TCRR 2026（中英文版，中華民國舉重協會）。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("比賽方式",["lifts"],"舉重比賽包含哪兩種舉法？",["抓舉、挺舉", "抓舉、硬舉", "挺舉、臥舉", "蹲舉、臥舉"],"IWF 舉重分抓舉和挺舉（上膊加上挺）。"),
+ q("比賽方式",["lifts"],"每一種舉法最多可以試舉幾次？",["3 次", "2 次", "4 次", "不限"],"每式舉法最多三次試舉。"),
+ q("比賽方式",["lifts"],"只頒總和獎牌的賽事，選手抓舉三次都失敗。可以繼續比挺舉嗎？",["不行，遭淘汰", "可以", "可以，但不計名次", "由裁判長決定"],"只頒總和獎牌時，抓舉三次失敗即淘汰。"),
+ q("比賽方式",["lifts"],"抓舉結束後，挺舉開始前有多長的休息時間？",["10 分鐘", "5 分鐘", "3 分鐘", "15 分鐘"],"抓舉部分結束後有十分鐘休息。"),
+ q("比賽方式",["wt"],"槓鈴的重量必須是多少的倍數？",["1 公斤", "2.5 公斤", "0.5 公斤", "5 公斤"],"槓鈴重量須為一公斤之倍數。"),
+ q("比賽方式",["wt"],"兩位選手下一把要舉的重量不同。誰先舉？",["重量較輕的先舉", "重量較重的先舉", "抽籤", "號碼小的先舉"],"試舉順序依重量由輕到重。"),
+ q("比賽方式",["tie"],"兩位選手總和相同。誰的名次在前？",["先舉出該總和成績的選手", "體重較輕的選手", "抓舉成績較好的選手", "並列"],"總和相同時，先完成該總和者名次在前。"),
+ q("違規動作",["bad"],"抓舉時槓鈴上升途中出現停頓。判決？",["失敗（紅燈）", "成功", "重舉", "警告"],"從懸垂姿勢拉舉（槓鈴上升中停頓）屬違規。"),
+ q("違規動作",["bad"],"抓舉下蹲時，選手的臀部碰到台面。判決？",["失敗", "成功，只要站起來", "重舉", "只扣分"],"除雙腳外身體任何部位觸及台面即失敗。"),
+ q("違規動作",["bad"],"選手已到下蹲姿勢，手臂還在往上推才伸直。判決？",["失敗（以推舉完成）", "成功", "重舉", "不影響"],"已達下蹲或分腿姿勢仍繼續伸展手臂，屬以推舉完成。"),
+ q("違規動作",["bad"],"站起過程中手肘反覆彎曲再伸直。判決？",["失敗", "成功", "只要最後打直就成功", "警告"],"站立恢復過程中彎曲或伸展肘關節屬違規。"),
+ q("違規動作",["bad"],"選手完成試舉前，一隻腳踩到舉重台外面。判決？",["失敗", "成功", "只要槓鈴在台上就成功", "重舉"],"完成試舉前身體任何部分觸及舉重台外即失敗。"),
+ q("違規動作",["bad"],"裁判發出放下信號後，選手在頭頂上方直接放開槓鈴讓它掉下。判決？",["失敗（自肩部以上鬆握）", "成功", "警告後成功", "重舉"],"自肩部以上高度鬆握槓鈴屬違規。"),
+ q("違規動作",["bad"],"試舉開始時選手沒有面對中央裁判。判決？",["失敗", "成功", "重新開始", "口頭提醒"],"試舉開始時未面對中央裁判屬違規。"),
+ q("違規動作",["bad"],"選手開始試舉前，鞋子碰到槓鈴。裁判怎麼按？",["紅燈（失敗）", "白燈", "不影響", "叫選手重來"],"試舉前以鞋子觸碰槓鈴，裁判應按紅燈。"),
+ q("違規動作",["bad"],"選手把槓鈴拉到膝蓋高度後放棄。這一把怎麼算？",["失敗，算一次試舉", "不算試舉，可重來", "成功", "警告"],"槓鈴已達膝蓋高度但未完成，判失敗。"),
+ q("違規動作",["badcj"],"上膊時槓鈴先停在胸部，再往上翻到最終位置。判決？",["失敗（二次上膊）", "成功", "重舉", "只扣分"],"槓鈴到達最終位置前在胸部停頓或放置屬違規。"),
+ q("違規動作",["badcj"],"上膊時手肘碰到大腿。判決？",["失敗", "成功", "只有碰到膝蓋才算", "警告"],"手肘或上臂觸及大腿或膝蓋屬違規。"),
+ q("違規動作",["badcj"],"上挺時選手明顯下蹲發力，但又停下來重新再挺。判決？",["失敗", "成功", "允許一次", "重舉"],"任何明顯上挺但未完成的動作屬違規。"),
+ q("違規動作",["inc"],"挺舉完成時，選手膝蓋沒有完全伸直。判決？",["失敗", "成功", "稍等選手伸直就成功", "警告"],"完成時膝蓋未完全伸直屬未完成姿勢。"),
+ q("違規動作",["inc"],"完成時雙臂一邊伸直、一邊彎曲。判決？",["失敗", "成功", "只要槓鈴穩定就成功", "重舉"],"雙臂伸展不平均或未完全伸直屬未完成。"),
+ q("裁判與判決",["ref"],"一次試舉，三位裁判中兩位按白燈、一位按紅燈。結果？",["成功", "失敗", "重舉", "交審判委員"],"兩白燈以上為成功試舉。"),
+ q("裁判與判決",["ref"],"什麼時候發出「放下」信號？",["三位裁判中有兩位按出相同顏色的燈", "選手站穩 3 秒後", "中央裁判自行決定", "計時結束時"],"兩位裁判已按出兩個白燈或兩個紅燈時發出放下信號。"),
+ q("裁判與判決",["ref"],"放下信號後，裁判想改判。有多少時間？",["判決燈亮起前 3 秒", "10 秒", "不能改", "30 秒"],"放下信號後至判決燈亮起前，裁判有三秒可更改。"),
+ q("裁判與判決",["ref"],"判決燈亮起後至少要持續多久？",["3 秒", "1 秒", "10 秒", "直到下一位選手"],"判決燈至少持續亮起三秒。"),
+ q("裁判與判決",["ref"],"白燈代表什麼？",["成功試舉", "失敗試舉", "放下信號", "警告"],"白燈成功、紅燈失敗。"),
+ q("叫號與時間",["clock"],"選手被唱名後，有多少時間開始試舉？",["1 分鐘（60 秒）", "2 分鐘", "30 秒", "90 秒"],"唱名後有一分鐘準備時間。"),
+ q("叫號與時間",["clock"],"選手要連續試舉（下一把還是自己）。第二次有多少時間？",["2 分鐘（120 秒）", "1 分鐘", "3 分鐘", "30 秒"],"連續試舉時第二次試舉有兩分鐘。"),
+ q("叫號與時間",["clock"],"計時開始後，什麼時候會發出提醒信號？",["開始後 30 秒和結束前 30 秒", "只有最後 10 秒", "每 15 秒", "不提醒"],"規定時間開始後 30 秒及結束前 30 秒各發提醒信號。"),
+ q("叫號與時間",["clock"],"每一把試舉前，選手（或隊職員）最多可以更改重量幾次？",["兩次", "一次", "三次", "不限"],"簽名確認重量後，可有兩次更改重量的機會。"),
+ q("叫號與時間",["clock"],"過磅後更改開把重量，算不算在兩次更改之內？",["算", "不算", "只算一次半", "由技術官員決定"],"過磅後更改開把重量，視為兩次重量變更次數內。"),
+ q("叫號與時間",["clock"],"最後唱名是指？",["規定時間結束前 30 秒的信號", "開始計時那一刻", "最後 10 秒", "第三把試舉"],"最後唱名為計時鐘於結束前三十秒發出的信號。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"lifts": {
+"t": "第 2 條 舉法",
+"s": [
+"兩種舉法：抓舉、挺舉（上膊＋上挺），都要雙手執行。",
+"每種舉法最多三次試舉。",
+"只頒總和獎牌的賽事，抓舉三次都失敗就被淘汰。",
+"抓舉結束後有 10 分鐘休息，讓選手為挺舉熱身。"
+]
+},
+"bad": {
+"t": "第 2.5 條 違規動作（所有舉法）",
+"s": [
+"從懸垂姿勢拉舉（槓鈴上升中停頓）。",
+"除雙腳外身體任何部位觸及台面。",
+"手臂伸展過程停頓、以推舉完成（已到下蹲或分腿姿勢仍繼續推）。",
+"站起過程中彎曲或伸展肘關節。",
+"完成前身體任何部位離開或觸及舉重台外。",
+"自肩部以上高度鬆握槓鈴、未把整個槓鈴放回台上、未面對中央裁判開始、未完成就放開槓鈴。",
+"鞋子觸碰槓鈴：試舉前碰到，裁判按紅燈。",
+"槓鈴已到膝蓋高度但未完成動作，判失敗。"
+]
+},
+"badcj": {
+"t": "第 2.5.3–2.5.4 條 上膊與上挺",
+"s": [
+"上膊：槓鈴到最終位置前在胸部停頓或放置（二次上膊）；手肘或上臂觸及大腿或膝蓋。",
+"上挺：明顯開始上挺卻未完成（軀幹下降或屈膝）；刻意晃動槓鈴取得優勢，開始前須靜止。"
+]
+},
+"inc": {
+"t": "第 2.6 條 未完成姿勢",
+"s": [
+"完成時雙臂伸展不平均或未完全伸直。",
+"完成時雙腳及槓鈴未與軀幹平面平行成一直線。",
+"完成時膝蓋未完全伸直。"
+]
+},
+"ref": {
+"t": "第 3.3.6 條 裁判燈與判決",
+"s": [
+"三位裁判；兩位按出相同的白燈或紅燈，就發出「放下」信號。",
+"白燈＝成功，紅燈＝失敗；兩白以上為成功試舉。",
+"「放下」信號後到判決燈亮起前，裁判有 3 秒可以更改判定。",
+"判決燈亮起至少 3 秒。",
+"審判委員可依規定對試舉作出判定。"
+]
+},
+"wt": {
+"t": "第 6.6 條 重量與順序",
+"s": [
+"槓鈴重量為 1 公斤的倍數。",
+"試舉順序：重量輕的先舉；同重量時試舉次數少的先舉。"
+]
+},
+"clock": {
+"t": "第 6.6.7–6.6.12 條 時間與重量變更",
+"s": [
+"唱名後到開始試舉有 1 分鐘（60 秒）準備時間；連續試舉時第二次有 2 分鐘（120 秒）。",
+"開始後 30 秒、結束前 30 秒各發一次提醒。",
+"每次試舉前可在選手卡簽名更改重量兩次；過磅後改開把重量也算在兩次內。",
+"最後唱名為結束前 30 秒的信號；連續試舉時，須在開始計時的前 30 秒內提出變更。",
+"要求更改重量且已唱名計時，變更後試舉時間為 60 秒。"
+]
+},
+"tie": {
+"t": "名次判定",
+"s": [
+"以總和排名；總和相同，先舉出該總和者名次在前。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

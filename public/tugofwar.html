@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拔河裁判判決訓練器</title>
+<meta name="description" content="依中華民國拔河運動協會公告的國際拔河運動比賽規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="拔河裁判判決訓練器">
+<meta property="og:description" content="依中華民國拔河運動協會公告的國際拔河運動比賽規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/tugofwar.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#f3e9dc;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#8a5a2b;--orange2:#6b4420;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(138,90,43,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#8a5a2b"/><text x="24" y="31" font-size="22" text-anchor="middle">🪢</text></svg></div>
+    <div style="flex:1">
+      <h1>拔河裁判判決訓練器</h1>
+      <p class="sub">依中華民國拔河運動協會公告的國際拔河運動比賽規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華民國拔河運動協會官網公告的「國際拔河運動比賽規則」（依國際拔河聯盟 TWIF 規則）；國內賽事另依各賽會競賽規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">國際拔河規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 拔河內容包（依中華民國拔河運動協會公告之國際拔河運動比賽規則（TWIF），自行改寫） ===================== */
+const AL={"team": "第 4、6 條 隊伍與體重", "rope": "第 9、10 條 比賽繩與場地", "grip": "第 11–13 條 握繩與姿勢", "foul": "第 14 條 犯規", "inact": "第 14 條 消極犯規", "dq": "第 15、24 條 警告與失格", "win": "第 17–20 條 局數、勝負與計分", "np": "第 21 條 重賽（No pull）", "cmd": "第 27–29 條 口令與手勢"};
+const SPORT={
+  id:"tugofwar", name:"拔河", storeKey:"refTrainer:tugofwar:",
+  title:"拔河裁判判決訓練器", sub:"依中華民國拔河運動協會公告的國際拔河運動比賽規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["隊伍與器材", "犯規", "勝負與計分", "口令與手勢"],
+  calls:["警告", "失格", "重賽（No pull）", "繼續", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"foul",kind:"cat",cats:["犯規"],ic:"🚩",name:"犯規判定",desc:"坐地、鎖繩、爬繩…"},
+   {id:"cmd",kind:"cat",cats:["口令與手勢"],ic:"📣",name:"口令手勢",desc:"舉繩、拉緊、預備、開始"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"國際拔河規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：國際拔河運動比賽規則（中華民國拔河運動協會）。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("隊伍與器材",["team"],"國際拔河比賽，每隊上場拉繩的選手有幾人？",["8 人", "10 人", "6 人", "12 人"],"每隊 8 名選手，依 8 人總體重分量級。"),
+ q("隊伍與器材",["team"],"國際拔河比賽的量級是怎麼分的？",["依 8 名選手的總體重", "依平均身高", "依年齡", "依個人最重的選手"],"依團隊總體重分級。"),
+ q("隊伍與器材",["team"],"替補選手的體重有什麼限制？",["須等於或輕於被替補的選手", "可以比較重", "不能超過 100 公斤", "沒有限制"],"替補者體重只能相等或較輕，全隊總重不得增加。"),
+ q("隊伍與器材",["team"],"比賽中第二位選手受傷，已經換過一次人。怎麼辦？",["不得再換人，可以 7 人繼續", "可以再換人", "必須棄權", "可以 6 人繼續"],"不允許第二次換人，可 7 人繼續，但不得少於 7 人。"),
+ q("隊伍與器材",["team"],"被替補下場的選手，之後可以回來參加同量級的比賽嗎？",["不行", "可以", "下一場可以", "由教練決定"],"被替補者不得再參加該量級後續比賽。"),
+ q("隊伍與器材",["rope"],"比賽繩的圓周規定是？",["10–12.5 公分", "5–8 公分", "15–20 公分", "沒有規定"],"比賽繩圓周介於 10 至 12.5 公分。"),
+ q("隊伍與器材",["rope"],"比賽繩上可以有握把或打結嗎？",["不可以", "可以有握把", "可以打結", "後位可以打結"],"比賽繩不可有結節或握把。"),
+ q("隊伍與器材",["rope"],"室內拔河道兩邊的標線，距離中心線多遠？",["各 4 公尺", "各 2 公尺", "各 5 公尺", "各 10 公尺"],"室內拔河道標中心線和兩邊各 4 公尺標線。"),
+ q("犯規",["foul"],"選手滑倒坐在地上，沒有立刻回到拉繩姿勢。判什麼犯規？",["坐地犯規", "觸地犯規", "鎖繩犯規", "不犯規"],"故意坐地或滑倒後沒立即回到拉繩姿勢屬坐地犯規。"),
+ q("犯規",["foul"],"選手用手肘撐在地上拉。判什麼犯規？",["觸地犯規（Leaning）", "坐地犯規", "爬繩犯規", "不犯規"],"足部以外的身體部位碰觸地面屬觸地犯規。"),
+ q("犯規",["foul", "grip"],"選手把繩子夾在腋下、用身體卡住讓繩子不能移動。判什麼？",["鎖繩犯規", "夾持犯規", "划繩犯規", "不犯規"],"任何妨礙繩子自由移動的握繩法屬鎖繩犯規。"),
+ q("犯規",["foul"],"選手雙手交替往前拉傳繩子。判什麼？",["爬繩犯規", "划繩犯規", "握繩犯規", "不犯規"],"用雙手拉傳繩子屬爬繩犯規。"),
+ q("犯規",["foul"],"選手一再跌坐地上再把雙腳往後退。判什麼？",["划繩犯規", "爬繩犯規", "蹲姿犯規", "不犯規"],"重複跌坐地上並後退雙足屬划繩犯規。"),
+ q("犯規",["foul"],"選手坐在自己的小腿上拉。判什麼？",["蹲姿犯規", "坐地犯規", "觸地犯規", "不犯規"],"坐在腳上或小腿上屬蹲姿（Position）犯規。"),
+ q("犯規",["foul"],"比賽進行中，防護員一直跟選手說話。判什麼？",["防護員犯規", "教練犯規不罰", "不犯規", "直接失格"],"比賽時防護員和選手交談屬防護員犯規。"),
+ q("犯規",["foul"],"室外比賽中，選手在「拉緊」口令前就用鞋跟在地上挖洞。判什麼？",["腳架犯規", "不犯規", "鎖繩犯規", "越線犯規"],"「拉緊」前以任何方式在地上踩踏造成凹窪屬腳架犯規。"),
+ q("犯規",["grip"],"繩子沒有經過身體和手臂上端之間。判什麼？",["夾持犯規（Propping）", "爬繩犯規", "坐地犯規", "不犯規"],"繩子未通過身體和手臂上端間的握法屬夾持犯規。"),
+ q("犯規",["dq"],"一隊在同一局中第 3 次犯規。結果？",["輸掉這一局", "再警告一次", "整場失格", "扣一分"],"一局中犯規多於 2 次就判輸掉這局。"),
+ q("犯規",["dq"],"同一隊的 3 次犯規都是同一位選手。還會判輸這局嗎？",["會", "不會，要不同選手", "只罰那位選手下場", "改判重賽"],"即使只有一位選手犯規，犯規多於 2 次仍判輸。"),
+ q("犯規",["dq"],"選手對裁判有違反運動精神的言行。主審可以怎麼做？",["不經警告直接判該隊失格", "只能警告", "只能口頭提醒", "要先問裁判長"],"主審認為違反運動員精神，得不經警告判定失格。"),
+ q("犯規",["inact"],"雙方都不主動拉、僵持很久。主審先做什麼？",["用手指著手錶提醒", "直接判兩隊失格", "判先停下的一隊輸", "吹哨結束"],"消極時主審先指手錶提醒，仍不主動則判重賽。"),
+ q("勝負與計分",["win"],"室外比賽，怎樣算贏一局？",["把對方離中央 4 公尺的標誌拉過地上中心線", "拉過 5 公尺標誌", "把對方拉倒", "時間到繩子在我方"],"室外贏一局：將對方 4 公尺標誌拉至中心線。"),
+ q("勝負與計分",["win"],"室內比賽，怎樣算贏一局？",["把繩子中央紅標誌拉到我方 4 公尺白線", "把繩子拉出 2 公尺", "把對方全部拉出河道", "拉滿 1 分鐘"],"室內贏一局：中央紅標誌拉到我方離中心線 4 公尺的白標線。"),
+ q("勝負與計分",["win"],"循環賽中，兩局各贏一局。積分怎麼給？",["雙方各得 1 分", "各得 2 分", "各得 0 分", "加賽第三局"],"循環積分賽各贏一局各得 1 分。"),
+ q("勝負與計分",["win"],"三局兩勝制，甲隊以 2:1 獲勝。積分？",["甲 2 分、乙 1 分", "甲 3 分、乙 0 分", "甲 3 分、乙 1 分", "甲 2 分、乙 0 分"],"三局兩勝 2:1 獲勝得 2 分，敗隊 1 分。"),
+ q("勝負與計分",["win"],"第一局結束後，兩隊的場地怎麼處理？",["交換場地", "不換", "擲幣決定", "由主審決定"],"擲硬幣決定場地，第一局結束後換場地。"),
+ q("勝負與計分",["np"],"兩隊都在比賽結束前放開繩子。判決？",["重賽，立即重新開始", "雙方都輸", "先放手的輸", "判和局"],"兩隊在比賽完成前離開繩子，判重賽並立即重新開始。"),
+ q("勝負與計分",["np"],"雙方都沒犯規，但比賽因場地問題被中斷。怎麼處理？",["重賽，可適當休息後再開始", "立即重新開始不休息", "判正在領先的一隊贏", "取消比賽"],"比賽受中斷時重賽，允許適當休息。"),
+ q("勝負與計分",["win"],"兩場比賽之間最長休息時間是多久？",["6 分鐘", "10 分鐘", "3 分鐘", "15 分鐘"],"場間最長休息時間為六分鐘。"),
+ q("口令與手勢",["cmd"],"主審看到兩隊教練準備好後，第一個拉繩口令是？",["舉繩（Pick up the rope）", "拉緊", "預備", "開始"],"順序：舉繩→拉緊→（調整中心）→預備→開始。"),
+ q("口令與手勢",["cmd"],"「拉緊（Take the strain）」的手勢是？",["雙手上舉，掌心向內", "雙手向前水平伸展", "雙手上舉，掌心向外", "雙手迅速放下"],"拉緊：雙手上舉，掌心向內。"),
+ q("口令與手勢",["cmd"],"「預備（Steady）」時主審要做什麼？",["讓繩子中央標誌對準地上中央標線，雙手上舉掌心向外", "吹哨", "雙手放下", "指向獲勝隊"],"預備時調整繩子中央標誌對準地上中央標線。"),
+ q("口令與手勢",["cmd"],"「開始（Pull）」的手勢是？",["雙手迅速放下到身體兩側", "雙手上舉", "一手指向中線", "雙手交叉"],"開始：迅速將手下放至兩側。"),
+ q("口令與手勢",["cmd", "win"],"一局結束時主審怎麼表示？",["吹哨並指向獲勝隊伍", "雙手交叉", "舉黃牌", "雙手上舉"],"每局結束吹哨並把手指向獲勝隊伍。"),
+ q("口令與手勢",["np", "cmd"],"宣告重賽時的手勢是？",["雙手交叉後指向地面中央標線", "指向獲勝隊", "雙手上舉", "吹三聲哨"],"重賽時雙手交叉後，指向地面正中央標線。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"team": {
+"t": "第 4、6 條 隊伍與體重",
+"s": [
+"每隊上場 8 名選手；依 8 人總體重分量級。",
+"出賽單最多 8 名選手＋教練＋防護員共 10 人。",
+"替補只能在過磅後、完成第一場第一局之後；替補者體重須相等或較輕，總重不得增加；被替補者不得再參加該量級後續比賽。",
+"第二次受傷不允許再換人，可 7 人繼續，但不得少於 7 人。"
+]
+},
+"rope": {
+"t": "第 9、10 條 比賽繩與場地",
+"s": [
+"繩圓周 10–12.5 公分，不可有結節或握把，長度不短於 33.5 公尺。",
+"室外繩：中央 1 個標誌、兩邊各 4 公尺、各 5 公尺標誌。",
+"室內拔河道建議長 36 公尺、寬 100–120 公分，標中心線與兩邊各 4 公尺標線。"
+]
+},
+"grip": {
+"t": "第 11–13 條 握繩與姿勢",
+"s": [
+"繩子要從手臂與身體之間通過，不可打結、纏繞或用身體鎖住繩子。",
+"雙足要伸到膝關節前方，全隊一直保持拔河姿勢。",
+"後位（Anchor）依規定姿勢纏繩。"
+]
+},
+"foul": {
+"t": "第 14 條 犯規",
+"s": [
+"坐地：故意坐地或滑倒後沒立即回到拉繩姿勢。",
+"觸地（Leaning）：腳以外的身體部位碰觸地面。",
+"鎖繩：任何妨礙繩子自由移動的握法。",
+"夾持（Propping）：繩子沒有通過身體和手臂上端之間。",
+"蹲姿：坐在腳或小腿上，或雙足沒伸到膝前。",
+"爬繩：雙手交替往前拉傳繩子。",
+"划繩：重複跌坐並後退雙足。",
+"防護員犯規：比賽時和選手交談。",
+"越線：踏出拔河道取得不公平優勢。",
+"室外腳架犯規：「拉緊」前在地上踩出凹洞。"
+]
+},
+"inact": {
+"t": "第 14 條 消極犯規",
+"s": [
+"雙方都不主動、僵持過久：主審先指手錶提醒，仍不動則判重賽。",
+"重賽換到旁邊較完整的河道立即重新開始；消極超過 10 分鐘，裁判長指示宣告重賽。"
+]
+},
+"dq": {
+"t": "第 15、24 條 警告與失格",
+"s": [
+"一局中犯規超過 2 次（第 3 次）判輸掉這局，即使只有一位選手犯規。",
+"主審給警告時用手勢表明犯規種類、指出隊伍，並說「第一次警告」或「最後警告」。",
+"每局最多給一次友善的注意（attention）；違反運動精神可不經警告直接失格。"
+]
+},
+"win": {
+"t": "第 17–20 條 局數、勝負與計分",
+"s": [
+"每場兩局，局間合理休息；場間最長休息 6 分鐘。",
+"擲幣決定場地，第一局後換邊；需要第三局再擲幣。",
+"室外：把對方離中央 4 公尺的標誌拉過地上中心線即贏一局。",
+"室內：把繩子中央紅標誌拉到我方離中心線 4 公尺的白線即贏一局。",
+"循環賽：2:0 得 3 分、輸隊 0 分；1:1 各 1 分。三局兩勝：2:0 得 3 分對 0 分；2:1 得 2 分對 1 分。"
+]
+},
+"np": {
+"t": "第 21 條 重賽（No pull）",
+"s": [
+"兩隊各經兩次警告後同時犯規、雙方消極、兩隊都在結束前放開繩子、雙方無犯規但比賽被中斷。",
+"前三種情況立即重新開始不休息；比賽被中斷時可適當休息。",
+"重賽時主審雙手交叉後指向地面中心標線。"
+]
+},
+"cmd": {
+"t": "第 27–29 條 口令與手勢",
+"s": [
+"準備確認（Team are you ready）→ 舉繩（Pick up the rope，雙手向前水平伸）→ 拉緊（Take the strain，雙手上舉掌心向內）→ 調整中心（Rope to center）→ 預備（Steady，雙手上舉掌心向外）→ 開始（Pull，雙手迅速放下至兩側）。",
+"每局結束：吹哨並指向獲勝隊伍。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>柔道裁判判決訓練器</title>
+<meta name="description" content="依國際柔道總會（IJF）2025–2028 比賽規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="柔道裁判判決訓練器">
+<meta property="og:description" content="依國際柔道總會（IJF）2025–2028 比賽規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/judo.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#e6eaf6;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#1d3f8f;--orange2:#142d68;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(29,63,143,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1d3f8f"/><text x="24" y="31" font-size="22" text-anchor="middle">🥋</text></svg></div>
+    <div style="flex:1">
+      <h1>柔道裁判判決訓練器</h1>
+      <p class="sub">依國際柔道總會（IJF）2025–2028 比賽規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際柔道總會（IJF）2025–2028 週期比賽規則（2025 年 2 月起實施）整理；中華民國柔道總會官網未公告中文版規則全文，所以連結為英文版。國內賽事另依柔總各賽會競賽規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">IJF 柔道規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 柔道內容包（依 IJF 2025–2028 比賽規則（英文），自行改寫） ===================== */
+const AL={"time": "比賽時間", "score": "得分", "osae": "壓制（Osaekomi）", "grip": "組手規定", "shido": "指導（Shido）", "out": "場地內外", "hsk": "反則負（Hansoku-make）", "cmd": "口令"};
+const SPORT={
+  id:"judo", name:"柔道", storeKey:"refTrainer:judo:",
+  title:"柔道裁判判決訓練器", sub:"依國際柔道總會（IJF）2025–2028 比賽規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["得分", "壓制", "指導（Shido）", "反則負與安全", "口令與程序"],
+  calls:["Ippon 一本", "Waza-ari 技有", "Yuko 有效", "Shido 指導", "Mate 暫停", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"score",kind:"cat",cats:["得分", "壓制"],ic:"🎯",name:"得分判定",desc:"一本、技有、有效與壓制秒數"},
+   {id:"shido",kind:"cat",cats:["指導（Shido）", "反則負與安全"],ic:"🟨",name:"犯規罰則",desc:"Shido 與 Hansoku-make"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"IJF 柔道規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：IJF 比賽規則（英文）。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("得分",["score"],"選手把對手摔倒，對手背部大面積著地，摔投有力量、速度與控制。判決？",["一本（Ippon）", "技有", "有效", "不得分"],"有控制、力量與速度，對手背部大面積著地為一本。"),
+ q("得分",["score"],"對手被摔後側身著地、略往前。2025 年起判什麼？",["有效（Yuko）", "技有", "一本", "不得分"],"2025 年規則恢復有效：側身往前、臀部、上背部或手肘側面著地。"),
+ q("得分",["score"],"對手被摔後臀部先著地。判決？",["有效（Yuko）", "技有", "一本", "不得分"],"臀部著地屬有效。"),
+ q("得分",["score"],"選手先得一個技有，之後又摔出一個技有。結果？",["兩個技有＝一本，比賽結束", "只算一個技有", "三分", "繼續比賽"],"兩個技有合為一本（合技）。"),
+ q("得分",["score"],"選手得到兩個有效（Yuko）。合起來算什麼？",["仍是兩個有效，不累加成技有", "一個技有", "一本", "一個指導"],"有效不會累加成技有。"),
+ q("得分",["score"],"對手被摔後用頭和腳撐成橋式落地。判決？",["一本", "不得分", "技有", "指導"],"以橋式落地仍判一本。"),
+ q("得分",["time"],"成人比賽 4 分鐘結束時雙方都沒有得分。接下來？",["黃金得分，先得分或對手被判罰者勝", "判和局", "旗判", "重賽 4 分鐘"],"時間到分數相同進入黃金得分，不限時。"),
+ q("壓制",["osae"],"壓制計時到 20 秒。判決？",["一本", "技有", "有效", "繼續"],"壓制 20 秒為一本。"),
+ q("壓制",["osae"],"壓制 12 秒後被對手逃脫。判決？",["技有", "有效", "一本", "不得分"],"壓制 10–19 秒為技有。"),
+ q("壓制",["osae"],"壓制 6 秒後被對手逃脫。判決？",["有效（Yuko）", "技有", "不得分", "一本"],"2025 年起壓制 5–9 秒為有效。"),
+ q("壓制",["osae", "cmd"],"壓制過程中對手脫離壓制。主審喊什麼？",["Toketa", "Mate", "Sono-mama", "Soremade"],"壓制解脫喊 Toketa，停止計時。"),
+ q("壓制",["osae"],"已經有一個技有的選手，再壓制 10 秒。結果？",["兩個技有＝一本，比賽結束", "要壓滿 20 秒", "只得有效", "繼續"],"再得技有即合為一本。"),
+ q("指導（Shido）",["grip", "shido"],"選手用手抓對手的腿。判決？",["Shido", "合法", "一本給對手", "反則負"],"抓、勾、碰觸腿部仍判 Shido。"),
+ q("指導（Shido）",["grip"],"選手立技時抓住對手袖口內側。判決？",["合法（2025 年起）", "Shido", "反則負", "口頭警告"],"2025 年起立技可抓袖口內側。"),
+ q("指導（Shido）",["grip", "shido"],"選手取得非傳統組手（如兩手抓同側）後一直不進攻。判決？",["Shido，非傳統組手須立即進攻", "合法，有 30 秒", "合法，有 45 秒", "反則負"],"非傳統組手須立即進攻。"),
+ q("指導（Shido）",["grip"],"選手以傳統組手（引手＋釣手）抓好後，有多少時間準備進攻？",["30 秒", "45 秒", "10 秒", "不限"],"傳統組手有 30 秒準備進攻。"),
+ q("指導（Shido）",["grip", "shido"],"選手熊抱對手時，雙手在對手背後扣成一個圈。判決？",["Shido", "合法", "技有給對手", "反則負"],"熊抱可以，但雙手扣成圈判 Shido。"),
+ q("指導（Shido）",["out", "shido"],"選手為了逃避，故意走出比賽場地。判決？",["Shido", "合法", "反則負", "Mate 後重來不處罰"],"故意出界（立技或寢技）判 Shido。"),
+ q("指導（Shido）",["out"],"甲選手雙腳都在場外，乙選手還有一隻腳在場內時，甲把乙摔倒。得分算不算？",["算，只要一方有腳在場內雙方都在場內", "不算", "只算有效", "算一半"],"任一方有一隻腳在場內，雙方都算在場內。"),
+ q("指導（Shido）",["shido"],"選手做了一個完全沒有摔倒機會的假攻擊。判決？",["Shido（假攻擊）", "合法", "技有給對手", "口頭提醒"],"假攻擊依是否有實際摔倒機會判斷，判 Shido。"),
+ q("指導（Shido）",["shido"],"選手被判第三次 Shido。結果？",["反則負（Hansoku-make）", "繼續比賽", "對手得技有", "罰站"],"三次 Shido 等於反則負。"),
+ q("反則負與安全",["hsk"],"選手摔投時頭先俯衝撞向墊子。判決？",["反則負（Hansoku-make）", "Shido", "合法", "技有"],"頭先俯衝（Diving）直接反則負。"),
+ q("反則負與安全",["hsk"],"成人組選手以頭撐地防守對手的摔投。2025 年規則怎麼處理？",["允許", "Shido", "反則負", "技有給對手"],"成人與青年組允許以頭防守；少年組判 Shido。"),
+ q("反則負與安全",["hsk"],"少年組（Cadet）選手用頭撐地防守被摔。判決？",["防守者 Shido，摔投者得分照給", "允許", "防守者反則負", "不得分"],"少年組以頭防守判 Shido，摔投者得到相應分數。"),
+ q("反則負與安全",["hsk"],"選手鎖住對手手肘同時摔投，對手完全沒有機會避開。判決？",["反則負", "Shido", "一本", "合法"],"關節技連帶摔投，對手無法避開判反則負。"),
+ q("反則負與安全",["hsk"],"成人組選手使用反向背負投。判決？",["允許", "Shido", "反則負", "只在寢技允許"],"反向背負投成人、青年可用；少年組判 Shido。"),
+ q("口令與程序",["cmd"],"主審宣告開始比賽的口令是？",["Hajime", "Mate", "Yoshi", "Soremade"],"開始為 Hajime。"),
+ q("口令與程序",["cmd"],"主審要雙方暫停、回到開始位置的口令是？",["Mate", "Hajime", "Toketa", "Sono-mama"],"暫停為 Mate。"),
+ q("口令與程序",["cmd"],"主審要雙方保持原姿勢不動（例如整理護具或檢查）的口令是？",["Sono-mama", "Mate", "Yoshi", "Soremade"],"保持不動為 Sono-mama，恢復為 Yoshi。"),
+ q("口令與程序",["cmd"],"主審宣告比賽結束的口令是？",["Soremade", "Hajime", "Mate", "Toketa"],"比賽結束為 Soremade。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"time": {
+"t": "比賽時間",
+"s": [
+"成人比賽 4 分鐘（實際比賽時間）。",
+"時間到雙方分數相同 → 黃金得分（Golden Score），不限時，先得分或對手被判罰者勝。"
+]
+},
+"score": {
+"t": "得分",
+"s": [
+"一本（Ippon）：有控制、有力量、速度，使對手背部大面積著地；直接獲勝。",
+"技有（Waza-ari）：未達一本，但對手落地超過側身、往後。兩個技有＝一本（合技）。",
+"有效（Yuko，2025 年恢復）：對手側身或往前的側面著地、臀部或上背部著地、手肘側面著地。",
+"有效不會累加成技有。",
+"以橋式（Bridge）落地仍判一本。"
+]
+},
+"osae": {
+"t": "壓制（Osaekomi）",
+"s": [
+"喊 Osaekomi 開始計時。",
+"20 秒一本；10–19 秒技有；5–9 秒有效。",
+"壓制技術須為講道館分類的技術或其變化。",
+"中途脫離喊 Toketa，停止計時。"
+]
+},
+"grip": {
+"t": "組手規定",
+"s": [
+"傳統組手（引手＋釣手）有 30 秒準備進攻；非傳統組手須立即進攻。",
+"立技可抓袖口內側；寢技可抓上衣與褲子內側。",
+"可抓腰帶以下到大腿內側上端；但抓、勾、碰觸腿部仍判 Shido。",
+"熊抱可以，但雙手在背後扣成圈判 Shido。"
+]
+},
+"shido": {
+"t": "指導（Shido）",
+"s": [
+"消極、假攻擊（無實際摔倒機會）、抓腿、故意出界（立技或寢技）等判 Shido。",
+"三次 Shido＝反則負（Hansoku-make）。"
+]
+},
+"out": {
+"t": "場地內外",
+"s": [
+"只要任一方有一隻腳在場內，雙方都算在場內。",
+"故意走出場外判 Shido。"
+]
+},
+"hsk": {
+"t": "反則負（Hansoku-make）",
+"s": [
+"頭先俯衝撞向墊子（Diving）直接反則負。",
+"關節技連帶摔投：對手可以避開判 Shido；對手無法避開判反則負。",
+"成人與青年組可用頭部摔投、以頭防守；少年組（Cadet）兩者都判 Shido。",
+"反向背負投成人、青年可用；少年組判 Shido。"
+]
+},
+"cmd": {
+"t": "口令",
+"s": [
+"Hajime 開始；Mate 暫停；Sono-mama 不要動；Yoshi 繼續；Osaekomi 壓制開始；Toketa 壓制解脫；Soremade 比賽結束。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

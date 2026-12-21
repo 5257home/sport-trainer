@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游泳裁判判決訓練器</title>
+<meta name="description" content="依世界水上運動總會（World Aquatics）游泳規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="游泳裁判判決訓練器">
+<meta property="og:description" content="依世界水上運動總會（World Aquatics）游泳規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/swimming.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#e4f1f9;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#0a7bbd;--orange2:#075a8a;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(10,123,189,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#0a7bbd"/><text x="24" y="31" font-size="22" text-anchor="middle">🏊</text></svg></div>
+    <div style="flex:1">
+      <h1>游泳裁判判決訓練器</h1>
+      <p class="sub">依世界水上運動總會（World Aquatics）游泳規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依世界水上運動總會（World Aquatics）游泳規則（SW）整理；中華民國游泳協會官網公告的中文版為 2018 年版，部分條文已修訂，以最新英文版為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">游泳規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 游泳內容包（依 World Aquatics 游泳規則（SW），自行改寫） ===================== */
+const AL={"start": "SW4 出發", "back_start": "SW6 仰式出發", "free": "SW5 自由式", "back": "SW6 仰式", "breast": "SW7 蛙式", "fly": "SW8 蝶式", "medley": "SW9 混合式", "relay": "SW10 接力", "gen": "SW10 一般規定"};
+const SPORT={
+  id:"swimming", name:"游泳", storeKey:"refTrainer:swimming:",
+  title:"游泳裁判判決訓練器", sub:"依世界水上運動總會（World Aquatics）游泳規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["出發", "自由式與仰式", "蛙式", "蝶式", "混合與接力"],
+  calls:["犯規（DQ）", "合法", "重新出發", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"stroke",kind:"cat",cats:["自由式與仰式", "蛙式", "蝶式"],ic:"🌊",name:"四式泳姿",desc:"每種泳式的犯規判定"},
+   {id:"relay",kind:"cat",cats:["混合與接力"],ic:"🔁",name:"混合與接力",desc:"順序與交接"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"游泳規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：World Aquatics 游泳規則（英文）與泳協 2018 年中文版。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("出發",["start"],"選手在發令員發出信號前就跳入水中。判決？",["取消資格（一次出發犯規即 DQ）", "警告，重新出發", "全體重新出發不處罰", "加 1 秒"],"游泳採一次出發犯規即取消資格。"),
+ q("出發",["start"],"發令員喊「Take your marks」後，一位選手還在晃動。發令員怎麼做？",["等全體靜止後才發出出發信號", "立刻發令", "喊停並判該選手犯規", "讓該選手退出"],"全體靜止後才發出出發信號。"),
+ q("出發",["start"],"自由式出發時，選手站上跳台的時機是？",["裁判長吹長哨音後", "發令員喊 Take your marks 時", "隨時都可以", "教練示意時"],"裁判長長哨音後選手站上跳台。"),
+ q("出發",["back_start"],"仰式出發的程序是？",["第一聲長哨入水，第二聲長哨回到出發姿勢", "在跳台上出發", "只吹一聲哨入水即出發", "從池邊坐著出發"],"仰式：第一聲長哨入水，第二聲回到出發位置。"),
+ q("出發",["back_start"],"仰式出發時，選手的手握在哪裡？",["出發握把", "水道繩", "池邊排水溝", "不用握"],"仰式選手面向池壁、雙手握出發握把。"),
+ q("自由式與仰式",["free"],"自由式比賽中，選手中途換成蛙式游完。判決？",["合法，自由式可用任何泳式", "犯規", "只要觸壁正確就合法但扣時", "重游"],"自由式可用任何泳式（混合式中的自由式除外）。"),
+ q("自由式與仰式",["free"],"自由式選手太累，站在池底休息一下再繼續游。判決？",["站立不犯規，但不可走動", "犯規", "只要不超過 5 秒就合法", "直接取消資格"],"自由式可站在池底，但不可走動。"),
+ q("自由式與仰式",["free"],"自由式選手轉身後潛泳到 17 公尺才浮出水面。判決？",["犯規，頭須在 15 公尺前出水", "合法", "警告", "只有仰式才限制"],"出發與轉身後潛泳不得超過 15 公尺。"),
+ q("自由式與仰式",["free"],"選手游泳時拉水道繩前進。判決？",["犯規", "合法", "只有仰式犯規", "只要沒被看到就合法"],"不可拉水道繩。"),
+ q("自由式與仰式",["back"],"仰式選手在終點前翻成俯臥再觸壁。判決？",["犯規，終點須仰臥觸壁", "合法", "只要觸壁就好", "警告"],"仰式終點須以仰臥姿勢觸壁。"),
+ q("自由式與仰式",["back"],"仰式轉身時，選手翻成俯臥後接著一次連續的雙臂划水開始轉身。判決？",["合法", "犯規", "只能單臂", "只有 200 公尺可以"],"轉身時可轉成俯臥，接著以連續單臂或雙臂划水開始轉身。"),
+ q("自由式與仰式",["back"],"仰式選手轉身離壁後，以俯臥姿勢游了幾下才翻回仰臥。判決？",["犯規，離壁後須回到仰臥", "合法", "只要 15 公尺內就合法", "警告"],"離開池壁後須回到仰臥。"),
+ q("蛙式",["breast"],"蛙式出發後，選手在第一次蛙式踢腿前做了一次蝶式踢腿。判決？",["合法", "犯規", "只有轉身後可以", "只有 100 公尺可以"],"出發與轉身後，第一次蛙式踢腿前可做一次蝶式踢腿。"),
+ q("蛙式",["breast"],"蛙式出發後，選手做了兩次蝶式踢腿。判決？",["犯規", "合法", "警告", "只要沒超過 15 公尺就合法"],"只容許一次蝶式踢腿。"),
+ q("蛙式",["breast"],"蛙式轉身時，選手只用一隻手觸壁。判決？",["犯規，須雙手同時分開觸壁", "合法", "只有終點才要雙手", "警告"],"蛙式轉身與終點須雙手同時、分開觸壁。"),
+ q("蛙式",["breast"],"蛙式選手做出剪刀腳（兩腿交替）。判決？",["犯規", "合法", "只要速度沒變就合法", "警告"],"蛙式腿部動作要同時、在同一水平面，不可交替。"),
+ q("蛙式",["breast"],"蛙式出發後，選手頭部在第二次划臂雙手內收前出水。判決？",["合法", "犯規", "太晚了", "太早了"],"頭部須在第二次划臂、雙手內收前出水。"),
+ q("蛙式",["breast"],"蛙式終點，選手雙手同時觸壁，但手是在水面下。判決？",["合法", "犯規，須在水面上", "犯規，須在水面", "警告"],"觸壁可在水面上、下或水面。"),
+ q("蝶式",["fly"],"蝶式選手做了一次蛙式踢腿。判決？",["犯規", "合法", "只要只有一次就合法", "警告"],"蝶式腿部不可用蛙式踢腿。"),
+ q("蝶式",["fly"],"蝶式選手兩隻手一前一後交替划水。判決？",["犯規，雙臂要同時", "合法", "只要最後雙手觸壁就好", "警告"],"蝶式雙臂須同時在水面上向前、水下向後。"),
+ q("蝶式",["fly"],"蝶式終點，選手一手先到、另一手 0.3 秒後才觸壁。判決？",["犯規，須雙手同時觸壁", "合法", "只算先到的手", "警告"],"蝶式轉身與終點須雙手同時、分開觸壁。"),
+ q("蝶式",["fly"],"蝶式出發後選手潛泳 14 公尺才出水。判決？",["合法", "犯規", "只能潛 10 公尺", "只有仰式能潛泳"],"出發與轉身後可潛泳不超過 15 公尺。"),
+ q("混合與接力",["medley"],"個人混合式的順序是？",["蝶式、仰式、蛙式、自由式", "仰式、蛙式、蝶式、自由式", "自由式、蝶式、仰式、蛙式", "蛙式、蝶式、仰式、自由式"],"個人混合式：蝶、仰、蛙、自。"),
+ q("混合與接力",["medley"],"混合式接力的順序是？",["仰式、蛙式、蝶式、自由式", "蝶式、仰式、蛙式、自由式", "自由式、仰式、蛙式、蝶式", "仰式、蝶式、蛙式、自由式"],"混合接力：仰、蛙、蝶、自（仰式要在水中出發，所以排第一）。"),
+ q("混合與接力",["medley", "free"],"個人混合式最後一段自由式，選手用仰式游。判決？",["犯規，混合式的自由式不可用仰、蛙、蝶", "合法", "只要觸壁正確就合法", "警告"],"混合式中的自由式不可為仰式、蛙式或蝶式。"),
+ q("混合與接力",["medley", "back"],"個人混合式由仰式轉蛙式時，選手必須怎麼觸壁？",["以仰臥姿勢觸壁", "雙手同時觸壁", "俯臥觸壁", "任何姿勢"],"每段依該泳式的終點觸壁規定結束：仰式段須仰臥觸壁。"),
+ q("混合與接力",["relay"],"接力時，下一棒選手在前一棒觸壁前雙腳已離開跳台。判決？",["該隊取消資格", "警告", "那一棒重游", "加 1 秒"],"下一棒在前一棒觸壁前離台，該隊取消資格。"),
+ q("混合與接力",["relay"],"觸板顯示交接反應時間是 -0.02 秒。判決？",["合法（容許 -0.03 秒以內）", "犯規", "重游", "警告"],"觸板系統容許 -0.03 秒以內。"),
+ q("混合與接力",["relay", "gen"],"接力賽中，已游完的選手在其他隊選手還在游時跳入水中。判決？",["該隊取消資格", "不處罰", "警告", "該選手停賽"],"泳畢者要離開泳池不得妨礙他人，否則該隊取消資格。"),
+ q("混合與接力",["gen"],"選手比賽時戴蹼游泳。判決？",["取消資格", "合法", "只有自由式可以", "警告"],"不得使用提升速度、浮力或耐力的器材。"),
+ q("混合與接力",["gen"],"選手游到別人的水道干擾對方。判決？",["干擾者取消資格", "不處罰", "雙方重游", "警告"],"干擾或阻擋其他選手者取消資格。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"start": {
+"t": "SW4 出發",
+"s": [
+"自由式、蛙式、蝶式與個人混合式由跳台出發；裁判長長哨音後選手站上跳台。",
+"發令員喊「Take your marks」，選手立即做出發準備（至少一腳在跳台前緣），全體靜止後發出出發信號。",
+"出發信號前起跳者判犯規（一次出發犯規即取消資格）。",
+"若犯規在出發信號前就被確認，不發信號，取消該選手資格後重新出發。"
+]
+},
+"back_start": {
+"t": "SW6 仰式出發",
+"s": [
+"選手在水中面向池壁、雙手握出發握把。",
+"裁判長第一聲長哨音選手入水，第二聲長哨音迅速回到出發姿勢。",
+"可使用仰式出發踏板；雙腳至少有一部分腳趾接觸池壁或觸板。"
+]
+},
+"free": {
+"t": "SW5 自由式",
+"s": [
+"可用任何泳式；但混合式／混合接力的自由式不可用仰式、蛙式或蝶式。",
+"轉身與終點時身體任何部位觸壁即可。",
+"全程身體某部分要露出水面，只有出發與轉身後 15 公尺內可完全潛泳，頭須在 15 公尺前出水。",
+"可以站在池底，但不可走動；不可拉水道繩。"
+]
+},
+"back": {
+"t": "SW6 仰式",
+"s": [
+"除轉身外全程仰臥。",
+"出發與每次轉身後可潛泳不超過 15 公尺。",
+"轉身時肩膀可轉過垂直成俯臥，接著以連續單臂或雙臂划水開始轉身；離壁後須回到仰臥。",
+"終點須以仰臥姿勢觸壁。"
+]
+},
+"breast": {
+"t": "SW7 蛙式",
+"s": [
+"出發與每次轉身後：可一次完整划臂至腿部；在第一次蛙式踢腿前任何時間可一次蝶式踢腿。",
+"頭部須在第二次划臂、雙手內收前出水。",
+"雙臂動作同時、在同一水平面；雙手從胸前向前推。",
+"腿部動作同時、在同一水平面，腳掌在推進時要外翻；不可交替或上下打水（剪腳、蝶腿除規定外都犯規）。",
+"轉身與終點須雙手同時、分開觸壁（高於、低於或在水面皆可）。"
+]
+},
+"fly": {
+"t": "SW8 蝶式",
+"s": [
+"雙臂在水面上同時向前擺，水下同時向後划。",
+"腿部上下動作要同時；不可交替，蛙式踢腿不可以。",
+"轉身與終點雙手同時、分開觸壁。",
+"出發與轉身後可潛泳不超過 15 公尺。"
+]
+},
+"medley": {
+"t": "SW9 混合式",
+"s": [
+"個人混合式順序：蝶式 → 仰式 → 蛙式 → 自由式。",
+"混合接力順序：仰式 → 蛙式 → 蝶式 → 自由式。",
+"每種泳式要游完該段距離的四分之一，並依該泳式的觸壁規定結束。"
+]
+},
+"relay": {
+"t": "SW10 接力",
+"s": [
+"前一棒觸壁之前，下一棒雙腳已離開跳台，該隊取消資格。",
+"觸板系統可容許 -0.03 秒以內的反應差。",
+"泳畢的選手要盡快離開泳池，不得妨礙其他選手；否則該隊取消資格。",
+"接力名單每人只能游一棒。"
+]
+},
+"gen": {
+"t": "SW10 一般規定",
+"s": [
+"必須游完全程。",
+"干擾或阻擋其他選手者取消資格。",
+"比賽中不得使用任何提升速度、浮力或耐力的器材（如蹼）。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
