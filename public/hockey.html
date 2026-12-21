@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曲棍球裁判判決訓練器</title>
+<meta name="description" content="依國際曲棍球總會（FIH）曲棍球規則；參考中華民國曲棍球協會公告的規程與補充規定">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="曲棍球裁判判決訓練器">
+<meta property="og:description" content="依國際曲棍球總會（FIH）曲棍球規則；參考中華民國曲棍球協會公告的規程與補充規定">
+<meta property="og:url" content="https://sport-trainer.pages.dev/hockey.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#e2edf6;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#1f6fa8;--orange2:#16527d;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(31,111,168,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1f6fa8"/><text x="24" y="31" font-size="22" text-anchor="middle">🏑</text></svg></div>
+    <div style="flex:1">
+      <h1>曲棍球裁判判決訓練器</h1>
+      <p class="sub">依國際曲棍球總會（FIH）曲棍球規則；參考中華民國曲棍球協會公告的規程與補充規定</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際曲棍球總會（FIH）室外曲棍球規則整理；中華民國曲棍球協會官網「曲棍球規則」頁公告的是 FIH 賽事規程中文版與國內補充規定，比賽規則全文以 FIH 英文版為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">曲棍球規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 曲棍球內容包（依 FIH Rules of Hockey（英文），自行改寫） ===================== */
+const AL={"game": "規則 1–3 比賽", "goal": "規則 8 得分", "stick": "規則 9 球員行為", "fh": "規則 13 自由擊", "pc": "規則 13 短角球（Penalty corner）", "ps": "規則 13 點球（Penalty stroke）", "card": "規則 14 卡牌"};
+const SPORT={
+  id:"hockey", name:"曲棍球", storeKey:"refTrainer:hockey:",
+  title:"曲棍球裁判判決訓練器", sub:"依國際曲棍球總會（FIH）曲棍球規則；參考中華民國曲棍球協會公告的規程與補充規定",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["比賽與得分", "球員行為", "自由擊與重新開始", "短角球與點球", "卡牌"],
+  calls:["自由擊", "短角球", "點球（Penalty stroke）", "綠牌", "黃牌", "紅牌", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"pc",kind:"cat",cats:["短角球與點球"],ic:"🥅",name:"短角球與點球",desc:"Penalty corner、Penalty stroke"},
+   {id:"play",kind:"cat",cats:["球員行為", "自由擊與重新開始"],ic:"🏑",name:"犯規與自由擊",desc:"腳、球桿背面、5 公尺"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"曲棍球規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：FIH Rules of Hockey（英文）與曲棍球協會規則頁。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("比賽與得分",["game"],"FIH 曲棍球比賽時間是？",["四節各 15 分鐘", "兩個半場各 35 分鐘", "四節各 10 分鐘", "兩個半場各 45 分鐘"],"四節各 15 分鐘。"),
+ q("比賽與得分",["game"],"每隊最多幾人同時上場？",["11 人（含守門員）", "10 人", "12 人", "9 人"],"每隊最多 11 人上場。"),
+ q("比賽與得分",["goal"],"進攻球員在射門區外直接把球打進球門。判決？",["不算得分", "得分", "得 2 分", "短角球"],"球須在射門區內被進攻球員球桿碰到才算。"),
+ q("比賽與得分",["goal"],"進攻球員在射門區外射門，球進射門區後碰到隊友的球桿再進門。判決？",["得分", "不算", "短角球", "自由擊"],"在射門區內被進攻球員球桿碰到後進門，算得分。"),
+ q("比賽與得分",["game"],"曲棍球比賽可以換人幾次？",["不限次數輪換", "3 次", "5 次", "只能中場換"],"曲棍球可不限次數換人。"),
+ q("球員行為",["stick"],"球員用球桿背面（圓弧面）擊球。判決？",["犯規，對方自由擊", "合法", "警告", "只有射門時犯規"],"只能用球桿平面與邊緣擊球。"),
+ q("球員行為",["stick"],"防守球員故意用腳把球擋下。判決？",["犯規", "合法", "只有守門員犯規", "警告"],"不可故意用腳停球、踢球。"),
+ q("球員行為",["stick"],"球意外打到球員的腳，但他沒有因此得利。判決？",["不判，比賽繼續", "犯規", "短角球", "重新開始"],"意外碰到且沒得利不判。"),
+ q("球員行為",["stick"],"球員用身體擋在球和對手之間，不讓對手碰球。判決？",["阻擋（Obstruction）犯規", "合法", "警告", "只在射門區內犯規"],"阻擋對手接近球為犯規。"),
+ q("球員行為",["stick"],"球員把球挑高，落向對手群中造成危險。判決？",["危險球，犯規", "合法", "得分", "重新開始"],"不可打出危險的高球。"),
+ q("自由擊與重新開始",["fh"],"自由擊時，對手要離多遠？",["至少 5 公尺", "至少 10 公尺", "至少 2 公尺", "不需距離"],"自由擊時對手至少離 5 公尺。"),
+ q("自由擊與重新開始",["fh"],"得到自由擊的球員可以自己帶球開始嗎？",["可以（Self-pass）", "不行，一定要傳給隊友", "只有防守區可以", "要裁判同意"],"自由擊可以自己帶球。"),
+ q("自由擊與重新開始",["fh"],"進攻方在對方 23 公尺區內得到自由擊，可以直接打進射門區嗎？",["不行，球要先移動 5 公尺或被其他球員碰到", "可以", "只能傳到中線", "不行，要回到 23 公尺線外"],"攻擊區自由擊，球要先移動 5 公尺或被他人碰到才能進射門區。"),
+ q("自由擊與重新開始",["fh"],"進攻方把球打出對方底線。怎麼重新開始？",["防守方在 15 公尺內自由擊", "進攻方長角球", "進攻方短角球", "中線開球"],"進攻方打出底線 → 防守方 15 公尺內自由擊。"),
+ q("自由擊與重新開始",["fh"],"防守方無意中把球打出自己的底線。怎麼重新開始？",["進攻方在 23 公尺線與邊線交會處自由擊（長角球）", "短角球", "點球", "防守方自由擊"],"防守方無意打出底線 → 進攻方長角球。"),
+ q("自由擊與重新開始",["fh"],"球越過邊線出界。怎麼重新開始？",["對方在出界處推入", "拋球", "中線開球", "裁判丟球"],"球出邊線由對方在出界處推入。"),
+ q("短角球與點球",["pc"],"防守方在自己的射門區內犯規（非故意、沒有阻止必進球）。判決？",["短角球", "點球", "自由擊", "長角球"],"射門區內犯規判短角球。"),
+ q("短角球與點球",["pc"],"短角球時，防守方最多幾人可以在底線後？",["5 人（含守門員）", "6 人", "4 人", "11 人"],"最多 5 名防守員在底線後，其餘到中線。"),
+ q("短角球與點球",["pc"],"短角球發出後，進攻方可以在射門區內直接射門嗎？",["不行，球要先出射門區", "可以", "只能用推球", "只能擊球"],"球要先出射門區，進攻方才可射門。"),
+ q("短角球與點球",["pc"],"短角球第一次射門用擊球（Hit），球越過球門線時的高度有什麼限制？",["不得超過 460 毫米（擋板高度）", "不得超過 1 公尺", "沒有限制", "不得離地"],"第一次射門若是擊球，高度不得超過 460 毫米。"),
+ q("短角球與點球",["ps"],"防守方犯規，阻止了一個幾乎必進的球。判決？",["點球（Penalty stroke）", "短角球", "自由擊", "紅牌就好"],"阻止很可能的進球 → 點球。"),
+ q("短角球與點球",["ps"],"點球要在離球門多遠的點罰？",["6.4 公尺", "11 公尺", "7 公尺", "5 公尺"],"點球點距球門 6.4 公尺。"),
+ q("卡牌",["card"],"球員被出示綠牌。代表什麼？",["暫時離場 2 分鐘", "暫時離場 5 分鐘", "永久離場", "口頭警告"],"綠牌暫時離場 2 分鐘。"),
+ q("卡牌",["card"],"球員被出示黃牌。代表什麼？",["暫時離場至少 5 分鐘", "暫時離場 2 分鐘", "永久離場", "警告不離場"],"黃牌至少 5 分鐘。"),
+ q("卡牌",["card"],"球員被出示紅牌。代表什麼？",["永久離場", "暫時離場 10 分鐘", "暫時離場 5 分鐘", "下一節才能回來"],"紅牌永久離場。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"game": {
+"t": "規則 1–3 比賽",
+"s": [
+"每隊最多 11 人上場（含守門員），可不限次數輪換。",
+"四節各 15 分鐘。",
+"以中線傳球開始比賽與進球後重新開始。"
+]
+},
+"goal": {
+"t": "規則 8 得分",
+"s": [
+"球必須在射門區（Circle）內被進攻球員的球桿碰到後，完全越過球門線進入球門才算得分。",
+"在射門區外直接打進：不算。"
+]
+},
+"stick": {
+"t": "規則 9 球員行為",
+"s": [
+"只能用球桿的平面（正面）和邊緣擊球，不可用圓弧的背面。",
+"不可故意用腳或身體任何部位停球、踢球；意外碰到且沒得利不判。",
+"不可打危險的高球、不可阻擋（Obstruction）對手接近球。",
+"擊球時球桿不可舉高危險揮擊。"
+]
+},
+"fh": {
+"t": "規則 13 自由擊",
+"s": [
+"自由擊時對手至少離 5 公尺。",
+"可以自己帶球（Self-pass）。",
+"在攻擊方 23 公尺區內的自由擊，球要先移動 5 公尺或被其他球員碰到，才能進入射門區。",
+"球出邊線：對方在出界處推入。進攻方打出底線 → 防守方 15 公尺內自由擊；防守方無意打出底線 → 進攻方在 23 公尺線上與邊線交會處（長角球）。"
+]
+},
+"pc": {
+"t": "規則 13 短角球（Penalty corner）",
+"s": [
+"防守方在射門區內犯規，或在 23 公尺區內故意犯規 → 短角球。",
+"發球員在底線距門柱至少 10 公尺處推球；包含守門員最多 5 名防守員在底線後，其餘到中線。",
+"球要先出射門區，進攻方才可射門。",
+"第一次射門若是擊球（Hit），越過球門線時高度不得超過 460 毫米（擋板高度）。"
+]
+},
+"ps": {
+"t": "規則 13 點球（Penalty stroke）",
+"s": [
+"防守方犯規阻止了很可能的進球，或在射門區內故意犯規 → 點球。",
+"在 6.4 公尺點球點，對守門員單挑一擊。"
+]
+},
+"card": {
+"t": "規則 14 卡牌",
+"s": [
+"綠牌：暫時離場 2 分鐘。",
+"黃牌：暫時離場至少 5 分鐘。",
+"紅牌：永久離場。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

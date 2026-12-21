@@ -145,6 +145,34 @@
     weightlifting: { ic: "🏋️", name: "舉重", docs: [
       D("ctwa-iwf-tcrr-2026-zh-en.pdf", "IWF 技術與競賽規則 TCRR 2026（中英文版）", "中華民國舉重協會官網公告；中英文有出入以英文為準", 109, 2.0, "https://ctwa.org.tw/", "中華民國舉重協會"),
     ]},
+    rugby: { ic: "🏉", name: "橄欖球", docs: [
+      D("ctrfu-rugby-laws-2021-zh.pdf", "橄欖球比賽規則（繁體中文版，2021）", "中華民國橄欖球協會官網「最新橄欖球中文規則-繁體中文版」", 154, 6.5, "https://www.rocrugby.org.tw/rule.php?id=1", "中華民國橄欖球協會"),
+      D("ctrfu-rugby-law-changes-2022-zh.pdf", "2022 世界橄欖球規則修正通知", "50:22、達陣線反攻踢等正式納入規則", 6, 0.4, "https://www.rocrugby.org.tw/rule.php?id=1", "中華民國橄欖球協會"),
+      X("World Rugby Laws of the Game（英文線上版）", "2022 之後的修訂以世界橄欖球總會英文版為準", "https://laws.worldrugby.org/?charter=all", "World Rugby"),
+    ]},
+    gateball: { ic: "🔨", name: "槌球", docs: [
+      X("臺中市全市運動大會 槌球競賽規程（115 年）", "中華民國槌球協會未公告規則全文；國內比賽依各賽會競賽規程與世界槌球聯盟規則", "https://www.wuri.taichung.gov.tw/media/1342318/9-115年臺中市第十六屆全市運動大會-槌球-競賽規程.pdf", "臺中市政府"),
+    ]},
+    korfball: { ic: "🧺", name: "合球", docs: [
+      X("IKF Korfball Rules（英文）", "合球協會官網目前無法連線、查不到中文規則；依國際合球總會規則", "https://www.ikf.org/rules", "國際合球總會 IKF"),
+    ]},
+    golf: { ic: "⛳", name: "高爾夫", docs: [
+      X("高爾夫規則（R&A 繁體中文線上版）", "R&A／USGA 2023 年版官方繁體中文；中華民國高爾夫協會未另外公告全文", "https://www.randa.org/zh-TW/rog", "R&A"),
+    ]},
+    bowling: { ic: "🎳", name: "保齡球", docs: [
+      D("ctba-bowling-rules-2023-zh.pdf", "國際保齡球法規和比賽規則（2023 年審定版）", "中華民國保齡球協會官網「運動規範－運動規則」公告", 72, 0.8, "https://tpebowling.org.tw/", "中華民國保齡球協會"),
+    ]},
+    billiards: { ic: "🎱", name: "撞球", docs: [
+      X("WPA 花式撞球規則（中英對照翻譯）", "中華民國撞球總會官網「撞球規則」區公告", "http://www.cuesports.org.tw/rules/wpa-rule/", "中華民國撞球總會"),
+      X("WPA Rules of Play（英文）", "世界花式撞球協會最新規則", "https://wpapool.com/rules-of-play/", "WPA"),
+    ]},
+    hockey: { ic: "🏑", name: "曲棍球", docs: [
+      X("中華民國曲棍球協會「曲棍球規則」頁", "FIH 賽事規程 2026 中文版與國內補充規定", "https://sites.google.com/view/roc-hockey/曲棍球規則", "中華民國曲棍球協會"),
+      X("FIH Rules of Hockey（英文）", "國際曲棍球總會比賽規則", "https://www.fih.hockey/about-fih/official-documents/rules-of-hockey", "國際曲棍球總會 FIH"),
+    ]},
+    squash: { ic: "🎾", name: "壁球", docs: [
+      X("World Squash Singles Rules（英文）", "台灣查不到壁球協會公告的中文規則；依世界壁球總會規則", "https://www.worldsquash.org/rules/", "World Squash"),
+    ]},
     paraWheelchairBasketball: { ic: "🏀", name: "輪椅籃球", docs: [
       D("ctpc-wheelchair-basketball-2024-zh.pdf", "2024 國際輪椅籃球規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；IWBF 規則與輪椅規格（2025/2/3 版）", 122, 2.4, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
     ]},
@@ -219,6 +247,7 @@
     "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
     "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "beach-volleyball": "beachVolleyball", "sandpaper": "tabletennis", "footvolley": "footvolley",
     "athletics": "athletics", "swimming": "swimming", "taekwondo": "taekwondo", "judo": "judo", "karate": "karate", "tugofwar": "tugofwar", "archery": "archery", "weightlifting": "weightlifting",
+    "rugby": "rugby", "gateball": "gateball", "korfball": "korfball", "golf": "golf", "bowling": "bowling", "billiards": "billiards", "hockey": "hockey", "squash": "squash",
     "para-wheelchair-basketball": "paraWheelchairBasketball", "para-sitting-volleyball": "paraSittingVolleyball", "para-boccia": "paraBoccia", "para-wheelchair-tennis": "paraWheelchairTennis", "para-tabletennis": "paraTabletennis", "para-goalball": "paraGoalball", "para-blind-football": "paraBlindFootball",
     "para-badminton": "paraBadminton", "para-bowling": "paraBowling", "para-archery": "paraArchery", "para-shooting": "paraShooting", "para-powerlifting": "paraPowerlifting", "para-athletics": "paraAthletics", "para-swimming": "paraSwimming", "para-judo": "paraJudo", "para-taekwondo": "paraTaekwondo", "para-wheelchair-fencing": "paraWheelchairFencing", "para-curling": "paraCurling", "para-triathlon": "paraTriathlon", "para-dance": "paraDance", "para-wheelchair-rugby": "paraWheelchairRugby",
   };

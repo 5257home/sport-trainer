@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>橄欖球裁判判決訓練器</title>
+<meta name="description" content="依中華民國橄欖球協會公告的世界橄欖球比賽規則繁體中文版與 2022 修訂">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="橄欖球裁判判決訓練器">
+<meta property="og:description" content="依中華民國橄欖球協會公告的世界橄欖球比賽規則繁體中文版與 2022 修訂">
+<meta property="og:url" content="https://sport-trainer.pages.dev/rugby.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#f3ece6;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#6b4226;--orange2:#4f301b;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(107,66,38,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#6b4226"/><text x="24" y="31" font-size="22" text-anchor="middle">🏉</text></svg></div>
+    <div style="flex:1">
+      <h1>橄欖球裁判判決訓練器</h1>
+      <p class="sub">依中華民國橄欖球協會公告的世界橄欖球比賽規則繁體中文版與 2022 修訂</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華民國橄欖球協會官網「最新橄欖球中文規則-繁體中文版」（2021 年版）與「2022 世界橄欖球規則修訂」；之後的修訂以 World Rugby 英文版為準。以 15 人制為主。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">橄欖球規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 橄欖球內容包（依中華民國橄欖球協會公告之比賽規則繁中版（2021）與 2022 修正通知，自行改寫） ===================== */
+const AL={"score": "規則 8 得分", "game": "規則 3–7 比賽", "pass": "規則 11 前拋與向前傳", "tackle": "規則 14 擒抱", "ruck": "規則 15–16 Ruck 與 Maul", "off": "規則 10、15–16、18–20 越位", "kick": "規則 18 界外與 Lineout", "drop": "規則 12 反攻踢（2022 修訂）", "card": "規則 9 犯規行為與紀律"};
+const SPORT={
+  id:"rugby", name:"橄欖球", storeKey:"refTrainer:rugby:",
+  title:"橄欖球裁判判決訓練器", sub:"依中華民國橄欖球協會公告的世界橄欖球比賽規則繁體中文版與 2022 修訂",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["得分與比賽", "傳球與前拋", "擒抱、Ruck 與 Maul", "越位", "踢球、界外與 Lineout", "紀律"],
+  calls:["Scrum", "罰踢（Penalty）", "自由踢（Free kick）", "Lineout", "優勢", "黃牌", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"tackle",kind:"cat",cats:["擒抱、Ruck 與 Maul", "越位"],ic:"🤼",name:"擒抱與越位",desc:"Ruck、Maul、越位線"},
+   {id:"kick",kind:"cat",cats:["踢球、界外與 Lineout"],ic:"🦶",name:"踢球與界外",desc:"50:22、Lineout、反攻踢"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"橄欖球規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：橄欖球比賽規則繁中版與 2022 修正通知。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("得分與比賽",["score"],"球員持球進入對方達陣區並壓球觸地。得幾分？",["5 分", "3 分", "7 分", "4 分"],"達陣 5 分。"),
+ q("得分與比賽",["score"],"達陣後加踢成功。加幾分？",["2 分", "1 分", "3 分", "5 分"],"Conversion 2 分。"),
+ q("得分與比賽",["score"],"罰踢射門成功。得幾分？",["3 分", "2 分", "5 分", "1 分"],"罰踢射門 3 分。"),
+ q("得分與比賽",["score"],"比賽中球員以落地射門（Drop goal）踢進。得幾分？",["3 分", "2 分", "1 分", "5 分"],"落地射門 3 分。"),
+ q("得分與比賽",["score"],"防守方犯規，阻止了很可能成功的達陣。裁判判懲罰性達陣。得幾分？",["7 分，不用加踢", "5 分加踢", "5 分", "3 分"],"懲罰性達陣 7 分，不用加踢。"),
+ q("得分與比賽",["game"],"15 人制比賽時間是？",["80 分鐘，上下半場各 40 分鐘", "70 分鐘", "60 分鐘", "90 分鐘"],"全場 80 分鐘。"),
+ q("得分與比賽",["game"],"開球沒有踢過 10 公尺線。怎麼處理？",["不合規定，對方可選擇重新開球或 Scrum 等", "有效", "重踢一次", "罰踢"],"開球要踢過 10 公尺線。"),
+ q("得分與比賽",["game"],"防守方犯規，但進攻方繼續推進取得地域優勢。裁判怎麼做？",["給優勢，讓比賽繼續", "立刻吹停判罰踢", "吹 Scrum", "判黃牌"],"非犯規隊取得優勢時繼續比賽。"),
+ q("傳球與前拋",["pass"],"球員把球往前（往對方死球線方向）傳給隊友。判決？",["向前傳，對方投入 Scrum", "罰踢", "Lineout", "合法"],"無意的向前傳 → 對方投入 Scrum。"),
+ q("傳球與前拋",["pass"],"球員接球時球從手上往前掉落地。判決？",["前拋，對方投入 Scrum", "合法", "罰踢", "Lineout"],"球碰手往前掉為前拋，對方 Scrum。"),
+ q("傳球與前拋",["pass"],"防守球員為了阻止傳球，故意把球往前拍落。判決？",["罰踢", "Scrum", "合法", "自由踢"],"故意前拋 → 罰踢。"),
+ q("擒抱、Ruck 與 Maul",["tackle"],"持球員被擒抱倒地後，一直抱著球不放。判決？",["罰踢給對方", "Scrum", "合法", "自由踢"],"被擒抱者要立即傳、放或釋放球。"),
+ q("擒抱、Ruck 與 Maul",["tackle"],"擒抱者把對手撂倒後，一直壓著不起身、不離開。判決？",["罰踢給對方", "合法", "Scrum", "自由踢"],"擒抱者要立即放開持球員並起身或離開。"),
+ q("擒抱、Ruck 與 Maul",["tackle", "card"],"球員擒抱時手臂勾到對手脖子。判決？",["危險擒抱，罰踢，並可能給牌", "合法", "Scrum", "自由踢"],"肩線以上的擒抱屬危險動作。"),
+ q("擒抱、Ruck 與 Maul",["tackle"],"擒抱後，隊友從側邊（不是從自己那一邊）衝進去搶球。判決？",["罰踢給對方", "合法", "Scrum", "自由踢"],"要從自己那一邊（Gate）進入。"),
+ q("擒抱、Ruck 與 Maul",["ruck"],"Ruck 形成後，球員用手把 Ruck 中的球撿起來。判決？",["罰踢給對方", "合法", "Scrum", "自由踢"],"不能用手拿 Ruck 中的球。"),
+ q("擒抱、Ruck 與 Maul",["ruck"],"Maul 停止前進，裁判喊「Use it」後球仍沒出來。判決？",["對方投入 Scrum", "罰踢", "繼續比賽", "Lineout"],"Maul 停止或球不出來，裁判喊 Use it 後仍未出 → 對方 Scrum。"),
+ q("擒抱、Ruck 與 Maul",["ruck"],"防守方故意把正在推進的 Maul 弄倒。判決？",["罰踢", "Scrum", "合法", "自由踢"],"故意弄倒 Maul 屬違規。"),
+ q("擒抱、Ruck 與 Maul",["ruck"],"Maul 至少要幾名球員組成？",["三名（持球員、一名對手、一名隊友）", "兩名", "四名", "五名"],"Maul 至少三人。"),
+ q("越位",["off"],"Ruck 進行中，一名未參與的防守球員站在 Ruck 最後一隻腳的前方，並阻礙對方。判決？",["越位，罰踢", "合法", "Scrum", "自由踢"],"Ruck 越位線為最後一隻腳。"),
+ q("越位",["off"],"Scrum 進行時，非 Scrum 的防守球員（傳鋒以外）的越位線在哪裡？",["Scrum 最後一隻腳往後 5 公尺", "Scrum 中間", "最後一隻腳", "10 公尺"],"非 Scrum 球員越位線在最後一隻腳後 5 公尺。"),
+ q("越位",["off"],"Lineout 時，未參與 Lineout 的球員要退到哪裡？",["Lineout 線後 10 公尺", "5 公尺", "22 公尺線", "不用退"],"未參與者須在 Lineout 線後 10 公尺。"),
+ q("越位",["off"],"隊友往前踢球時，站在踢球者前方的球員馬上衝去搶球。判決？",["越位，罰踢", "合法", "Scrum", "自由踢"],"在持球（踢球）隊友前方的球員越位。"),
+ q("踢球、界外與 Lineout",["kick"],"球員在自己 22 公尺區外、球直接踢出界（沒先落地）。Lineout 在哪裡？",["回到踢球的地方", "在出界處", "在 22 公尺線", "中線"],"22 公尺區外直接踢出界，回到踢球處 Lineout。"),
+ q("踢球、界外與 Lineout",["kick"],"球員在自己 22 公尺區內把球直接踢出界。Lineout 在哪裡？",["在出界處", "回到踢球處", "22 公尺線", "中線"],"在自己 22 區內踢，可在出界處 Lineout（得到地域）。"),
+ q("踢球、界外與 Lineout",["kick"],"球員在自己半場踢球，球落地後滾進對方 22 公尺區內出界（50:22）。誰投入 Lineout？",["踢球方", "對方", "裁判決定", "重新開球"],"50:22：由踢球方投入 Lineout。"),
+ q("踢球、界外與 Lineout",["kick"],"Lineout 投球不直。判決？",["對方可選擇 Lineout 或 Scrum", "罰踢", "重投一次", "合法"],"不直，對方選擇 Lineout 或 Scrum。"),
+ q("踢球、界外與 Lineout",["kick"],"球員撿到出界的球，在 Lineout 排好前就快速投入。合法嗎？",["可以，但要在出界處與自己死球線之間、用同一顆球", "不行", "可以在任何地方", "只有在 22 公尺區內可以"],"快速投入有位置與同一顆球的限制。"),
+ q("踢球、界外與 Lineout",["drop"],"罰踢射門沒進，球被防守方在達陣區內壓地。怎麼重新開始？",["22 公尺反攻踢", "達陣線反攻踢", "Scrum", "Lineout"],"不成功的射門被防守方觸地 → 22 公尺反攻踢。"),
+ q("踢球、界外與 Lineout",["drop"],"進攻球員在對方達陣區內被抱住，無法壓地。怎麼重新開始？",["防守方達陣線反攻踢", "進攻方 5 公尺 Scrum", "22 公尺反攻踢", "罰踢"],"2022 修訂：達陣線反攻踢。"),
+ q("紀律",["card"],"球員被出示黃牌。代表什麼？",["暫時離場 10 分鐘", "直接退場", "罰款", "警告不用離場"],"黃牌 Sin bin 10 分鐘。"),
+ q("紀律",["card"],"球員被出示紅牌。代表什麼？",["退場，不得再上場", "離場 10 分鐘", "離場 20 分鐘", "口頭警告"],"紅牌退場。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"score": {
+"t": "規則 8 得分",
+"s": [
+"達陣 5 分；達陣後加踢（Conversion）2 分。",
+"罰踢射門 3 分；落地射門（Drop goal）3 分。",
+"懲罰性達陣（Penalty try）7 分，不用加踢。"
+]
+},
+"game": {
+"t": "規則 3–7 比賽",
+"s": [
+"15 人制每隊上場 15 人；全場 80 分鐘，上下半場各 40 分鐘。",
+"開球要踢過 10 公尺線。",
+"優勢：非犯規隊得到戰術或地域優勢時繼續比賽。"
+]
+},
+"pass": {
+"t": "規則 11 前拋與向前傳",
+"s": [
+"向前傳（Forward pass）：把球往對方死球線方向傳。",
+"前拋（Knock-on）：球碰手或手臂往前掉，或往前撞出。",
+"無意的前拋或向前傳 → 對方投入 Scrum。",
+"故意前拋 → 罰踢。"
+]
+},
+"tackle": {
+"t": "規則 14 擒抱",
+"s": [
+"被擒抱的持球員要立即傳球、放球或釋放球。",
+"擒抱者要立即放開持球員並起身或離開。",
+"其他球員要從自己那一邊（Gate）進入搶球、並用雙腳站立。",
+"肩線以上的擒抱、危險擒抱（如抬起摔落）屬危險動作。"
+]
+},
+"ruck": {
+"t": "規則 15–16 Ruck 與 Maul",
+"s": [
+"Ruck：球在地上，雙方至少各一名球員站立並身體接觸、在球上方。不能用手拿 Ruck 中的球。",
+"Maul：持球員被一名或以上對手抓住，且有隊友抓住持球員，共至少三人。",
+"Maul 停止前進或球無法出來，裁判會喊「Use it」；仍未出來 → 對方 Scrum。",
+"故意弄倒 Maul 屬違規。"
+]
+},
+"off": {
+"t": "規則 10、15–16、18–20 越位",
+"s": [
+"一般比賽：在持球隊友前方的球員越位。",
+"Ruck／Maul：越位線為參與者最後一隻腳；未參與者須退到越位線後。",
+"Scrum：非 Scrum 球員越位線為最後一隻腳往後 5 公尺（傳鋒除外）。",
+"Lineout：未參與者須在 Lineout 線後 10 公尺。"
+]
+},
+"kick": {
+"t": "規則 18 界外與 Lineout",
+"s": [
+"踢球直接出界：在 22 公尺線外踢 → 回到踢球處 Lineout；在自己 22 公尺區內踢 → 在出界處 Lineout。",
+"50:22（2022 起正式）：在自己半場踢球，間接（先落地）在對方 22 公尺區內出界，由踢球方投入 Lineout。",
+"Lineout 投球要直；不直 → 對方選擇 Lineout 或 Scrum。",
+"快速投入：不需要等 Lineout 排好，但要在出界處和自己死球線之間、用出界的同一顆球。"
+]
+},
+"drop": {
+"t": "規則 12 反攻踢（2022 修訂）",
+"s": [
+"不成功的射門落地後被防守方觸地或越過死球線 → 22 公尺反攻踢。",
+"進攻方在對方達陣區被抱住、進攻踢球被防守方在自己達陣區壓地、進攻球員在對方達陣區掉球 → 達陣線反攻踢。"
+]
+},
+"card": {
+"t": "規則 9 犯規行為與紀律",
+"s": [
+"黃牌：暫時離場 10 分鐘（Sin bin）。",
+"紅牌：退場，不得再上場。",
+"阻擋、不當行為、危險動作、一再犯規要罰。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

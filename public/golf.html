@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高爾夫規則判決訓練器</title>
+<meta name="description" content="依 R&A／USGA 高爾夫規則（2023 年版，繁體中文官方版）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="高爾夫規則判決訓練器">
+<meta property="og:description" content="依 R&A／USGA 高爾夫規則（2023 年版，繁體中文官方版）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/golf.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#e3f1e6;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#1f7a3a;--orange2:#165a2a;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(31,122,58,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1f7a3a"/><text x="24" y="31" font-size="22" text-anchor="middle">⛳</text></svg></div>
+    <div style="flex:1">
+      <h1>高爾夫規則判決訓練器</h1>
+      <p class="sub">依 R&A／USGA 高爾夫規則（2023 年版，繁體中文官方版）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依 R&A／USGA 共同制定的高爾夫規則（2023 年 1 月起實施）；R&A 官網提供繁體中文版。中華民國高爾夫協會官網未另外公告規則全文。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">高爾夫規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 高爾夫內容包（依 R&A／USGA 高爾夫規則 2023，自行改寫） ===================== */
+const AL={"tee": "規則 6 開球", "pen": "一般處罰", "lost": "規則 18 球找不到、界外", "area": "規則 17 處罰區", "unplay": "規則 19 無法擊球", "free": "規則 16 免罰救濟", "bunker": "規則 12 沙坑", "green": "規則 13 果嶺", "wrong": "規則 6.3 打錯球", "clubs": "規則 4 球具", "card": "規則 3.3 記分卡", "pace": "規則 5.6 打球速度"};
+const SPORT={
+  id:"golf", name:"高爾夫", storeKey:"refTrainer:golf:",
+  title:"高爾夫規則判決訓練器", sub:"依 R&A／USGA 高爾夫規則（2023 年版，繁體中文官方版）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["開球與比賽方式", "球找不到與界外", "處罰區與無法擊球", "救濟", "沙坑與果嶺", "球具與記分"],
+  calls:["無罰桿", "一罰桿", "一般處罰（兩桿／該洞輸）", "取消資格", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"relief",kind:"cat",cats:["處罰區與無法擊球", "救濟"],ic:"🪣",name:"救濟判定",desc:"處罰區、無法擊球、免罰救濟"},
+   {id:"green",kind:"cat",cats:["沙坑與果嶺"],ic:"⛳",name:"沙坑與果嶺",desc:"碰沙、旗桿、移動球"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"高爾夫規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：R&A 高爾夫規則（繁體中文線上版）。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("開球與比賽方式",["tee"],"比桿賽中，球員在開球區前方開球。處罰？",["兩桿，並須從開球區內重打", "不罰", "一桿", "取消資格"],"比桿賽開球區外開球：一般處罰並須重打。"),
+ q("開球與比賽方式",["tee"],"比洞賽中，球員在開球區外開球。對手可以怎麼做？",["要求取消這一擊重打，不罰桿", "判該洞輸", "罰兩桿", "不能怎樣"],"比洞賽：不罰，但對手可要求重打。"),
+ q("開球與比賽方式",["pen"],"比桿賽的「一般處罰」是？",["兩桿", "一桿", "取消資格", "該洞輸"],"比桿賽一般處罰為兩桿。"),
+ q("開球與比賽方式",["wrong"],"比桿賽中，球員打了別人的球。處罰？",["兩桿，並改打自己的球", "一桿", "不罰", "取消資格"],"比桿賽打錯球：一般處罰並要改正。"),
+ q("開球與比賽方式",["wrong"],"比洞賽中，球員打錯球。處罰？",["該洞輸", "兩桿", "一桿", "不罰"],"比洞賽打錯球：該洞輸。"),
+ q("開球與比賽方式",["pace"],"規則建議輪到擊球時，最好在多久內打？",["40 秒", "10 秒", "2 分鐘", "5 分鐘"],"建議 40 秒內擊球。"),
+ q("球找不到與界外",["lost"],"球員開始找球，最多可以找多久？",["3 分鐘", "5 分鐘", "1 分鐘", "不限"],"3 分鐘內沒找到即為遺失。"),
+ q("球找不到與界外",["lost"],"開球打出界外。怎麼處理？",["一罰桿，回到開球處重打", "兩罰桿在出界處抽球", "不罰重打", "在出界處附近抽球，一罰桿"],"界外：擊球與距離，一罰桿。"),
+ q("球找不到與界外",["lost"],"球員擔心球遺失，先打了暫定球。後來在界內找到原球。怎麼辦？",["繼續打原球，暫定球不算", "打暫定球", "兩顆都要打", "自己選"],"原球在界內找到，就要繼續打原球。"),
+ q("處罰區與無法擊球",["area"],"球進入黃色處罰區（水塘）。下列哪一個是可用的救濟？",["一罰桿，在球越過邊緣點與旗桿連線後方抽球", "不罰桿在旁邊抽球", "兩罰桿在水塘旁抽球", "一罰桿在對岸任選地方抽球"],"黃色處罰區：擊球與距離或後方延伸線救濟。"),
+ q("處罰區與無法擊球",["area"],"球進入紅色處罰區。紅色比黃色多了哪一種救濟？",["側面救濟：越過邊緣點兩桿長內抽球", "免罰救濟", "在果嶺上抽球", "可以不罰重打"],"紅色處罰區多了側面救濟。"),
+ q("處罰區與無法擊球",["area"],"球在處罰區內但打得到，球員不想罰桿。可以嗎？",["可以直接在處罰區內打，不罰桿", "不行，一定要救濟", "要罰一桿", "要罰兩桿"],"也可以照球的位置在處罰區內打。"),
+ q("處罰區與無法擊球",["area"],"在處罰區內擊球前，球桿碰到水面。處罰？",["不罰（2019 年起可以）", "兩桿", "一桿", "取消資格"],"現行規則處罰區內可以觸地、碰水。"),
+ q("處罰區與無法擊球",["unplay"],"球卡在樹叢裡，球員宣告無法擊球。處罰？",["一罰桿", "不罰", "兩罰桿", "要裁判同意"],"無法擊球：一罰桿，三種選擇。"),
+ q("處罰區與無法擊球",["unplay"],"誰可以決定球是否「無法擊球」？",["球員自己", "裁判", "同組球員", "一定要找裁判確認"],"無法擊球由球員自己決定（處罰區內除外）。"),
+ q("處罰區與無法擊球",["unplay"],"球在沙坑內，球員想把球抽到沙坑外後方。處罰？",["兩罰桿", "一罰桿", "不罰", "不能這樣做"],"沙坑內無法擊球，另可兩罰桿抽到沙坑外後方線。"),
+ q("救濟",["free"],"球停在整修地（Ground under repair）裡。怎麼處理？",["免罰救濟，在最近完全救濟點一桿長內抽球", "一罰桿", "兩罰桿", "只能照打"],"異常球場狀況可免罰救濟。"),
+ q("救濟",["free"],"球在一般區域（球道）嵌入自己砸出的坑。怎麼處理？",["免罰救濟", "一罰桿", "只能照打", "兩罰桿"],"一般區域內嵌入地面的球可免罰救濟。"),
+ q("救濟",["free"],"抽球時，球要從哪個高度落下？",["膝蓋高度", "肩膀高度", "腰部高度", "直接放在地上"],"抽球從膝蓋高度落下。"),
+ q("沙坑與果嶺",["bunker"],"球在沙坑裡，球員後擺時球桿碰到沙子。處罰？",["兩桿（一般處罰）", "不罰", "一桿", "取消資格"],"後擺觸沙屬一般處罰。"),
+ q("沙坑與果嶺",["bunker"],"球在沙坑裡，旁邊有一片樹葉。可以拿走嗎？",["可以，散置障礙物可以移除", "不行", "可以，但罰一桿", "只有在果嶺可以"],"沙坑內可移除散置障礙物。"),
+ q("沙坑與果嶺",["green"],"在果嶺上，球員可以拿起自己的球擦乾淨嗎？",["可以，先做球記再拿起", "不行", "可以，但罰一桿", "只有裁判可以"],"果嶺上可標記、拿起、擦球後放回。"),
+ q("沙坑與果嶺",["green"],"在果嶺上推桿，旗桿沒拔起來，球打到旗桿後進洞。處罰？",["不罰，進洞有效", "兩桿", "一桿", "要重打"],"旗桿留在洞內，球打到旗桿不罰。"),
+ q("沙坑與果嶺",["green"],"在果嶺上，球員練習揮桿時不小心碰動自己的球。處罰？",["不罰，把球放回原位", "一桿", "兩桿", "照球停的地方打"],"果嶺上意外移動自己的球不罰，要放回。"),
+ q("沙坑與果嶺",["green"],"果嶺上有鞋釘痕，球員可以修補嗎？",["可以", "不行", "只能修球痕", "修了要罰一桿"],"現行規則幾乎所有果嶺損傷都可以修補。"),
+ q("球具與記分",["clubs"],"比賽中最多可以攜帶幾支球桿？",["14 支", "12 支", "16 支", "不限"],"最多 14 支。"),
+ q("球具與記分",["clubs"],"一次揮桿中，球桿意外擊到球兩次。怎麼計算？",["只算一桿，不罰", "兩桿", "罰一桿", "要重打"],"意外兩次擊球只算一桿，不罰。"),
+ q("球具與記分",["card"],"比桿賽中，球員交出的記分卡某洞成績比實際少一桿。處罰？",["取消資格", "改正即可", "罰兩桿", "罰一桿"],"成績低於實際：取消資格。"),
+ q("球具與記分",["card"],"比桿賽中，交出的某洞成績比實際多一桿。怎麼處理？",["照記較高的成績", "取消資格", "改回正確成績", "罰兩桿"],"成績高於實際：記較高的成績。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"tee": {
+"t": "規則 6 開球",
+"s": [
+"要在開球區（兩個發球標誌前緣、後方兩桿長的範圍）內開球。",
+"比桿賽在開球區外開球：一般處罰（兩桿），並須從開球區內重打。",
+"比洞賽在開球區外開球：不罰，但對手可要求取消該擊重打。"
+]
+},
+"pen": {
+"t": "一般處罰",
+"s": [
+"比桿賽：兩桿。",
+"比洞賽：該洞輸。"
+]
+},
+"lost": {
+"t": "規則 18 球找不到、界外",
+"s": [
+"開始找球後 3 分鐘內沒找到 → 球遺失。",
+"球遺失或在界外：一罰桿，回到上一桿位置重打（擊球與距離）。",
+"可先打暫定球；原球找到且在界內，就要繼續打原球。"
+]
+},
+"area": {
+"t": "規則 17 處罰區",
+"s": [
+"紅色、黃色處罰區：一罰桿可救濟。",
+"黃色：擊球與距離，或在球最後越過處罰區邊緣點與旗桿連線後方抽球。",
+"紅色：另外可在最後越過邊緣點兩桿長內、不更靠近球洞處抽球（側面救濟）。",
+"也可以不罰桿直接在處罰區內打球（可以觸地、碰水）。"
+]
+},
+"unplay": {
+"t": "規則 19 無法擊球",
+"s": [
+"除了在處罰區，球員可在任何地方宣告無法擊球（自己決定）。",
+"一罰桿，三個選擇：擊球與距離；後方延伸線；球的位置兩桿長內不更靠近球洞。",
+"在沙坑內選後方或側面救濟，要抽在沙坑內；另可兩罰桿抽到沙坑外後方線。"
+]
+},
+"free": {
+"t": "規則 16 免罰救濟",
+"s": [
+"異常球場狀況（整修地、臨時積水、動物洞、人造障礙物）：免罰，找最近完全救濟點，一桿長內抽球。",
+"一般區域內嵌入地面的球：免罰救濟。",
+"抽球：從膝蓋高度讓球落下，落在救濟區內並停在區內。"
+]
+},
+"bunker": {
+"t": "規則 12 沙坑",
+"s": [
+"擊球前不可故意用手或球桿觸碰沙子測試狀況，不可在球的前後觸沙、練習揮桿觸沙、後擺觸沙：一般處罰。",
+"可以移除沙坑內的散置障礙物（如樹葉、石頭）。"
+]
+},
+"green": {
+"t": "規則 13 果嶺",
+"s": [
+"果嶺上可以標記、拿起、擦球，然後放回原位。",
+"果嶺上意外移動自己的球或球記：不罰，放回原位。",
+"推桿時旗桿可以留在洞內；球打到旗桿不罰。",
+"可以修補果嶺上幾乎所有損傷（球痕、鞋釘痕等）。"
+]
+},
+"wrong": {
+"t": "規則 6.3 打錯球",
+"s": [
+"比桿賽打錯球：一般處罰（兩桿），要改正打原球。",
+"比洞賽打錯球：該洞輸。"
+]
+},
+"clubs": {
+"t": "規則 4 球具",
+"s": [
+"最多攜帶 14 支球桿。",
+"一次擊球中球桿意外擊到球兩次：只算一桿，不罰。"
+]
+},
+"card": {
+"t": "規則 3.3 記分卡",
+"s": [
+"比桿賽每洞成績要正確並簽名。",
+"交出的某洞成績低於實際：取消資格；高於實際：照記較高的成績。"
+]
+},
+"pace": {
+"t": "規則 5.6 打球速度",
+"s": [
+"建議輪到時 40 秒內擊球。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

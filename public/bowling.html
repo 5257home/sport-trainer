@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保齡球裁判判決訓練器</title>
+<meta name="description" content="依中華民國保齡球協會「國際保齡球法規和比賽規則」2023 年審定版">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="保齡球裁判判決訓練器">
+<meta property="og:description" content="依中華民國保齡球協會「國際保齡球法規和比賽規則」2023 年審定版">
+<meta property="og:url" content="https://sport-trainer.pages.dev/bowling.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#f3eaf8;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#8a3fb0;--orange2:#682e86;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(138,63,176,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#8a3fb0"/><text x="24" y="31" font-size="22" text-anchor="middle">🎳</text></svg></div>
+    <div style="flex:1">
+      <h1>保齡球裁判判決訓練器</h1>
+      <p class="sub">依中華民國保齡球協會「國際保齡球法規和比賽規則」2023 年審定版</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華民國保齡球協會官網公告的「國際保齡球法規和比賽規則」（2019 年 9 月起生效，2023 年審定版）。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">保齡球規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 保齡球內容包（依中華民國保齡球協會國際保齡球法規和比賽規則 2023 審定版，自行改寫） ===================== */
+const AL={"game": "規則 2.1 賽局", "strike": "規則 2.1 全倒與補全倒", "legal": "規則 2.3 合法倒瓶", "illegal": "規則 2.4 不合法倒瓶（投球有效，倒瓶不計）", "dead": "規則 2.6 死球（不計分，重新排瓶再投）", "wrong": "規則 2.7 投錯球道", "foul": "規則 2.8 犯規", "pen": "規則 3.8 處罰", "mode": "規則 2.2 比賽方式"};
+const SPORT={
+  id:"bowling", name:"保齡球", storeKey:"refTrainer:bowling:",
+  title:"保齡球裁判判決訓練器", sub:"依中華民國保齡球協會「國際保齡球法規和比賽規則」2023 年審定版",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["計分", "合法與不合法倒瓶", "死球", "犯規", "比賽程序"],
+  calls:["全倒 X", "補全倒 /", "犯規 F", "死球", "技術瓶 O", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"score",kind:"cat",cats:["計分"],ic:"🧮",name:"計分",desc:"全倒、補中、第十格"},
+   {id:"foul",kind:"cat",cats:["犯規", "死球"],ic:"🚩",name:"犯規與死球",desc:"犯規線、死球判定"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"保齡球規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：國際保齡球法規和比賽規則（2023 審定版）。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("計分",["game"],"一局保齡球有幾格？",["10 格", "12 格", "9 格", "20 格"],"一局十格。"),
+ q("計分",["strike"],"第一球就擊倒全部十支瓶。這叫？",["全倒（Strike）", "補全倒", "技術瓶", "滿分"],"第一球擊倒十支為全倒，記 X。"),
+ q("計分",["strike"],"第一球倒 7 支，第二球把剩下 3 支全部擊倒。這叫？",["補全倒（Spare）", "全倒", "失誤", "技術瓶"],"第二球擊倒剩下的瓶為補全倒，記 /。"),
+ q("計分",["strike"],"第 1 格全倒，第 2 格第一球 6 支、第二球 3 支。第 1 格得幾分？",["19 分", "10 分", "16 分", "20 分"],"全倒得 10 分加之後兩球倒瓶數：10＋6＋3。"),
+ q("計分",["strike"],"第 1 格補全倒，第 2 格第一球擊倒 8 支。第 1 格得幾分？",["18 分", "10 分", "20 分", "8 分"],"補全倒得 10 分加下一球倒瓶數。"),
+ q("計分",["game"],"第十格第一球全倒。這一格總共投幾球？",["3 球", "2 球", "1 球", "4 球"],"第十格全倒或補全倒時投三球。"),
+ q("計分",["game"],"一局要得到 300 分，需要連續幾次全倒？",["12 次", "10 次", "11 次", "9 次"],"連續 12 次全倒為 300 分。"),
+ q("計分",["strike"],"第一球後 1 號瓶倒了，剩下 7 號和 10 號瓶。這叫？",["技術瓶（Split）", "失誤", "補全倒", "死球"],"1 號瓶已倒、剩下的瓶之間有瓶被擊倒，即技術瓶。"),
+ q("合法與不合法倒瓶",["legal"],"球擊中 3 號瓶，3 號瓶飛到側板彈回擊倒 6 號瓶。6 號瓶算不算？",["算", "不算", "重投", "死球"],"從側板彈回擊倒的瓶算合法倒瓶。"),
+ q("合法與不合法倒瓶",["illegal"],"球掉進球溝後彈回球道，擊倒 2 支瓶。算不算？",["投球有效，但倒瓶不計", "算", "死球重投", "犯規"],"球在到達球瓶前離開球道，倒瓶不計。"),
+ q("合法與不合法倒瓶",["illegal"],"球從後方撞墊反彈回來，又擊倒一支瓶。算不算？",["不算", "算", "死球", "重投"],"從後方撞墊彈回的球擊倒的瓶不計。"),
+ q("合法與不合法倒瓶",["legal"],"一支瓶被撞後彈回，最後仍站在球道上。怎麼算？",["算豎立的瓶", "算倒瓶", "死球", "重新排瓶"],"彈回且豎立於球道的瓶視為豎立。"),
+ q("合法與不合法倒瓶",["legal"],"一支瓶斜靠在側邊隔板上沒有倒地。怎麼算？",["算倒瓶（錯置瓶，要清除）", "算豎立", "死球", "重投"],"斜靠並觸及隔板的瓶算倒瓶。"),
+ q("合法與不合法倒瓶",["illegal"],"清除錯置瓶時，掃瓶機不小心撞倒一支豎立的瓶。怎麼處理？",["不計分，重新排回原位", "算倒瓶", "死球", "重投整格"],"清除錯置瓶時撞倒的瓶不計，要重新排置。"),
+ q("死球",["dead"],"投球後立刻發現原本就少了一支瓶。判決？",["死球，重新排瓶後重投", "照算", "犯規", "算失誤"],"投球後立即發現缺瓶，宣告死球。"),
+ q("死球",["dead"],"球還沒到達球瓶，就有一支瓶被機器撞倒。判決？",["死球", "照算", "算倒瓶", "犯規"],"球到達前有瓶被移動或撞倒，宣告死球。"),
+ q("死球",["dead"],"投球時，隔壁球員撞到這位球員。怎麼處理？",["球員可選擇接受成績或宣告死球", "一定是死球", "一定照算", "犯規"],"受干擾時，球員可選擇接受倒瓶成績或宣告死球。"),
+ q("死球",["wrong"],"球員投錯球道，已經投了 3 格才發現。怎麼處理？",["在正確球道重新投", "不更正，繼續", "該局作廢", "罰 10 分"],"未超過 4 格要在正確球道重投。"),
+ q("死球",["wrong"],"球員投錯球道，已經投了 5 格才發現。怎麼處理？",["該局不更正繼續完成，下一局回到正確球道", "全部重投", "該局 0 分", "取消資格"],"超過 4 格不需更正。"),
+ q("犯規",["foul"],"球員投球後滑步，腳尖越過犯規線碰到球道。判決？",["犯規，該球算已投但倒瓶不計", "合法", "死球重投", "警告"],"身體越過犯規線碰到球道即犯規。"),
+ q("犯規",["foul"],"第一球犯規，擊倒 9 支。接下來怎麼處理？",["9 支不計，重新排好十支，投第二球", "9 支照算", "整格 0 分結束", "重投第一球"],"犯規球算已投、倒瓶不計，可加投時要重新排瓶。"),
+ q("犯規",["foul"],"球員為了圖利故意犯規。處理？",["該球 0 分，且不准在該格再投", "只是倒瓶不計", "警告", "死球"],"故意犯規：該球 0 分，該格不准再投。"),
+ q("犯規",["foul"],"投球後手扶到隔壁球道的機器外殼，但身體沒過犯規線。犯規嗎？",["是，觸到設備或建築物任何部分即犯規", "不是", "只有腳才算", "看裁判心情"],"規則 2.8：觸到球道、設備或建築物任何部分即犯規。"),
+ q("比賽程序",["pen"],"規則沒明訂處罰的違規，第一次怎麼處理？",["黃牌警告，不處罰", "直接取消資格", "扣 10 分", "那一格 0 分"],"第一次黃牌警告不處罰；第二次取消該次參賽資格。"),
+ q("比賽程序",["mode"],"雙球道方式比賽，每位球員怎麼換道？",["每投完一格換到另一條，各投五格", "投完一局才換", "不換道", "每球換道"],"雙球道每格輪流換道，各投五格。"),
+ q("比賽程序",["legal"],"投球時球上裝了可以分離的裝置。合法嗎？",["不合法", "合法", "只有練習可以", "看裁判"],"不得使用投球時可分離或可移動的裝置。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"game": {
+"t": "規則 2.1 賽局",
+"s": [
+"一局十格；前九格每格投兩球（全倒除外）。",
+"第十格投出全倒或補全倒時，該格投三球。",
+"最高分 300 分＝連續 12 次全倒。"
+]
+},
+"strike": {
+"t": "規則 2.1 全倒與補全倒",
+"s": [
+"全倒（Strike，X）：第一球擊倒十支；得 10 分加上之後兩球倒瓶數。",
+"補全倒（Spare，/）：第二球擊倒剩下的瓶；得 10 分加上下一球倒瓶數。",
+"失誤（Open frame）：兩球沒全部擊倒（技術瓶除外的記法）。",
+"技術瓶（Split，O）：1 號瓶已倒，剩下的瓶之間或正前方有瓶被擊倒，例如 7-10、5-6、3-10。"
+]
+},
+"legal": {
+"t": "規則 2.3 合法倒瓶",
+"s": [
+"合法投球：球離手、經過犯規線、進入比賽區。",
+"被球或其他瓶擊倒、從側板或後方撞墊彈回擊倒的瓶，都算。",
+"斜靠在護板或隔板上的瓶算倒瓶（錯置瓶要清除）。",
+"彈回後仍豎立在球道上的瓶，算豎立。"
+]
+},
+"illegal": {
+"t": "規則 2.4 不合法倒瓶（投球有效，倒瓶不計）",
+"s": [
+"球在到達球瓶前就離開球道（掉入球溝再彈起）。",
+"球從後方撞墊彈回。",
+"被撿瓶機觸及、清錯置瓶時撞倒的瓶。",
+"球員犯規。"
+]
+},
+"dead": {
+"t": "規則 2.6 死球（不計分，重新排瓶再投）",
+"s": [
+"投球後立刻發現有瓶不在位置上（缺瓶）。",
+"投錯球道或順序錯誤。",
+"球在到達球瓶前，有瓶被移動或撞倒。",
+"投球過程中被其他人或物體干擾（球員可選擇接受成績或宣告死球）。",
+"球碰到外來障礙物。"
+]
+},
+"wrong": {
+"t": "規則 2.7 投錯球道",
+"s": [
+"投錯球道未超過 4 格：在正確球道重投。",
+"已超過 4 格：該局不更正繼續完成，下一局回到正確球道。"
+]
+},
+"foul": {
+"t": "規則 2.8 犯規",
+"s": [
+"投球中或投球後，身體越過犯規線，觸到球道、設備或建築物任何部分即犯規。",
+"犯規的那一球算已投，但倒瓶不計分；可加投時，被擊倒的瓶要重新排好。",
+"為圖利故意犯規：該球 0 分，且不准在該格再投。"
+]
+},
+"pen": {
+"t": "規則 3.8 處罰",
+"s": [
+"規則未明訂處罰時：第一次黃牌警告不處罰；同一比賽第二次取消該次參賽資格。"
+]
+},
+"mode": {
+"t": "規則 2.2 比賽方式",
+"s": [
+"雙球道：一對相鄰球道，每格輪流換道，每條球道各投五格。",
+"單球道：十格都在同一條球道。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
