@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>健力裁判判決訓練器</title>
+<meta name="description" content="依國際健力總會（IPF）技術規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="健力裁判判決訓練器">
+<meta property="og:description" content="依國際健力總會（IPF）技術規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/powerlifting.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🏋️</text></svg></div>
+    <div style="flex:1">
+      <h1>健力裁判判決訓練器</h1>
+      <p class="sub">依國際健力總會（IPF）技術規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際健力總會（IPF）技術規則整理；台灣查不到協會公告的中文規則全文，正式執法請以中華民國健力協會與賽會規程為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">健力規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.powerlifting.sport/rules/codes/info/technical-rules"><b>IPF Technical Rules Book（英文）</b><span>IPF</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 健力內容包（依國際健力總會 IPF 技術規則，自行改寫） ===================== */
+const AL={"gen": "比賽與判決", "sq": "蹲舉", "bp": "臥舉", "dl": "硬舉"};
+const SPORT={
+  id:"powerlifting", name:"健力", storeKey:"refTrainer:powerlifting:",
+  title:"健力裁判判決訓練器", sub:"依國際健力總會（IPF）技術規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["比賽與判決", "蹲舉", "臥舉", "硬舉"],
+  calls:["成功（白燈）", "失敗（紅燈）", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"健力規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("比賽與判決",["gen"],"健力比賽有哪三項？",["蹲舉、臥舉、硬舉", "抓舉、挺舉、硬舉", "蹲舉、抓舉、挺舉", "臥舉、推舉、硬舉"],"健力三項：蹲舉、臥舉、硬舉。"),
+ q("比賽與判決",["gen"],"每一項可以試舉幾次？",["3 次", "2 次", "1 次", "5 次"],"每項 3 次試舉，取最佳。"),
+ q("比賽與判決",["gen"],"3 位裁判中 2 位給白燈、1 位給紅燈。結果？",["成功", "失敗", "重舉", "由主審決定"],"2 白燈以上即成功。"),
+ q("比賽與判決",["gen"],"選手蹲舉 3 次全部失敗。結果？",["沒有總成績（後面仍可試舉但不列總排名）", "總成績以 0 計並照常排名", "可以加舉第 4 次", "直接以臥舉成績排名"],"任一項 3 次都失敗，就無法取得總成績。"),
+ q("比賽與判決",["gen"],"槓鈴裝好、宣告輪到選手後，多久內要開始試舉？",["1 分鐘", "30 秒", "2 分鐘", "不限"],"槓鈴裝好後 1 分鐘內須開始試舉，否則判失敗。"),
+ q("蹲舉",["sq"],"蹲舉要蹲多深才合格？",["髖關節褶線低於膝蓋頂端", "大腿與地面平行即可", "臀部碰到小腿", "膝蓋彎 90 度"],"蹲舉須蹲到髖關節褶線低於膝蓋頂端。"),
+ q("蹲舉",["sq"],"選手還沒聽到「Squat」口令就開始下蹲。判決？",["失敗（紅燈）", "成功", "警告", "重舉"],"須聽到主審口令才可開始。"),
+ q("蹲舉",["sq"],"選手站起途中，槓鈴往下沉了一下再站起。判決？",["失敗（二次下沉）", "成功", "重舉", "只要站起就算"],"站起過程中槓鈴下沉，判失敗。"),
+ q("臥舉",["bp"],"臥舉時槓鈴放到胸口後，選手沒等「Press」口令就推起。判決？",["失敗", "成功", "警告", "重舉"],"槓鈴須在胸口靜止，聽到 Press 口令後才推起。"),
+ q("臥舉",["bp"],"選手推起時臀部離開椅面。判決？",["失敗", "成功", "只扣一燈", "警告"],"臥舉過程中臀部須一直接觸椅面。"),
+ q("臥舉",["bp"],"槓鈴碰到胸口後彈起（沒有停住）。判決？",["失敗", "成功，速度快沒關係", "重舉", "警告"],"槓鈴放到胸口後須明顯靜止。"),
+ q("硬舉",["dl"],"硬舉拉起時選手用大腿撐住槓鈴，一段一段往上頂。判決？",["失敗（Hitching）", "成功", "警告", "重舉"],"以大腿撐托槓鈴（Hitching）判失敗。"),
+ q("硬舉",["dl"],"硬舉完成時，選手膝蓋沒有完全打直。判決？",["失敗", "成功", "重舉", "警告"],"完成時須膝蓋鎖直、肩膀向後。"),
+ q("硬舉",["dl"],"選手聽到「Down」口令後，直接放手讓槓鈴摔到地上。判決？",["失敗（須雙手控制放下）", "成功", "警告", "重舉"],"放下時須以雙手控制，不得直接摔落。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={"gen": {"t": "比賽與判決", "s": ["三項：蹲舉、臥舉、硬舉，每項 3 次試舉，以三項最佳成績加總排名。", "3 位裁判以燈號判定，2 白燈以上為成功。", "槓鈴裝好後，選手須在 1 分鐘內開始試舉。", "任一項 3 次都失敗，就沒有總成績。"]}, "sq": {"t": "蹲舉", "s": ["聽到「Squat」口令才下蹲；蹲到髖關節褶線低於膝蓋頂端。", "站起後聽到「Rack」口令才放回槓架。", "站起過程中槓鈴不得往下沉（二次發力）。"]}, "bp": {"t": "臥舉", "s": ["槓鈴下放到胸口或腹部須靜止，聽到「Press」口令才推起。", "推起後聽到「Rack」口令才放回。", "臀部須一直接觸椅面；推起過程中槓鈴不得往下沉。"]}, "dl": {"t": "硬舉", "s": ["拉起至直立，膝蓋鎖死、肩膀向後，聽到「Down」口令才放下。", "不得以大腿撐托槓鈴（Hitching）。", "放下時須雙手控制，不得直接摔落。"]}};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

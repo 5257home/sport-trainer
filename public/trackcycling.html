@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>場地自由車裁判判決訓練器</title>
+<meta name="description" content="依國際自由車總會（UCI）場地賽規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="場地自由車裁判判決訓練器">
+<meta property="og:description" content="依國際自由車總會（UCI）場地賽規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/trackcycling.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🚴</text></svg></div>
+    <div style="flex:1">
+      <h1>場地自由車裁判判決訓練器</h1>
+      <p class="sub">依國際自由車總會（UCI）場地賽規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際自由車總會（UCI）規則第 3 部（場地賽）整理；台灣查不到協會公告的中文規則，所以連結為英文版。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">場地自由車規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.uci.org/regulations/3MyLDDrwJCJJ0BGGOFzOat"><b>UCI Regulations Part 3: Track Races（英文）</b><span>UCI</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 場地自由車內容包（依國際自由車總會 UCI 場地賽規則（第 3 部），自行改寫） ===================== */
+const AL={"track": "賽道與器材", "sprint": "爭先賽與凱林賽", "endur": "長距離與團體", "foul": "犯規與判決"};
+const SPORT={
+  id:"trackcycling", name:"場地自由車", storeKey:"refTrainer:trackcycling:",
+  title:"場地自由車裁判判決訓練器", sub:"依國際自由車總會（UCI）場地賽規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["賽道與器材", "短距離項目", "長距離與團體項目", "犯規與判決"],
+  calls:["有效", "降級（Relegation）", "失格", "淘汰", "加 20 分", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"場地自由車規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("賽道與器材",["track"],"奧運場地賽的賽道長度？",["250 公尺", "333 公尺", "400 公尺", "500 公尺"],"奧運與世界錦標賽用 250 公尺木製賽道。"),
+ q("賽道與器材",["track"],"場地車可以裝煞車嗎？",["不行，場地車為固定齒輪、無煞車", "可以，前煞車", "可以，前後都要", "只有長距離項目可以"],"場地車使用固定齒輪、不裝煞車。"),
+ q("賽道與器材",["track"],"賽道最內側的藍色帶（Côte d'Azur）是什麼？",["不屬於比賽區，不得為了取得優勢騎入", "衝刺專用道", "休息區", "起跑區"],"藍色帶不屬於比賽賽道，騎入取得優勢會被處罰。"),
+ q("賽道與器材",["track"],"賽道上的紅線叫什麼？",["衝刺線", "量測線", "長距離線", "終點線"],"紅線是衝刺線；黑線是量測線；藍線是長距離線。"),
+ q("短距離項目",["sprint"],"爭先賽的排種子賽怎麼比？",["200 公尺行進間計時", "1 公里站立起跑計時", "3 圈團體計時", "4 公里追逐"],"爭先賽先以 200 公尺行進間計時排定種子。"),
+ q("短距離項目",["sprint"],"爭先賽淘汰賽（1／8 決賽起）一場怎麼決勝？",["兩人對決，三戰兩勝", "單場定勝負", "五戰三勝", "計時決勝"],"爭先賽對決採三戰兩勝。"),
+ q("短距離項目",["sprint"],"凱林賽中，有選手在領騎機車離場前就超越它。判決？",["失格（降級）", "合法", "警告", "加罰一圈"],"凱林賽在領騎車離開前不得超越它，否則判失格。"),
+ q("短距離項目",["endur"],"團體競速（Team Sprint）每隊幾人、騎幾圈？",["3 人、3 圈", "4 人、4 公里", "2 人、2 圈", "6 人、6 圈"],"團體競速 3 人 3 圈，每人領騎一圈後離開。"),
+ q("長距離與團體項目",["endur"],"團體追逐的成績怎麼計時？",["以第三位選手的前輪通過終點計", "第一位選手", "最後一位（第四位）選手", "四人平均"],"團體追逐 4 人出發，以第三位選手通過終點的時間計。"),
+ q("長距離與團體項目",["endur"],"記分賽中，選手追上主集團一整圈。得幾分？",["20 分", "10 分", "5 分", "不加分"],"追上主集團一圈加 20 分；落後一圈扣 20 分。"),
+ q("長距離與團體項目",["endur"],"記分賽每次中途衝刺的給分？",["5、3、2、1 分（最後一次衝刺雙倍）", "3、2、1 分", "10、5、3 分", "只有第一名 1 分"],"中途衝刺前四名得 5-3-2-1 分，最後衝刺分數加倍。"),
+ q("長距離與團體項目",["endur"],"淘汰賽（Elimination）怎麼淘汰？",["每 2 圈的最後一名被淘汰", "每圈最後一名", "每 5 圈最後兩名", "最後一圈才決定"],"淘汰賽每 2 圈衝刺時，最後一名被淘汰。"),
+ q("長距離與團體項目",["endur"],"全能賽（Omnium）包含哪四項？",["捕捉賽、節奏賽、淘汰賽、記分賽", "爭先、凱林、計時、追逐", "公路、登山、BMX、場地", "團體競速、團體追逐、麥迪遜、記分賽"],"奧運全能賽由捕捉賽、節奏賽、淘汰賽、記分賽組成，累計積分。"),
+ q("長距離與團體項目",["endur"],"麥迪遜（Madison）是幾人一隊？",["2 人輪流接力，以甩手推送交接", "3 人", "4 人", "個人賽"],"麥迪遜 2 人一隊輪流上場，以手拉甩送方式交接。"),
+ q("犯規與判決",["foul"],"選手為了抄近路，騎進藍色帶超越對手。判決？",["降級或失格", "合法", "警告", "加 20 分"],"騎入藍色帶取得優勢會被降級或失格。"),
+ q("犯規與判決",["foul"],"衝刺時選手突然橫向偏線，逼得對手減速。判決？",["降級（Relegation）或失格", "合法戰術", "警告即可", "重賽"],"危險或妨礙性的偏線，會被降級或失格。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={"track": {"t": "賽道與器材", "s": ["奧運場地為 250 公尺木製賽道；黑線（量測線）長 250 公尺。", "紅線＝衝刺線；藍線＝長距離線；最內側藍色帶（Côte d'Azur）不屬於比賽區。", "場地車為固定齒輪、沒有煞車。"]}, "sprint": {"t": "爭先賽與凱林賽", "s": ["爭先賽：200 公尺行進間計時排種子，之後兩人對決，三戰兩勝。", "凱林賽：約 6 名選手跟在電動摩托車（領騎車）後面，領騎車離場前不得超越它。"]}, "endur": {"t": "長距離與團體", "s": ["團體追逐：4 人 4 公里，以第三位選手的車輪通過終點計時。", "團體競速：3 人 3 圈，每人領騎一圈後離開。", "全能賽（Omnium）：捕捉賽、節奏賽、淘汰賽、記分賽，累計積分。", "記分賽、麥迪遜：每 10 圈衝刺 5-3-2-1 分，最後一次衝刺雙倍；追上主集團一圈加 20 分。", "淘汰賽：每 2 圈最後一名被淘汰。"]}, "foul": {"t": "犯規與判決", "s": ["為了取得優勢騎進藍色帶：降級或失格。", "危險騎乘、推擠、突然偏線妨礙對手：降級或失格。"]}};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

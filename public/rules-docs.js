@@ -255,6 +255,18 @@
     snooker: { ic: "🎱", name: "司諾克", docs: [
       X("WPBSA Official Rules of the Games of Snooker and English Billiards（英文）", "台灣查不到司諾克中文規則；WPBSA 官方規則", "https://wpbsa.com/wp-content/uploads/Rulebook-Website-Updated-May-2022.pdf", "WPBSA"),
     ]},
+    trackcycling: { ic: "🚴", name: "場地自由車", docs: [
+      X("UCI Regulations Part 3: Track Races（英文）", "台灣查不到協會公告的中文規則；國際自由車總會規則", "https://www.uci.org/regulations/3MyLDDrwJCJJ0BGGOFzOat", "UCI"),
+    ]},
+    carom: { ic: "🎱", name: "開侖撞球", docs: [
+      X("UMB 三顆星規則（英文）", "台灣查不到開侖中文規則；世界撞球聯盟規則", "https://www.umb-carom.org/", "UMB"),
+    ]},
+    beachsoccer: { ic: "⚽", name: "沙灘足球", docs: [
+      X("FIFA Beach Soccer Laws of the Game（英文）", "足協官網沒有沙灘足球中文規則；國際足球總會官方規則", "https://inside.fifa.com/legal/football-regulatory/laws-of-the-game", "FIFA"),
+    ]},
+    powerlifting: { ic: "🏋️", name: "健力", docs: [
+      X("IPF Technical Rules Book（英文）", "台灣查不到協會公告的中文規則；國際健力總會技術規則", "https://www.powerlifting.sport/rules/codes/info/technical-rules", "IPF"),
+    ]},
     canoeSlalom: { ic: "🛶", name: "激流輕艇", docs: [
       X("ICF Canoe Slalom Competition Rules（英文）", "台灣查不到協會公告的中文規則；依國際輕艇總會激流與輕艇越野規則", "https://www.canoeicf.com/rules", "國際輕艇總會 ICF"),
     ]},
@@ -447,7 +459,7 @@
     "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "beach-volleyball": "beachVolleyball", "sandpaper": "tabletennis", "footvolley": "footvolley",
     "athletics": "athletics", "swimming": "swimming", "taekwondo": "taekwondo", "judo": "judo", "karate": "karate", "tugofwar": "tugofwar", "archery": "archery", "weightlifting": "weightlifting",
     "rugby": "rugby", "gateball": "gateball", "korfball": "korfball", "golf": "golf", "bowling": "bowling", "billiards": "billiards", "hockey": "hockey", "squash": "squash",
-    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe", "canoe-slalom": "canoeSlalom", "poomsae": "poomsae", "wushu-taolu": "wushuTaolu", "shotgun": "shooting", "beach-handball": "beachHandball", "slowpitch": "slowpitch", "snooker": "snooker", "beachsprint": "beachsprint",
+    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe", "canoe-slalom": "canoeSlalom", "trackcycling": "trackcycling", "carom": "carom", "beachsoccer": "beachsoccer", "powerlifting": "powerlifting", "poomsae": "poomsae", "wushu-taolu": "wushuTaolu", "shotgun": "shooting", "beach-handball": "beachHandball", "slowpitch": "slowpitch", "snooker": "snooker", "beachsprint": "beachsprint",
     "waterpolo": "waterpolo", "netball": "netball", "floorball": "floorball", "flagfootball": "flagfootball", "ultimate": "ultimate", "curling": "curling", "cycling": "cycling", "dragonboat": "dragonboat",
     "rollerskating": "rollerskating", "diving": "diving", "triathlon": "triathlon", "equestrian": "equestrian", "sailing": "sailing", "skateboarding": "skateboarding", "climbing": "climbing", "breaking": "breaking", "surfing": "surfing", "speedskating": "speedskating", "shorttrack": "shorttrack", "figureskating": "figureskating", "alpineskiing": "alpineskiing", "crosscountry": "crosscountry", "skijumping": "skijumping", "nordiccombined": "nordiccombined", "biathlon": "biathlon", "snowboard": "snowboard", "freestyleski": "freestyleski", "luge": "luge", "bobsleigh": "bobsleigh", "skeleton": "skeleton", "skimo": "skimo",
     "modernpentathlon": "modernpentathlon", "artisticswimming": "artisticswimming", "openwater": "openwater", "rhythmic": "rhythmic", "trampoline": "trampoline", "bmx": "bmx", "mtb": "mtb", "lacrosse": "lacrosse", "cricket": "cricket", "baseball5": "baseball5",
