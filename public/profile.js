@@ -33,7 +33,7 @@ document.addEventListener("rh:user",async e=>{const u=e.detail,F=window.RH&&RH.f
     else if(localAt>(c.favsAt||0))push();
   }catch(err){console.warn("[我的身份與運動] 讀取失敗",err)}});
 /* 樣式 */
-const css=`#profDlg{position:fixed;inset:0;z-index:80;background:rgba(10,16,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+const css=`#profDlg .psq{width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #d5deec;border-radius:12px;font-size:1rem;margin:0 0 10px}#profDlg small.cnt{color:#1e4fa3;font-weight:600}#profDlg{position:fixed;inset:0;z-index:80;background:rgba(10,16,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 #profDlg[hidden]{display:none}
 #profDlg .pb{background:var(--panel,#fff);color:var(--ink,#0c1a3a);border-radius:20px;width:100%;max-width:680px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 14px 44px rgba(0,0,0,.3)}
 #profDlg .ph{padding:20px 22px 8px}#profDlg .ph .st{font-size:.8rem;color:var(--mute,#4a5677);font-weight:700;letter-spacing:.05em}
@@ -73,7 +73,7 @@ async function open(opt={}){
   function render(){
     if(step===1){
       d.innerHTML=`<div class="pb"><div class="ph"><div class="st">${opt.first?"第 1 步，共 2 步":"我的身份"}</div><h2>${opt.first?"👋 歡迎！你是哪一種身份？":"我的身份"}</h2><p>可以複選。首頁只會顯示你選的身份分頁。</p></div>
-        <div class="pl"><div class="roles">${ROLES.map(([k,ic,n,t])=>`<button class="role ${roles.has(k)?"on":""}" data-r="${k}" aria-pressed="${roles.has(k)}"><span class="ic">${ic}</span><span><b>${n}</b><small>${t}</small></span></button>`).join("")}</div>
+        <div class="pl"><div class="roles">${ROLES.map(([k,ic,n,t])=>`<button class="role ${roles.has(k)?"on":""}" data-r="${k}" aria-pressed="${roles.has(k)}"><span class="ic">${ic}</span><span><b>${n}</b><small>${t}</small><small class="cnt">${(()=>{const L=(lists[k]||[]).filter(x=>x.live);return L.length<=3?"目前有："+L.map(x=>x.name).join("、")+"（其他運動即將推出）":"目前有 "+L.length+" 項運動"})()}</small></span></button>`).join("")}</div>
         <p class="note">球員、教練、紀錄台的內容目前以籃球最完整，其他運動陸續製作中。</p></div>
         <div class="pa"><span>${roles.size?`已選 ${roles.size} 種身份`:"至少選一種"}</span>${opt.first?`<button class="cl" id="pSkip">先略過，看全部</button>`:`<button class="cl" id="pCancel">取消</button>`}<button class="ok" id="pNext" ${roles.size?"":"disabled"}>下一步 →</button></div></div>`;
       d.querySelectorAll(".role").forEach(b=>b.onclick=()=>{const k=b.dataset.r;roles.has(k)?roles.delete(k):roles.add(k);render()});
@@ -83,10 +83,12 @@ async function open(opt={}){
       const byG=GROUPS.map(g=>[g,[...seen.entries()].filter(([b])=>groupOf(b)===g[0])]).filter(([g,l])=>l.length);
       const n=[...sel].filter(b=>seen.has(b)).length;
       d.innerHTML=`<div class="pb"><div class="ph"><div class="st">${opt.first?"第 2 步，共 2 步":"我的運動"}</div><h2>你練哪些運動？</h2><p>可以複選。首頁只顯示這些運動；之後到下方「我的」就能修改。${window.RH&&RH.user?"已登入：會存到你的帳號，換裝置也一樣。":"登入後會存到帳號，換裝置也一樣。"}</p></div>
-        <div class="pl">${byG.map(([g,l])=>`<div class="fg">${g[1]}</div><div class="fo">${l.map(([b,s])=>`<button class="${sel.has(b)?"on":""}" data-b="${b}" aria-pressed="${sel.has(b)}">${s.ic} ${s.name}</button>`).join("")}</div>`).join("")}</div>
+        <div class="pl">${seen.size>12?`<input class="psq" type="search" placeholder="🔍 搜尋運動，例如：滑、球、帕拉" aria-label="搜尋運動">`:""}${byG.map(([g,l])=>`<div class="fg">${g[1]}</div><div class="fo">${l.map(([b,s])=>`<button class="${sel.has(b)?"on":""}" data-b="${b}" aria-pressed="${sel.has(b)}">${s.ic} ${s.name}</button>`).join("")}</div>`).join("")}</div>
         <div class="pa"><span>${n?`已選 ${n} 項`:"至少選一項"}</span><button class="cl" id="pBack">← 上一步</button><button class="ok" id="pOk" ${n?"":"disabled"}>完成 ✓</button></div></div>`;
       d.querySelectorAll(".fo button").forEach(b=>b.onclick=()=>{const k=b.dataset.b;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle("on",sel.has(k));b.setAttribute("aria-pressed",sel.has(k));
         const m=[...sel].filter(x=>seen.has(x)).length;d.querySelector(".pa span").textContent=m?`已選 ${m} 項`:"至少選一項";document.getElementById("pOk").disabled=!m});
+      const q=d.querySelector(".psq");if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();
+        d.querySelectorAll(".fo").forEach(fo=>{let k=0;fo.querySelectorAll("button").forEach(b=>{const ok=!v||b.textContent.toLowerCase().includes(v)||b.dataset.b.includes(v);b.style.display=ok?"":"none";if(ok)k++});fo.style.display=k?"":"none";fo.previousElementSibling.style.display=k?"":"none"})};
       document.getElementById("pBack").onclick=()=>{step=1;render()};
       document.getElementById("pOk").onclick=()=>{const s=[...sel].filter(x=>seen.has(x)||!C.SPORTS.some(y=>y.id===x));const r=ROLES.map(x=>x[0]).filter(x=>roles.has(x));save(r,s);push();close();opt.onDone&&opt.onDone(get())};
     }

@@ -206,7 +206,7 @@ function examPool(id){
 }
 function examCard(){
   let n=0;try{n=allPool().filter(q=>!q.c).length}catch(e){return ""} /* 題庫還沒載入完（第一次 renderHome）先不顯示 */
-  if(n<10)return "";
+  if(n<20)return `<div class="mode daily exam few"><div class="ic">🌱</div><h3>題目累積中</h3><p>這項運動目前有 ${n} 題，累積到 20 題以上才開放模擬考。發現題目有錯，請按題目下方的 🚩 回報。</p></div>`;
   const H=store.get("exam",[]);
   const btn=id=>{const L=EXAM_LV[id],K=exCfg(id),h=H.filter(x=>(x.lv||"C")===L.lv),last=h[0];
     return `<button class="exlv" data-m="${id}"><b>${NO_LV?"開始考試":L.lv+" 級"}</b><small>${K.n} 題・${K.min} 分鐘</small><small>${K.pass} 分及格${K.en?`・含英文 ${K.en} 題`:""}</small><small>${last?`上次 ${last.pct}${last.pct>=K.pass?" ✓":""}・最佳 ${Math.max(...h.map(x=>x.pct))}`:"還沒考過"}</small></button>`};
