@@ -107,7 +107,11 @@ function myApps(apps){const out=[];
   if(W)h+=`<a class="it" href="${esc(W.id)}.html?mode=review"><span class="ic">📒</span><span class="tx"><b>練錯題：${esc(W.name)}</b><small>還有 ${W.wrong} 題錯題，連續答對 2 次就移出</small></span><span class="go">開始 ›</span></a>`;
   c.innerHTML=h||`<p class="kbd" style="margin:0">還沒有練習紀錄。先到首頁選一項運動，或試試下面的每日 10 題。</p>`;
   const today=dayStr(),y=new Date();y.setDate(y.getDate()-1);
-  const D=L.length?L:[{id:"basketball",ic:"🏀",name:"籃球",daily:null}];
+  /* 我選的身份＋運動（profile.js）排前面，再加上練過的 */
+  let mine=[];try{const roles=JSON.parse(localStorage.getItem("refHub:roles")||"[]"),fv=JSON.parse(localStorage.getItem("refHub:favs")||"[]");
+    if(localStorage.getItem("refHub:setup")==="1")for(const b of fv)for(const r of roles){const id=b==="exam-common"?b:r==="ref"?b:r==="player"?"player-"+b:r==="coach"?"coach-"+b:b+"-table";
+      if(apps[id]&&!mine.some(m=>m.id===id))mine.push(L.find(x=>x.id===id)||{id,ic:apps[id].ic,name:apps[id].name+(r==="ref"?"":"・"+{player:"球員",coach:"教練",table:"紀錄台"}[r]),daily:J("refTrainer:"+id+":daily"),key:"refTrainer:"+id+":"})}}catch(e){}
+  const D0=[...mine,...L.filter(x=>!mine.some(m=>m.id===x.id))],D=D0.length?D0:[{id:"basketball",ic:"🏀",name:"籃球",daily:null}];
   document.getElementById("daily").innerHTML=D.map(x=>{const d=x.daily||{},done=d.last===today,st=(d.last===today||d.last===dayStr(y))?d.streak:0;
     return `<a class="it" href="${esc(x.id)}.html?mode=daily"><span class="ic">${x.ic}</span><span class="tx"><b>${esc(x.name)}</b><small>${done?"✅ 今天完成了":"今天還沒做"}${st?"・已連續 "+st+" 天":""}</small></span><span class="go">${done?"再練 ›":"開始 ›"}</span></a>`}).join("");
   document.getElementById("study").innerHTML=D.map(x=>{const m=J(x.key+"study")||{},n=Object.keys(m).length;

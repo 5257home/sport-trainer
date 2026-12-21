@@ -66,6 +66,7 @@ h2 .more{float:right;font-size:.82rem;font-weight:400}
 <div class="wrap">
   <h1>👤 我的</h1><p class="sub">帳號、練習紀錄與設定</p>
   <div class="card" id="acct"><p class="kbd" style="margin:0">載入中…</p></div>
+  <div class="card" id="prof"><h2>🎯 我的身份與運動</h2><div id="profBox"><p class="kbd">載入中…</p></div></div>
   <div class="card"><h2>📊 我的練習</h2><div class="stat" id="sum"></div><div class="list" id="apps" style="margin-top:8px"></div></div>
   <div class="card"><h2>📝 模擬考紀錄</h2><div class="list" id="exams"></div></div>
   <div class="card"><h2>🎨 外觀</h2>
@@ -77,6 +78,7 @@ h2 .more{float:right;font-size:.82rem;font-weight:400}
     <a class="it" href="rules.html"><span class="ic">📄</span><span class="tx"><b>規則資料庫</b><small>各運動規則全文 PDF</small></span><span class="go">›</span></a>
   </div>
 </div>
+<script src="profile.js"></script>
 <script>
 /* 從首頁讀出所有練習頁的名稱與圖示（首頁是唯一的清單來源） */
 async function catalog(){
@@ -125,9 +127,23 @@ async function stats(){const {apps}=await catalog(),L=myApps(apps).sort((a,b)=>b
   const E=L.flatMap(x=>(x.exam||[]).map(e=>({...e,name:x.name,ic:x.ic,id:x.id}))).sort((a,b)=>b.at-a.at).slice(0,10);
   document.getElementById("exams").innerHTML=E.length?E.map(e=>`<a class="it" href="${esc(e.id)}.html"><span class="ic">${e.ic}</span><span class="tx"><b>${esc(e.name)}・${esc(e.lv||"C")} 級</b><small>${new Date(e.at).toLocaleDateString("zh-TW")}・${e.n} 題</small></span><span class="go">${e.pct} 分</span></a>`).join("")
     :`<p class="kbd">還沒考過模擬考。每個練習頁都有「📝 模擬考」。</p>`}
+/* 我的身份與運動（profile.js）：首頁只顯示這裡選的 */
+async function prof(){const p=Prof.get(),C=await Prof.catalog(),box=document.getElementById("profBox");
+  const nm=b=>{const s=[...C.SPORTS,...C.PLAYERS,...C.COACHES,...C.TABLES].find(x=>x.id===b||Prof.baseOf(x.id)===b);return s?`<span class="pill">${s.ic} ${esc(s.name)}</span>`:""};
+  const R=Prof.ROLES.filter(r=>p.roles.includes(r[0]));
+  box.innerHTML=(p.setup==="1"&&R.length?`<div class="kbd">身份</div><div style="margin:4px 0 10px">${R.map(r=>`<span class="pill">${r[1]} ${r[2]}</span>`).join("")}</div>
+    <div class="kbd">運動（${p.sports.length} 項）</div><div style="margin:4px 0 4px">${p.sports.map(nm).join("")||"<span class=kbd>還沒選</span>"}</div>`
+    :`<p class="kbd" style="margin:0 0 4px">還沒設定。選好之後，首頁只會顯示你的身份分頁和運動，比較清爽。</p>`)+
+    `<div class="row" style="margin-top:12px"><button class="btn sm" id="pRole">${R.length?"修改身份":"開始設定"}</button>${R.length?`<button class="btn sm" id="pSport">修改運動</button>`:""}</div>
+    <p class="kbd" style="margin:10px 0 0">${window.RH&&RH.user?"已登入：會跟著你的帳號，換裝置也一樣。":"登入後會存到帳號，換裝置也一樣。"}</p>`;
+  document.getElementById("pRole").onclick=()=>Prof.open({step:1});
+  const ps=document.getElementById("pSport");if(ps)ps.onclick=()=>Prof.open({step:2});
+}
+document.addEventListener("prof:change",prof);
 document.getElementById("fbLink").onclick=e=>{e.preventDefault();if(window.openFeedback)openFeedback({type:"idea"})};
-acct();prefs();stats();
-document.addEventListener("rh:user",()=>{acct();stats()});
+acct();prefs();stats();prof();
+document.addEventListener("rh:user",()=>{acct();stats();setTimeout(prof,1500)});
+if(location.hash==="#prof")setTimeout(()=>document.getElementById("prof").scrollIntoView({behavior:"smooth",block:"start"}),300);
 </script>
 <script src="firebase-config.js"></script>
 <script type="module" src="auth.js"></script>

@@ -118,6 +118,10 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
 #favDlg .fa span{flex:1;color:var(--mute);font-size:.86rem}
 #favDlg .fa button{all:unset;cursor:pointer;padding:8px 18px;border-radius:999px;font-weight:700}
 #favDlg .fa .ok{background:var(--orange);color:#fff}#favDlg .fa .cl{color:var(--mute)}
+.minebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.9rem;width:100%}
+.minebar span{flex:1;min-width:180px}.minebar a{color:var(--orange);font-weight:700;text-decoration:none}
+.minebar button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:.86rem}
+body.mine #featList{display:none}
 .favempty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--mute)}
 </style>
 </head>
@@ -146,7 +150,7 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
     <p class="kbd" style="margin:0 0 10px;color:var(--mute);font-size:.86rem">各運動最新年度規則的變更，整理成練習題。點下去直接開始。</p>
     <div class="nr" id="nrList"></div>
   </div>
-  <div class="feat">
+  <div class="feat" id="featList">
     <h2>裁判、球員、教練、紀錄台訓練都有的練習</h2>
     <ul>
       <li>情境判決：讀場上情境，選出判決與罰則，附規則依據</li>
@@ -161,6 +165,7 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
   </div>
   <p class="note"><a href="#" id="tourLink" style="color:var(--orange)">👋 第一次用？看新手導覽</a>　<a href="#" onclick="openFeedback&&openFeedback({type:'idea'});return false" style="color:var(--orange)">💬 意見回饋</a>　本中心為自學練習用；題目解說為規則重點的簡化說明，非官方原文。圖片與動畫為示意圖。正式執法前，請以各運動國際總會與國內協會公告的規則為準。</p>
 </div>
+<script src="profile.js"></script>
 <script>
 const SPORTS=[{"id": "exam-common", "ic": "📚", "name": "考照共同科目", "desc": "教練、裁判講習都會考：運動禁藥、性平與兒少保護、法規、運動科學、傷害防護與急救、營養、裁判倫理", "live": true, "acc": "#1e4fa3", "tint": "#e9eff8"}, {"id": "basketball", "ic": "🏀", "name": "籃球", "desc": "FIBA 2026 規則；情境、OBRI 判例、進攻計時器、手勢與動畫", "live": true, "acc": "#e0661a", "tint": "#f5e8d6"}, {"id": "basketball3x3", "ic": "🏀", "name": "3x3 籃球", "desc": "FIBA 3x3 2026 規則；半場一個籃框，出弧清球、12 秒、交球、全隊犯規", "live": true, "acc": "#c24e12", "tint": "#f5e8d6"}, {"id": "volleyball", "ic": "🏐", "name": "排球", "desc": "FIVB 2025–2028 規則；擊球、網前、輪轉、自由球員與手勢", "live": true, "acc": "#2b6cb0", "tint": "#e1eef9"}, {"id": "beach-volleyball", "ic": "🏖️", "name": "沙灘排球", "desc": "FIVB 2025–2028 沙灘規則；兩人制、21 分、吊球與上手過網、攔網算一次", "live": true, "acc": "#e07a1f", "tint": "#fbeedd"}, {"id": "football", "ic": "⚽", "name": "足球", "desc": "IFAB 2026/27 規則；越位、犯規紀律、手球、恢復比賽與手勢", "live": true, "acc": "#2f8a3b", "tint": "#e0f0dc"}, {"id": "baseball-intl", "ic": "⚾", "name": "棒球・國際版", "desc": "WBSC 棒球規則 2025–2026；突破僵局、投球計時等國際規定", "live": true, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "baseball-tw", "ic": "⚾", "name": "棒球・國內版", "desc": "中華民國棒球規則＋黑豹旗規程（業餘）＋中華職棒 2026 修訂", "live": true, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "softball-intl", "ic": "🥎", "name": "壘球・國際版", "desc": "WBSC 快速壘球規則 2026–2029；提早離壘新認定等", "live": true, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "softball-tw", "ic": "🥎", "name": "壘球・國內版", "desc": "中華民國壘球協會 2026～2029 壘球規則＋協會盃規程", "live": true, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "badminton", "ic": "🏸", "name": "羽球", "desc": "BWF 規則；現行 21 分制與 2027 起 3×15 新制、發球、違例與重發", "live": true, "acc": "#1f8a6b", "tint": "#e0f1e9"}, {"id": "tabletennis", "ic": "🏓", "name": "桌球", "desc": "ITTF 2026 規則；發球、阻擋、輪換發球法、行為規定與手勢", "live": true, "acc": "#c0392b", "tint": "#e3e8f7"}, {"id": "tennis", "ic": "🎾", "name": "網球", "desc": "ITF 2026 規則；發球、腳誤、重發、得失分、計分換邊與行為規定", "live": true, "acc": "#5b2a86", "tint": "#ece4f4"}, {"id": "softtennis", "ic": "🎾", "name": "軟式網球", "desc": "軟網協會 2019 國際規則；拋球即發球、擦網重發、直接球、干擾與最後一局", "live": true, "acc": "#1f7a4a", "tint": "#e0efe4"}, {"id": "pickleball", "ic": "<img src=\"icons/pickleball.svg\" alt=\"\" style=\"width:1em;height:1em;vertical-align:-0.12em\">", "name": "匹克球", "desc": "USA Pickleball 2026 規則；發球、兩跳規則、廚房、司線與暫停", "live": true, "acc": "#0e7c86", "tint": "#dff1f2"}, {"id": "handball", "ic": "🤾", "name": "手球", "desc": "IHF 2025 規則；走步、球門區、7 公尺球、累進罰則與手勢", "live": true, "acc": "#b8336a", "tint": "#f6e3ec"}, {"id": "icehockey", "ic": "🏒", "name": "冰球", "desc": "IIHF 2026–27 規則；越位、死球、進球判定、罰則與爭球", "live": true, "acc": "#1b4f8a", "tint": "#e3edf6"}, {"id": "woodball", "ic": "<img src=\"icons/woodball.svg\" alt=\"\" style=\"width:1em;height:1em;vertical-align:-0.12em\">", "name": "木球", "desc": "IWbF 木球規則；開球、擊球動作、過門、界外、球碰球與罰桿", "live": true, "acc": "#8a5a2b", "tint": "#f3e9dc"}, {"id": "lele-baseball", "ic": "⚾", "name": "樂樂棒球", "desc": "中華民國樂樂棒球協會一般組規則；打擊座擊球、離壘、封殺與防守限制", "live": true, "acc": "#e07a1f", "tint": "#f7ead9"}, {"id": "lele-football", "ic": "⚽", "name": "樂樂足球", "desc": "足協國小樂樂足球簡易規則；罰球區內射門才得分、PK 區、定位球", "live": true, "acc": "#2f8a3a", "tint": "#e3efe0"}, {"id": "dodgeball", "ic": "<img src=\"icons/dodgeball.svg\" alt=\"\" style=\"width:1em;height:1em;vertical-align:-0.12em\">", "name": "躲避球", "desc": "躲避球協會國際躲避球規則；出局、補救接球、五次傳球與跳球", "live": true, "acc": "#1f5fbf", "tint": "#e6ecf7"}, {"id": "futsal", "ic": "⚽", "name": "五人制足球", "desc": "足協 2025/26 Futsal 規則；累積犯規、守門員 4 秒、踢球入場", "live": true, "acc": "#2f68a6", "tint": "#e2eaf4"}, {"id": "tchoukball", "ic": "<img src=\"icons/tchoukball.svg\" alt=\"\" style=\"width:1em;height:1em;vertical-align:-0.12em\">", "name": "巧固球", "desc": "FITB 巧固球規則；誰得分、3 步 3 秒 3 傳、禁區與不可攔截", "live": true, "acc": "#2f8a9c", "tint": "#e0eff2"}, {"id": "balloon-volleyball", "ic": "🎈", "name": "氣球排球", "desc": "氣球排球協會 2024 規則；六人都要觸球、十次以內、HP／AP 分級", "live": true, "acc": "#c2417f", "tint": "#f6e3ec"}, {"id": "air-volleyball", "ic": "🏐", "name": "氣排球", "desc": "國內氣排球競賽規程；局數分數、網高、男女人數與一般判決", "live": true, "acc": "#c99a12", "tint": "#f5ecd2"}, {"id": "kickball", "ic": "⚾", "name": "足壘球", "desc": "國內中小學常見規則；滾地投球、好壞球、接殺封殺與跑壘", "live": true, "acc": "#1f6b4a", "tint": "#e0efe5"}, {"id": "teqball", "ic": "⚽", "name": "台克球", "desc": "FITEQ 2026 規則；三次觸球、不可連續同部位、擦邊擦網、殺球出界與雙打", "live": true, "acc": "#e8551f", "tint": "#fbe7dd"}, {"id": "sepaktakraw", "ic": "<img src=\"icons/sepaktakraw.svg\" alt=\"\" style=\"width:1em;height:1em;vertical-align:-0.12em\">", "name": "藤球", "desc": "藤球協會公告 ISTAF 2024 規則；發球圈、四分之一圓、三次觸球、每分換發", "live": true, "acc": "#b88a00", "tint": "#f6efd6"}, {"id": "footvolley", "ic": "⚽", "name": "足排球", "desc": "國際足排球規則；沙灘雙人、不能用手、三次觸球、18 分制", "live": true, "acc": "#1f6fd1", "tint": "#f3e8cf"}, {"id": "padel", "ic": "<img src=\"icons/padel.svg\" alt=\"\" style=\"width:1em;height:1em;vertical-align:-0.12em\">", "name": "配鬪球", "desc": "配鬪球協會中文規則（FIP）；低手發球、打牆與圍網、黃金分", "live": true, "acc": "#1f5fa8", "tint": "#e0e9f6"}, {"id": "sandpaper", "ic": "🏓", "name": "砂板桌球", "desc": "桌球規則加上國際砂板賽制：15 分、雙倍分、統一砂紙球拍", "live": true, "acc": "#a0642c", "tint": "#f3e9dc"}, {"id": "kabaddi", "ic": "🤼", "name": "卡巴迪", "desc": "卡巴迪協會公告規則；呼喊卡巴迪、攔截線與得分線、LONA、黃金襲擊", "live": true, "acc": "#c06a12", "tint": "#f1e5cf"}, {"id": "para-wheelchair-basketball", "ic": "🏀", "name": "輪椅籃球", "desc": "IWBF 2024 規則中文版；分級點數 14 點、抬起、推進 2 次、輪椅圓柱體", "live": true, "acc": "#e0661a", "tint": "#f5e8d6"}, {"id": "para-sitting-volleyball", "ic": "🏐", "name": "坐式排球", "desc": "坐地排球 2022–2024 規則中文版；臀部不得離地、網高 1.15／1.05 公尺、可攔發球", "live": true, "acc": "#2b6cb0", "tint": "#e1eef9"}, {"id": "para-boccia", "ic": "🎯", "name": "地板滾球", "desc": "World Boccia 2025–2028 規則中文版；BC1～BC4、投擲順序、計分、撤球與罰球", "live": true, "acc": "#c0392b", "tint": "#f6e1de"}, {"id": "para-wheelchair-tennis", "ic": "🎾", "name": "輪椅網球", "desc": "ITF 2026 輪椅網球規則中文版；兩次彈跳、推一下發球、臀部與下肢", "live": true, "acc": "#5b2a86", "tint": "#ece4f4"}, {"id": "para-tabletennis", "ic": "🏓", "name": "帕拉桌球", "desc": "國際桌總身障條文；輪椅接發球重發、大腿接觸座椅、輪椅雙打", "live": true, "acc": "#b0302a", "tint": "#f4e0de"}, {"id": "para-goalball", "ic": "🔔", "name": "盲人門球", "desc": "IBSA 2025 規則（英文整理）；鈴鐺球、眼罩、高球長球短球、10 秒、罰球", "live": true, "acc": "#1f5fbf", "tint": "#e2eaf7"}, {"id": "para-blind-football", "ic": "⚽", "name": "盲人足球", "desc": "IBSA 2026 規則（英文整理）；喊 Voy、擋板、引導員分區、雙重罰球", "live": true, "acc": "#2f8a3b", "tint": "#e0f0dc"}, {"id": "para-badminton", "ic": "🏸", "name": "帕拉羽球", "desc": "輪椅與站立組羽球：半場、腋下發球、臀部離座犯規", "live": true, "acc": "#1b7f6b", "tint": "#e6f3ef"}, {"id": "para-bowling", "ic": "🎳", "name": "帕拉保齡球", "desc": "TPB 等級、全盲導軌、輪椅組與計分犯規", "live": true, "acc": "#8a3fb0", "tint": "#f3eaf8"}, {"id": "para-archery", "ic": "🏹", "name": "帕拉射箭", "desc": "W1、公開組與視障射箭：觸覺瞄準、觀察員", "live": true, "acc": "#b5462a", "tint": "#f8ebe6"}, {"id": "para-shooting", "ic": "🎯", "name": "帕拉射擊", "desc": "SH1、SH2 槍架與裝填員、視障射擊、判罰", "live": true, "acc": "#3d5a80", "tint": "#e8eef5"}, {"id": "para-powerlifting", "ic": "🏋️", "name": "帕拉健力", "desc": "臥舉口令、有效與無效試舉、亮燈判定", "live": true, "acc": "#3b3b3b", "tint": "#eeeeee"}, {"id": "para-athletics", "ic": "🏃", "name": "帕拉田徑", "desc": "視障領跑員與引導繩、輪椅競速、坐姿投擲", "live": true, "acc": "#c0392b", "tint": "#f9e9e7"}, {"id": "para-swimming", "ic": "🏊", "name": "帕拉游泳", "desc": "S 等級、視障拍打員、出發與觸壁的特別規定", "live": true, "acc": "#0a7bbd", "tint": "#e4f1f9"}, {"id": "para-judo", "ic": "🥋", "name": "視障柔道", "desc": "J1、J2，先組手再開始、場外與 Shido", "live": true, "acc": "#1d3f8f", "tint": "#e6eaf6"}, {"id": "para-taekwondo", "ic": "🦶", "name": "帕拉跆拳道", "desc": "不准攻擊頭部、踢擊得分與 Gam-jeom", "live": true, "acc": "#b8202f", "tint": "#f9e6e8"}, {"id": "para-wheelchair-fencing", "ic": "🤺", "name": "輪椅擊劍", "desc": "輪椅固定架、擊劍距離、有效部位與處罰", "live": true, "acc": "#4a4f63", "tint": "#ecedf2"}, {"id": "para-curling", "ic": "🥌", "name": "輪椅冰壺", "desc": "從靜止輪椅投擲、不准刷冰、自由防守區", "live": true, "acc": "#2a7ab0", "tint": "#e5f0f8"}, {"id": "para-triathlon", "ic": "🚴", "name": "帕拉鐵人三項", "desc": "PTWC 手搖車與競速輪椅、PTVI 導引員", "live": true, "acc": "#e07a10", "tint": "#fbefe0"}, {"id": "para-dance", "ic": "💃", "name": "輪椅舞蹈", "desc": "標準舞與拉丁舞、組合與雙輪椅、音樂速度", "live": true, "acc": "#c2185b", "tint": "#f9e6ee"}, {"id": "para-wheelchair-rugby", "ic": "🏉", "name": "輪椅橄欖球", "desc": "兩輪過線得分、8 秒與 40 秒、Spinning 犯規", "live": true, "acc": "#6b4226", "tint": "#f3ece6"}];
 const PLAYERS=[{"id": "player-basketball", "ic": "🏀", "name": "籃球", "desc": "72 個術語、19 個戰術動畫（含牛角、西班牙擋拆、防擋拆四種打法）、讀防守傳球題、自訂戰術板", "live": true, "acc": "#e0661a", "tint": "#f5e8d6"}, {"id": "player-volleyball", "ic": "🏐", "name": "排球", "desc": "製作中", "live": false, "acc": "#2b6cb0", "tint": "#e1eef9"}, {"id": "player-football", "ic": "⚽", "name": "足球", "desc": "製作中", "live": false, "acc": "#2f8a3b", "tint": "#e0f0dc"}, {"id": "player-baseball", "ic": "⚾", "name": "棒球", "desc": "製作中", "live": false, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "player-softball", "ic": "🥎", "name": "壘球", "desc": "製作中", "live": false, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "player-badminton", "ic": "🏸", "name": "羽球", "desc": "製作中", "live": false, "acc": "#1f8a6b", "tint": "#e0f1e9"}, {"id": "player-tabletennis", "ic": "🏓", "name": "桌球", "desc": "製作中", "live": false, "acc": "#c0392b", "tint": "#e3e8f7"}];
@@ -168,81 +173,72 @@ const TABLES=[{"id": "basketball-table", "ic": "🏀", "name": "籃球", "desc":
 const COACHES=[{"id": "exam-common", "ic": "📚", "name": "考照共同科目", "desc": "教練、裁判講習都會考：運動禁藥、性平與兒少保護、法規、運動科學、傷害防護與急救、營養、裁判倫理", "live": true, "acc": "#1e4fa3", "tint": "#e9eff8"}, {"id": "coach-basketball", "ic": "🏀", "name": "籃球", "desc": "臨場紀錄板（暫停、犯規、教練技術犯規提醒）、臨場決策、教練挑戰與板凳規則、練習規劃、數據判讀、戰術板", "live": true, "acc": "#e0661a", "tint": "#f5e8d6"}, {"id": "coach-volleyball", "ic": "🏐", "name": "排球", "desc": "製作中", "live": false, "acc": "#2b6cb0", "tint": "#e1eef9"}, {"id": "coach-football", "ic": "⚽", "name": "足球", "desc": "製作中", "live": false, "acc": "#2f8a3b", "tint": "#e0f0dc"}, {"id": "coach-baseball", "ic": "⚾", "name": "棒球", "desc": "製作中", "live": false, "acc": "#c0392b", "tint": "#efe7d6"}, {"id": "coach-softball", "ic": "🥎", "name": "壘球", "desc": "製作中", "live": false, "acc": "#c99a00", "tint": "#f2f2c8"}, {"id": "coach-badminton", "ic": "🏸", "name": "羽球", "desc": "製作中", "live": false, "acc": "#1f8a6b", "tint": "#e0f1e9"}, {"id": "coach-tabletennis", "ic": "🏓", "name": "桌球", "desc": "製作中", "live": false, "acc": "#c0392b", "tint": "#e3e8f7"}];
 const TABS=[["ref","🧑‍⚖️ 裁判","判決、罰則、裁判手勢與規則解釋"],["player","🏃 球員","術語、戰術動畫、球員角度的規則與戰術情境"],["coach","🧑‍🏫 教練","臨場決策、教練與板凳規則、練習規劃、數據判讀與戰術設計"],["table","⏱️ 紀錄台","計時員、進攻計時員、記錄員：開錶停錶、24／14 秒、記錄表寫法與犯規代號"]];
 let tab="ref"; try{tab=localStorage.getItem("refHub:tab")||"ref"}catch(e){}
-/* 首頁分類：依球類分組 */
-const GROUPS=[["common","📚 考照共同科目","各運動的 C／B／A 級教練、裁判講習都會上的共同科目"],["bb","🏀 籃球"],["fb","⚽ 足球"],["base","⚾ 棒壘球"],["vb","🏐 排球"],["hand","🤾 手持球類"],["racket","🏸 球拍類"],["club","🏒 球桿類"],["other","🤼 其他"],["lele","🧒 樂樂類","沒有國際比賽、或台灣校園自訂的簡易運動"],["para","♿ 帕運項目","帕拉林匹克（身心障礙）運動，和一般運動分開列；有中文版的規則依中華帕拉林匹克總會公告"]];
-function groupOf(id){if(id==="exam-common")return "common";if(/^para-/.test(id))return "para";id=id.replace(/^(player|coach)-/,"").replace(/-table$/,"");
-  if(/^lele-|^kickball/.test(id))return "lele"; if(/basketball/.test(id))return "bb"; if(/football|futsal|teqball|footvolley|sepaktakraw/.test(id))return "fb"; if(/baseball|softball/.test(id))return "base";
-  if(/volleyball/.test(id))return "vb"; if(/handball|dodgeball|tchoukball/.test(id))return "hand"; if(/badminton|tabletennis|tennis|pickleball|padel|sandpaper/.test(id))return "racket"; if(/kabaddi/.test(id))return "other"; return "club"}
+/* 首頁分類、我的身份與運動：共用 profile.js（「我的」頁也用同一份） */
+const GROUPS=Prof.GROUPS,groupOf=Prof.groupOf,baseOf=Prof.baseOf;
+Prof.setCatalog({SPORTS,PLAYERS,COACHES,TABLES});
 let grp="all"; try{grp=localStorage.getItem("refHub:grp")||"all"}catch(e){}
-/* 一般運動／帕拉林匹克運動 切換；我的主要項目（只存在這台裝置） */
+if(grp==="fav")grp="all";
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 let smode=LS("refHub:smode")==="para"?"para":"gen";
-const baseOf=id=>id.replace(/^(player|coach)-/,"").replace(/-table$/,"");
-let favs=new Set((()=>{try{return JSON.parse(LS("refHub:favs")||"[]")}catch(e){return []}})());
-if(favs.size&&!LS("refHub:grp"))grp="fav";
+let P=Prof.get(),favs=new Set(P.sports);
+/* 「看全部運動」只在這次瀏覽有效，下次打開又回到我的項目 */
+let showAll=false;try{showAll=sessionStorage.getItem("refHub:all")==="1"}catch(e){}
+const setAll=v=>{showAll=v;try{v?sessionStorage.setItem("refHub:all","1"):sessionStorage.removeItem("refHub:all")}catch(e){};draw();scrollTo({top:0,behavior:"smooth"})};
+const isMine=()=>P.setup==="1"&&P.roles.length>0&&favs.size>0&&!showAll;
+document.addEventListener("prof:change",()=>{P=Prof.get();favs=new Set(P.sports);try{tab=localStorage.getItem("refHub:tab")||tab}catch(e){};showAll=false;try{sessionStorage.removeItem("refHub:all")}catch(e){};draw()});
 const isPara=id=>/^para-/.test(id);
+const LISTS={ref:SPORTS,player:PLAYERS,coach:COACHES,table:TABLES};
 function draw(){
-  document.getElementById("smode").innerHTML=[["gen","🏅 一般運動"],["para","♿ 帕拉林匹克運動"]].map(([k,n])=>`<button class="${k===smode?"on":""}" data-s="${k}">${n}</button>`).join("");
+  const mine=isMine();
+  document.body.classList.toggle("mine",mine);
+  document.getElementById("smode").innerHTML=mine?"":[["gen","🏅 一般運動"],["para","♿ 帕拉林匹克運動"]].map(([k,n])=>`<button class="${k===smode?"on":""}" data-s="${k}">${n}</button>`).join("");
+  document.getElementById("smode").style.display=mine?"none":"";
   document.querySelectorAll("#smode button").forEach(b=>b.onclick=()=>{smode=b.dataset.s;LS("refHub:smode",smode);draw()});
   const paraTabs=new Set(["ref",...[["player",PLAYERS],["coach",COACHES],["table",TABLES]].filter(([k,L])=>L.some(x=>isPara(x.id))).map(([k])=>k)]);
-  const tabs=smode==="para"?TABS.filter(t=>paraTabs.has(t[0])):TABS;
-  if(!tabs.some(t=>t[0]===tab))tab="ref";
+  const tabs=mine?TABS.filter(t=>P.roles.includes(t[0])):smode==="para"?TABS.filter(t=>paraTabs.has(t[0])):TABS;
+  if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
   document.getElementById("tabs").innerHTML=tabs.length>1?tabs.map(([k,n])=>`<button class="tab ${k===tab?"on":""}" data-k="${k}">${n}</button>`).join(""):"";
   document.getElementById("tabs").style.display=tabs.length>1?"":"none";
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.k;LS("refHub:tab",tab);draw()});
-  document.getElementById("tabDesc").textContent=smode==="para"?"身心障礙運動（帕拉林匹克運動）的裁判練習；規則依國際總會與中華帕拉林匹克總會公告的版本。":TABS.find(t=>t[0]===tab)[2];
-  const list=(tab==="ref"?SPORTS:tab==="coach"?COACHES:tab==="table"?TABLES:PLAYERS).filter(s=>smode==="para"?isPara(s.id):!isPara(s.id));
+  const tabName=TABS.find(t=>t[0]===tab)[1];
+  document.getElementById("tabDesc").textContent=mine?(tabs.length>1?"":tabName+"：")+TABS.find(t=>t[0]===tab)[2]:smode==="para"?"身心障礙運動（帕拉林匹克運動）的裁判練習；規則依國際總會與中華帕拉林匹克總會公告的版本。":TABS.find(t=>t[0]===tab)[2];
+  const list=mine?LISTS[tab].filter(s=>favs.has(baseOf(s.id))||s.id==="exam-common"&&favs.has("exam-common"))
+    :LISTS[tab].filter(s=>smode==="para"?isPara(s.id):!isPara(s.id));
   const card=s=>{
     let prog="";
     try{const d=JSON.parse(localStorage.getItem("refHub:"+s.id)||"null");
       if(d){const v=Object.values(d.best||{});prog=`<div class="prog">${v.length?"各模式最佳平均 "+Math.round(v.reduce((a,b)=>a+b,0)/v.length)+"%　":""}錯題 ${d.wrong} 題</div>`}}catch(e){}
     const st=`--acc:${s.acc};--tint:${s.tint}`;
-    const inner=`<span class="badge ${s.live?"live":""}">${s.live?"已上線":"製作中"}</span><div class="ic">${s.ic}</div><h3>${favs.has(baseOf(s.id))?"⭐ ":""}${s.name}</h3><p>${s.desc}</p>${prog}`;
+    const inner=`<span class="badge ${s.live?"live":""}">${s.live?"已上線":"製作中"}</span><div class="ic">${s.ic}</div><h3>${!mine&&favs.has(baseOf(s.id))?"⭐ ":""}${s.name}</h3><p>${s.desc}</p>${prog}`;
     return s.live?`<a class="card" style="${st}" href="${s.id}.html">${inner}</a>`:`<div class="card soon" style="${st}">${inner}</div>`;
   };
   const groups=GROUPS.map(g=>[g,list.filter(s=>groupOf(s.id)===g[0])]).filter(([g,l])=>l.length);
-  const favList=list.filter(s=>favs.has(baseOf(s.id)));
-  const modeFavs=[...favs].filter(b=>smode==="para"?isPara(b):!isPara(b));
-  if(grp==="fav"&&!modeFavs.length)grp="all";
-  if(grp!=="fav"&&!groups.some(([g])=>g[0]===grp))grp="all";
-  const chips=[...(modeFavs.length?[["fav",`⭐ 我的項目`]]:[]),["all","全部"],...(groups.length>1?groups.map(([g])=>g):[])];
-  document.getElementById("gchips").innerHTML=chips.map(([k,n])=>`<button class="gchip ${k===grp?"on":""} ${k==="fav"?"fav":""}" data-g="${k}">${n}</button>`).join("")+
-    `<button class="gchip edit" id="favEdit">⭐ ${modeFavs.length?"修改我的項目":"選擇我的項目"}</button>`;
-  document.querySelectorAll(".gchip[data-g]").forEach(b=>b.onclick=()=>{grp=b.dataset.g;LS("refHub:grp",grp);LS("refHub:grpSet","1");draw()});
-  document.getElementById("favEdit").onclick=openFav;
-  document.getElementById("favHint").innerHTML=!modeFavs.length&&!LS("refHub:favHintX")?`<div class="favhint"><span style="font-size:1.4rem">⭐</span><span class="t"><b>運動很多？</b>勾選你主要練習的項目，首頁就只顯示它們（隨時可以切回全部）。</span><button id="fhGo">選擇我的項目</button><button class="x" id="fhX" aria-label="關閉">✕</button></div>`:"";
-  if(document.getElementById("fhGo")){document.getElementById("fhGo").onclick=openFav;document.getElementById("fhX").onclick=()=>{LS("refHub:favHintX","1");draw()}}
   const sec=(g,l)=>`<div class="gsec" style="--n:${Math.min(l.length,4)}">${g?`<h2 class="ghead">${g[1]} <small>${l.length} 項</small></h2>${g[2]?`<p class="gnote">${g[2]}</p>`:""}`:""}<div class="grid">${l.map(card).join("")}</div></div>`;
-  document.getElementById("grid").innerHTML=grp==="fav"
-    ?(favList.length?sec(null,favList):`<div class="favempty">你選的項目在「${TABS.find(t=>t[0]===tab)[1]}」分頁還沒有內容。可以換其他分頁，或按「全部」看所有項目。</div>`)
-    :groups.filter(([g])=>grp==="all"||g[0]===grp).map(([g,l])=>sec(groups.length>1?g:null,l)).join("");
+  const chipsEl=document.getElementById("gchips"),hint=document.getElementById("favHint");
+  if(mine){
+    const live=list.filter(s=>s.live);
+    chipsEl.innerHTML=`<div class="minebar"><span>🎯 只顯示你選的 <b>${favs.size}</b> 項運動</span><a href="me.html#prof">✏️ 到「我的」修改</a><button id="seeAll">看全部運動</button></div>`;
+    document.getElementById("seeAll").onclick=()=>setAll(true);
+    hint.innerHTML="";
+    const ordered=groups.flatMap(([g,l])=>l);
+    document.getElementById("grid").innerHTML=list.length
+      ?(list.length>6&&groups.length>1?groups.map(([g,l])=>sec(g,l)).join(""):sec(null,ordered))+(live.length?"":`<div class="favempty" style="margin-top:12px">你選的運動在「${tabName}」還在製作中。目前${tabName}以籃球最完整，可以到「我的」加選籃球，或按「看全部運動」。</div>`)
+      :`<div class="favempty">你選的運動在「${tabName}」還沒有內容。目前${tabName}以籃球最完整；可以到 <a href="me.html#prof">「我的」</a> 調整，或按上面的「看全部運動」。</div>`;
+    return;
+  }
+  if(grp!=="all"&&!groups.some(([g])=>g[0]===grp))grp="all";
+  const chips=[["all","全部"],...(groups.length>1?groups.map(([g])=>g):[])];
+  chipsEl.innerHTML=(P.setup==="1"&&favs.size?`<button class="gchip fav on" id="backMine">⭐ 回到我的項目</button>`:"")+chips.map(([k,n])=>`<button class="gchip ${k===grp?"on":""}" data-g="${k}">${n}</button>`).join("")+
+    (P.setup==="1"&&favs.size?"":`<button class="gchip edit" id="favEdit">🎯 選擇身份和運動</button>`);
+  document.querySelectorAll(".gchip[data-g]").forEach(b=>b.onclick=()=>{grp=b.dataset.g;LS("refHub:grp",grp);LS("refHub:grpSet","1");draw()});
+  if(document.getElementById("backMine"))document.getElementById("backMine").onclick=()=>setAll(false);
+  if(document.getElementById("favEdit"))document.getElementById("favEdit").onclick=()=>Prof.open();
+  hint.innerHTML=!(P.setup==="1"&&favs.size)&&!LS("refHub:favHintX")?`<div class="favhint"><span style="font-size:1.4rem">🎯</span><span class="t"><b>運動很多？</b>選你的身份和主要運動，首頁就只顯示它們（可以複選，之後到「我的」修改）。</span><button id="fhGo">開始選擇</button><button class="x" id="fhX" aria-label="關閉">✕</button></div>`:"";
+  if(document.getElementById("fhGo")){document.getElementById("fhGo").onclick=()=>Prof.open();document.getElementById("fhX").onclick=()=>{LS("refHub:favHintX","1");draw()}}
+  document.getElementById("grid").innerHTML=groups.filter(([g])=>grp==="all"||g[0]===grp).map(([g,l])=>sec(groups.length>1?g:null,l)).join("");
 }
-/* 我的項目跟著帳號：存在 users/{uid}.favs；以最後修改的一邊為準 */
-async function favPush(){const u=window.RH&&RH.user,F=window.RH&&RH.fb;if(!u||!F)return;
-  try{await F.setDoc(F.doc(F.db,"users",u.uid),{favs:[...favs],favsAt:+(LS("refHub:favsAt")||Date.now())},{merge:true})}catch(e){console.warn("[我的項目] 同步失敗",e)}}
-document.addEventListener("rh:user",async e=>{const u=e.detail,F=window.RH&&RH.fb;if(!u||!F)return;
-  try{const d=await F.getDoc(F.doc(F.db,"users",u.uid)),c=d.exists()?d.data():{},localAt=+(LS("refHub:favsAt")||0);
-    if(Array.isArray(c.favs)&&(c.favsAt||0)>localAt){favs=new Set(c.favs);LS("refHub:favs",JSON.stringify(c.favs));LS("refHub:favsAt",String(c.favsAt||Date.now()));
-      if(favs.size&&grp==="all"&&!LS("refHub:grpSet"))grp="fav";draw()}
-    else if(localAt>(c.favsAt||0))favPush();
-  }catch(err){console.warn("[我的項目] 讀取失敗",err)}});
-/* 選擇我的項目 */
-function openFav(){
-  let d=document.getElementById("favDlg");
-  if(!d){d=document.createElement("div");d.id="favDlg";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.hidden=true}}
-  const all=[...SPORTS,...PLAYERS,...COACHES,...TABLES].filter(s=>s.live&&(smode==="para"?isPara(s.id):!isPara(s.id)));
-  const seen=new Map();all.forEach(s=>{const b=baseOf(s.id);if(!seen.has(b))seen.set(b,SPORTS.find(x=>x.id===b)||s)});
-  const sel=new Set(favs);
-  const byG=GROUPS.map(g=>[g,[...seen.entries()].filter(([b,s])=>groupOf(b)===g[0])]).filter(([g,l])=>l.length);
-  d.innerHTML=`<div class="fb"><div class="fh"><h2>⭐ 選擇我的主要項目</h2><p>勾選後，首頁的「⭐ 我的項目」只顯示這些運動；裁判、球員、教練、紀錄台分頁都適用。${window.RH&&RH.user?"已登入：會存到你的帳號，換裝置也一樣。":"登入後會存到帳號，換裝置也一樣；沒登入只存在這台裝置。"}</p></div>
-    <div class="fl">${byG.map(([g,l])=>`<div class="fg">${g[1]}</div><div class="fo">${l.map(([b,s])=>`<label class="${sel.has(b)?"on":""}"><input type="checkbox" value="${b}" ${sel.has(b)?"checked":""}>${s.ic} ${s.name}</label>`).join("")}</div>`).join("")}</div>
-    <div class="fa"><span id="favN"></span><button class="cl" id="favCancel">取消</button><button class="ok" id="favOk">完成</button></div></div>`;
-  const cnt=()=>document.getElementById("favN").textContent=`已選 ${[...sel].filter(b=>seen.has(b)).length} 項`;cnt();
-  d.querySelectorAll(".fo input").forEach(i=>i.onchange=()=>{i.checked?sel.add(i.value):sel.delete(i.value);i.parentNode.classList.toggle("on",i.checked);cnt()});
-  document.getElementById("favCancel").onclick=()=>{d.hidden=true};
-  document.getElementById("favOk").onclick=()=>{favs=sel;LS("refHub:favs",JSON.stringify([...favs]));LS("refHub:favsAt",String(Date.now()));favPush();const has=[...favs].some(b=>seen.has(b));grp=has?"fav":"all";LS("refHub:grp",grp);d.hidden=true;draw()};
-  d.hidden=false;
-}
+/* 第一次進入：先選身份和運動 */
+if(!P.setup&&!new URLSearchParams(location.search).get("tour"))Prof.open({first:true});
 {const _d=draw;draw=function(){_d();if(window.drawNR)drawNR()}}
 draw();
 /* 新規則專區：各頁的新規則模式（網址加 ?mode= 直接開始） */
@@ -251,7 +247,7 @@ const NEW_RULES=[["basketball","new26","🏀 籃球 FIBA 2026","投籃動作、�
   ["softball-tw","new26","🥎 壘球（國內）2026–2029","國際新規加國內規程"],["badminton","new","🏸 羽球 3×15 新計分制","2027/1/4 起實施"],["baseball-tw","tw","⚾ 棒球：中華職棒 2026","國內規程與職棒修訂"],
   ["para-wheelchair-rugby","new26","🏉 輪椅橄欖球 WWR 2026","女性加分、暫停新程序"],["para-tabletennis","new2627","🏓 帕拉桌球 ITTF 2026–27","輪椅雙打定義改了"]];
 /* 帕運分類只顯示帕運的新規則，其他分類不顯示帕運的 */
-window.drawNR=()=>{const pa=smode==="para";document.getElementById("nrList").innerHTML=NEW_RULES.filter(([p])=>/^para-/.test(p)===pa).map(([p,m,t,d])=>`<a href="${p}.html?mode=${m}">${t}<small>${d}</small></a>`).join("")};
+window.drawNR=()=>{const pa=smode==="para",mine=isMine(),L=NEW_RULES.filter(([p])=>mine?favs.has(baseOf(p)):/^para-/.test(p)===pa);document.getElementById("newRules").style.display=L.length?"":"none";document.getElementById("nrList").innerHTML=L.map(([p,m,t,d])=>`<a href="${p}.html?mode=${m}">${t}<small>${d}</small></a>`).join("")};
 drawNR();
 /* 繼續上次練習 */
 try{const L=JSON.parse(localStorage.getItem("refHub:last")||"null");
@@ -283,9 +279,9 @@ const KEY="refHub:tourSeen";
 const role=(k,t)=>`<button data-tab="${k}">${t}</button>`;
 const STEPS=[
  {ic:"👋",t:"歡迎來到運動訓練中心",b:["這裡用情境題練習二十多種運動的規則，<b>不用註冊、不用登入</b>就能開始。","題目都依各運動國際總會或國內協會的最新規則製作。","接下來用 6 個步驟，帶你看這裡能做什麼。"]},
- {ic:"🎭",t:"第 1 步：選你的角色",b:["首頁上方有四個分頁：","<b>裁判</b>：判決、罰則、裁判手勢。","<b>球員</b>：術語、戰術動畫、讀防守。","<b>教練</b>：臨場決策、暫停與犯規提醒、練習規劃、戰術板。","<b>紀錄台</b>：計時員、進攻計時員、記錄員的工作。"],
+ {ic:"🎭",t:"第 1 步：你的身份",b:["第一次進來時會請你選身份（可複選），首頁只顯示你選的分頁；之後到「<b>我的</b>」修改。","<b>裁判</b>：判決、罰則、裁判手勢。","<b>球員</b>：術語、戰術動畫、讀防守。","<b>教練</b>：臨場決策、暫停與犯規提醒、練習規劃、戰術板。","<b>紀錄台</b>：計時員、進攻計時員、記錄員的工作。"],
   acts:role("ref","🧑‍⚖️ 裁判")+role("player","🏃 球員")+role("coach","🧑‍🏫 教練")+role("table","⏱️ 紀錄台")},
- {ic:"🏀",t:"第 2 步：選一項運動",b:["用分類按鈕篩選：籃球、足球、棒壘球、排球、手持球類、球拍類、樂樂類等。","有籃球、3x3、排球、足球、棒壘球、羽球、桌球、網球、匹克球、手球、冰球、木球、躲避球、五人制足球、巧固球、樂樂棒球、樂樂足球、氣排球、足壘球等。","點運動卡片就進入練習頁，卡片上會顯示你的成績和錯題數。"]},
+ {ic:"🏀",t:"第 2 步：你的運動",b:["也會請你勾選主要練習的運動（可複選），首頁就只顯示它們。想看其他運動，按「<b>看全部運動</b>」。","有籃球、3x3、排球、足球、棒壘球、羽球、桌球、網球、匹克球、手球、冰球、木球、躲避球、五人制足球、巧固球、樂樂棒球、樂樂足球、氣排球、足壘球等。","點運動卡片就進入練習頁，卡片上會顯示你的成績和錯題數。"]},
  {ic:"📝",t:"第 3 步：開始練習",b:["<b>🔥 每日 10 題</b>：每天 3 分鐘，錯題優先出，會記錄連續天數。","<b>情境題測驗</b>：分入門和進階，每題都附規則依據。","<b>📕 錯題本</b>：答錯的題目自動收進去，連續答對 2 次才會移出。","<b>🆕 新規則專區</b>：今年規則改了什麼，整理成題目。","<b>📝 模擬考</b>：準備考裁判、教練證？每個運動都有限時模擬考，交卷後看分數和最弱的類別。","<b>📚 考照共同科目</b>：禁藥、性平、運動科學、急救、裁判倫理等講習共同科目。"],
   acts:`<a href="basketball.html?mode=daily">🔥 試試籃球每日 10 題</a><a href="exam-common.html">📚 考照共同科目</a>`},
  {ic:"📗",t:"第 4 步：手勢圖鑑和規則全文",b:["籃球有 <b>手勢圖鑑</b>：72 個裁判手勢，多數有真人照片或動畫，附「什麼意思、對應哪條規則」。","每個運動都有 <b>📄 規則全文</b>，可以直接看官方規則 PDF。","首頁的「規則資料庫」把所有運動的規則放在一起。"],
@@ -311,9 +307,10 @@ el("tourNext").onclick=()=>{if(i<STEPS.length-1){i++;render()}else close()};
 box.onclick=e=>{if(e.target===box)close()};
 addEventListener("keydown",e=>{if(box.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowRight")el("tourNext").click();else if(e.key==="ArrowLeft")el("tourPrev").click()});
 /* 第一次來：沒看過導覽、也沒有任何練習紀錄 */
-let first=false;try{first=!localStorage.getItem(KEY)&&!localStorage.getItem("refHub:last")}catch(e){}
+function welcome(){let first=false;try{first=!localStorage.getItem(KEY)&&!localStorage.getItem("refHub:last")&&!!localStorage.getItem("refHub:setup")}catch(e){}
 if(first){el("welcome").innerHTML=`<div class="welcome"><span style="font-size:1.6rem">👋</span><span class="wt"><b>第一次來嗎？</b><small>花 1 分鐘看看這裡可以做什麼。</small></span><button class="go" id="wGo">看新手導覽</button><button class="x" id="wX" aria-label="不用了">✕</button></div>`;
-  el("wGo").onclick=open;el("wX").onclick=seen}
+  el("wGo").onclick=open;el("wX").onclick=seen}}
+welcome();document.addEventListener("prof:change",welcome);
 if(new URLSearchParams(location.search).get("tour")==="1")open();
 })();
 </script>
