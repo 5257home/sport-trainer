@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沙灘排球裁判判決訓練器</title>
+<meta name="description" content="依排球協會公告的 FIVB 2025–2028 沙灘排球規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="沙灘排球裁判判決訓練器">
+<meta property="og:description" content="依排球協會公告的 FIVB 2025–2028 沙灘排球規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/beach-volleyball.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#faf6ec;--panel:#ffffff;--panel2:#f3e8cf;--line:#e3d2a8;--ink:#22190a;--mute:#625337;--orange:#e07a1f;--orange2:#b85f10;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(227,200,143,.35),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="36" width="44" height="10" rx="3" fill="#e3c88f"/><circle cx="38" cy="10" r="6" fill="#ffcf33"/><line x1="24" y1="14" x2="24" y2="38" stroke="#555" stroke-width="2"/><path d="M24,15 L44,15 M24,21 L44,21" stroke="#ccc" stroke-width="1"/><circle cx="13" cy="22" r="9" fill="#fff" stroke="#1f6fd1" stroke-width="1.5"/><path d="M6,18 Q13,24 20,17 M8,28 Q14,20 19,28" fill="none" stroke="#ffd400" stroke-width="2"/></svg></div>
+    <div style="flex:1">
+      <h1>沙灘排球裁判判決訓練器</h1>
+      <p class="sub">依排球協會公告的 FIVB 2025–2028 沙灘排球規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。中華民國排球協會官網「沙灘排球規則」頁公告 FIVB 2025–2028 官方沙灘排球規則，英文版可下載，中文版須向協會購買；題目依英文版整理。圖片與動畫為示意圖。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">FIVB 2025–2028 沙灘排球規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="rules/fivb-beach-volleyball-rules-2025-2028.pdf"><b>FIVB 沙灘排球規則 2025–2028（英文）</b><span>排球協會官網公告的官方規則</span></a><a class="doc" href="https://www.ctvba.org.tw/article/6/%E6%B2%99%E7%81%98%E6%8E%92%E7%90%83%E8%A6%8F%E5%89%87"><b>排球協會：沙灘排球規則</b><span>中文版請洽協會購買（每本 350 元）</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+/* ===================== 沙灘排球內容包（依 FIVB 2025–2028 沙灘排球規則，排協公告；自行改寫） ===================== */
+const BV_RULES="rules/fivb-beach-volleyball-rules-2025-2028.pdf";
+const SPORT={
+  id:"beach-volleyball", name:"沙灘排球", storeKey:"refTrainer:beach-volleyball:",
+  title:"沙灘排球裁判判決訓練器", sub:"依排球協會公告的 FIVB 2025–2028 沙灘排球規則",
+  uniform:{shirt:"#1b1b1f",shirtD:"#0c0c0f",pants:"#1b1b1f",shorts:true,socks:"#d8b77a",collar:"#e0e0e0",badge:"#ffd400",floor:"#e3c88f",floor2:"#d4b676"},
+  artLabel:a=>a==="sig"?"裁判手勢":"規則 "+a,
+  sigArt:["sig"],
+  cats:["發球","擊球","吊球與上手球","攔網","球網","計分與換場","暫停與比賽進行","紀律"],
+  calls:["界內","界外","持球","連擊","四次擊球","攔網犯規或掩護","觸網","過網","攻擊犯規","延誤發球","暫停","交換場地","警告","判罰","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷犯規、得分或重打"},
+   {id:"beach",kind:"cat",cats:["擊球","吊球與上手球","攔網"],ic:"🏖️",name:"沙排特有規定",desc:"吊球、上手過網、攔網算一次擊球"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看沙灘球場圖做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"sig",kind:"sig",ic:"✋",name:"裁判手勢",desc:"看手勢描述，說出代表的判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的沙灘排球重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${BV_RULES}">FIVB 2025–2028 沙灘排球規則（英文 PDF）</a>；中文版請洽排球協會購買。`,
+  overlays:{},
+};
+
+/* ---------- 球場（俯視沙灘場，1 公尺 = 20 單位；球網在 x=200） ---------- */
+const BVCOURT=`<rect width="400" height="220" fill="#d4b676"/>
+ <rect x="40" y="30" width="320" height="160" fill="#e3c88f" stroke="#1f6fd1" stroke-width="3"/>
+ <line x1="200" y1="14" x2="200" y2="206" stroke="#f4f4f4" stroke-width="3.5"/>
+ <rect x="197" y="24" width="6" height="6" fill="#e02424"/><rect x="197" y="190" width="6" height="6" fill="#e02424"/>
+ <circle cx="200" cy="12" r="3" fill="#777"/><circle cx="200" cy="208" r="3" fill="#777"/>
+ <text x="119" y="214" font-size="9" fill="#5a4320" text-anchor="middle">A 隊</text><text x="281" y="214" font-size="9" fill="#5a4320" text-anchor="middle">B 隊</text>`;
+SPORT.bg={court:{vb:"0 0 400 220",svg:BVCOURT,pr:8,br:4.5,ball:"#ffd400"}};
+
+/* ---------- 情境題（雙人一隊：A1、A2 對 B1、B2） ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("發球",["12.4"],"A1 發球時，腳踩到端線。",["發球失誤，換 B 隊發球","合法","重發","警告"],"發球擊球（或起跳）時，不得碰到場地（含端線）或發球區外的地面，腳也不能伸到端線下方（12.4.3）。"),
+ q("發球",["12.4"],"A1 跳發，起跳後在空中越過端線，擊球後落在場內。",["合法","發球失誤","重發","警告"],"擊球後可以踏出或落在場內；起跳時沒碰到端線就合法（12.4.3）。"),
+ q("發球",["12.4"],"A1 發球時，沙子被他踢動，把端線推歪了。",["不算犯規","發球失誤","重發","警告"],"因發球員推動沙子讓線移動，不算犯規（12.4.3）。"),
+ q("發球",["12.4"],"主審鳴哨後，A1 過了 7 秒才發球。",["發球失誤（延誤發球）","警告","重發","合法"],"發球員要在主審鳴哨後 5 秒內擊球（12.4.4）。注意：室內排球是 8 秒。"),
+ q("發球",["12.4"],"主審還沒鳴哨，A1 就把球發出去。",["取消，重新發球","發球失誤","B 隊得分","警告"],"鳴哨前發球要取消並重發（12.4.5）。"),
+ q("發球",["12.4"],"A1 拋球後覺得不好，讓球落在沙上，沒有擊球。",["算一次發球，發球失誤","可以重拋一次","重發","不處理"],"拋起後沒碰到或接住就落地，視為已發球；不允許再次嘗試（12.4.6、12.4.7）。"),
+ q("發球",["12.5"],"A1 發球時，A2 在網前高舉雙手左右移動，擋住 B 隊看發球和球的路線。",["掩護犯規，發球失誤","合法","重發","只給警告"],"發球方球員揮手、跳起或左右移動，讓對方看不到發球與球的飛行路線，是掩護（12.5）。發球時發球方不得把手舉過頭。"),
+ q("發球",["12.2"],"A1 發球，A 隊贏了這一分。下一球由誰發？",["A1 繼續發","A2 發","B 隊發","由 A 隊自選"],"發球方得分，原發球員繼續發；接發方得分取得發球權，由上次沒發球的人發（12.2.2）。"),
+ q("發球",["12.6"],"A1 的發球擦網後落進 B 隊場內。",["有效，比賽繼續","重發","發球失誤","B 隊得分"],"發球只要完全從過網區通過網的垂直面就有效，碰網也可以（12.6.2.1）。"),
+ q("發球",["13.2"],"B1 在網前直接把 A1 的發球從網上方攻擊回去（球完全高於網上緣）。",["攻擊犯規，A 隊得分","合法","重打","B 隊得分"],"對方發球整顆球高於球網上緣時，不得直接攻擊回去（13.2.4）。"),
+
+ q("擊球",["9.3"],"B 隊觸球 4 次才把球送過網。",["四次擊球，A 隊得分","合法","重打","警告"],"每隊最多擊球 3 次（9.3.1）。"),
+ q("擊球",["9.2"],"B1 接發球時用下手墊球，球在一個動作中先碰手臂再碰到胸口。",["合法（第一次擊球的連續接觸）","連擊","持球","重打"],"球隊第一次擊球，只要不是用上手手指，同一動作中的連續接觸是允許的（9.2.2.2）。"),
+ q("擊球",["9.2"],"B1 接發球時用上手托球，球在手指間先後碰了兩下。",["連擊，A 隊得分","合法","持球","重打"],"第一次擊球若用上手手指，球不得連續碰到手指或手（9.2.2.2）。"),
+ q("擊球",["9.2"],"A1 用上手接對方強力扣球，球在手上稍微停留了一下。",["合法（防守強力扣球可短暫延長接觸）","持球","連擊","重打"],"防守強力扣球時，即使用上手，觸球可以短暫延長（9.2.2.4）。"),
+ q("擊球",["9.3"],"A2 扶著隊友 A1 的肩膀借力跳起來救球。",["輔助擊球犯規，B 隊得分","合法","重打","警告"],"場區內不得藉由隊友或任何物體支撐來擊球（9.3.2）。"),
+ q("擊球",["9.1"],"A1 快要碰到球網，A2 伸手把他拉回來。",["合法","輔助擊球犯規","觸網","警告"],"即將犯規（碰網、干擾對手等）的球員，可以被隊友攔住或拉回（9.1.3）。"),
+ q("擊球",["9.2"],"B2 用腳把球救起來。",["合法","犯規","重打","只有發球不行"],"球可以碰到身體任何部位（9.2.1）。"),
+
+ q("吊球與上手球",["13.2"],"A1 進攻時用張開的手指輕輕把球撥過網（吊球）。",["攻擊犯規，B 隊得分","合法","重打","警告"],"用張開的手指撥球，或指尖沒有併攏伸直，完成攻擊是犯規；可以用併攏伸直的指尖戳球（13.2.3）。"),
+ q("吊球與上手球",["13.2"],"A1 用併攏、伸直的指尖戳球過網。",["合法","攻擊犯規","持球","重打"],"指尖併攏且伸直完成的攻擊是合法的（13.2.3）。"),
+ q("吊球與上手球",["13.2"],"A1 用上手傳球直接把球傳過網，方向和肩膀連線不垂直（往側邊斜傳）。",["攻擊犯規，B 隊得分","合法","重打","持球"],"用上手傳球完成攻擊，方向必須與肩膀連線垂直（正前方或正後方）（13.2.5）。"),
+ q("吊球與上手球",["13.2"],"A1 想上手托給隊友，球卻被風吹得直接越過網。",["合法（是要傳給隊友）","攻擊犯規","重打","持球"],"若球員是要傳給隊友，上手傳球的方向不受與肩膀垂直的限制（13.2.5）。"),
+ q("吊球與上手球",["13.2"],"A1 面向網，用上手把球往正前方推過網。",["合法（方向與肩膀垂直）","攻擊犯規","持球","重打"],"上手過網方向與肩膀連線垂直就是合法的（13.2.5）。"),
+
+ q("攔網",["14.4"],"B1 攔網碰到球後，B 隊還可以擊球幾次？",["2 次（攔網算 1 次）","3 次","1 次","不能再擊球"],"沙灘排球的攔網觸球算一次球隊擊球，之後只剩兩次（14.4.1）。室內排球攔網不算次數。"),
+ q("攔網",["14.4"],"B1 攔網碰到球，接著 B1 自己又把球救起來。",["合法（攔網後可由任何球員擊球，包括攔網者）","連擊","四次擊球","重打"],"攔網後的第一次擊球可以由任何球員執行，包括攔網的球員（14.4）。"),
+ q("攔網",["14.2"],"B1 攔網時，球在同一個動作中連續碰到他的雙手和頭。",["合法，只算一次擊球","連擊","持球","四次擊球"],"攔網時同一動作中的連續接觸，只算一次球隊擊球（14.2）。"),
+ q("攔網",["14.5"],"B1 攔網攔到 A 隊的發球。",["攔網犯規，A 隊得分","合法","重打","警告"],"不得攔網攔對方的發球（14.5）。"),
+
+ q("球網",["11.3"],"A2 扣球落地時，身體碰到兩根標誌桿之間的球網。",["觸網犯規，B 隊得分","合法","重打","警告"],"擊球動作中（含起跳、擊球、安全落地）碰到標誌桿之間的球網，是犯規（11.3.1）。"),
+ q("球網",["11.3"],"B1 被對方扣球打進網，網子彈到 B1 身上。",["不算犯規","B 隊觸網","重打","A 隊得分"],"球打進網造成網碰到對方球員，不算犯規（11.3.3）。"),
+ q("球網",["11.2"],"B2 救球後身體從網下越到 A 隊場區，但沒有干擾 A 隊打球。",["合法","B 隊犯規","重打","警告"],"沙灘排球沒有中線；進入對方空間、場區或無障礙區，只要不干擾對方就可以（1.3.2；11.2.1）。"),
+ q("球網",["11.3"],"A1 在標誌桿外側碰到球網，當時沒有影響比賽。",["合法","觸網犯規","重打","警告"],"可以碰觸標誌桿外側的網柱、繩索或球網，只要不干擾比賽（11.3.2）。"),
+ q("球網",["11.1"],"B1 攔網時把手伸過網，在 A 隊進攻擊球之前碰到球，干擾了 A 隊。",["過網犯規，A 隊得分","合法","重打","警告"],"攔網可以伸過網觸球，但不得在對方攻擊擊球之前或同時干擾對方（11.1.1；11.4.1）。"),
+
+ q("計分與換場",["6.3"],"第一、二局打到幾分？",["21 分，須領先 2 分","25 分","15 分","18 分"],"每球得分制；第一、二局先得 21 分且領先 2 分（6.3）。"),
+ q("計分與換場",["6.3"],"1：1 時，第三局打到幾分？",["15 分，須領先 2 分","21 分","25 分","11 分"],"決勝局打到 15 分，須領先 2 分（6.3.2）。"),
+ q("計分與換場",["18.2"],"第一局什麼時候換場？",["兩隊得分加總每 7 分","每 5 分","局間","不換場"],"第一、二局每打 7 分換場，第三局每 5 分換場（18.2.1）。"),
+ q("計分與換場",["18.2"],"該換場的時候兩隊忘了換，打了 2 分後才發現。",["發現時立刻換場，已得分有效","那 2 分取消","重打這一局","判發球方失分"],"沒有在正確時間換場，發現錯誤後立刻換場（18.2.2）。"),
+ q("計分與換場",["4.3"],"球員可以穿鞋子比賽嗎？",["不行，須赤腳，除非主審允許","可以","只能穿襪子","只有國際賽不行"],"球員必須赤腳比賽，除非主審允許（4.3.2）。"),
+ q("計分與換場",["2"],"男子組的網高？",["2.43 公尺（女子 2.24 公尺）","2.24 公尺","2.20 公尺","2.35 公尺"],"網高男子 2.43 公尺、女子 2.24 公尺，與室內相同（2）。"),
+ q("計分與換場",["1.1"],"沙灘排球場的大小？",["16 × 8 公尺，沒有中線","18 × 9 公尺","16 × 9 公尺","18 × 8 公尺"],"場地 16 × 8 公尺，沒有中線（1.1.1；1.3.2）。"),
+
+ q("暫停與比賽進行",["15.2"],"每隊每局可以請幾次暫停？",["1 次，30 秒","2 次，30 秒","2 次，60 秒","不能請"],"每隊每局最多一次 30 秒暫停（15.2；15.4）。"),
+ q("暫停與比賽進行",["15.4"],"FIVB 國際賽的第一局，兩隊分數加總到 21 分時。",["技術暫停 30 秒","不暫停","兩隊各一次暫停","換場"],"FIVB、世界及正式比賽，第一、二局分數加總 21 分時有一次 30 秒技術暫停；第三局沒有（15.4.2、15.4.3）。"),
+ q("暫停與比賽進行",["15.2"],"B2 體力不支，B 隊想換人。",["不允許，沙灘排球沒有換人","可以換一次","局間可以","由主審決定"],"沙灘排球沒有換人（15.2.2）。"),
+ q("暫停與比賽進行",["17.1"],"B1 扭傷腳，可以有多少恢復時間？",["最多 5 分鐘","3 分鐘","15 分鐘","不能暫停"],"受傷球員最多有 5 分鐘恢復時間；無法回場，該隊判為不完整（17.1.2）。"),
+ q("暫停與比賽進行",["16.1"],"一球結束到主審鳴哨發球，正常情況下最多多久？",["12 秒","8 秒","20 秒","30 秒"],"正常情況下，一球結束到鳴哨發球最多 12 秒；拖延屬於延誤比賽（16.1.3）。"),
+ q("暫停與比賽進行",["4.3"],"比賽中，B 隊的教練在場邊大聲指導。",["不允許，沙灘排球比賽中不得接受場外指導","可以","暫停時以外都可以","只有國際賽不行"],"沙灘排球球員比賽中不得接受外部協助或指導（4.3）。"),
+
+ q("紀律",["16.2"],"B 隊第一次延誤比賽。",["延誤警告","延誤判罰（對方得分）","不處理","黃牌給球員"],"延誤是球隊處罰：第一次延誤警告，同場再犯為延誤判罰（對方得 1 分）（16.2）。"),
+ q("紀律",["20"],"B1 對裁判出言不遜，主審出示紅牌。",["判罰：A 隊得 1 分並取得發球權","警告","驅逐出場","取消資格"],"紅牌為不當行為判罰，對方得 1 分並取得發球權（20.3.1）。"),
+];
+
+/* ---------- 裁判手勢（FIVB 沙灘排球手勢圖） ---------- */
+const SIGNALS=[
+ ["一手手掌放在另一手垂直豎起的手指上（T 字），再指向請求的球隊","暫停"],
+ ["前臂一前一後舉起，繞身體轉動","交換場地"],
+ ["舉起五根手指，張開","延誤發球"],
+ ["舉起兩根手指，張開","連擊"],
+ ["舉起四根手指，張開","四次擊球"],
+ ["手臂與手指指向地面","界內"],
+ ["前臂垂直舉起，雙手張開，掌心朝向身體","界外"],
+ ["雙臂垂直上舉，掌心朝前","攔網犯規或掩護"],
+ ["出示黃牌","不當行為警告"],
+ ["出示紅牌","不當行為判罰"],
+];
+const FIGS={
+  "暫停":ref([{s:L0,e:[82,142],w:[114,138],p:"flat",ang:0},{s:R0,e:[168,128],w:[152,84],p:"flat",ang:-90}]),
+  "交換場地":ref([{s:L0,e:[70,120],w:[100,96],p:"open",ang:60},{s:R0,e:[170,120],w:[140,144],p:"open",ang:-120}]),
+  "延誤發球":ref([LD,{s:R0,e:[152,48],w:[157,6],p:"n5",ang:3}]),
+  "連擊":ref([LD,{s:R0,e:[152,48],w:[157,6],p:"n2",ang:3}]),
+  "四次擊球":ref([LD,{s:R0,e:[152,48],w:[157,6],p:"n4",ang:3}]),
+  "界內":ref([LD,{s:R0,e:[170,128],w:[192,166],p:"flat",ang:150}]),
+  "界外":ref([{s:L0,e:[72,120],w:[76,72],p:"open",ang:-4},{s:R0,e:[168,120],w:[164,72],p:"open",ang:4}]),
+  "攔網犯規或掩護":ref([{s:L0,e:[88,50],w:[86,6],p:"open",ang:0},{s:R0,e:[152,50],w:[154,6],p:"open",ang:0}]),
+  "不當行為警告":ref([LD,{s:R0,e:[152,48],w:[157,10],p:"card:#ffd400",ang:3}]),
+  "不當行為判罰":ref([LD,{s:R0,e:[152,48],w:[157,10],p:"card:#d42020",ang:3}]),
+};
+
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"bv:serve",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"A1",p:H(44,150)},{k:"B",lab:"B1",p:H(300,80)}],m:[{t:0,k:"star",x:44,y:156,r:6},{t:0,k:"txt",x:120,y:100,s:"A1 發球時腳踩在端線上",sz:9}]},1),q:"A1 發球擊球時，腳踩在端線上（星號）。判決？",opts:["發球失誤，換 B 隊發球","合法","重發","警告"],exp:"發球擊球時不得碰到場地，端線也算（12.4.3）。",art:["12.4"]},
+ {key:"bv:under",svg:sceneSVG({bg:"court",e:[{k:"B",lab:"B2",p:H(188,120)},{k:"A",lab:"A1",p:H(100,60)},{k:"A",lab:"A2",p:H(110,160)}],m:[{t:0,k:"star",x:188,y:120,r:6},{t:0,k:"txt",x:200,y:24,s:"B2 救球後越到 A 隊場區，沒有干擾",sz:9}]},1),q:"B2 救球後身體越過網下進到 A 隊場區（星號），沒有干擾 A 隊打球。判決？",opts:["合法","B 隊犯規","重打","警告"],exp:"沙灘排球沒有中線；不干擾對方就可以進入對方場區（11.2.1）。",art:["11.2"]},
+];
+
+/* ---------- 動畫片段 ---------- */
+const CLIPS=[
+ {key:"bvc:block",q:"俯視視角。B1 攔網碰到球後，數數看 B 隊又碰了幾次球。判決？",opts:["四次擊球（攔網算一次），A 隊得分","合法","重打","連擊"],exp:"沙灘排球攔網算一次擊球，之後只剩兩次（14.4.1）。",art:["14.4"],
+  c:{bg:"court",dur:4.4,e:[{k:"B",lab:"B1",p:H(210,90)},{k:"B",lab:"B2",p:H(300,140)},{k:"ball",p:[[0,212,92],[1,296,136],[2,214,96],[3,296,136],[4.4,110,110]]}],
+   m:[{t:0,k:"num",x:230,y:70,s:"1"},{t:1,k:"num",x:316,y:160,s:"2"},{t:2,k:"num",x:234,y:76,s:"3"},{t:3,k:"num",x:316,y:166,s:"4"}],caps:[[0,1,"B1 攔網觸球"],[1,3,"B2、B1、B2 接著傳"],[3,4.4,"才把球打過網"]]}},
+ {key:"bvc:serve",q:"俯視視角。A1 發球，看球怎麼過網。判決？",opts:["有效，比賽繼續","重發","發球失誤","B 隊得分"],exp:"發球碰網但完全從過網區通過，就是有效發球（12.6.2.1）。",art:["12.6"],
+  c:{bg:"court",dur:2.6,e:[{k:"A",lab:"A1",p:H(30,110)},{k:"B",lab:"B1",p:H(320,120)},{k:"ball",p:[[0,36,110],[1.2,200,104],[2.6,290,80]]}],
+   m:[{t:1.2,k:"star",x:200,y:104,r:5}],caps:[[0,1.2,"A1 發球"],[1.2,1.6,"球擦到網"],[1.6,2.6,"落向 B 隊場內"]]}},
+];
+
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "1.1":{t:"場地",s:["16 × 8 公尺，沙地；無障礙區至少 3 公尺（國際賽 5～6 公尺）。","沒有中線（1.3.2）。"]},
+ "2":{t:"球網",s:["網高男子 2.43 公尺、女子 2.24 公尺；兩側有標誌桿。"]},
+ "4.3":{t:"裝備與指導",s:["球員須赤腳，除非主審允許；比賽中不得接受場外指導。"]},
+ "6.3":{t:"計分",s:["每球得分；前兩局 21 分、第三局 15 分，都須領先 2 分；三局兩勝。"]},
+ "9.1":{t:"隊友協助",s:["不得藉隊友或物體支撐來擊球；但可以拉住快要犯規的隊友。"]},
+ "9.2":{t:"擊球特性",s:["身體任何部位都可觸球；不得接住或拋球。","第一次擊球若非上手手指，同一動作中的連續接觸可以；上手手指不行。","防守強力扣球時，上手觸球可短暫延長。"]},
+ "9.3":{t:"擊球犯規",s:["四次擊球、輔助擊球、持球、連擊。"]},
+ "11.1":{t:"伸手過網",s:["攔網可伸手過網，但不得在對方攻擊前干擾；攻擊後手可以過網。"]},
+ "11.2":{t:"進入對方空間",s:["可以進入對方空間、場區或無障礙區，只要不干擾對方。"]},
+ "11.3":{t:"觸網",s:["擊球動作中碰到標誌桿間的球網是犯規；標誌桿外不算；被打進網的球讓網碰到人不算。"]},
+ "12.2":{t:"發球順序",s:["發球方得分原人續發；接發方得分取得發球權，由上次沒發的人發。"]},
+ "12.4":{t:"發球執行",s:["只能拋一次；擊球或起跳時不得碰到場地（含端線）。","鳴哨後 5 秒內擊球；鳴哨前發球取消重發；拋起後落地算已發球。"]},
+ "12.5":{t:"掩護",s:["發球方不得揮手、跳動或左右移動擋住對方視線；發球時不得把手舉過頭。"]},
+ "12.6":{t:"發球犯規",s:["發球碰到己方球員、沒有完全從過網區通過、出界、越過掩護。碰網但有過網則有效。"]},
+ "13.2":{t:"攻擊犯規",s:["在對方空間擊球、打出界。","用張開的手指撥球（吊球），或指尖沒有併攏伸直。","對方發球高於網時直接攻擊回去。","上手傳球過網方向未與肩膀垂直（要傳給隊友時除外）。"]},
+ "14.2":{t:"攔網觸球",s:["同一動作中的連續觸球只算一次。"]},
+ "14.4":{t:"攔網的結果",s:["攔網觸球算一次球隊擊球，之後只剩兩次；攔網後任何人都可以擊球。"]},
+ "14.5":{t:"攔網犯規",s:["攔對方發球等。"]},
+ "15.2":{t:"暫停與換人",s:["每隊每局一次 30 秒暫停；沒有換人。"]},
+ "15.4":{t:"技術暫停",s:["FIVB、世界及正式比賽，第一、二局分數加總 21 分時 30 秒技術暫停；第三局沒有。"]},
+ "16.1":{t:"延誤",s:["一球結束到鳴哨發球最多 12 秒。"]},
+ "16.2":{t:"延誤罰則",s:["第一次延誤警告，再犯延誤判罰（對方得分）。"]},
+ "17.1":{t:"受傷",s:["最多 5 分鐘恢復時間；無法回場判為不完整。"]},
+ "18.2":{t:"換場",s:["第一、二局每 7 分換場，第三局每 5 分；忘了換場，發現時立即更正。"]},
+ "20":{t:"不當行為",s:["黃牌警告；紅牌判罰（對方得 1 分並取得發球權）；紅黃牌同手驅逐出場；分開出示取消資格。"]},
+ "sig":{t:"裁判手勢",s:["與室內排球大致相同；延誤發球舉五根手指（室內為八根）。"]},
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

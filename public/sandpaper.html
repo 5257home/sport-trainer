@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>砂板桌球裁判判決訓練器</title>
+<meta name="description" content="基本規則依桌球規則（ITTF／桌協），賽制與球拍依國際砂板賽">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="砂板桌球裁判判決訓練器">
+<meta property="og:description" content="基本規則依桌球規則（ITTF／桌協），賽制與球拍依國際砂板賽">
+<meta property="og:url" content="https://sport-trainer.pages.dev/sandpaper.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f7f3ee;--panel:#ffffff;--panel2:#efe6da;--line:#dccdb8;--ink:#2a1f14;--mute:#6a5a48;--orange:#a0642c;--orange2:#7d4c1f;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(160,100,44,.12),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#c9a36b"/><circle cx="14" cy="15" r="1" fill="#8a6a3a"/><circle cx="22" cy="12" r="1" fill="#8a6a3a"/><circle cx="26" cy="22" r="1" fill="#8a6a3a"/><circle cx="16" cy="25" r="1" fill="#8a6a3a"/><circle cx="21" cy="19" r="1" fill="#8a6a3a"/><rect x="26" y="26" width="6" height="18" rx="3" fill="#8a5a34" transform="rotate(-45 29 35)"/><circle cx="38" cy="10" r="5" fill="#fff" stroke="#bbb"/></svg></div>
+    <div style="flex:1">
+      <h1>砂板桌球裁判判決訓練器</h1>
+      <p class="sub">基本規則依桌球規則（ITTF／桌協），賽制與球拍依國際砂板賽</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。台灣目前沒有砂板桌球協會，也沒有公告的砂板規則：發球、還擊、重發、得失分等基本規定依桌球規則（中華民國桌球協會 115 年規則／ITTF）；15 分制、雙倍分、統一球拍等砂板賽制，依國際砂板賽（World Championship of Ping Pong）的慣例整理，國內各賽事規程可能不同，請以賽會規程為準。圖片與動畫為示意圖。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">桌球規則重點 + 國際砂板賽制</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="rules/cttta-table-tennis-rules-115.pdf"><b>115 年中華民國桌球規則</b><span>中華民國桌球協會公告版（本站存檔）</span></a><a class="doc" href="rules/laws-of-table-tennis-2026-27.pdf"><b>The Laws of Table Tennis 2026–27</b><span>ITTF 規則原文（英文）</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+/* ===================== 砂板桌球內容包（桌球規則 + 國際砂板賽制，自行改寫） ===================== */
+const SPORT={
+  id:"sandpaper", name:"砂板桌球", storeKey:"refTrainer:sandpaper:",
+  title:"砂板桌球裁判判決訓練器", sub:"基本規則依桌球規則（ITTF／桌協），賽制與球拍依國際砂板賽",
+  uniform:{shirt:"#3a3f8f",shirtD:"#22265a",pants:"#20232b",collar:"#e6e6e6",badge:"#e6e6e6",floor:"#7a2e2e",floor2:"#5f2222"},
+  artLabel:a=>a==="sig"?"裁判手勢":a.startsWith("SP")?"砂板賽制 "+a.slice(2):a.startsWith("3.")?"規程 "+a:"規則 "+a,
+  sigArt:["sig"],
+  cats:["砂板賽制","砂板球拍","發球","還擊與得失分","重發","行為與比賽進行"],
+  calls:["得分（A）","得分（B）","重發","發球違例","雙倍分","擦網（重發）","阻擋","連擊","移動球台","不執球手觸台","觸網","黃牌","黃紅牌（罰分）","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，選出得分、重發或違例判決"},
+   {id:"sp",kind:"cat",cats:["砂板賽制","砂板球拍"],ic:"🟫",name:"砂板特有規定",desc:"15 分制、雙倍分、統一球拍"},
+   {id:"serve",kind:"cat",cats:["發球"],ic:"🏓",name:"發球專練",desc:"拋球高度、遮擋、掌心、發球位置"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球台圖、發球特寫與手勢圖做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"sig",kind:"sig",ic:"✋",name:"裁判手勢",desc:"看手勢描述，說出代表的判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"桌球規則重點加上砂板賽制"},
+  ],
+  docsInline:`台灣沒有砂板桌球協會或專屬規則。基本規則請見 <a href="rules/cttta-table-tennis-rules-115.pdf">115 年中華民國桌球規則</a>；砂板賽制依國際砂板賽（World Championship of Ping Pong）慣例整理，各賽事規程可能不同。`,
+  overlays:{},
+};
+
+/* ---------- 球台（俯視，1 公尺 = 100 單位） ---------- */
+const TTABLE=`<rect width="400" height="240" fill="#1a1613"/><rect x="10" y="10" width="380" height="220" fill="#7a2e2e" opacity=".55"/>
+ <rect x="63" y="44" width="274" height="152.5" fill="#1d4f8c" stroke="#fff" stroke-width="2"/>
+ <line x1="63" y1="120.25" x2="337" y2="120.25" stroke="#fff" stroke-width="1"/>
+ <line x1="200" y1="34" x2="200" y2="206" stroke="#e8e8e8" stroke-width="4"/>
+ <text x="130" y="224" font-size="9" fill="#ddd" text-anchor="middle">A 方</text><text x="270" y="224" font-size="9" fill="#ddd" text-anchor="middle">B 方</text>`;
+const TSIDE=`<rect width="400" height="260" fill="#1a1613"/><rect x="0" y="240" width="400" height="20" fill="#7a2e2e"/>
+ <rect x="63" y="150" width="274" height="6" fill="#1d4f8c" stroke="#fff"/><line x1="200" y1="135" x2="200" y2="150" stroke="#e8e8e8" stroke-width="3"/>
+ <line x1="80" y1="156" x2="80" y2="240" stroke="#555" stroke-width="4"/><line x1="320" y1="156" x2="320" y2="240" stroke="#555" stroke-width="4"/>
+ <line x1="63" y1="30" x2="63" y2="240" stroke="#ffd166" stroke-dasharray="3 5" opacity=".5"/><text x="58" y="26" font-size="9" fill="#ffd166" text-anchor="end">端線延長</text>
+ <text x="130" y="20" font-size="11" fill="#a99d90" text-anchor="middle">A 方（發球）</text><text x="280" y="20" font-size="11" fill="#a99d90" text-anchor="middle">B 方</text>`;
+SPORT.bg={
+  table:{vb:"0 0 400 240",svg:TTABLE,pr:9,br:4,ball:"#ffffff"},
+  side:{vb:"0 0 400 260",svg:TSIDE,pr:9,br:4,ball:"#ffffff"},
+};
+
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("砂板賽制",["SP1"],"砂板桌球一局打到幾分？",["15 分","11 分","21 分","7 分"],"國際砂板賽每局打到 15 分，不同於一般桌球的 11 分。"),
+ q("砂板賽制",["SP1"],"一局比數 14:14。",["下一分得分者勝這一局（不必領先 2 分）","須領先 2 分才勝","先得 16 分者勝","加賽一局"],"砂板賽制沒有「平分（deuce）」：14 平時，下一分決定勝負。"),
+ q("砂板賽制",["SP1"],"一場比賽通常怎麼決定勝負？",["三局兩勝","五局三勝","七局四勝","一局定勝負"],"國際砂板賽一場打三局兩勝；各賽事規程可能不同。"),
+ q("砂板賽制",["SP2"],"一局中，發球權多久換一次？",["每 2 分換發一次","每 1 分換發","每 5 分換發","贏球方繼續發"],"和桌球一樣每 2 分換發一次；14 平時只剩最後一分。"),
+ q("砂板賽制",["SP3"],"什麼是「雙倍分」（Double Point）？",["選手宣告後，下一分的勝方得 2 分","下一分發球方得 2 分","贏兩分才算一分","對手失誤時多得 1 分"],"選手可以宣告雙倍分，該分的勝方（不論是誰）得 2 分，所以宣告者也可能一次失 2 分。"),
+ q("砂板賽制",["SP3"],"A 已經在第一局用過雙倍分，第三局想再用一次。",["不可以，一場比賽每人只能用一次","可以，每局一次","可以，只要對手同意","可以，決勝局不限次數"],"雙倍分一場比賽只能用一次。"),
+ q("砂板賽制",["SP3"],"B 在 A 發球時宣告雙倍分。",["不可以，只能在自己發球時宣告","可以","可以，但只算 1.5 分","可以，但要先告訴裁判長"],"雙倍分只能在自己發球的那一分宣告。"),
+ q("砂板賽制",["SP3"],"一局剛開始、比數 0:0，發球員宣告雙倍分。",["不可以，0:0 時不能使用","可以","可以，但只能在第一局","可以，但對手也能同時宣告"],"雙倍分不能在 0:0 時使用。"),
+ q("砂板賽制",["SP3"],"比數 13:10，發球員想宣告雙倍分。",["不可以，局末（一方已達 13 分以後）不能使用","可以","可以，但只在落後時","可以，但只能是決勝局"],"雙倍分不能在局末使用；國際砂板賽的規定是比數到 13 分以後就不能用。"),
+ q("砂板賽制",["SP3"],"A 宣告雙倍分，結果這一分由 B 贏得。",["B 得 2 分","B 得 1 分","重發","A 失去發球權但不失分"],"雙倍分的那一分，勝方得 2 分，不論是誰宣告。"),
+ q("砂板球拍",["SP4"],"選手帶自己最順手的砂板拍來比賽。",["不可以，須使用主辦單位提供的統一球拍","可以","可以，只要表面是砂紙","可以，只要對手同意"],"國際砂板賽所有選手使用主辦單位提供、完全相同的砂紙球拍，比的是技術而不是器材。"),
+ q("砂板球拍",["SP4"],"砂板球拍的擊球面是什麼？",["木製底板兩面貼砂紙，沒有海綿和膠皮","一面膠皮一面砂紙","海綿加砂紙","光滑木板"],"砂板拍是木板貼砂紙，不用海綿和膠皮，所以球的旋轉和速度都比一般桌球小，來回球數較多。"),
+ q("砂板球拍",["SP4"],"比賽中選手的砂板拍砂紙破損、無法使用。",["向裁判報告，改用主辦單位提供的另一支同款球拍","繼續用到局末","改用自己的膠皮拍","判失分"],"球拍意外損壞到無法使用時可以更換，砂板賽要換成主辦單位提供的同款球拍。"),
+ q("砂板球拍",["2.3"],"砂板桌球用什麼球？",["和一般桌球相同：直徑 40 公釐、2.7 公克","較重的 3 公克球","直徑 44 公釐的大球","軟式海綿球"],"球和一般桌球相同。"),
+ q("發球",["2.6"],"發球員把球放在彎曲的手指上，而不是張開的掌心。",["發球違例（對方得分）","合法","重發","只要拋高就合法"],"發球開始時，球須靜止放在不執拍手張開的掌心上。"),
+ q("發球",["2.6"],"發球員拋球只離開掌心約 8 公分就擊球。",["發球違例","合法","重發","警告即可，不罰分"],"球須近乎垂直向上拋起，離開掌心後至少上升 16 公分。"),
+ q("發球",["2.6"],"發球員把球斜向拋往自己身體前方，並讓球帶著旋轉。",["發球違例","合法，只要高於 16 公分","重發","警告"],"拋球須近乎垂直、不得施加旋轉。"),
+ q("發球",["2.6"],"發球員在球還沒落下時，就在上升途中擊球。",["發球違例","合法","重發","警告"],"球須拋起後在下落時才被擊打，且下落前不得碰到任何東西。"),
+ q("發球",["2.6"],"發球時，擊球瞬間球在球台端線前方（球台上方）。",["發球違例","合法","重發","只要越網就合法"],"擊球前，球須一直在比賽台面以上，並在發球員的端線之後。"),
+ q("發球",["2.6"],"發球員用身體和不執拍手臂把球擋住，接發球員看不到擊球的瞬間。",["發球違例","合法","重發","接發球員得重發"],"球從拋起到擊球，不得被發球員或其雙打搭檔的身體或衣物遮擋，使接發球員看不到。"),
+ q("發球",["2.6"],"球拋起後，發球員的不執拍手臂沒有移開，停在球和球網之間。",["發球違例","合法","重發","警告"],"球拋出後，發球員的不執拍手臂須立即移出球與球網之間的空間。"),
+ q("發球",["2.6"],"主審對發球員的發球動作有疑慮，這是本場第一次。",["可以警告，不判失分；之後同一球員或搭檔不明確合法的發球都判違例","直接判發球違例","不處理","判重發並扣一分"],"主審或副裁判對發球合法性有疑慮時，第一次可以警告；之後該球員或其雙打搭檔不明確合法的發球，都判不正確。"),
+ q("發球",["2.6"],"雙打發球，球先落在發球方的右半區，再落在接發球方的左半區。",["發球違例","合法","重發","只要過網就合法"],"雙打發球須先觸及發球方的右半區，再觸及接發球方的右半區。"),
+ q("發球",["2.6"],"肢體障礙的選手無法完全依規定拋球。",["主審可以放寬發球要求","一律判違例","須改由隊友發球","不能參賽"],"主審可因選手的身體障礙，放寬正確發球的要求。"),
+ q("還擊與得失分",["2.7"],"還擊的球擦到球網上緣後，落在對方台面上。",["合法，比賽繼續","重發","失分","違例"],"對打中，球可以觸及球網裝置後落在對方台面；只有發球擦網才是重發。"),
+ q("還擊與得失分",["2.7"],"球打到對方球台的邊緣（上緣稜角）。",["合法，打球方得分機會繼續（好球）","界外","重發","由副裁判決定"],"球台台面包括上緣邊；打到側面（邊緣以下）才不算。"),
+ q("還擊與得失分",["2.10"],"A 回擊的球還在對方台面上方、還沒落到 B 的台面，B 就在台面上方把球擋住。",["B 阻擋，A 得分","合法截擊","重發","B 得分"],"對方擊來的球在台面上方或朝台面移動、尚未觸及己方台面前，被球員或其衣著觸及，屬阻擋，對方得分。"),
+ q("還擊與得失分",["2.10"],"對打中，球員的不執拍手按到球台台面。",["對方得分","合法","重發","警告"],"不執拍手觸及比賽台面，對方得分。"),
+ q("還擊與得失分",["2.10"],"球員回球時身體撞到球台，使球台移動。",["對方得分","合法","重發","警告"],"比賽中移動比賽台面，對方得分。"),
+ q("還擊與得失分",["2.10"],"球員回球後，球拍碰到球網。",["對方得分","合法，球已打出","重發","警告"],"球員或其穿戴物觸及球網裝置，對方得分。"),
+ q("還擊與得失分",["2.5","2.10"],"球打到球員握拍手的手指（手腕以下），然後過網落在對方台面。",["合法，算有效還擊","失分","重發","連擊"],"擊球時球觸及執拍手手腕以下部位，視為以球拍擊球。"),
+ q("還擊與得失分",["2.10"],"球員一次揮拍中故意連擊兩次。",["對方得分","合法","重發","警告"],"故意連續擊球兩次以上，對方得分。"),
+ q("還擊與得失分",["2.10"],"球越過球網後，碰到裁判桌再落地，對方還沒碰到球。",["擊球方失分（球未觸及對方台面）","重發","擊球方得分","繼續比賽"],"還擊的球須觸及對方台面；球在被對方擊打前觸及球網裝置以外的任何東西，擊球方失分。"),
+ q("重發",["2.9"],"發球擦網後落在對方正確的台面上。",["重發","發球方失分","合法","接發球方失分"],"發球觸及球網裝置，其他部分都正確時，判重發。"),
+ q("重發",["2.9"],"發球擦網後，被接發球員在落台前擋到。",["重發","接發球員失分","發球方失分","合法"],"發球觸網，且接發球員或其搭檔阻擋了球，判重發。"),
+ q("重發",["2.9"],"接發球員還沒準備好，發球員就發球，接發球員也沒有試圖還擊。",["重發","發球方得分","接發球方失分","警告"],"接發球員未準備好且未試圖還擊時，判重發。"),
+ q("重發",["2.9"],"對打中，隔壁球台的球滾進來干擾。",["重發","繼續比賽","干擾到的一方失分","由選手決定"],"因選手無法控制的干擾而無法依規定比賽時，判重發。"),
+ q("行為與比賽進行",["2.14"],"比賽中發現發球順序錯了，已經打了幾分。",["立即中止並依當時比數更正順序，之前的得分有效","重打這幾分","重賽該局","判錯發的一方失分"],"發球、接發球順序或方位錯誤時，一經發現即中止更正，發現前的得分都有效。"),
+ q("行為與比賽進行",["3.5"],"選手可以在什麼時候擦汗？",["從每局開始起每 6 分後，以及決勝局交換方位時","任何時候","只有局間","每 3 分"],"國際比賽規程：只能在每局開始後每 6 分，以及決勝局交換方位時，短暫擦汗。"),
+ q("行為與比賽進行",["3.5"],"選手在一場比賽中可以請幾次暫停？",["一次，最長 1 分鐘","每局一次","兩次，每次 30 秒","不能請暫停"],"國際比賽規程：每位選手或每對組合，每場個人賽可請一次最長 1 分鐘的暫停。"),
+ q("行為與比賽進行",["3.5"],"教練在回合與回合之間（球不在比賽中）給選手指導。",["合法，只要不延誤比賽","違規，只能在局間指導","違規，只能在暫停時","直接黃牌"],"國際比賽規程：除對打中以外，選手可以在任何時間接受指導，但不得延誤比賽。"),
+ q("行為與比賽進行",["3.5"],"教練在對打進行中大聲指導。",["第一次出示黃牌警告；再犯出示紅牌並令其離開比賽區","合法","直接紅牌","判選手失分"],"不合法的指導：第一次黃牌警告，同一場再犯出示紅牌並令其離開比賽區。"),
+ q("行為與比賽進行",["3.5"],"選手第一次做出不良行為（例如故意摔拍），主審怎麼處理？",["出示黃牌警告","直接判對方得 1 分","直接判對方得 2 分","取消資格"],"不良行為：第一次黃牌警告；第二次判對方得 1 分（黃牌加紅牌）；第三次判對方得 2 分；再犯報告裁判長。"),
+ q("行為與比賽進行",["3.5"],"選手已被黃牌警告後，又再次不良行為。",["判對方得 1 分（出示黃牌與紅牌）","再黃牌一次","判對方得 2 分","直接取消資格"],"第二次不良行為判對方得 1 分，以黃牌加紅牌表示。"),
+];
+
+/* ---------- 特寫圖 ---------- */
+const tossImg=(top,lab)=>`<svg viewBox="0 0 300 260"><rect width="300" height="260" fill="#1a1613"/>
+ <rect x="40" y="200" width="220" height="10" fill="#1d4f8c" stroke="#fff"/>
+ <path d="M90,196 Q110,186 140,190 L150,198 L92,202 Z" fill="#e6b48a" stroke="#6e4329"/>${txt(120,226,"張開的掌心",10,"#ddd")}
+ <line x1="200" y1="${top}" x2="200" y2="184" stroke="#ffd166" stroke-dasharray="4 4"/>
+ <circle cx="120" cy="${top}" r="7" fill="#fff" stroke="#999"/><circle cx="120" cy="182" r="7" fill="none" stroke="#999" stroke-dasharray="2 2"/>
+ <line x1="120" y1="174" x2="120" y2="${top+9}" stroke="#ffd166" stroke-width="2" marker-end="url(#ah)"/>${DEFS}
+ ${txt(240,(top+184)/2,lab,12,"#ffd166")}<text x="150" y="250" font-size="10" fill="#a99d90" text-anchor="middle">（虛線為球離開掌心後上升的高度）</text></svg>`;
+const TCLOSE={
+  toss8:tossImg(150,"約 8 公分"),
+  toss20:tossImg(60,"約 20 公分"),
+  edge:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#1a1613"/><rect x="40" y="90" width="320" height="16" fill="#1d4f8c" stroke="#fff" stroke-width="2"/><rect x="40" y="106" width="320" height="40" fill="#14365f"/>${txt(200,80,"台面",12)}${txt(200,132,"球台側面",11,"#a99d90")}<circle cx="358" cy="84" r="7" fill="#fff" stroke="#999"/>${txt(330,60,"球打到台面最外緣稜角",10,"#ffd166")}</svg>`,
+};
+
+/* ---------- 裁判手勢 ---------- */
+const SIGNALS=[
+ ["主審舉起靠近得分一方的手，上臂水平、前臂垂直","得分"],
+ ["主審舉手過頭","重發／暫停比賽"],
+ ["出示黃牌","警告"],
+ ["同時出示黃牌與紅牌","罰分"],
+ ["出示紅牌","令教練離開比賽區（或報告裁判長）"],
+];
+const FIGS={
+  "得分":ref([LD,{s:R0,e:[178,94],w:[178,52],p:"flat",ang:0}]),
+  "重發／暫停比賽":ref([LD,{s:R0,e:[152,48],w:[157,6],p:"flat",ang:3}]),
+  "警告":ref([LD,{s:R0,e:[152,48],w:[157,10],p:"card:#ffd400",ang:3}]),
+  "罰分":ref([{s:L0,e:[88,48],w:[83,10],p:"card:#ffd400",ang:-3},{s:R0,e:[152,48],w:[157,10],p:"card:#d42020",ang:3}]),
+};
+
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"sp:toss8",svg:TCLOSE.toss8,q:"發球拋球的高度如圖。判決？",opts:["發球違例","合法","重發","只給警告"],exp:"球離開掌心後須至少上升 16 公分。",art:["2.6"]},
+ {key:"sp:toss20",svg:TCLOSE.toss20,q:"發球拋球的高度如圖（近乎垂直、沒有旋轉）。只看拋球高度，判決？",opts:["合法","發球違例","重發","警告"],"exp":"上升超過 16 公分，高度合法。",art:["2.6"]},
+ {key:"sp:edge",svg:TCLOSE.edge,q:"球落在球台的位置如圖：打到台面最外緣的稜角。判決？",opts:["好球（落在台面上）","出界","重發","由選手協商"],exp:"台面的上緣邊屬於比賽台面；打到側面（邊緣以下）才不算。",art:["2.7"]},
+ {key:"sp:dbl",svg:sceneSVG({bg:"table",e:[{k:"A",lab:"A1",p:H(48,160)},{k:"B",lab:"B1",p:H(352,90)}],m:[{t:0,k:"txt",x:200,y:24,s:"雙打發球路線",sz:11},{t:0,k:"arrow",x:56,y:156,x2:130,y2:160},{t:0,k:"arrow",x:132,y:158,x2:270,y2:165},{t:0,k:"star",x:130,y:160,r:6},{t:0,k:"star",x:270,y:165,r:6}]}),q:"雙打發球，球的第一、第二落點如圖（A 方從左側發球，中間白線把台面分成左右半區）。判決？",opts:["發球違例：第二落點不在接發球方的右半區","合法","重發","擦網重發"],exp:"雙打發球須先落在發球方右半區，再落在接發球方右半區。第一落點（A 方面向球網的右手邊、下半區）正確；但 B 方面向球網時，下半區是他們的左半區，所以第二落點錯了。",art:["2.6"]},
+];
+
+/* ---------- 動畫片段 ---------- */
+const CLIPS=[
+ {key:"spc:obs",q:"側面視角。A 回球後，注意 B 觸球時球是否已經在 B 的台面彈地。判決？",opts:["B 阻擋，A 得分","合法截擊","重發","B 得分"],exp:"對方擊來的球還在台面上方、尚未觸及己方台面就被擋到，屬阻擋。",art:["2.10"],
+  c:{bg:"side",dur:2.4,e:[{k:"A",lab:"A",p:H(40,150)},{k:"B",lab:"B",p:[[0,350,150],[1.0,316,118],[2.4,316,118]]},
+   {k:"ball",p:[[0,60,140],[0.6,180,110],[1.0,300,118],[1.6,220,60],[2.4,190,30]]}],
+   m:[{t:1.0,k:"star",x:300,y:118,r:8}],caps:[[0,0.6,"A 回球"],[1.0,1.6,"B 在台面上方觸球（球還沒彈地）"]]}},
+ {key:"spc:serve",q:"側面視角，A 發球。注意擊球的瞬間，球在端線（黃色虛線）的哪一側。判決？",opts:["發球違例","合法","重發","警告"],exp:"擊球前，球須一直在端線之後、比賽台面以上；圖中擊球時球已在端線前方（台面上方）。",art:["2.6"],
+  c:{bg:"side",dur:2.8,e:[{k:"A",lab:"A",p:[[0,40,140],[1.6,58,132],[2.8,58,132]]},
+   {k:"ball",p:[[0,52,138],[0.8,52,60],[1.4,74,120],[1.6,78,134],[1.9,140,148],[2.3,260,148],[2.8,320,120]]}],
+   m:[{t:1.6,k:"star",x:78,y:134,r:7}],caps:[[0,0.8,"A 拋球"],[0.9,1.5,"球落下"],[1.6,2.0,"擊球"],[2.0,2.8,"球彈過網"]]}},
+];
+
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "SP1":{t:"砂板賽制：局與場",s:["每局 15 分。","沒有平分：14 平時，下一分得分者勝這一局。","一場三局兩勝（各賽事規程可能不同）。"]},
+ "SP2":{t:"砂板賽制：發球輪換",s:["每 2 分換發一次。","其餘發球規定與一般桌球相同。"]},
+ "SP3":{t:"砂板賽制：雙倍分",s:["每位選手一場比賽可以宣告一次雙倍分。","只能在自己發球的那一分宣告。","0:0 以及局末（比數到 13 分以後）不能使用。","該分的勝方得 2 分，不論誰宣告。"]},
+ "SP4":{t:"砂板球拍",s:["木製底板兩面貼砂紙，沒有海綿和膠皮。","所有選手使用主辦單位提供、完全相同的球拍。","意外損壞到無法使用時，換成主辦單位提供的同款球拍。"]},
+ "2.3":{t:"球",s:["直徑 40 公釐、重 2.7 公克，塑膠材質，白色或橙色、霧面。"]},
+ "2.5":{t:"定義",s:["擊球時球觸及執拍手手腕以下部位，視為以球拍擊球。","阻擋：對方擊來的球在台面上方或朝台面移動、尚未觸及己方台面前，被球員或其穿戴物觸及。"]},
+ "2.6":{t:"發球",s:["球須靜止放在不執拍手張開的掌心上。","近乎垂直向上拋起、不加旋轉，離開掌心後至少上升 16 公分，下落時才擊球。","擊球前，球須在比賽台面以上、發球員端線之後，且不得被遮擋，使接發球員看不到。","球拋出後，不執拍手臂須立即移出球與球網之間的空間。","球須先落在己方台面，再直接落在對方台面；雙打須右半區對右半區。","主審或副裁判有疑慮時，第一次可以警告；之後該球員或其搭檔不明確合法的發球都判不正確。","主審可因選手的身體障礙放寬要求。"]},
+ "2.7":{t:"還擊",s:["發球或還擊的球，須直接或觸及球網裝置後，落在對方台面。","台面包括上緣邊；側面不算。"]},
+ "2.9":{t:"重發",s:["發球觸及球網裝置而其他都正確，或被接發球方阻擋。","接發球員未準備好且未試圖還擊。","因選手無法控制的干擾而無法依規定比賽。","主審或副裁判中止比賽（例如更正順序、實施輪換發球法、警告或處罰）。"]},
+ "2.10":{t:"得分",s:["對方未能正確發球或還擊。","球在被對方擊打前觸及球網裝置以外的任何東西。","阻擋、故意連擊。","移動比賽台面、觸及球網裝置、不執拍手觸及比賽台面。"]},
+ "2.14":{t:"順序錯誤",s:["發現發球、接發球或方位錯誤時，立即中止並更正，發現前的得分都有效。"]},
+ "3.5":{t:"國際比賽規程：比賽進行與行為",s:["擦汗：每局開始後每 6 分，以及決勝局交換方位時。","暫停：每場個人賽每位選手或每對組合一次，最長 1 分鐘。","指導：對打中以外的時間都可以，但不得延誤比賽；不合法指導第一次黃牌，再犯紅牌並離開比賽區。","選手不良行為：第一次黃牌；第二次對方得 1 分（黃牌加紅牌）；第三次對方得 2 分；再犯報告裁判長。"]},
+ "sig":{t:"裁判手勢",s:["得分：舉起靠近得分方的手。","重發：舉手過頭。","黃牌警告；黃牌加紅牌罰分；紅牌令教練離開比賽區。"]},
+};
+
+/* ===================== 共用：訓練器邏輯 ===================== */
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

@@ -49,6 +49,9 @@
       D("bwf-laws-2027.pdf", "BWF Laws of Badminton（2027/1/4 起）", "新版規則全文（英文），改為 3×15 分制", 15, 0.6, "https://extranet.bwf.sport/docs/document-system/81/1466/1470/Section%204.1%20-%20Laws%20of%20Badminton%20-%20Effective%2004%20January%202027%20V2.pdf", "BWF"),
       D("bwf-itto-2026.pdf", "BWF Instructions to Technical Officials", "給裁判與司線的執法指引（英文），2026/10/23 起", 48, 1.0, "https://extranet.bwf.sport/docs/document-system/81/1466/1470/Section%204.1.1%20-%20Instructions%20to%20Technical%20Officials%20(ITTO)%20-%20Effective%2023%20October%202026%20V1.0.pdf", "BWF"),
     ]},
+    beachVolleyball: { ic: "🏖️", name: "沙灘排球", docs: [
+      D("fivb-beach-volleyball-rules-2025-2028.pdf", "FIVB Official Beach Volleyball Rules 2025–2028", "沙灘排球規則全文（英文），中華民國排球協會官網「沙灘排球規則」頁公告；中文版須向協會購買", 72, 5.1, "https://www.ctvba.org.tw/article/6/%E6%B2%99%E7%81%98%E6%8E%92%E7%90%83%E8%A6%8F%E5%89%87", "中華民國排球協會（FIVB 規則）"),
+    ]},
     tabletennis: { ic: "🏓", name: "桌球", docs: [
       D("cttta-table-tennis-rules-115.pdf", "115 年中華民國桌球規則（公告版）", "中華民國桌球協會，民國 115 年版。原檔 52 MB，本站轉成灰階壓縮版以便手機開啟，原檔請見出處", 48, 5.6, "https://www.cttta.org.tw/download.asp", "中華民國桌球協會"),
       D("laws-of-table-tennis-2026-27.pdf", "The Laws of Table Tennis 2026–27", "國際桌總 2026 規則第 2 章原文（英文）", 7, 0.3, "https://www.tabletennisengland.co.uk/content/uploads/2026/07/Laws-of-Table-Tennis-2026-27.pdf", "英格蘭桌球協會轉載 ITTF 條文"),
@@ -123,7 +126,7 @@
     "badminton": "badminton", "tabletennis": "tabletennis", "tennis": "tennis", "pickleball": "pickleball",
     "handball": "handball", "icehockey": "icehockey", "woodball": "woodball",
     "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
-    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "footvolley": "footvolley",
+    "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "beach-volleyball": "beachVolleyball", "sandpaper": "tabletennis", "footvolley": "footvolley",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file
