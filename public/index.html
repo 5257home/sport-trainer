@@ -243,12 +243,16 @@ function openFav(){
   document.getElementById("favOk").onclick=()=>{favs=sel;LS("refHub:favs",JSON.stringify([...favs]));LS("refHub:favsAt",String(Date.now()));favPush();const has=[...favs].some(b=>seen.has(b));grp=has?"fav":"all";LS("refHub:grp",grp);d.hidden=true;draw()};
   d.hidden=false;
 }
+{const _d=draw;draw=function(){_d();if(window.drawNR)drawNR()}}
 draw();
 /* 新規則專區：各頁的新規則模式（網址加 ?mode= 直接開始） */
 const NEW_RULES=[["basketball","new26","🏀 籃球 FIBA 2026","投籃動作、擾亂犯規、重播等"],["football","new2627","⚽ 足球 IFAB 2026/27","今年競賽規則的修訂"],
   ["volleyball","new25","🏐 排球 FIVB 2025–2028","新週期的規則修訂"],["softball-intl","new26","🥎 壘球 WBSC 2026–2029","國際規則新週期"],
-  ["softball-tw","new26","🥎 壘球（國內）2026–2029","國際新規加國內規程"],["badminton","new","🏸 羽球 3×15 新計分制","2027/1/4 起實施"],["baseball-tw","tw","⚾ 棒球：中華職棒 2026","國內規程與職棒修訂"]];
-document.getElementById("nrList").innerHTML=NEW_RULES.map(([p,m,t,d])=>`<a href="${p}.html?mode=${m}">${t}<small>${d}</small></a>`).join("");
+  ["softball-tw","new26","🥎 壘球（國內）2026–2029","國際新規加國內規程"],["badminton","new","🏸 羽球 3×15 新計分制","2027/1/4 起實施"],["baseball-tw","tw","⚾ 棒球：中華職棒 2026","國內規程與職棒修訂"],
+  ["para-wheelchair-rugby","new26","🏉 輪椅橄欖球 WWR 2026","女性加分、暫停新程序"],["para-tabletennis","new2627","🏓 帕拉桌球 ITTF 2026–27","輪椅雙打定義改了"]];
+/* 帕運分類只顯示帕運的新規則，其他分類不顯示帕運的 */
+window.drawNR=()=>{const pa=smode==="para";document.getElementById("nrList").innerHTML=NEW_RULES.filter(([p])=>/^para-/.test(p)===pa).map(([p,m,t,d])=>`<a href="${p}.html?mode=${m}">${t}<small>${d}</small></a>`).join("")};
+drawNR();
 /* 繼續上次練習 */
 try{const L=JSON.parse(localStorage.getItem("refHub:last")||"null");
   if(L&&L.page&&/^[\w-]+\.html$/.test(L.page)&&Date.now()-L.at<30*864e5){const t=String(L.title||"").replace(/[<>&]/g,""),n=String(L.name||"").replace(/[<>&]/g,"");
