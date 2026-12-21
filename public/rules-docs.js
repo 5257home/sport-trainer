@@ -240,6 +240,12 @@
     skateboarding: { ic: "🛹", name: "滑板", docs: [
       X("World Skate 滑板規則（英文）", "台灣查不到協會公告的中文規則；依 World Skate 滑板規則（英文）", "https://www.worldskate.org/skateboarding/about/regulations.html", "World Skate 滑板規則"),
     ]},
+    canoeSlalom: { ic: "🛶", name: "激流輕艇", docs: [
+      X("ICF Canoe Slalom Competition Rules（英文）", "台灣查不到協會公告的中文規則；依國際輕艇總會激流與輕艇越野規則", "https://www.canoeicf.com/rules", "國際輕艇總會 ICF"),
+    ]},
+    beachsprint: { ic: "🚣", name: "海岸划船", docs: [
+      X("World Rowing 規則（含 Coastal／Beach Sprint，英文）", "台灣查不到協會公告的中文規則；依世界划船總會規則", "https://worldrowing.com/technical/rules/", "World Rowing"),
+    ]},
     climbing: { ic: "🧗", name: "運動攀登", docs: [
       X("IFSC 規則（英文）", "台灣查不到協會公告的中文規則；依 IFSC 規則（英文）", "https://www.ifsc-climbing.org/index.php/world-competition/event-regulations", "IFSC"),
     ]},
@@ -403,6 +409,9 @@
     paraRowing: { ic: "🚣", name: "帕拉划船", docs: [
       X("World Rowing 規則（英文）", "台灣查不到協會公告的中文規則；依 World Rowing 帕拉划船規則（英文）", "https://worldrowing.com/technical/rules/", "World Rowing"),
     ]},
+    paraClimbing: { ic: "🧗", name: "帕拉攀岩", docs: [
+      X("IFSC 規則（含帕拉攀岩，英文）", "中華帕拉林匹克總會尚未提供中文規則；依 IFSC 規則（英文）", "https://www.ifsc-climbing.org/index.php/world-competition/event-regulations", "IFSC"),
+    ]},
     paraCanoe: { ic: "🛶", name: "帕拉輕艇", docs: [
       X("ICF 規則（英文）", "台灣查不到協會公告的中文規則；依 ICF 帕拉輕艇規則（英文）", "https://www.canoeicf.com/rules", "ICF"),
     ]},
@@ -423,14 +432,14 @@
     "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "beach-volleyball": "beachVolleyball", "sandpaper": "tabletennis", "footvolley": "footvolley",
     "athletics": "athletics", "swimming": "swimming", "taekwondo": "taekwondo", "judo": "judo", "karate": "karate", "tugofwar": "tugofwar", "archery": "archery", "weightlifting": "weightlifting",
     "rugby": "rugby", "gateball": "gateball", "korfball": "korfball", "golf": "golf", "bowling": "bowling", "billiards": "billiards", "hockey": "hockey", "squash": "squash",
-    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe",
+    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe", "canoe-slalom": "canoeSlalom", "beachsprint": "beachsprint",
     "waterpolo": "waterpolo", "netball": "netball", "floorball": "floorball", "flagfootball": "flagfootball", "ultimate": "ultimate", "curling": "curling", "cycling": "cycling", "dragonboat": "dragonboat",
     "rollerskating": "rollerskating", "diving": "diving", "triathlon": "triathlon", "equestrian": "equestrian", "sailing": "sailing", "skateboarding": "skateboarding", "climbing": "climbing", "breaking": "breaking", "surfing": "surfing", "speedskating": "speedskating", "shorttrack": "shorttrack", "figureskating": "figureskating", "alpineskiing": "alpineskiing", "crosscountry": "crosscountry", "skijumping": "skijumping", "nordiccombined": "nordiccombined", "biathlon": "biathlon", "snowboard": "snowboard", "freestyleski": "freestyleski", "luge": "luge", "bobsleigh": "bobsleigh", "skeleton": "skeleton", "skimo": "skimo",
     "modernpentathlon": "modernpentathlon", "artisticswimming": "artisticswimming", "openwater": "openwater", "rhythmic": "rhythmic", "trampoline": "trampoline", "bmx": "bmx", "mtb": "mtb", "lacrosse": "lacrosse", "cricket": "cricket", "baseball5": "baseball5",
     "para-wheelchair-basketball": "paraWheelchairBasketball", "para-sitting-volleyball": "paraSittingVolleyball", "para-boccia": "paraBoccia", "para-wheelchair-tennis": "paraWheelchairTennis", "para-tabletennis": "paraTabletennis", "para-goalball": "paraGoalball", "para-blind-football": "paraBlindFootball",
     "para-badminton": "paraBadminton", "para-bowling": "paraBowling", "para-archery": "paraArchery", "para-shooting": "paraShooting", "para-powerlifting": "paraPowerlifting", "para-athletics": "paraAthletics", "para-swimming": "paraSwimming", "para-judo": "paraJudo", "para-taekwondo": "paraTaekwondo", "para-wheelchair-fencing": "paraWheelchairFencing", "para-curling": "paraCurling", "para-triathlon": "paraTriathlon", "para-dance": "paraDance", "para-wheelchair-rugby": "paraWheelchairRugby",
     "para-icehockey": "paraIcehockey", "para-alpineskiing": "paraAlpineskiing", "para-crosscountry": "paraCrosscountry", "para-biathlon": "paraBiathlon", "para-snowboard": "paraSnowboard",
-    "para-rowing": "paraRowing", "para-canoe": "paraCanoe", "para-cycling": "paraCycling", "para-equestrian": "paraEquestrian",
+    "para-rowing": "paraRowing", "para-climbing": "paraClimbing", "para-canoe": "paraCanoe", "para-cycling": "paraCycling", "para-equestrian": "paraEquestrian",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file

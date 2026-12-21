@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>激流輕艇裁判判決訓練器</title>
+<meta name="description" content="依國際輕艇總會（ICF）輕艇激流（Canoe Slalom）規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="激流輕艇裁判判決訓練器">
+<meta property="og:description" content="依國際輕艇總會（ICF）輕艇激流（Canoe Slalom）規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/canoe-slalom.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🛶</text></svg></div>
+    <div style="flex:1">
+      <h1>激流輕艇裁判判決訓練器</h1>
+      <p class="sub">依國際輕艇總會（ICF）輕艇激流（Canoe Slalom）規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際輕艇總會（ICF）輕艇激流（Canoe Slalom）規則與輕艇越野（Kayak Cross）規則整理；台灣查不到協會公告的中文規則，所以連結為英文版。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">激流輕艇規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.canoeicf.com/rules"><b>ICF Canoe Slalom Competition Rules（英文）</b><span>國際輕艇總會 ICF</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 激流輕艇內容包（依 ICF 輕艇激流規則（英文），自行改寫） ===================== */
+const AL={"gate":"水門 規則","neg":"通過水門","pen":"罰時","run":"出發與完成","kx":"輕艇越野（Kayak Cross）","boat":"船型"};
+const SPORT={
+  id:"canoe-slalom", name:"激流輕艇", storeKey:"refTrainer:canoe-slalom:",
+  title:"激流輕艇裁判判決訓練器", sub:"依國際輕艇總會（ICF）輕艇激流（Canoe Slalom）規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["水門","罰時","出發與完成","輕艇越野"],
+  calls:["0 秒（乾淨通過）","罰 2 秒","罰 50 秒","DNF","犯規（FLT）","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷罰 0、2 或 50 秒"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"激流輕艇規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：ICF 輕艇激流規則（英文）。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("水門",["gate"],"綠白相間的水門竿代表什麼？",["順流門：順著水流方向通過","逆流門：要繞到下游再往上游通過","起點","終點"],"綠白竿是順流門；紅白竿是逆流門。"),
+ q("水門",["gate"],"紅白相間的水門竿代表什麼？",["逆流門：要從下游往上游通過","順流門","禁止通過的門","休息區"],"紅白竿是逆流門，要從下游往上游方向通過。"),
+ q("水門",["gate"],"一條激流賽道大約有幾個水門？",["18 到 25 個，其中 6 到 8 個逆流門","10 個以內","40 個以上","每條賽道固定 30 個"],"ICF 規定賽道有 18 至 25 個水門，其中 6 至 8 個是逆流門。"),
+ q("水門",["neg"],"選手必須依什麼順序通過水門？",["依水門編號順序","自己選最快的路線","先順流門再逆流門","不限順序，全部通過即可"],"水門依編號順序通過；漏過或不照順序都會被罰。"),
+ q("水門",["neg"],"怎樣才算「正確通過」水門？",["選手頭部要通過兩竿之間的門線，同時船的一部分也通過","只要船頭通過就好","只要槳通過就好","身體任何部位通過就好"],"判定以選手的頭和船為準：頭部通過兩竿之間的門線，同時船的一部分也在門內通過。"),
+ q("罰時",["pen"],"選手通過水門時，船身碰到一根水門竿。罰多少？",["2 秒","50 秒","不罰","5 秒"],"通過水門時碰竿（船、槳或身體）罰 2 秒。"),
+ q("罰時",["pen"],"選手用槳碰到水門竿，但正確通過了水門。罰多少？",["2 秒","不罰，槳不算","50 秒","1 秒"],"船、槳、身體任何一部分碰竿都算觸竿，罰 2 秒。"),
+ q("罰時",["pen"],"同一個水門，選手先碰左竿、又碰右竿。罰多少？",["2 秒（同一個門最多罰 2 秒觸竿）","4 秒","50 秒","不罰"],"同一個水門的觸竿不論碰幾次、碰幾根，只罰一次 2 秒。"),
+ q("罰時",["pen"],"選手完全漏過一個水門。罰多少？",["50 秒","2 秒","DNF","失格"],"漏門（沒有通過水門）罰 50 秒。"),
+ q("罰時",["pen"],"選手從錯誤方向通過一個順流門（倒著過）。罰多少？",["50 秒","2 秒","不罰","DNF"],"從錯誤方向通過水門，視為沒有正確通過，罰 50 秒。"),
+ q("罰時",["pen"],"選手翻船後，頭朝下（翻覆狀態）通過水門。罰多少？",["50 秒","2 秒","不罰，有過就好","DNF"],"翻覆、頭部在水下的狀態通過水門，不算正確通過，罰 50 秒。"),
+ q("罰時",["pen"],"選手故意用手推開水門竿，好讓自己通過。罰多少？",["50 秒","2 秒","不罰","警告"],"故意推竿來通過水門，罰 50 秒。"),
+ q("出發與完成",["run"],"選手翻船後用愛斯基摩翻滾（Eskimo roll）翻正，繼續比賽。結果？",["合法，繼續比賽","DNF","罰 50 秒","罰 2 秒"],"翻船後自己翻正是合法的，可以繼續比賽。"),
+ q("出發與完成",["run"],"選手翻船後離開船艙、游泳上岸。結果？",["DNF（未完成）","罰 50 秒","可以爬回船繼續","罰 2 秒"],"選手離開船艙（游泳）即未完成該趟。"),
+ q("出發與完成",["run"],"選手的成績怎麼計算？",["航行時間加上罰秒","只看時間","只看罰秒數","裁判評分"],"成績＝出發到終點的時間＋觸竿 2 秒、漏門 50 秒等罰秒。"),
+ q("出發與完成",["boat"],"「C1」和「K1」在激流項目中的差別？",["C1 跪姿、單葉槳；K1 坐姿、雙葉槳","C1 是雙人","K1 是雙人","沒有差別"],"C＝Canoe，跪姿、單葉槳；K＝Kayak，坐姿、雙葉槳。"),
+ q("輕艇越野",["kx"],"輕艇越野（Kayak Cross）一次有幾名選手同場出發？",["4 名，從出發台一起滑下水","1 名，計時賽","2 名","8 名"],"輕艇越野是 4 人同場競速，從高台滑道一起出發，2024 巴黎奧運起成為正式項目。"),
+ q("輕艇越野",["kx"],"輕艇越野中，選手在指定翻滾區沒有完成翻滾。結果？",["犯規（FLT），該趟不列名次","罰 2 秒","罰 50 秒","不處罰"],"輕艇越野不用罰秒，違規直接判犯規（FLT）；翻滾區必須完成一次 360 度翻滾。"),
+ q("輕艇越野",["kx"],"輕艇越野中，選手碰到水門竿。結果？",["不處罰，越野賽碰竿不罰","罰 2 秒","罰 50 秒","犯規"],"輕艇越野碰竿不罰，但漏門或沒依規定通過水門判犯規。"),
+ q("輕艇越野",["kx"],"輕艇越野中，選手故意用槳打對手的船。結果？",["犯規（FLT）","合法，身體接觸本來就允許","罰 2 秒","警告"],"越野賽允許一般的船身接觸，但故意攻擊、危險動作判犯規。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={
+"gate":{"t":"水門","s":["綠白竿＝順流門；紅白竿＝逆流門（從下游往上游通過）。","賽道有 18 至 25 個水門，其中 6 至 8 個逆流門，依編號順序通過。"]},
+"neg":{"t":"通過水門","s":["選手頭部通過兩竿之間的門線，同時船的一部分也通過，才算正確通過。","須依編號順序、依正確方向通過。"]},
+"pen":{"t":"罰時","s":["觸竿（船、槳、身體）：2 秒；同一個門最多罰一次 2 秒。","漏門、錯誤方向、翻覆狀態通過、故意推竿：50 秒。"]},
+"run":{"t":"出發與完成","s":["成績＝時間＋罰秒。","翻船後自己翻正可繼續；離開船艙即 DNF。"]},
+"kx":{"t":"輕艇越野（Kayak Cross）","s":["4 人同場，從出發台滑道一起出發。","不罰秒：漏門、沒在翻滾區翻滾、危險動作等判犯規（FLT）。","碰竿不罰；一般船身接觸允許。"]},
+"boat":{"t":"船型","s":["K1：坐姿、雙葉槳；C1：跪姿、單葉槳。"]}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

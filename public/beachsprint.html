@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海岸划船（Beach Sprint）裁判判決訓練器</title>
+<meta name="description" content="依世界划船總會（World Rowing）海岸划船規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="海岸划船（Beach Sprint）裁判判決訓練器">
+<meta property="og:description" content="依世界划船總會（World Rowing）海岸划船規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/beachsprint.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🚣</text></svg></div>
+    <div style="flex:1">
+      <h1>海岸划船（Beach Sprint）裁判判決訓練器</h1>
+      <p class="sub">依世界划船總會（World Rowing）海岸划船規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依世界划船總會（World Rowing）海岸划船（Coastal Rowing／Beach Sprint）規則整理，2028 洛杉磯奧運首度列入；台灣查不到協會公告的中文規則，所以連結為英文版。賽道長度與處罰細節依各賽事規程可能不同。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">海岸划船 Beach Sprint 規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://worldrowing.com/technical/rules/"><b>World Rowing 規則（含 Coastal／Beach Sprint，英文）</b><span>World Rowing</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 海岸划船（Beach Sprint）內容包（依 World Rowing 海岸划船規則（英文），自行改寫） ===================== */
+const AL={"fmt":"賽制","course":"賽道","start":"出發","run":"跑步段","pen":"犯規與處罰","boat":"船型"};
+const SPORT={
+  id:"beachsprint", name:"海岸划船（Beach Sprint）", storeKey:"refTrainer:beachsprint:",
+  title:"海岸划船（Beach Sprint）裁判判決訓練器", sub:"依世界划船總會（World Rowing）海岸划船規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:true,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#e3c88f",floor2:"#d4b676"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["賽制與賽道","出發與跑步","犯規與處罰"],
+  calls:["警告（黃牌）","排除（紅牌）","有效","重賽","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"海岸划船 Beach Sprint 規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：World Rowing 規則（英文）。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("賽制與賽道",["fmt"],"海岸划船 Beach Sprint 的比賽流程是？",["沙灘跑到船邊 → 划出海繞浮標 → 划回岸邊 → 跑到終點","只在平靜的湖面直線划 2000 公尺","只划不跑","繞湖一圈"],"Beach Sprint 從沙灘跑步出發，上船划出海繞過浮標折返，上岸後再跑到終點線。"),
+ q("賽制與賽道",["fmt"],"Beach Sprint 的淘汰賽通常幾艘船同場對決？",["2 艘，一對一淘汰","6 艘","8 艘","1 艘計時，無對決"],"先打計時賽排種子，之後是兩艇一對一的淘汰賽。"),
+ q("賽制與賽道",["course"],"海上段大約多長？",["約 250 公尺出去再回來（共約 500 公尺）","2000 公尺","100 公尺","5 公里"],"賽道是從岸邊划出約 250 公尺，繞過折返浮標再回來。"),
+ q("賽制與賽道",["course"],"划出去的途中有一串浮標，船該怎麼通過？",["依規定的一側蛇行（S 形）繞過浮標","直線穿過","不必理會浮標","從任一側都可以"],"去程要依規定方向蛇行繞過浮標，回程通常是直線衝回岸邊。"),
+ q("賽制與賽道",["boat"],"2028 洛杉磯奧運的海岸划船有哪些船型？",["男女單人（1x）和混合雙人雙槳（Mix 2x）","八人艇","四人單槳","只有男子單人"],"洛杉磯奧運列入男子、女子單人雙槳，以及一男一女的混合雙人雙槳。"),
+ q("賽制與賽道",["boat"],"混合雙人雙槳（Mix 2x）的組成？",["一男一女","兩男","兩女","任意組合"],"混合組須由一名男選手和一名女選手組成。"),
+ q("出發與跑步",["start"],"選手在出發信號之前就起跑。處罰？",["該隊被警告（黃牌）；同一場再犯即被排除","直接排除","不處罰","罰 10 秒"],"搶跑第一次被警告；同一場比賽同一隊第二次搶跑就被排除（紅牌）。"),
+ q("出發與跑步",["run"],"出發時選手在哪裡？",["站在沙灘上的出發線，聽到信號後跑向船","坐在船上","在水中扶船","站在船旁"],"選手從沙灘起跑線出發，跑到停在水邊的船上船。"),
+ q("出發與跑步",["run"],"最後上岸跑向終點，什麼時候算完成？",["選手（雙人艇是最後一人）跑過終點線","船頭碰到沙灘","選手下船","按下終點按鈕"],"成績以選手跑過終點線計；雙人艇以兩人都通過為準。"),
+ q("出發與跑步",["run"],"回到岸邊時，選手可以把船丟在水邊直接跑向終點嗎？",["可以，船由志工處理，選手跑向終點","不行，要把船扛到終點","要等裁判許可","只有單人艇可以"],"上岸後選手離船跑向終點，船由岸邊的工作人員接手。"),
+ q("犯規與處罰",["pen"],"去程有一艘船漏繞了一個浮標，沒有回頭修正。結果？",["被排除（或依規程判罰）","不處罰","警告","加 5 秒"],"沒有依規定繞過浮標而未修正，被排除；在比賽中立即回頭修正則可繼續。"),
+ q("犯規與處罰",["pen"],"兩艘船在海上段發生碰撞，是 A 船偏離自己的航道造成的。結果？",["A 船可被排除；B 船受影響可能判重賽","兩艘都排除","不處罰，海上本來就有浪","兩艘都重賽"],"偏離航道干擾對手的船被處罰；受干擾的一方，裁判可判重賽。"),
+ q("犯規與處罰",["pen"],"教練在岸邊用擴音器對選手喊話指導。判決？",["比賽中不得接受外部協助或指導，可被處罰","合法","只在決賽合法","只要不用無線電就合法"],"划船比賽中選手不得接受外部協助，包括場外指導。"),
+ q("犯規與處罰",["pen"],"海浪太大，有船翻覆，裁判認為賽況不公平。可以怎麼做？",["中止比賽並重賽","照樣進行，結果有效","判翻船一方失格","延後到明天"],"因外在條件影響公平時，裁判可以中止並重賽。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={
+"fmt":{"t":"賽制","s":["沙灘起跑 → 上船划出海 → 繞折返浮標 → 划回岸邊 → 跑到終點。","先計時賽排種子，之後兩艇一對一淘汰。"]},
+"course":{"t":"賽道","s":["海上段約 250 公尺出、250 公尺回。","去程依規定方向蛇行繞過浮標；漏繞須立即回頭修正。"]},
+"start":{"t":"出發","s":["選手站在沙灘起跑線；搶跑第一次警告（黃牌），同一場再犯排除（紅牌）。"]},
+"run":{"t":"跑步段","s":["上岸後離船跑向終點；選手（雙人艇最後一人）跑過終點線才算完成。"]},
+"pen":{"t":"犯規與處罰","s":["漏繞浮標未修正：排除。","偏離航道干擾對手：處罰，受影響者可重賽。","不得接受外部協助或指導。","外在條件影響公平時，可中止重賽。"]},
+"boat":{"t":"船型","s":["2028 奧運：男、女單人雙槳（1x）與混合雙人雙槳（一男一女）。"]}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
