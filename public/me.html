@@ -119,10 +119,20 @@ function prefs(){const P=window.UIPrefs;if(!P)return;const cur=P.get();
   document.getElementById("font").innerHTML=Object.entries(P.FS_NAME).map(([k,n])=>`<button data-f="${k}" class="${k===cur.f?"on":""}">${n}</button>`).join("");
   document.querySelectorAll("#theme button").forEach(b=>b.onclick=()=>{P.setTheme(b.dataset.t);prefs()});
   document.querySelectorAll("#font button").forEach(b=>b.onclick=()=>{P.setFont(b.dataset.f);prefs()})}
-async function stats(){const {apps}=await catalog(),L=myApps(apps).sort((a,b)=>b.wrong-a.wrong||String(a.name).localeCompare(b.name,"zh-Hant"));
+/* 目前選的身份×運動 → 頁面 id */
+function mineIds(apps){const out=[];try{if(localStorage.getItem("refHub:setup")!=="1")return out;
+  const roles=JSON.parse(localStorage.getItem("refHub:roles")||"[]"),fv=JSON.parse(localStorage.getItem("refHub:favs")||"[]");
+  for(const b of fv)for(const r of roles){const id=b==="exam-common"?b:r==="ref"?b:r==="player"?"player-"+b:r==="coach"?"coach-"+b:b+"-table";if(apps[id]&&!out.includes(id))out.push(id)}}catch(e){}
+  return out}
+async function stats(){const {apps}=await catalog();
+  /* 真的練過（有成績、錯題、模擬考或每日 10 題紀錄）的才算練過 */
+  const done=myApps(apps).filter(x=>x.avg!=null||x.wrong>0||(x.exam||[]).length||(x.daily&&x.daily.last));
+  const sel=mineIds(apps).filter(id=>!done.some(x=>x.id===id)).map(id=>{const a=apps[id];return {id,ic:a.ic,name:a.name+(a.role&&a.role!=="SPORTS"?"・"+ROLE[a.role]:""),wrong:0,avg:null,exam:[],daily:null,fresh:true}});
+  const L=done.sort((a,b)=>b.wrong-a.wrong||String(a.name).localeCompare(b.name,"zh-Hant"));
   const W=L.reduce((s,x)=>s+x.wrong,0),st=Math.max(0,...L.map(x=>{const D=x.daily;if(!D)return 0;const y=new Date();y.setDate(y.getDate()-1);return D.last===dayStr()||D.last===dayStr(y)?D.streak:0}));
   document.getElementById("sum").innerHTML=`<div><b>${L.length}</b><small>練過的項目</small></div><div><b>${W}</b><small>錯題</small></div><div><b>${st}</b><small>🔥 連續天數</small></div>`;
-  document.getElementById("apps").innerHTML=L.length?L.map(x=>`<a class="it" href="${esc(x.id)}.html${x.wrong?"?mode=review":""}"><span class="ic">${x.ic}</span><span class="tx"><b>${esc(x.name)}</b><small>${x.avg!=null?"各模式最佳平均 "+x.avg+"%・":""}錯題 ${x.wrong} 題</small></span><span class="go">${x.wrong?"練錯題 ›":"›"}</span></a>`).join("")
+  const row=x=>x.fresh?`<a class="it" href="${esc(x.id)}.html"><span class="ic">${x.ic}</span><span class="tx"><b>${esc(x.name)}</b><small>你選的項目・還沒開始練習</small></span><span class="go">開始 ›</span></a>`:null;
+  document.getElementById("apps").innerHTML=(L.length||sel.length)?L.concat(sel).map(x=>row(x)||`<a class="it" href="${esc(x.id)}.html${x.wrong?"?mode=review":""}"><span class="ic">${x.ic}</span><span class="tx"><b>${esc(x.name)}</b><small>${x.avg!=null?"各模式最佳平均 "+x.avg+"%・":""}錯題 ${x.wrong} 題</small></span><span class="go">${x.wrong?"練錯題 ›":"›"}</span></a>`).join("")
     :`<p class="kbd">還沒有練習紀錄。到首頁選一項運動開始吧！</p>`;
   const E=L.flatMap(x=>(x.exam||[]).map(e=>({...e,name:x.name,ic:x.ic,id:x.id}))).sort((a,b)=>b.at-a.at).slice(0,10);
   document.getElementById("exams").innerHTML=E.length?E.map(e=>`<a class="it" href="${esc(e.id)}.html"><span class="ic">${e.ic}</span><span class="tx"><b>${esc(e.name)}・${esc(e.lv||"C")} 級</b><small>${new Date(e.at).toLocaleDateString("zh-TW")}・${e.n} 題</small></span><span class="go">${e.pct} 分</span></a>`).join("")
