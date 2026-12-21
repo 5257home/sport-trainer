@@ -208,7 +208,7 @@ function draw(){
   const chips=[...(modeFavs.length?[["fav",`⭐ 我的項目`]]:[]),["all","全部"],...(groups.length>1?groups.map(([g])=>g):[])];
   document.getElementById("gchips").innerHTML=chips.map(([k,n])=>`<button class="gchip ${k===grp?"on":""} ${k==="fav"?"fav":""}" data-g="${k}">${n}</button>`).join("")+
     `<button class="gchip edit" id="favEdit">⭐ ${modeFavs.length?"修改我的項目":"選擇我的項目"}</button>`;
-  document.querySelectorAll(".gchip[data-g]").forEach(b=>b.onclick=()=>{grp=b.dataset.g;LS("refHub:grp",grp);draw()});
+  document.querySelectorAll(".gchip[data-g]").forEach(b=>b.onclick=()=>{grp=b.dataset.g;LS("refHub:grp",grp);LS("refHub:grpSet","1");draw()});
   document.getElementById("favEdit").onclick=openFav;
   document.getElementById("favHint").innerHTML=!modeFavs.length&&!LS("refHub:favHintX")?`<div class="favhint"><span style="font-size:1.4rem">⭐</span><span class="t"><b>運動很多？</b>勾選你主要練習的項目，首頁就只顯示它們（隨時可以切回全部）。</span><button id="fhGo">選擇我的項目</button><button class="x" id="fhX" aria-label="關閉">✕</button></div>`:"";
   if(document.getElementById("fhGo")){document.getElementById("fhGo").onclick=openFav;document.getElementById("fhX").onclick=()=>{LS("refHub:favHintX","1");draw()}}
@@ -217,6 +217,15 @@ function draw(){
     ?(favList.length?sec(null,favList):`<div class="favempty">你選的項目在「${TABS.find(t=>t[0]===tab)[1]}」分頁還沒有內容。可以換其他分頁，或按「全部」看所有項目。</div>`)
     :groups.filter(([g])=>grp==="all"||g[0]===grp).map(([g,l])=>sec(groups.length>1?g:null,l)).join("");
 }
+/* 我的項目跟著帳號：存在 users/{uid}.favs；以最後修改的一邊為準 */
+async function favPush(){const u=window.RH&&RH.user,F=window.RH&&RH.fb;if(!u||!F)return;
+  try{await F.setDoc(F.doc(F.db,"users",u.uid),{favs:[...favs],favsAt:+(LS("refHub:favsAt")||Date.now())},{merge:true})}catch(e){console.warn("[我的項目] 同步失敗",e)}}
+document.addEventListener("rh:user",async e=>{const u=e.detail,F=window.RH&&RH.fb;if(!u||!F)return;
+  try{const d=await F.getDoc(F.doc(F.db,"users",u.uid)),c=d.exists()?d.data():{},localAt=+(LS("refHub:favsAt")||0);
+    if(Array.isArray(c.favs)&&(c.favsAt||0)>localAt){favs=new Set(c.favs);LS("refHub:favs",JSON.stringify(c.favs));LS("refHub:favsAt",String(c.favsAt||Date.now()));
+      if(favs.size&&grp==="all"&&!LS("refHub:grpSet"))grp="fav";draw()}
+    else if(localAt>(c.favsAt||0))favPush();
+  }catch(err){console.warn("[我的項目] 讀取失敗",err)}});
 /* 選擇我的項目 */
 function openFav(){
   let d=document.getElementById("favDlg");
@@ -225,13 +234,13 @@ function openFav(){
   const seen=new Map();all.forEach(s=>{const b=baseOf(s.id);if(!seen.has(b))seen.set(b,SPORTS.find(x=>x.id===b)||s)});
   const sel=new Set(favs);
   const byG=GROUPS.map(g=>[g,[...seen.entries()].filter(([b,s])=>groupOf(b)===g[0])]).filter(([g,l])=>l.length);
-  d.innerHTML=`<div class="fb"><div class="fh"><h2>⭐ 選擇我的主要項目</h2><p>勾選後，首頁的「⭐ 我的項目」只顯示這些運動；裁判、球員、教練、紀錄台分頁都適用。只存在這台裝置。</p></div>
+  d.innerHTML=`<div class="fb"><div class="fh"><h2>⭐ 選擇我的主要項目</h2><p>勾選後，首頁的「⭐ 我的項目」只顯示這些運動；裁判、球員、教練、紀錄台分頁都適用。${window.RH&&RH.user?"已登入：會存到你的帳號，換裝置也一樣。":"登入後會存到帳號，換裝置也一樣；沒登入只存在這台裝置。"}</p></div>
     <div class="fl">${byG.map(([g,l])=>`<div class="fg">${g[1]}</div><div class="fo">${l.map(([b,s])=>`<label class="${sel.has(b)?"on":""}"><input type="checkbox" value="${b}" ${sel.has(b)?"checked":""}>${s.ic} ${s.name}</label>`).join("")}</div>`).join("")}</div>
     <div class="fa"><span id="favN"></span><button class="cl" id="favCancel">取消</button><button class="ok" id="favOk">完成</button></div></div>`;
   const cnt=()=>document.getElementById("favN").textContent=`已選 ${[...sel].filter(b=>seen.has(b)).length} 項`;cnt();
   d.querySelectorAll(".fo input").forEach(i=>i.onchange=()=>{i.checked?sel.add(i.value):sel.delete(i.value);i.parentNode.classList.toggle("on",i.checked);cnt()});
   document.getElementById("favCancel").onclick=()=>{d.hidden=true};
-  document.getElementById("favOk").onclick=()=>{favs=sel;LS("refHub:favs",JSON.stringify([...favs]));const has=[...favs].some(b=>seen.has(b));grp=has?"fav":"all";LS("refHub:grp",grp);d.hidden=true;draw()};
+  document.getElementById("favOk").onclick=()=>{favs=sel;LS("refHub:favs",JSON.stringify([...favs]));LS("refHub:favsAt",String(Date.now()));favPush();const has=[...favs].some(b=>seen.has(b));grp=has?"fav":"all";LS("refHub:grp",grp);d.hidden=true;draw()};
   d.hidden=false;
 }
 draw();
