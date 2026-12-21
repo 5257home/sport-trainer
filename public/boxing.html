@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拳擊裁判判決訓練器</title>
+<meta name="description" content="依世界拳擊（World Boxing）業餘拳擊技術與競賽規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="拳擊裁判判決訓練器">
+<meta property="og:description" content="依世界拳擊（World Boxing）業餘拳擊技術與競賽規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/boxing.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbe6e6;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#c62828;--orange2:#9a1f1f;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(198,40,40,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#c62828"/><text x="24" y="31" font-size="22" text-anchor="middle">🥊</text></svg></div>
+    <div style="flex:1">
+      <h1>拳擊裁判判決訓練器</h1>
+      <p class="sub">依世界拳擊（World Boxing）業餘拳擊技術與競賽規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依世界拳擊（World Boxing，奧運拳擊主管機構）技術與競賽規則整理；這次沒有在中華民國拳擊協會官網找到公告的中文規則全文，所以連結為英文版。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">業餘拳擊規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 拳擊內容包（依 World Boxing 技術與競賽規則（英文），自行改寫） ===================== */
+const AL={"bout": "比賽與計分", "foul": "犯規", "kd": "擊倒與讀秒", "cmd": "裁判口令"};
+const SPORT={
+  id:"boxing", name:"拳擊", storeKey:"refTrainer:boxing:",
+  title:"拳擊裁判判決訓練器", sub:"依世界拳擊（World Boxing）業餘拳擊技術與競賽規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["比賽與計分", "犯規", "擊倒與讀秒", "裁判口令"],
+  calls:["警告", "扣分", "讀秒", "RSC 停止比賽", "取消資格", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"foul",kind:"cat",cats:["犯規"],ic:"🚫",name:"犯規判定",desc:"低擊、抱人、拉頭"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"業餘拳擊規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：World Boxing 技術與競賽規則（英文）。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("比賽與計分",["bout"],"成人業餘拳擊比賽有幾回合、每回合多久？",["3 回合，每回合 3 分鐘", "12 回合，每回合 3 分鐘", "4 回合，每回合 2 分鐘", "3 回合，每回合 2 分鐘"],"成人 3 回合各 3 分鐘，休息 1 分鐘。"),
+ q("比賽與計分",["bout"],"拳擊裁判打分採用什麼制度？",["10 分必須制（勝方 10 分）", "打中一拳一分", "最後一回合決定", "只看擊倒"],"10-Point Must：每回合勝方 10 分。"),
+ q("比賽與計分",["bout"],"一場業餘拳擊比賽有幾位裁判打分？",["5 位", "3 位", "1 位", "7 位"],"5 位裁判打分。"),
+ q("比賽與計分",["bout"],"選手用手套內側（掌面）打到對手。算有效打擊嗎？",["不算，還是犯規", "算", "算一半", "只有打頭才算"],"有效打擊要用手套的指節打擊面；用掌或內側打屬犯規。"),
+ q("犯規",["foul"],"選手打到對手腰帶以下。判決？",["低擊犯規", "有效打擊", "只要不痛就合法", "對手扣分"],"打腰帶以下為犯規。"),
+ q("犯規",["foul"],"選手打對手後腦。判決？",["犯規", "有效打擊", "合法但不計分", "對手扣分"],"打後腦屬犯規。"),
+ q("犯規",["foul"],"兩名選手抱在一起，一方一直抱住不放。判決？",["抱人犯規，裁判喊 Break 並可警告", "合法", "雙方都扣分", "直接判輸"],"抱人屬犯規。"),
+ q("犯規",["foul"],"選手用頭撞對手。判決？",["犯規", "合法", "只有故意才算", "得分"],"用頭撞屬犯規。"),
+ q("犯規",["foul", "cmd"],"裁判喊 Stop 之後，選手又打了一拳。判決？",["犯規", "有效打擊", "不處罰", "對手扣分"],"喊停後打擊屬犯規。"),
+ q("犯規",["foul"],"選手在同一場被第三次正式警告。結果？",["取消資格", "扣 1 分", "口頭提醒", "休息 1 分鐘"],"第三次警告取消資格。"),
+ q("犯規",["foul"],"選手把頭低到對手腰帶以下。判決？",["犯規", "合法防守", "得分", "只要沒撞到人就合法"],"低頭到腰帶以下屬犯規。"),
+ q("擊倒與讀秒",["kd"],"選手被打後膝蓋碰到地面。算擊倒嗎？",["算", "不算，要整個人倒下", "只有雙膝才算", "只有手碰地才算"],"除腳以外部位觸地即算擊倒。"),
+ q("擊倒與讀秒",["kd"],"選手被打後靠在圍繩上，無法自衛但沒倒下。裁判怎麼做？",["視為擊倒，開始讀秒", "繼續比賽", "喊 Break", "直接判 KO"],"靠在圍繩上無法自衛也算擊倒。"),
+ q("擊倒與讀秒",["kd"],"擊倒後選手馬上站起來。裁判要讀秒嗎？",["要，至少讀到 8", "不用", "讀到 3", "讀到 10"],"強制 8 秒讀秒。"),
+ q("擊倒與讀秒",["kd"],"裁判讀到 10，選手仍無法繼續。結果？",["KO 敗", "再讀到 20", "休息 1 分鐘", "扣 2 分"],"讀到 10 不能繼續為 KO。"),
+ q("擊倒與讀秒",["kd"],"選手明顯無法自衛，裁判停止比賽。這叫？",["RSC（裁判停止比賽）", "KO", "DQ", "WO"],"RSC：裁判停止比賽。"),
+ q("裁判口令",["cmd"],"裁判要雙方開始打的口令是？",["Box", "Stop", "Break", "Fight"],"開始為 Box。"),
+ q("裁判口令",["cmd"],"雙方抱在一起時，裁判喊什麼？",["Break", "Stop", "Box", "Out"],"Break：分開，雙方要後退一步才能再打。"),
+ q("裁判口令",["cmd"],"裁判喊 Break 後，選手不後退就直接出拳。判決？",["犯規", "合法", "得分", "只要打中就合法"],"Break 後要先後退一步。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"bout": {
+"t": "比賽與計分",
+"s": [
+"成人比賽 3 回合，每回合 3 分鐘，回合間休息 1 分鐘。",
+"5 位裁判以 10 分必須制（10-Point Must）每回合打分：勝方 10 分，負方 9 分以下。",
+"計分依據：有效打擊的數量與品質、主導比賽、技術與戰術優勢、犯規。",
+"有效打擊：用手套的打擊面（指節部位）打到對手頭部或腰帶以上的身體正面、側面。"
+]
+},
+"foul": {
+"t": "犯規",
+"s": [
+"打腰帶以下（低擊）、打後腦或背部、打腎臟部位。",
+"抱人、拉頭、用頭撞、用肩膀或手肘、用掌或手套內側打。",
+"按住對手頭部打、趴在對手身上、低頭到腰帶以下。",
+"不服從裁判、在裁判喊停後打擊。",
+"處理：口頭提醒 → 警告（Warning，裁判可讓裁判扣分）→ 第三次警告取消資格。"
+]
+},
+"kd": {
+"t": "擊倒與讀秒",
+"s": [
+"被打後身體除腳以外的部位觸地、靠在圍繩上無法自衛、或站著失去意識無法自衛，都算擊倒（Knockdown）。",
+"裁判讀秒到 8（強制 8 秒讀秒），確認可以繼續才讓比賽繼續。",
+"讀到 10 仍不能繼續 → KO。",
+"裁判認為選手無法繼續或差距太大 → RSC（裁判停止比賽）。",
+"一回合被擊倒三次，或全場被擊倒四次（依規程），比賽停止。"
+]
+},
+"cmd": {
+"t": "裁判口令",
+"s": [
+"Box：開始。",
+"Stop：停止。",
+"Break：分開（抱在一起時），雙方要後退一步才能再打。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

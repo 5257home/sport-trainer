@@ -173,6 +173,31 @@
     squash: { ic: "🎾", name: "壁球", docs: [
       X("World Squash Singles Rules（英文）", "台灣查不到壁球協會公告的中文規則；依世界壁球總會規則", "https://www.worldsquash.org/rules/", "World Squash"),
     ]},
+    wrestling: { ic: "🤼", name: "角力", docs: [
+      X("UWW International Wrestling Rules（英文）", "台灣查不到角力協會公告的中文規則；依世界角力聯盟規則", "https://uww.org/governance/rules", "世界角力聯盟 UWW"),
+    ]},
+    fencing: { ic: "🤺", name: "擊劍", docs: [
+      X("FIE Rules（英文）", "台灣查不到擊劍協會公告的中文規則；依國際擊劍總會規則", "https://fie.org/fie/documents/rules", "國際擊劍總會 FIE"),
+    ]},
+    boxing: { ic: "🥊", name: "拳擊", docs: [
+      X("World Boxing Technical & Competition Rules（英文）", "台灣查不到拳擊協會公告的中文規則；依世界拳擊規則", "https://worldboxing.org/rules-regulations/", "World Boxing"),
+    ]},
+    wushu: { ic: "🥋", name: "武術（散打）", docs: [
+      X("IWUF 國際武術總會規則（英文）", "台灣查不到武術協會公告的中文規則全文；依國際武術總會散打規則", "https://www.iwuf.org/", "國際武術總會 IWUF"),
+    ]},
+    shooting: { ic: "🎯", name: "射擊", docs: [
+      X("ISSF 規則中譯（2025 年版，2026/1/1 生效）", "中華民國射擊協會官網公告的中譯 PDF（從這裡下載不了，連到協會原檔）", "http://www.shootingsport.org.tw/ezfiles/713/1713/img/9685/118628973.pdf", "中華民國射擊協會"),
+      X("ISSF Rules（英文）", "國際射擊運動聯盟規則", "https://www.issf-sports.org/theissf/rules.ashx", "ISSF"),
+    ]},
+    gymnastics: { ic: "🤸", name: "體操", docs: [
+      X("FIG Code of Points（英文）", "台灣查不到體操協會公告的中文評分規則；依國際體操總會規則", "https://www.gymnastics.sport/site/rules/", "國際體操總會 FIG"),
+    ]},
+    rowing: { ic: "🚣", name: "划船", docs: [
+      X("World Rowing Rules of Racing（英文）", "台灣查不到划船協會公告的中文規則；依世界划船總會規則", "https://worldrowing.com/technical/rules/", "World Rowing"),
+    ]},
+    canoe: { ic: "🛶", name: "輕艇", docs: [
+      X("ICF Canoe Sprint Competition Rules 2025（英文）", "台灣查不到輕艇協會公告的中文規則；依國際輕艇總會規則", "https://www.canoeicf.com/rules", "國際輕艇總會 ICF"),
+    ]},
     paraWheelchairBasketball: { ic: "🏀", name: "輪椅籃球", docs: [
       D("ctpc-wheelchair-basketball-2024-zh.pdf", "2024 國際輪椅籃球規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；IWBF 規則與輪椅規格（2025/2/3 版）", 122, 2.4, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
     ]},
@@ -248,6 +273,7 @@
     "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "beach-volleyball": "beachVolleyball", "sandpaper": "tabletennis", "footvolley": "footvolley",
     "athletics": "athletics", "swimming": "swimming", "taekwondo": "taekwondo", "judo": "judo", "karate": "karate", "tugofwar": "tugofwar", "archery": "archery", "weightlifting": "weightlifting",
     "rugby": "rugby", "gateball": "gateball", "korfball": "korfball", "golf": "golf", "bowling": "bowling", "billiards": "billiards", "hockey": "hockey", "squash": "squash",
+    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe",
     "para-wheelchair-basketball": "paraWheelchairBasketball", "para-sitting-volleyball": "paraSittingVolleyball", "para-boccia": "paraBoccia", "para-wheelchair-tennis": "paraWheelchairTennis", "para-tabletennis": "paraTabletennis", "para-goalball": "paraGoalball", "para-blind-football": "paraBlindFootball",
     "para-badminton": "paraBadminton", "para-bowling": "paraBowling", "para-archery": "paraArchery", "para-shooting": "paraShooting", "para-powerlifting": "paraPowerlifting", "para-athletics": "paraAthletics", "para-swimming": "paraSwimming", "para-judo": "paraJudo", "para-taekwondo": "paraTaekwondo", "para-wheelchair-fencing": "paraWheelchairFencing", "para-curling": "paraCurling", "para-triathlon": "paraTriathlon", "para-dance": "paraDance", "para-wheelchair-rugby": "paraWheelchairRugby",
   };

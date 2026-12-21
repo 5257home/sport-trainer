@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>射擊裁判判決訓練器</title>
+<meta name="description" content="依國際射擊運動聯盟（ISSF）規則（射擊協會中譯）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="射擊裁判判決訓練器">
+<meta property="og:description" content="依國際射擊運動聯盟（ISSF）規則（射擊協會中譯）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/shooting.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#eef1e4;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#4a5a2a;--orange2:#36431e;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(74,90,42,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#4a5a2a"/><text x="24" y="31" font-size="22" text-anchor="middle">🎯</text></svg></div>
+    <div style="flex:1">
+      <h1>射擊裁判判決訓練器</h1>
+      <p class="sub">依國際射擊運動聯盟（ISSF）規則（射擊協會中譯）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際射擊運動聯盟（ISSF）規則整理；中華民國射擊協會官網有 2025 年版（2026/1/1 生效）中譯本，請以協會公告為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">射擊規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 射擊內容包（依 ISSF 規則（中華民國射擊協會 2025 年版中譯），自行改寫） ===================== */
+const AL={"safety": "靶場安全與口令", "pistol": "手槍項目", "time": "比賽時間", "penalty": "罰則"};
+const SPORT={
+  id:"shooting", name:"射擊", storeKey:"refTrainer:shooting:",
+  title:"射擊裁判判決訓練器", sub:"依國際射擊運動聯盟（ISSF）規則（射擊協會中譯）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["靶場口令與安全", "手槍項目", "比賽時間與發數", "罰則"],
+  calls:["有效", "扣 2 分", "取消資格", "警告", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"射擊規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：射擊協會 ISSF 規則中譯（2025 年版）與 ISSF 英文版。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("靶場口令與安全",["safety"],"射手在裁判喊「LOAD」之前就裝彈射擊。判決？",["可被取消資格", "有效", "扣 1 分", "重新射擊"],"LOAD 口令前射擊屬嚴重違規，可取消資格。"),
+ q("靶場口令與安全",["safety"],"裁判喊「STOP」後射手應該？",["立即停止射擊並開膛", "射完這一發", "繼續到時間結束", "只要放下槍就好"],"STOP 後立即停止並開膛。"),
+ q("靶場口令與安全",["safety"],"在靶場移動槍枝時槍口應該？",["朝向安全方向且槍枝開膛", "朝向觀眾席", "朝向天空即可", "沒有規定"],"槍枝一律開膛、槍口朝安全方向。"),
+ q("靶場口令與安全",["safety", "penalty"],"射手轉身時槍口掃過其他射手。處理？",["危險行為，可取消資格", "扣 1 分", "口頭提醒即可", "不處理"],"危險持槍可直接取消資格。"),
+ q("手槍項目",["pistol"],"10 公尺空氣手槍資格賽共要射幾發？",["60 發", "40 發", "30 發", "100 發"],"10 公尺空氣手槍 60 發。"),
+ q("手槍項目",["pistol"],"25 公尺速射手槍每組 5 發的時間依序是？",["8 秒、6 秒、4 秒", "10 秒、8 秒、6 秒", "5 秒、5 秒、5 秒", "8 秒、4 秒、2 秒"],"速射分 8、6、4 秒組。"),
+ q("手槍項目",["pistol"],"25 公尺速射手槍資格賽共幾發？",["2×30 發（60 發）", "40 發", "30 發", "2×20 發"],"速射分兩個 30 發的階段。"),
+ q("手槍項目",["pistol"],"速射預備姿勢時，手臂與垂直線的角度不可超過？",["45 度", "30 度", "60 度", "90 度"],"預備時手臂向下不超過 45 度。"),
+ q("手槍項目",["pistol"],"速射時射手在綠燈亮之前就舉起手臂。判決？",["違規，依罰則處理（警告／扣分）", "有效", "直接取消資格", "重新開始不處罰"],"綠燈亮後才能舉槍。"),
+ q("手槍項目",["pistol"],"手槍發生故障，裁判確認是允許的故障。每 30 發可以有幾次？",["1 次", "2 次", "3 次", "不限"],"每 30 發一次允許的故障。"),
+ q("比賽時間與發數",["time"],"使用電子靶時，10 公尺空氣手槍資格賽的比賽時間？",["75 分鐘", "60 分鐘", "90 分鐘", "105 分鐘"],"電子靶 75 分鐘。"),
+ q("比賽時間與發數",["time"],"沒有電子靶（紙靶）時，10 公尺空氣步槍資格賽比賽時間？",["90 分鐘", "75 分鐘", "60 分鐘", "120 分鐘"],"無電子靶為 90 分鐘。"),
+ q("比賽時間與發數",["time"],"資格賽開始前的準備與試射時間是？",["15 分鐘", "5 分鐘", "30 分鐘", "10 分鐘"],"準備與試射 15 分鐘。"),
+ q("罰則",["penalty"],"射手第一次服裝輕微不符規定。通常先怎麼處理？",["警告", "扣 2 分", "取消資格", "不處理"],"一般先警告，再犯扣分。"),
+ q("罰則",["penalty"],"射手被警告後再犯同樣的違規。處理？",["扣 2 分", "再警告", "取消資格", "扣 1 分"],"再犯扣 2 分。"),
+ q("罰則",["penalty"],"射手在比賽時間結束後還射出一發。這一發？",["不計分並依規處理", "照算", "算 0.5 倍", "重新射擊"],"時間結束後的射擊不計分。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"safety": {
+"t": "靶場安全與口令",
+"s": [
+"槍枝在靶場內一律開膛、槍口朝向安全方向。",
+"聽到「LOAD（裝彈）」口令前不可裝彈或射擊，提前射擊可被取消資格。",
+"「STOP（停止）」口令後要立即停止射擊並開膛。"
+]
+},
+"pistol": {
+"t": "手槍項目",
+"s": [
+"10 公尺空氣手槍：60 發。",
+"25 公尺速射手槍：2×30 發，每組 5 發分別在 8、6、4 秒內射完。",
+"速射預備姿勢：手臂向下與垂直線不超過 45 度，綠燈亮後才能舉槍。",
+"每 30 發可有一次「允許的故障」。"
+]
+},
+"time": {
+"t": "比賽時間",
+"s": [
+"10 公尺空氣手槍／步槍資格賽：準備與試射 15 分鐘，比賽 75 分鐘（使用電子靶）。",
+"沒有電子靶時比賽時間為 90 分鐘。"
+]
+},
+"penalty": {
+"t": "罰則",
+"s": [
+"違規一般先警告，再犯扣 2 分，嚴重或再犯可取消資格。",
+"危險持槍行為可直接取消資格。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
