@@ -198,6 +198,30 @@
     canoe: { ic: "🛶", name: "輕艇", docs: [
       X("ICF Canoe Sprint Competition Rules 2025（英文）", "台灣查不到輕艇協會公告的中文規則；依國際輕艇總會規則", "https://www.canoeicf.com/rules", "國際輕艇總會 ICF"),
     ]},
+    waterpolo: { ic: "🤽", name: "水球", docs: [
+      X("World Aquatics Water Polo Rules（英文）", "台灣查不到泳協公告的中文水球規則；依世界水上運動總會規則", "https://www.worldaquatics.com/rules/competition-regulations", "World Aquatics"),
+    ]},
+    netball: { ic: "🥅", name: "籃網球", docs: [
+      X("World Netball Rules（英文）", "台灣查不到籃網球協會公告的中文規則；依世界籃網球總會規則", "https://netball.sport/game/the-rules-of-netball", "World Netball"),
+    ]},
+    floorball: { ic: "🏑", name: "地板曲棍球", docs: [
+      X("IFF Rules of the Game（英文）", "台灣查不到協會公告的中文規則；依國際地板曲棍球總會規則", "https://floorball.sport/rules-and-regulations/", "IFF"),
+    ]},
+    flagfootball: { ic: "🏈", name: "腰旗美式足球", docs: [
+      X("IFAF Flag Football Rules（英文）", "台灣查不到協會公告的中文規則；依國際美式足球總會規則", "https://americanfootball.sport/rules/", "IFAF"),
+    ]},
+    ultimate: { ic: "🥏", name: "極限飛盤", docs: [
+      X("WFDF Rules of Ultimate（英文）", "台灣查不到協會公告的中文規則；依世界飛盤聯盟規則", "https://rules.wfdf.sport/", "WFDF"),
+    ]},
+    curling: { ic: "🥌", name: "冰壺", docs: [
+      X("World Curling Rules（英文）", "台灣查不到協會公告的中文規則；依世界冰壺總會規則", "https://worldcurling.org/competitions/rules/", "World Curling"),
+    ]},
+    cycling: { ic: "🚴", name: "自由車", docs: [
+      X("UCI Regulations（英文）", "台灣查不到自由車協會公告的中文規則；依國際自由車總會規則", "https://www.uci.org/regulations/3MyLDDrwJCJJ0BGGOFzOat", "UCI"),
+    ]},
+    dragonboat: { ic: "🐉", name: "龍舟", docs: [
+      X("IDBF Competition Regulations（英文）", "台灣查不到協會公告的中文規則；依國際龍舟聯合會規則，國內賽依競賽規程", "https://www.idbf.org/rules", "IDBF"),
+    ]},
     paraWheelchairBasketball: { ic: "🏀", name: "輪椅籃球", docs: [
       D("ctpc-wheelchair-basketball-2024-zh.pdf", "2024 國際輪椅籃球規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；IWBF 規則與輪椅規格（2025/2/3 版）", 122, 2.4, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
     ]},
@@ -274,6 +298,7 @@
     "athletics": "athletics", "swimming": "swimming", "taekwondo": "taekwondo", "judo": "judo", "karate": "karate", "tugofwar": "tugofwar", "archery": "archery", "weightlifting": "weightlifting",
     "rugby": "rugby", "gateball": "gateball", "korfball": "korfball", "golf": "golf", "bowling": "bowling", "billiards": "billiards", "hockey": "hockey", "squash": "squash",
     "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe",
+    "waterpolo": "waterpolo", "netball": "netball", "floorball": "floorball", "flagfootball": "flagfootball", "ultimate": "ultimate", "curling": "curling", "cycling": "cycling", "dragonboat": "dragonboat",
     "para-wheelchair-basketball": "paraWheelchairBasketball", "para-sitting-volleyball": "paraSittingVolleyball", "para-boccia": "paraBoccia", "para-wheelchair-tennis": "paraWheelchairTennis", "para-tabletennis": "paraTabletennis", "para-goalball": "paraGoalball", "para-blind-football": "paraBlindFootball",
     "para-badminton": "paraBadminton", "para-bowling": "paraBowling", "para-archery": "paraArchery", "para-shooting": "paraShooting", "para-powerlifting": "paraPowerlifting", "para-athletics": "paraAthletics", "para-swimming": "paraSwimming", "para-judo": "paraJudo", "para-taekwondo": "paraTaekwondo", "para-wheelchair-fencing": "paraWheelchairFencing", "para-curling": "paraCurling", "para-triathlon": "paraTriathlon", "para-dance": "paraDance", "para-wheelchair-rugby": "paraWheelchairRugby",
   };
