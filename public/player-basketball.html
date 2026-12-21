@@ -30,6 +30,7 @@
 <style>
 .media .sigphoto{margin:0 auto;max-width:340px}.media .sigphoto img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}.media .sigphoto figcaption{font-size:11px;opacity:.6;text-align:center;margin-top:4px}
 .sbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sbcard .sben{font-size:12px;opacity:.6;margin:-2px 0 4px}.sbsteps{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}.sbsteps ol{margin:6px 0 0;padding-left:20px;line-height:1.6}
 .sbcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
 .sbcard .sbm{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#d9d9d9;display:flex;align-items:center;justify-content:center}
 .sbcard .sbm img{width:100%;height:100%;object-fit:cover;display:block}.sbcard .sbm svg{width:100%;height:100%}
@@ -161,6 +162,7 @@
       <span class="kbd">FIBA 2026 規則附錄 A 的全部裁判手勢</span>
     </div>
     <div class="card">
+      <div class="sbsteps"><b>裁判宣判的順序</b><ol><li><b>停錶</b>：先用停錶或犯規停錶手勢讓比賽停下來。</li><li><b>說明判決</b>：比出是哪一種違例或犯規。</li><li><b>報告紀錄台</b>：比出犯規球員號碼，再告訴紀錄台怎麼恢復比賽（罰球幾次或擲界外）。</li></ol></div>
       <div class="row" id="sigbookTabs" style="row-gap:8px"></div>
       <input type="text" id="sigbookSearch" placeholder="搜尋：例如 走步、罰 2 次、暫停…" style="width:100%;margin-top:10px">
       <div id="sigbookList" class="sbgrid" style="margin-top:12px"></div>
@@ -1081,6 +1083,7 @@ const SIGBOOK={
 "非執行裁判（追蹤／中間）：罰 2 次":[5,"另一位裁判同步表示罰 2 球。","44"],
 "非執行裁判（追蹤／中間）：罰 3 次":[5,"另一位裁判同步表示罰 3 球。","44"]
 };
+const SIG_EN={"停錶": "Stop the clock", "犯規停錶": "Stop the clock for foul", "開錶": "Start the clock", "進攻計時器重置": "Reset the shot clock", "暫停": "Time-out", "媒體暫停": "Media time-out", "替補": "Substitution", "召喚進場": "Beckoning-in", "明顯的計數": "Visible count", "溝通": "Communication", "即時重播系統檢視": "Instant Replay System review", "主教練挑戰": "Head coach's challenge", "延誤比賽": "Delay of game", "爭球情況": "Held ball / jump ball situation", "比賽進行方向／球出界": "Direction of play / out of bounds", "一分": "1 point", "二分": "2 points", "3 分球試投": "3-point shot attempt", "3 分球得分": "Successful 3-point shot", "取消得分／取消比賽動作": "Cancel score / cancel play", "走步": "Travelling", "非法運球（兩次運球）": "Illegal dribble: double dribbling", "攜帶球（翻腕）": "Illegal dribble: carrying the ball", "3 秒違例": "3 seconds", "5 秒違例": "5 seconds", "8 秒違例": "8 seconds", "24 秒（進攻計時器）違例": "24 seconds (shot clock)", "回場違例": "Ball returned to backcourt", "腳踢球違例": "Deliberate kicking ball", "妨礙中籃／干擾球": "Goaltending / interference", "阻擋犯規": "Blocking", "帶球撞人": "Charging", "拉人": "Holding", "推人": "Pushing", "以手接觸對手": "Hand-checking", "手部不合法動作（擊腕）": "Illegal use of hands", "手部不合法接觸": "Illegal contact to the hand", "鉤人": "Hooking", "非法圓柱體": "Illegal cylinder", "過度揮肘": "Excessive swinging of elbow", "擊中頭部": "Hit to the head", "控球隊犯規": "Team control foul", "投籃動作的犯規": "Foul in act of shooting", "非投籃動作的犯規": "Foul not in act of shooting", "雙方犯規": "Double foul", "技術犯規": "Technical foul", "擾亂犯規": "Disruptive foul", "惡意犯規": "Unsportsmanlike foul", "奪權犯規（取消比賽資格）": "Disqualifying foul", "騙取犯規（假摔）": "Fake a foul", "擲界外時非法越過邊線": "Throw-in boundary line violation", "號碼 00 和 0": "Player No. 00 and 0", "號碼 1～5": "Player No. 1–5", "號碼 6～10": "Player No. 6–10", "號碼 11～15": "Player No. 11–15", "號碼 16": "Player No. 16", "號碼 24": "Player No. 24", "號碼 40": "Player No. 40", "號碼 62": "Player No. 62", "號碼 78": "Player No. 78", "號碼 99": "Player No. 99", "報告：無罰球的犯規": "After foul with no free throws", "報告：控球隊犯規": "After team control foul", "報告：罰 1 次": "1 free throw", "報告：罰 2 次": "2 free throws", "報告：罰 3 次": "3 free throws", "執行裁判（前導）：罰 1 次": "Active referee (lead): 1 free throw", "執行裁判（前導）：罰 2 次": "Active referee (lead): 2 free throws", "執行裁判（前導）：罰 3 次": "Active referee (lead): 3 free throws", "非執行裁判（追蹤／中間）：罰 1 次": "Passive referee (trail/centre): 1 free throw", "非執行裁判（追蹤／中間）：罰 2 次": "Passive referee (trail/centre): 2 free throws", "非執行裁判（追蹤／中間）：罰 3 次": "Passive referee (trail/centre): 3 free throws"};
 /* 最容易認錯的手勢對照 */
 const SIG_CONFUSE=[
 ["停錶","犯規停錶","手掌張開＝一般停錶；握拳＝有人犯規。"],
@@ -1088,6 +1091,8 @@ const SIG_CONFUSE=[
 ["技術犯規","暫停","雙手掌比 T＝技術犯規；手掌蓋在食指上＝暫停。"],
 ["3 分球得分","非執行裁判（追蹤／中間）：罰 3 次","都是雙手比 3，但得分是三分球命中後，罰 3 次是罰球前的提示。"],
 ["推人","以手接觸對手","雙手往前推＝推人；抓住手掌向前移＝用手持續接觸對手。"],
+["替補","取消得分／取消比賽動作","前臂在胸前交叉停住＝替補；雙臂在身前快速剪刀式揮動＝取消得分。"],
+["比賽進行方向／球出界","控球隊犯規","伸出手指、手臂與邊線平行＝球權方向；握拳指向進攻方向＝控球隊犯規。"],
 ["惡意犯規","奪權犯規（取消比賽資格）","一手握另一手手腕＝惡意犯規；雙拳高舉＝取消比賽資格。"]
 ];
 
@@ -1107,7 +1112,7 @@ function renderSigbook(){
   $("#sigbookTabs").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{SBG=+b.dataset.g;renderSigbook()});
   const list=SIGNALS.filter(([d,n])=>{const k=SIGBOOK[n]||[9,"",""];return (SBG<0||k[0]===SBG)&&(!f||(n+d+k[1]).includes(f))});
   const SBK=Object.keys(SIGBOOK);list.sort((a,b)=>SBK.indexOf(a[1])-SBK.indexOf(b[1]));
-  $("#sigbookList").innerHTML=list.length?list.map(([d,n])=>{const k=SIGBOOK[n]||[9,"",""];return `<div class="sbcard"><div class="sbm">${sigMedia(n)}</div><h4>${esc(n)}</h4><p><b>動作</b>${esc(d)}</p><p><b>意義</b>${esc(k[1])}</p>${k[2]?`<p><b>對應規則</b>${S.artLabel(k[2])}</p>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的手勢。</p>`;
+  $("#sigbookList").innerHTML=list.length?list.map(([d,n])=>{const k=SIGBOOK[n]||[9,"",""];return `<div class="sbcard"><div class="sbm">${sigMedia(n)}</div><h4>${esc(n)}</h4>${SIG_EN[n]?`<div class="sben">${esc(SIG_EN[n])}</div>`:""}<p><b>動作</b>${esc(d)}</p><p><b>意義</b>${esc(k[1])}</p>${k[2]?`<p><b>對應規則</b>${S.artLabel(k[2])}</p>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的手勢。</p>`;
   $("#sigbookConfuse").innerHTML=SIG_CONFUSE.map(([a,b,t])=>`<div class="sbpair"><div><div class="sbm">${sigMedia(a)}</div><h4>A　${esc(a)}</h4></div><div><div class="sbm">${sigMedia(b)}</div><h4>B　${esc(b)}</h4></div><p>${esc(t)}</p></div>`).join("");
 }
 /* 手勢題的錯誤選項：優先從同一組手勢挑 */

@@ -3,7 +3,7 @@
    - 網頁與程式：先連網路（3 秒內沒回應就用快取），拿到新版會順便更新快取
    - 圖片與字型：先用快取，背景再更新
    - 規則 PDF 很大，不放進快取 */
-const CACHE = "sport-trainer-v72";
+const CACHE = "sport-trainer-v73";
 const CORE = ["/", "/index.html", "/rules.html", "/teams.html", "/exam-common.html", "/me.html", "/practice.html", "/nav.js", "/kickball.html", "/engine.css", "/engine-a.js", "/engine-b.js",
   "/rules-docs.js", "/prefs.js", "/feedback.js", "/auth.js", "/firebase-config.js", "/manifest.webmanifest",
   "/icons/icon-192.png", "/icons/favicon.png", "/icons/pickleball.svg", "/icons/woodball.svg"];
