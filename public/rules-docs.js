@@ -222,6 +222,75 @@
     dragonboat: { ic: "🐉", name: "龍舟", docs: [
       X("IDBF Competition Regulations（英文）", "台灣查不到協會公告的中文規則；依國際龍舟聯合會規則，國內賽依競賽規程", "https://www.idbf.org/rules", "IDBF"),
     ]},
+    rollerskating: { ic: "🛼", name: "滑輪溜冰（競速）", docs: [
+      X("World Skate 競速規則（英文）", "台灣查不到協會公告的中文規則；依 World Skate 競速溜冰規則（英文）", "https://www.worldskate.org/speed/about/regulations.html", "World Skate 競速規則"),
+    ]},
+    diving: { ic: "🤿", name: "跳水", docs: [
+      X("World Aquatics 規則（英文）", "台灣查不到協會公告的中文規則；依 World Aquatics 跳水規則（英文）", "https://www.worldaquatics.com/rules/competition-regulations", "World Aquatics"),
+    ]},
+    triathlon: { ic: "🏊", name: "鐵人三項", docs: [
+      X("World Triathlon 競賽規則（英文）", "台灣查不到協會公告的中文規則；依 World Triathlon 競賽規則（英文）", "https://www.triathlon.org/about/downloads/category/competition_rules", "World Triathlon 競賽規則"),
+    ]},
+    equestrian: { ic: "🏇", name: "馬術", docs: [
+      X("FEI 規則（英文）", "台灣查不到協會公告的中文規則；依 FEI 規則（英文）", "https://inside.fei.org/fei/regulations", "FEI"),
+    ]},
+    sailing: { ic: "⛵", name: "帆船", docs: [
+      X("World Sailing RRS（英文）", "台灣查不到協會公告的中文規則；依 World Sailing 帆船競賽規則（英文）", "https://www.sailing.org/inside-world-sailing/rules-regulations/racing-rules-of-sailing/", "World Sailing RRS"),
+    ]},
+    skateboarding: { ic: "🛹", name: "滑板", docs: [
+      X("World Skate 滑板規則（英文）", "台灣查不到協會公告的中文規則；依 World Skate 滑板規則（英文）", "https://www.worldskate.org/skateboarding/about/regulations.html", "World Skate 滑板規則"),
+    ]},
+    climbing: { ic: "🧗", name: "運動攀登", docs: [
+      X("IFSC 規則（英文）", "台灣查不到協會公告的中文規則；依 IFSC 規則（英文）", "https://www.ifsc-climbing.org/index.php/world-competition/event-regulations", "IFSC"),
+    ]},
+    breaking: { ic: "🕺", name: "霹靂舞", docs: [
+      X("WDSF 規則（英文）", "台灣查不到協會公告的中文規則；依 WDSF 霹靂舞規則（英文）", "https://www.worlddancesport.org/Rule/Athlete/Competition", "WDSF"),
+    ]},
+    surfing: { ic: "🏄", name: "衝浪", docs: [
+      X("ISA 規則（英文）", "台灣查不到協會公告的中文規則；依 ISA 競賽規則（英文）", "https://isasurf.org/rules/", "ISA"),
+    ]},
+    speedskating: { ic: "⛸️", name: "競速滑冰", docs: [
+      X("ISU 規則（英文）", "台灣查不到協會公告的中文規則；依 ISU 競速滑冰規則（英文）", "https://www.isu.org/inside-isu/rules-regulations/", "ISU"),
+    ]},
+    shorttrack: { ic: "⛸️", name: "短道競速滑冰", docs: [
+      X("ISU 規則（英文）", "台灣查不到協會公告的中文規則；依 ISU 短道競速規則（英文）", "https://www.isu.org/inside-isu/rules-regulations/", "ISU"),
+    ]},
+    figureskating: { ic: "⛸️", name: "花式滑冰", docs: [
+      X("ISU 規則（英文）", "台灣查不到協會公告的中文規則；依 ISU 花式滑冰規則（英文）", "https://www.isu.org/inside-isu/rules-regulations/", "ISU"),
+    ]},
+    alpineskiing: { ic: "⛷️", name: "高山滑雪", docs: [
+      X("FIS 高山滑雪文件（英文）", "台灣查不到協會公告的中文規則；依 FIS 高山滑雪規則（英文）", "https://www.fis-ski.com/inside-fis/document-library/alpine-documents", "FIS 高山滑雪文件"),
+    ]},
+    crosscountry: { ic: "🎿", name: "越野滑雪", docs: [
+      X("FIS 越野滑雪文件（英文）", "台灣查不到協會公告的中文規則；依 FIS 越野滑雪規則（英文）", "https://www.fis-ski.com/inside-fis/document-library/cross-country-documents", "FIS 越野滑雪文件"),
+    ]},
+    skijumping: { ic: "🎿", name: "跳台滑雪", docs: [
+      X("FIS 跳台滑雪文件（英文）", "台灣查不到協會公告的中文規則；依 FIS 跳台滑雪規則（英文）", "https://www.fis-ski.com/inside-fis/document-library/ski-jumping-documents", "FIS 跳台滑雪文件"),
+    ]},
+    nordiccombined: { ic: "🎿", name: "北歐兩項", docs: [
+      X("FIS 北歐兩項文件（英文）", "台灣查不到協會公告的中文規則；依 FIS 北歐兩項規則（英文）", "https://www.fis-ski.com/inside-fis/document-library/nordic-combined-documents", "FIS 北歐兩項文件"),
+    ]},
+    biathlon: { ic: "🎯", name: "冬季兩項", docs: [
+      X("IBU 文件下載（英文）", "台灣查不到協會公告的中文規則；依 IBU 規則（英文）", "https://www.biathlonworld.com/inside-ibu/downloads", "IBU下載"),
+    ]},
+    snowboard: { ic: "🏂", name: "單板滑雪", docs: [
+      X("FIS 單板滑雪文件（英文）", "台灣查不到協會公告的中文規則；依 FIS 單板滑雪規則（英文）", "https://www.fis-ski.com/inside-fis/document-library/snowboard-documents", "FIS 單板滑雪文件"),
+    ]},
+    freestyleski: { ic: "⛷️", name: "自由式滑雪", docs: [
+      X("FIS 自由式滑雪文件（英文）", "台灣查不到協會公告的中文規則；依 FIS 自由式滑雪規則（英文）", "https://www.fis-ski.com/inside-fis/document-library/freestyle-documents", "FIS 自由式滑雪文件"),
+    ]},
+    luge: { ic: "🛷", name: "雪橇（無舵雪橇）", docs: [
+      X("FIL 文件（英文）", "台灣查不到協會公告的中文規則；依 FIL 規則（英文）", "https://www.fil-luge.org/en/documents", "FIL"),
+    ]},
+    bobsleigh: { ic: "🛷", name: "有舵雪橇", docs: [
+      X("IBSF 文件（英文）", "台灣查不到協會公告的中文規則；依 IBSF 規則（英文）", "https://www.ibsf.org/en/inside-ibsf/downloads", "IBSF"),
+    ]},
+    skeleton: { ic: "🛷", name: "俯式冰橇", docs: [
+      X("IBSF 文件（英文）", "台灣查不到協會公告的中文規則；依 IBSF 規則（英文）", "https://www.ibsf.org/en/inside-ibsf/downloads", "IBSF"),
+    ]},
+    skimo: { ic: "🏔️", name: "滑雪登山", docs: [
+      X("ISMF（英文）", "台灣查不到協會公告的中文規則；依 ISMF 規則（英文）", "https://www.ismf-ski.org/", "ISMF"),
+    ]},
     paraWheelchairBasketball: { ic: "🏀", name: "輪椅籃球", docs: [
       D("ctpc-wheelchair-basketball-2024-zh.pdf", "2024 國際輪椅籃球規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；IWBF 規則與輪椅規格（2025/2/3 版）", 122, 2.4, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
     ]},
@@ -286,6 +355,21 @@
     paraWheelchairRugby: { ic: "🏉", name: "輪椅橄欖球", docs: [
       X("Wheelchair Rugby International Rules 2026（英文）", "台灣查不到協會公告的中文規則；依世界輪椅橄欖球總會官方規則（2026/1/1 生效）", "https://worldwheelchair.rugby/wheelchair-rugby-rules/", "World Wheelchair Rugby"),
     ]},
+    paraIcehockey: { ic: "🏒", name: "帕拉冰球", docs: [
+      X("World Para Ice Hockey 規則（英文）", "台灣查不到協會公告的中文規則；依 World Para Ice Hockey 規則（英文）", "https://www.paralympic.org/ice-hockey/rules", "World Para Ice Hockey"),
+    ]},
+    paraAlpineskiing: { ic: "⛷️", name: "帕拉高山滑雪", docs: [
+      X("Para Alpine Skiing 規則（英文）", "台灣查不到協會公告的中文規則；依帕拉高山滑雪規則（英文）", "https://www.paralympic.org/alpine-skiing/rules", "Para Alpine Skiing"),
+    ]},
+    paraCrosscountry: { ic: "🎿", name: "帕拉越野滑雪", docs: [
+      X("Para Nordic Skiing 規則（英文）", "台灣查不到協會公告的中文規則；依帕拉越野滑雪規則（英文）", "https://www.paralympic.org/nordic-skiing/rules", "Para Nordic Skiing"),
+    ]},
+    paraBiathlon: { ic: "🎯", name: "帕拉冬季兩項", docs: [
+      X("Para Nordic Skiing 規則（英文）", "台灣查不到協會公告的中文規則；依帕拉冬季兩項規則（英文）", "https://www.paralympic.org/nordic-skiing/rules", "Para Nordic Skiing"),
+    ]},
+    paraSnowboard: { ic: "🏂", name: "帕拉單板滑雪", docs: [
+      X("Para Snowboard 規則（英文）", "台灣查不到協會公告的中文規則；依帕拉單板滑雪規則（英文）", "https://www.paralympic.org/snowboard/rules", "Para Snowboard"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -299,8 +383,10 @@
     "rugby": "rugby", "gateball": "gateball", "korfball": "korfball", "golf": "golf", "bowling": "bowling", "billiards": "billiards", "hockey": "hockey", "squash": "squash",
     "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe",
     "waterpolo": "waterpolo", "netball": "netball", "floorball": "floorball", "flagfootball": "flagfootball", "ultimate": "ultimate", "curling": "curling", "cycling": "cycling", "dragonboat": "dragonboat",
+    "rollerskating": "rollerskating", "diving": "diving", "triathlon": "triathlon", "equestrian": "equestrian", "sailing": "sailing", "skateboarding": "skateboarding", "climbing": "climbing", "breaking": "breaking", "surfing": "surfing", "speedskating": "speedskating", "shorttrack": "shorttrack", "figureskating": "figureskating", "alpineskiing": "alpineskiing", "crosscountry": "crosscountry", "skijumping": "skijumping", "nordiccombined": "nordiccombined", "biathlon": "biathlon", "snowboard": "snowboard", "freestyleski": "freestyleski", "luge": "luge", "bobsleigh": "bobsleigh", "skeleton": "skeleton", "skimo": "skimo",
     "para-wheelchair-basketball": "paraWheelchairBasketball", "para-sitting-volleyball": "paraSittingVolleyball", "para-boccia": "paraBoccia", "para-wheelchair-tennis": "paraWheelchairTennis", "para-tabletennis": "paraTabletennis", "para-goalball": "paraGoalball", "para-blind-football": "paraBlindFootball",
     "para-badminton": "paraBadminton", "para-bowling": "paraBowling", "para-archery": "paraArchery", "para-shooting": "paraShooting", "para-powerlifting": "paraPowerlifting", "para-athletics": "paraAthletics", "para-swimming": "paraSwimming", "para-judo": "paraJudo", "para-taekwondo": "paraTaekwondo", "para-wheelchair-fencing": "paraWheelchairFencing", "para-curling": "paraCurling", "para-triathlon": "paraTriathlon", "para-dance": "paraDance", "para-wheelchair-rugby": "paraWheelchairRugby",
+    "para-icehockey": "paraIcehockey", "para-alpineskiing": "paraAlpineskiing", "para-crosscountry": "paraCrosscountry", "para-biathlon": "paraBiathlon", "para-snowboard": "paraSnowboard",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file
