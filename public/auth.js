@@ -28,7 +28,7 @@ function localData(prefix) {
 const P = v => { try { return JSON.parse(v) } catch (e) { return undefined } };
 /* 本機資料屬於哪個帳號；換帳號登入時要清掉的個人資料（介面偏好保留） */
 const OWNER_KEY = "refHub:uid";
-const KEEP_HUB = new Set(["tab", "smode", "grp", "grpSet", "tourSeen", "favHintX", "uid"]);
+const KEEP_HUB = new Set(["tab", "smode", "grp", "grpSet", "tourSeen", "favHintX", "uid", "season", "oly"]);
 function clearUserData() {
   const del = [];
   for (let i = 0; i < localStorage.length; i++) {

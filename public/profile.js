@@ -8,6 +8,11 @@ function groupOf(id){if(id==="exam-common")return "common";if(/^para-/.test(id))
   if(/^lele-|^kickball/.test(id))return "lele"; if(/^(speedskating|shorttrack|figureskating|icehockey|curling)$/.test(id))return "ice"; if(/^(alpineskiing|crosscountry|skijumping|nordiccombined|biathlon|snowboard|freestyleski|skimo)$/.test(id))return "snow"; if(/^(luge|bobsleigh|skeleton)$/.test(id))return "sled"; if(/^(skateboarding|climbing|breaking|rollerskating)$/.test(id))return "urban"; if(/^(flagfootball|netball)$/.test(id))return "hand"; if(/basketball/.test(id))return "bb"; if(/football|futsal|beachsoccer|teqball|footvolley|sepaktakraw/.test(id))return "fb"; if(/baseball|softball|^cricket$|^slowpitch$/.test(id))return "base";
   if(/volleyball/.test(id))return "vb"; if(/handball|dodgeball|tchoukball|^rugby$|^korfball$/.test(id))return "hand"; if(/badminton|tabletennis|tennis|pickleball|padel|sandpaper|^squash$/.test(id))return "racket"; if(/^(kabaddi|ultimate|cycling|trackcycling|equestrian|bmx|mtb)$/.test(id))return "other"; if(/^(athletics|swimming|gymnastics|triathlon|modernpentathlon|rhythmic|trampoline)$/.test(id))return "ath"; if(/^(rowing|canoe|canoe-slalom|beachsprint|dragonboat|waterpolo|diving|sailing|surfing|openwater|artisticswimming)$/.test(id))return "water"; if(/^(taekwondo|judo|karate|wrestling|fencing|boxing|wushu|poomsae|wushu-taolu)$/.test(id))return "combat"; if(/^(archery|weightlifting|tugofwar|bowling|shooting|shotgun|powerlifting)$/.test(id))return "target"; return "club"}
 const baseOf=id=>String(id).replace(/^(player|coach)-/,"").replace(/-table$/,"");
+
+/* 奧運／帕運正式項目（2024 巴黎、2026 米蘭冬奧、2028 洛杉磯任一屆有列入） */
+const OLY=new Set("basketball basketball3x3 volleyball beach-volleyball football baseball-intl baseball-tw softball-intl softball-tw badminton tabletennis tennis handball athletics swimming taekwondo judo archery weightlifting rugby golf hockey wrestling fencing boxing shooting shotgun gymnastics rhythmic trampoline rowing beachsprint canoe canoe-slalom waterpolo flagfootball cycling trackcycling bmx mtb diving triathlon equestrian sailing skateboarding climbing breaking surfing modernpentathlon artisticswimming openwater lacrosse cricket squash speedskating shorttrack figureskating icehockey curling alpineskiing crosscountry skijumping nordiccombined biathlon snowboard freestyleski luge bobsleigh skeleton skimo para-wheelchair-basketball para-sitting-volleyball para-boccia para-wheelchair-tennis para-tabletennis para-goalball para-blind-football para-badminton para-archery para-shooting para-powerlifting para-athletics para-swimming para-judo para-taekwondo para-wheelchair-fencing para-curling para-triathlon para-wheelchair-rugby para-icehockey para-alpineskiing para-crosscountry para-biathlon para-snowboard para-rowing para-canoe para-cycling para-equestrian para-climbing".split(" "));
+const isOly=id=>OLY.has(baseOf(id));
+const isWinter=id=>["ice","snow","sled","pwinter"].includes(groupOf(id));
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}};
 const arr=k=>{try{const a=JSON.parse(LS(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}};
 function get(){return {roles:arr("refHub:roles").filter(r=>ROLES.some(x=>x[0]===r)),sports:arr("refHub:favs"),setup:LS("refHub:setup")||""}}
@@ -99,5 +104,5 @@ async function open(opt={}){
   }
   render();d.hidden=false;document.body.style.overflow="hidden";
 }
-window.Prof={ROLES,GROUPS,groupOf,baseOf,get,save,push,open,catalog,setCatalog:c=>{CAT=c}};
+window.Prof={ROLES,GROUPS,groupOf,baseOf,isOly,isWinter,get,save,push,open,catalog,setCatalog:c=>{CAT=c}};
 })();

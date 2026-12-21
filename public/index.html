@@ -99,6 +99,8 @@ a.card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px
   #grid{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:flex-start}
   .gsec .grid{grid-template-columns:repeat(var(--n),236px)}
   .gsec .ghead{margin-top:14px}}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.filt .smode{margin:0}.smode.s3{grid-template-columns:auto auto auto}body.mine .filt{display:none}
+@media(max-width:560px){.filt .smode{display:grid;width:100%;box-sizing:border-box}.smode button{padding:7px 8px;font-size:.86rem}}
 .smode{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);margin:0 0 12px}
 .smode button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--mute);text-align:center;white-space:nowrap}
 .smode button.on{background:var(--panel);color:var(--orange);box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -136,7 +138,7 @@ body.searching #newRules,body.searching #featList{display:none}
   <p class="sub">裁判學判決，球員學戰術與術語，教練學臨場與帶隊；每項運動都依該運動國際總會的最新規則製作。</p>
   <div id="resume"></div>
   <div id="welcome"></div>
-  <div class="smode" id="smode"></div>
+  <div class="filt" id="filt"><div class="smode" id="smode"></div><div class="smode s3" id="season"></div><div class="smode s3" id="oly"></div></div>
   <div class="tabs" id="tabs"></div>
   <div id="installCard" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:-8px 0 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap">
     <span style="font-size:1.4rem">📲</span><span style="flex:1;min-width:200px"><b>加到手機桌面</b><br><span class="kbd" id="installTxt" style="color:var(--mute);font-size:.86rem">像 App 一樣從桌面直接開啟。</span></span>
@@ -184,6 +186,7 @@ let grp="all"; try{grp=localStorage.getItem("refHub:grp")||"all"}catch(e){}
 if(grp==="fav")grp="all";
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 let smode=LS("refHub:smode")==="para"?"para":"gen";
+let season=["summer","winter"].includes(LS("refHub:season"))?LS("refHub:season"):"all",oly=["oly","non"].includes(LS("refHub:oly"))?LS("refHub:oly"):"all";
 let P=Prof.get(),favs=new Set(P.sports);
 /* 「看全部運動」只在這次瀏覽有效，下次打開又回到我的項目 */
 let showAll=false;try{showAll=sessionStorage.getItem("refHub:all")==="1"}catch(e){}
@@ -198,6 +201,10 @@ function draw(){
   document.getElementById("smode").innerHTML=mine?"":[["gen","🏅 一般運動"],["para","♿ 帕拉林匹克運動"]].map(([k,n])=>`<button class="${k===smode?"on":""}" data-s="${k}">${n}</button>`).join("");
   document.getElementById("smode").style.display=mine?"none":"";
   document.querySelectorAll("#smode button").forEach(b=>b.onclick=()=>{smode=b.dataset.s;LS("refHub:smode",smode);draw()});
+  const seg=(id,opts,cur,set)=>{const el=document.getElementById(id);el.innerHTML=mine?"":opts.map(([k,n])=>`<button class="${k===cur?"on":""}" data-v="${k}">${n}</button>`).join("");
+    el.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(b.dataset.v);draw()})};
+  seg("season",[["all","全部季節"],["summer","☀️ 夏季"],["winter","❄️ 冬季"]],season,v=>{season=v;LS("refHub:season",v)});
+  seg("oly",[["all","全部項目"],["oly",smode==="para"?"🏅 帕運項目":"🏅 奧運項目"],["non",smode==="para"?"非帕運項目":"非奧運項目"]],oly,v=>{oly=v;LS("refHub:oly",v)});
   const paraTabs=new Set(["ref",...[["player",PLAYERS],["coach",COACHES],["table",TABLES]].filter(([k,L])=>L.some(x=>isPara(x.id))).map(([k])=>k)]);
   const tabs=mine?TABS.filter(t=>P.roles.includes(t[0])):smode==="para"?TABS.filter(t=>paraTabs.has(t[0])):TABS;
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
@@ -207,7 +214,8 @@ function draw(){
   const tabName=TABS.find(t=>t[0]===tab)[1];
   document.getElementById("tabDesc").textContent=mine?(tabs.length>1?"":tabName+"：")+TABS.find(t=>t[0]===tab)[2]:smode==="para"?"身心障礙運動（帕拉林匹克運動）的裁判練習；規則依國際總會與中華帕拉林匹克總會公告的版本。":TABS.find(t=>t[0]===tab)[2];
   const list=mine?LISTS[tab].filter(s=>favs.has(baseOf(s.id))||s.id==="exam-common"&&favs.has("exam-common"))
-    :LISTS[tab].filter(s=>smode==="para"?isPara(s.id):!isPara(s.id));
+    :LISTS[tab].filter(s=>smode==="para"?isPara(s.id):!isPara(s.id)).filter(s=>s.id==="exam-common"||
+      (season==="all"||(season==="winter")===Prof.isWinter(s.id))&&(oly==="all"||(oly==="oly")===Prof.isOly(s.id)));
   const card=s=>{
     let prog="";
     try{const d=JSON.parse(localStorage.getItem("refHub:"+s.id)||"null");
@@ -248,7 +256,7 @@ function draw(){
   if(document.getElementById("favEdit"))document.getElementById("favEdit").onclick=()=>Prof.open();
   hint.innerHTML=!(P.setup==="1"&&favs.size)&&!LS("refHub:favHintX")?`<div class="favhint"><span style="font-size:1.4rem">🎯</span><span class="t"><b>運動很多？</b>選你的身份和主要運動，首頁就只顯示它們（可以複選，之後到「我的」修改）。</span><button id="fhGo">開始選擇</button><button class="x" id="fhX" aria-label="關閉">✕</button></div>`:"";
   if(document.getElementById("fhGo")){document.getElementById("fhGo").onclick=()=>Prof.open();document.getElementById("fhX").onclick=()=>{LS("refHub:favHintX","1");draw()}}
-  document.getElementById("grid").innerHTML=groups.filter(([g])=>grp==="all"||g[0]===grp).map(([g,l])=>sec(groups.length>1?g:null,l)).join("");
+  document.getElementById("grid").innerHTML=groups.filter(([g])=>grp==="all"||g[0]===grp).map(([g,l])=>sec(groups.length>1?g:null,l)).join("")||`<div class="favempty">沒有符合這些篩選條件的項目，換一個篩選試試看。</div>`;
 }
 document.getElementById("sq").addEventListener("input",()=>draw());
 /* 第一次進入：先選身份和運動 */
