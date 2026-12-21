@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地板滾球裁判判決訓練器</title>
+<meta name="description" content="依中華帕拉林匹克總會公告的 2025–2028 World Boccia 國際規則中文版（硬地滾球）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="地板滾球裁判判決訓練器">
+<meta property="og:description" content="依中華帕拉林匹克總會公告的 2025–2028 World Boccia 國際規則中文版（硬地滾球）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-boccia.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#fcf4f3;--panel:#ffffff;--panel2:#f6e1de;--line:#ecc4bf;--ink:#2c0f0b;--mute:#704a45;--orange:#c0392b;--orange2:#8f2a20;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(192,57,43,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#c0392b"/><text x="24" y="31" font-size="20" text-anchor="middle">♿🎯</text></svg></div>
+    <div style="flex:1">
+      <h1>地板滾球裁判判決訓練器</h1>
+      <p class="sub">依中華帕拉林匹克總會公告的 2025–2028 World Boccia 國際規則中文版（硬地滾球）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華帕拉林匹克總會「國際規則」頁公告的 2025–2028 World Boccia 國際規則中文版（地板滾球，又稱硬地滾球）；英文版為正式版本。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">2025–2028 地板滾球國際規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a><a class="doc" href="https://www.bocciataiwan.org/"><b>台灣地板滾球聯盟</b><span>國內賽事與講習資訊</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 地板滾球內容包（依中華帕拉林匹克總會公告之 2025–2028 World Boccia 國際規則中文版，自行改寫） ===================== */
+const BO_RULES="rules/ctpc-boccia-2025-2028-zh.pdf";
+const SPORT={
+  id:"para-boccia", name:"地板滾球", storeKey:"refTrainer:para-boccia:",
+  title:"地板滾球裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的 2025–2028 World Boccia 國際規則中文版（硬地滾球）",
+  uniform:{shirt:"#f2f2f2",shirtD:"#cfcfcf",pants:"#1f2a44",shorts:false,socks:"#1f2a44",collar:"#1f2a44",badge:"#c0392b",floor:"#9ab0c8",floor2:"#8aa0b8"},
+  artLabel:a=>a==="sig"?"裁判手勢":"規則 "+a,
+  sigArt:["sig"],
+  cats:["分級與賽制","時間","目標球與投擲順序","出界與計分","違規與罰則"],
+  calls:["撤球","罰球（1 顆）","罰球＋撤球","罰球＋黃牌","黃牌","紅牌","死球","重賽（攪局）","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷撤球、罰球與計分"},
+   {id:"pen",kind:"cat",cats:["違規與罰則"],ic:"🟨",name:"罰則專練",desc:"撤球、罰球、黃牌、紅牌分別在什麼情況"},
+   {id:"score",kind:"cat",cats:["目標球與投擲順序","出界與計分"],ic:"🎯",name:"計分與順序",desc:"誰投下一球、怎麼算分、目標球出界"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖判斷得分與順序"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的地板滾球重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${BO_RULES}">2025–2028 地板滾球國際規則中文版（中華帕拉林匹克總會）</a>。英文版為正式版本。`,
+  overlays:{},
+};
+/* ---------- 球場（俯視；12.5 × 6 公尺，左側為 6 個投擲格） ---------- */
+const BCOURT=`<rect width="400" height="240" fill="#1a1613"/><rect x="20" y="40" width="360" height="172" fill="#9ab0c8" stroke="#fff" stroke-width="2"/>
+ <rect x="20" y="40" width="72" height="172" fill="#8aa0b8"/>${[1,2,3,4,5].map(i=>`<line x1="20" y1="${40+i*172/6}" x2="92" y2="${40+i*172/6}" stroke="#fff" stroke-width="1"/>`).join("")}
+ ${[1,2,3,4,5,6].map(i=>`<text x="56" y="${40+(i-.5)*172/6+3}" font-size="9" fill="#fff" text-anchor="middle">${i}</text>`).join("")}
+ <line x1="92" y1="40" x2="92" y2="212" stroke="#fff" stroke-width="2.5"/><path d="M178,40 L135,126 L178,212" fill="none" stroke="#fff" stroke-width="2"/>
+ <path d="M226,116 h20 M236,106 v20" stroke="#fff" stroke-width="1.5"/><rect x="226" y="116" width="20" height="20" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2 2"/>
+ <text x="56" y="32" font-size="8.5" fill="#ddd" text-anchor="middle">投擲格</text><text x="92" y="226" font-size="8" fill="#ddd" text-anchor="middle">投擲線</text><text x="150" y="226" font-size="8" fill="#ddd" text-anchor="middle">V 線</text><text x="236" y="150" font-size="8" fill="#fff" text-anchor="middle">十字點／罰球框</text>`;
+SPORT.bg={court:{vb:"0 0 400 240",svg:BCOURT,pr:7,br:6,ball:"#f4f4f4"}};
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("分級與賽制",["2"],"地板滾球個人賽一場有幾局？每人幾顆色球？",["4 局；每人 6 顆","6 局；每人 2 顆","4 局；每人 3 顆","8 局；每人 6 顆"],"個人賽每場 4 局，每位運動員各主導兩局；每人 6 顆有色球（規則 2.1）。"),
+ q("分級與賽制",["2"],"BC3 雙人賽每人用幾顆色球？",["3 顆","6 顆","2 顆","4 顆"],"雙人賽每場 4 局，每人 3 顆色球（規則 2.2）。"),
+ q("分級與賽制",["2"],"團隊賽（BC1／BC2）一場幾局？每人幾顆球？",["6 局；每人 2 顆","4 局；每人 3 顆","6 局；每人 6 顆","3 局；每人 2 顆"],"團隊賽每場 6 局，每人 2 顆色球（規則 2.3）。"),
+ q("分級與賽制",["2"],"團隊賽的隊伍組成有什麼規定？",["3 人出賽，至少 1 男、1 女、1 名 BC1","只要 3 人","至少 2 名 BC1","全部同性別"],"每隊 3 人出賽，至少包含一名男性、一名女性及一名 BC1 運動員（規則 2.3）。"),
+ q("分級與賽制",["2"],"個人賽中，紅球方坐在幾號投擲格？",["3 號（藍方 4 號）","1 號","2 號","6 號"],"個人賽紅方在 3 號格、藍方在 4 號格（規則 2.1）。"),
+ q("分級與賽制",["2"],"哪些級別可以有運動助理員在場上協助？",["BC1 與用腳踢的 BC4；BC3 有軌道運動員","所有級別","只有 BC2","只有 BC3"],"BC1 與腳踢 BC4 可配運動助理員；BC3 配軌道運動員（規則 2.1）。"),
+ q("分級與賽制",["3"],"球場尺寸？",["12.5 × 6 公尺","10 × 5 公尺","15 × 8 公尺","12 × 6 公尺"],"球場 12.5 公尺 × 6 公尺，投擲區分成六個投擲格（規則 3.1）。"),
+ q("時間",["10"],"BC3 個人賽每人每局有多少時間？",["6 分鐘","4 分 30 秒","3 分 30 秒","5 分鐘"],"BC1 4:30、BC2 3:30、BC3 6:00、BC4 3:30；團體 5:00、BC3 雙人 7:00、BC4 雙人 4:00（規則 10.2.1）。"),
+ q("時間",["10"],"BC1 個人賽每人每局有多少時間？",["4 分 30 秒","3 分 30 秒","6 分鐘","5 分鐘"],"BC1 每位運動員每局 4 分 30 秒（規則 10.2.1）。"),
+ q("時間",["10"],"投擲目標球的時間算在誰的時間內？",["投擲方自己的時間","不計時","裁判時間","對方的時間"],"投擲目標球計算在該隊時間內（規則 10.2.2）。"),
+ q("時間",["10"],"紅方時間到了，還有 2 顆球沒投。",["剩下的球成為死球，放進死球籃","可以投完","對方得 2 分","延長 30 秒"],"時間到時尚未投出的球視為無效球，移至死球籃（規則 10.2.5）。"),
+ q("時間",["10"],"每一顆罰球有多少時間？",["1 分鐘","30 秒","2 分鐘","不限"],"每次罰球（1 顆）時間限制為 1 分鐘，所有組別相同（規則 10.2.7）。"),
+ q("時間",["11"],"局與局之間有多少時間？",["最多 1 分鐘","3 分鐘","30 秒","5 分鐘"],"局間最多 1 分鐘，以裁判撿起目標球並宣布「1 分鐘」開始（規則 11）。"),
+ q("目標球與投擲順序",["10"],"第 1 局由哪一方投目標球？",["紅方（奇數局紅方、偶數局藍方）","藍方","擲硬幣","由裁判指定"],"紅方開始第 1、3、5 局；藍方開始第 2、4、6 局（規則 10.4.1）。"),
+ q("目標球與投擲順序",["10"],"目標球沒有越過 V 線，停在無效區。",["目標球無效，交給原本下一局要投目標球的運動員投","重投一次","對方得 1 分","比賽繼續"],"目標球無效時，交由原本預計投擲下一局目標球的運動員投擲（規則 10.5）。"),
+ q("目標球與投擲順序",["10"],"成功投出目標球的人之後要做什麼？",["投第一顆色球","換對方先投色球","等裁判指定","休息 1 分鐘"],"成功投擲目標球的運動員也是投第一個色球的人（規則 10.6.1）。"),
+ q("目標球與投擲順序",["10"],"雙方各投了一顆球後，誰投下一球？",["離目標球較遠的一方","離目標球較近的一方","輪流","剛投的一方"],"由距離目標球較遠的一方投擲下一顆色球，除非該方球已用完（規則 10.7.1）。"),
+ q("目標球與投擲順序",["10"],"紅、藍兩顆最近的球與目標球等距（1:1）。誰投下一球？",["最後投球的一方繼續投，之後雙方輪流","紅方","藍方","重新開始這局"],"等距且分數相同時，由最後投擲的一方繼續，雙方輪流直到情況改變（規則 10.13）。"),
+ q("目標球與投擲順序",["10"],"運動員握著球準備時不小心掉球，球沒有越過投擲線。",["可以重新投擲，不限次數，計時不停","算已投出","死球","罰球"],"球沒有進入競賽區就算掉球，可以重新投擲，計時不停止（規則 10.14）。"),
+ q("目標球與投擲順序",["10"],"BC3 運動員投擲時，軌道有一部分懸伸超過投擲線。",["撤球並判對方 1 顆罰球","合法","黃牌","只要警告"],"軌道不得懸伸超越投擲線；違反者撤球並判一顆罰球（規則 4.1.4、16.7.2）。"),
+ q("出界與計分",["10"],"一顆紅球壓到邊界線。",["出界，成為死球","界內","重投","看裁判決定"],"任何球只要碰觸或超過邊界線即出界；色球出界為死球（規則 10.10）。"),
+ q("出界與計分",["10"],"藍球把目標球撞出邊界。",["目標球放回十字點上","這局重賽","藍方得 1 分","目標球作廢，比賽結束"],"目標球被撞出競賽區，撿回放在十字中心點上（規則 10.11.1）。"),
+ q("出界與計分",["10"],"一局結束：紅方有 2 顆球比藍方最近的球更接近目標球。",["紅方得 2 分","紅方得 1 分","紅方得 6 分","藍方得 1 分"],"每一顆比對方最近的球更接近目標球的色球得 1 分（規則 10.16.1）。"),
+ q("出界與計分",["10"],"一局結束：最近的是一紅一藍，與目標球等距，沒有更近的球。",["雙方各得 1 分","都不得分","重賽","由裁判擲硬幣"],"兩顆以上不同顏色的球等距且最近，雙方每顆球各得 1 分（規則 10.16.2）。"),
+ q("出界與計分",["10","16"],"罰球停在罰球框內、沒有碰到外線。",["得 1 分，加進這局分數","不算分","得 2 分","下一局才算"],"罰球停在 35 公分罰球框內且未觸外線得 1 分，加總入該局分數（規則 10.16.3、16.2.1）。"),
+ q("出界與計分",["13"],"4 局打完雙方同分。",["進行決勝局，決勝局分數不計入總分","直接平手","比剩餘時間","重賽整場"],"總分相同時進行決勝局，決勝局分數只決定勝負、不列入總得分（規則 10.16.5、13）。"),
+ q("違規與罰則",["16"],"裁判還沒示意輪到紅方，紅方就把球投出去。",["撤球","罰球","黃牌","合法"],"在裁判示意前投球：撤球（規則 16.5.1）。"),
+ q("違規與罰則",["16"],"釋放球的瞬間，運動員雙臀都沒有接觸座墊。",["撤球並判對方 1 顆罰球","只要警告","黃牌","合法"],"釋放球時必須至少一側臀部接觸座墊；違反者撤球加 1 顆罰球（規則 10.3.1、16.7.3）。"),
+ q("違規與罰則",["16"],"BC3 的軌道運動員在這一局還沒投完時，轉身看競賽區。",["判對方 1 顆罰球","合法","紅牌","撤球"],"軌道運動員在雙方球未投完前轉身觀看競賽區：罰球（規則 16.6.2）；若在釋放球時觀看，還要撤球（16.7.5）。"),
+ q("違規與罰則",["16"],"藍方在紅方的時間內先調整輪椅、準備下一球。",["判紅方 1 顆罰球","合法","黃牌","撤球"],"在對方時間內準備下一次投擲、調整輪椅或軌道：判一顆罰球（規則 16.6.3）。"),
+ q("違規與罰則",["16"],"BC3 運動員投目標球之前沒有做「雙向擺動」。",["撤球","罰球","黃牌","合法"],"投目標球前要將軌道向左、右各擺動至少 20 公分；沒做就撤球（規則 4.1.6、16.5.7）。"),
+ q("違規與罰則",["16"],"教練在這一局進行中向運動員比手勢指導。",["罰球並出示黃牌","只罰球","合法","紅牌"],"運動員、助理員與教練之間的不當溝通：一顆罰球加黃牌（規則 15.1、16.8.2）。"),
+ q("違規與罰則",["16"],"運動員在同一賽事中拿到第二張黃牌（比賽進行中）。",["不得繼續參與該場比賽，可能判棄權","只罰球","沒事","下一場停賽"],"比賽中第二張黃牌，禁止繼續參與該場比賽並可能導致棄權（規則 16.10.3）。"),
+ q("違規與罰則",["16"],"運動員對裁判使用辱罵性語言。",["紅牌：立即取消該人的本次賽事資格","黃牌","罰球","警告"],"使用冒犯、侮辱或辱罵性語言或手勢：紅牌並立即取消資格（規則 16.11.3）。"),
+ q("違規與罰則",["16"],"雙方在同一局各有一次違規被判罰球。",["不互相抵銷，各自投罰球，先被判的一方先投","互相抵銷","都不投","只投後被判的"],"雙方犯規不相互抵銷；第一顆由最先獲判罰球的一方執行，之後交替（規則 16.2.3）。"),
+];
+const SIGNALS=[];
+const FIGS={};
+/* ---------- 圖片題 ---------- */
+const BRED="#e02424",BBLUE="#2563eb";
+const cb=(x,y,c)=>({k:"B",lab:"",p:H(x,y),c,r:6});
+const IMGQ=[
+ {key:"bo:score2",svg:sceneSVG({bg:"court",e:[{k:"ball",p:H(260,120),r:5},cb(270,128,BRED),cb(248,110,BRED),cb(290,98,BBLUE),cb(225,150,BBLUE)],m:[{t:0,k:"txt",x:300,y:180,s:"白色＝目標球",sz:9}]},1),q:"所有球都投完了（白色為目標球）。這局的分數？",opts:["紅方 2 分","紅方 1 分","藍方 1 分","雙方各 1 分"],exp:"兩顆紅球都比最近的藍球更接近目標球，紅方得 2 分（規則 10.16.1）。",art:["10"]},
+ {key:"bo:next",svg:sceneSVG({bg:"court",e:[{k:"ball",p:H(260,120),r:5},cb(275,124,BRED),cb(300,150,BBLUE)],m:[{t:0,k:"txt",x:300,y:190,s:"紅、藍各投了一顆",sz:9}]},1),q:"紅、藍各投了一顆球（如圖）。下一球由誰投？",opts:["藍方（離目標球較遠）","紅方（離目標球較近）","雙方同時","由裁判抽籤"],exp:"由距離目標球較遠的一方投下一顆（規則 10.7.1）。",art:["10"]},
+];
+const CLIPS=[];
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "2":{t:"規則 2 賽事類型",s:["個人賽（BC1～BC4 男女）：4 局，每人 6 顆；紅方 3 號格、藍方 4 號格。","雙人賽（BC3、BC4，一男一女）：4 局，每人 3 顆。","團隊賽（BC1／BC2，3 人，至少 1 男 1 女 1 名 BC1）：6 局，每人 2 顆。","BC1 與腳踢 BC4 可有運動助理員；BC3 有軌道運動員。"]},
+ "3":{t:"規則 3 賽事設置",s:["球場 12.5 × 6 公尺；六個投擲格；V 線；十字點與 35 × 35 公分罰球框。"]},
+ "4":{t:"規則 4 裝備",s:["軌道投擲時不得懸伸超過投擲線。","BC3 投目標球前、罰球前、決勝局第一球前要「雙向擺動」軌道（左右各至少 20 公分）。","裝備損壞可用一次 10 分鐘技術暫停。"]},
+ "10":{t:"規則 10 比賽",s:["每局時間：BC1 4:30、BC2 3:30、BC3 6:00、BC4 3:30；團體 5:00、BC3 雙人 7:00、BC4 雙人 4:00；罰球每顆 1 分鐘。","時間到沒投的球是死球。","釋放球時至少一側臀部接觸座墊。","奇數局紅方先投目標球；目標球要越過 V 線停在有效區，否則交給下一局的投擲者。","投目標球的人投第一顆色球；之後離目標球較遠的一方先投。","等距同分：最後投球的一方繼續，雙方輪流。","球碰觸邊界線即出界；目標球出界放回十字點。","每一顆比對方最近球更近的球得 1 分；等距各得 1 分。"]},
+ "11":{t:"規則 11 準備下一局",s:["局間最多 1 分鐘。"]},
+ "13":{t:"規則 13 決勝局",s:["總分相同進行決勝局；決勝局分數不計入總分。"]},
+ "16":{t:"規則 16 違規",s:["撤球：裁判示意前投球、投目標球前先投色球、BC3 沒雙向擺動、同時投出多顆球等。","罰球（1 顆）：未輪到就進入競賽區、對方時間內準備、軌道運動員轉身看、延誤比賽、不接受判決等。","撤球＋罰球：釋放時臀部離座、軌道懸伸過投擲線、觸及投擲格外地面等。","罰球＋黃牌：干擾對手、不當溝通。","第二張黃牌：不得繼續該場；紅牌：取消本次賽事資格。","雙方罰球不抵銷，先被判的一方先投、之後交替。"]},
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

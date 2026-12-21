@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輪椅網球裁判判決訓練器</title>
+<meta name="description" content="依中華帕拉林匹克總會公告的 2026 年輪椅網球規則（ITF 網球規則＋輪椅網球規則）中文版">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="輪椅網球裁判判決訓練器">
+<meta property="og:description" content="依中華帕拉林匹克總會公告的 2026 年輪椅網球規則（ITF 網球規則＋輪椅網球規則）中文版">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-wheelchair-tennis.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f7f3fb;--panel:#ffffff;--panel2:#ece4f4;--line:#d6c6e8;--ink:#1e0f2c;--mute:#5f4c72;--orange:#5b2a86;--orange2:#401d5f;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(91,42,134,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#5b2a86"/><text x="24" y="31" font-size="20" text-anchor="middle">♿🎾</text></svg></div>
+    <div style="flex:1">
+      <h1>輪椅網球裁判判決訓練器</h1>
+      <p class="sub">依中華帕拉林匹克總會公告的 2026 年輪椅網球規則（ITF 網球規則＋輪椅網球規則）中文版</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華帕拉林匹克總會「國際規則」頁公告的 2026 年輪椅網球規則中文版（ITF）。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">2026 輪椅網球規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 輪椅網球內容包（依中華帕拉林匹克總會公告之 2026 年輪椅網球規則中文版，自行改寫） ===================== */
+const WT_RULES="rules/ctpc-wheelchair-tennis-2026-zh.pdf";
+const SPORT={
+  id:"para-wheelchair-tennis", name:"輪椅網球", storeKey:"refTrainer:para-wheelchair-tennis:",
+  title:"輪椅網球裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的 2026 年輪椅網球規則（ITF 網球規則＋輪椅網球規則）中文版",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#5b2a86",floor:"#3f7f5a",floor2:"#356f4d"},
+  artLabel:a=>a==="sig"?"裁判手勢":a==="wt"?"輪椅網球規則":"網球規則第 "+a+" 條",
+  sigArt:["sig"],
+  cats:["兩次彈跳","發球","輪椅與身體","失分","混合比賽與其他"],
+  calls:["好球","失分","發球失誤","重發","比賽繼續","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷得失分、發球與重發"},
+   {id:"chair",kind:"cat",cats:["兩次彈跳","發球","輪椅與身體"],ic:"♿",name:"輪椅專屬規則",desc:"和一般網球不同的地方：兩次彈跳、推一下發球、臀部與腳"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖做判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"輪椅網球規則重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${WT_RULES}">2026 年輪椅網球規則中文版（中華帕拉林匹克總會）</a>。輪椅網球依 ITF 網球規則，只有輪椅網球規則列出的部分不同。`,
+  overlays:{},
+};
+/* ---------- 球場（俯視示意） ---------- */
+const TCOURT=`<rect width="400" height="240" fill="#1a1613"/><rect x="30" y="30" width="340" height="180" fill="#3f7f5a" stroke="#fff" stroke-width="2"/>
+ <line x1="30" y1="52" x2="370" y2="52" stroke="#fff" stroke-width="1.4"/><line x1="30" y1="188" x2="370" y2="188" stroke="#fff" stroke-width="1.4"/>
+ <line x1="110" y1="52" x2="110" y2="188" stroke="#fff" stroke-width="1.4"/><line x1="290" y1="52" x2="290" y2="188" stroke="#fff" stroke-width="1.4"/>
+ <line x1="110" y1="120" x2="290" y2="120" stroke="#fff" stroke-width="1.4"/><line x1="200" y1="22" x2="200" y2="218" stroke="#ddd" stroke-width="3"/>
+ <line x1="30" y1="120" x2="38" y2="120" stroke="#fff" stroke-width="1.4"/><line x1="362" y1="120" x2="370" y2="120" stroke="#fff" stroke-width="1.4"/>
+ <text x="200" y="16" font-size="8.5" fill="#ddd" text-anchor="middle">球網</text><text x="20" y="236" font-size="8.5" fill="#ddd">← A 方底線</text>`;
+SPORT.bg={court:{vb:"0 0 400 240",svg:TCOURT,pr:10,br:5,ball:"#e8f53a"}};
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("兩次彈跳",["wt"],"輪椅網球選手最多可以讓球彈跳幾次再回擊？",["兩次（第三次彈跳前要回擊）","一次","三次","不限"],"輪椅網球允許球彈跳兩次，必須在第三次彈跳前回擊（輪椅網球規則 a）。"),
+ q("兩次彈跳",["wt"],"球第一次彈跳在界內，第二次彈跳落在場外，A 選手才回擊。",["合法，比賽繼續","A 失分","重發","界外"],"第二次彈跳可以落在球場內或外（輪椅網球規則 a）。"),
+ q("兩次彈跳",["wt"],"球彈跳三次後 A 選手才擊到。",["A 失分","合法","重發","由主審決定"],"未能在球彈跳三次之前回擊，判失分（輪椅網球規則 d.i）。"),
+ q("兩次彈跳",["wt"],"B 回擊的球，第一次彈跳就落在邊線外。",["界外，B 失分","合法，還有第二次彈跳","重發","A 失分"],"第一次彈跳仍須落在界內；只有第二次彈跳可以在場外（輪椅網球規則 a）。"),
+ q("發球",["wt"],"A 發球前先推了兩下輪椅、邊滑邊發球。",["發球失誤（只能在靜止後推一次）","合法","重發","警告"],"發球前要靜止，之後只允許推一次再擊球（輪椅網球規則 c.i）。"),
+ q("發球",["wt"],"A 靜止後推一下輪椅，接著拋球擊球。",["合法","發球失誤","重發","失分"],"靜止後推一次再擊球是允許的（輪椅網球規則 c.i）。"),
+ q("發球",["wt"],"A 發球過程中，一個車輪壓到中線的延長線。",["發球失誤（等同腳誤）","合法","重發","失分"],"發球全程不得用任何車輪觸及底線後、中線延長線與邊線延長線以外的區域（輪椅網球規則 c.ii）。"),
+ q("發球",["wt"],"四肢癱瘓（Quad）選手無法用一般方式發球，請隊友幫忙把球丟下，彈地後擊球。",["允許，但整場都要用同一種方式","不允許","只能第一發","要對方同意"],"Quad 選手可由自己或他人讓球落下彈跳後擊球，但整場比賽必須用同樣方法（輪椅網球規則 c.iii）。"),
+ q("輪椅與身體",["wt"],"為什麼「球打到輪椅」等同打到身體？",["輪椅被視為身體的一部分","因為輪椅是器材","主審自行決定","規則沒說"],"輪椅被視為身體的一部分，所有適用於球員身體的規則也適用於輪椅（輪椅網球規則 b）。"),
+ q("輪椅與身體",["wt","24"],"B 截擊前，球直接打到 A 自己的輪椅。",["A 失分","合法","重發","B 失分"],"輪椅視為身體；球在比賽中觸及球員身體（含輪椅）就失分（輪椅網球規則 b、網球規則 24）。"),
+ q("輪椅與身體",["wt"],"A 擊球時一側臀部離開座椅。",["合法（至少一側臀部有接觸）","失分","重發","警告"],"觸球時要保持一個臀部與座椅接觸；雙臀都離開才失分（輪椅網球規則 d.iii）。"),
+ q("輪椅與身體",["wt"],"A 擊球時雙臀都離開座椅。",["A 失分","合法","重發","發球失誤"],"觸球時未能保持一個臀部與座椅接觸，判失分（輪椅網球規則 d.iii）。"),
+ q("輪椅與身體",["wt"],"A 在轉彎時用腳踩地幫忙煞車，球在比賽中。",["A 失分","合法","重發","警告"],"球在比賽中，發球、擊球、轉彎或停止時用腳或下肢接觸地面或車輪，判失分（輪椅網球規則 d.ii）。"),
+ q("輪椅與身體",["wt"],"規則所說的「下肢」包括哪些？",["臀部、髖部、大腿、小腿、腳踝和腳","只有腳","膝蓋以下","大腿以下"],"下肢包括臀部、髖部、大腿、小腿、腳踝和腳（輪椅網球規則註）。"),
+ q("輪椅與身體",["wt"],"因能力不足無法用車輪推動，獲准用一隻腳推輪椅的選手，在揮拍向前擊球時腳碰地。",["失分","合法","重發","警告"],"即使准許用一隻腳推動，在揮拍向前到擊球期間、以及發球動作到擊球期間，腳都不能接觸地面（輪椅網球規則 f）。"),
+ q("輪椅與身體",["wt"],"輪椅上可以加裝轉向或煞車裝置嗎？",["不可以，只能用車輪（含推輪圈）推動","可以","只有比賽外可以","主審同意就可以"],"只能用車輪推動；不允許轉向、制動、齒輪或蓄能裝置（輪椅網球規則 e.iii）。"),
+ q("輪椅與身體",["wt"],"符合分級規定的選手使用電動輪椅，速度上限是多少？",["每小時 15 公里","每小時 10 公里","每小時 20 公里","沒有限制"],"電動輪椅在任何方向都不能超過每小時 15 公里，並只能由球員控制（輪椅網球規則 e.v）。"),
+ q("混合比賽與其他",["wt"],"輪椅選手與一般選手比賽時，一般選手可以讓球彈跳兩次嗎？",["不行，一般選手只能一次","可以","雙打才可以","由主審決定"],"輪椅網球規則只適用於輪椅選手；一般選手照一般網球規則只允許一次彈跳（輪椅網球規則 g）。"),
+ q("混合比賽與其他",["19"],"A 第一發失誤，第二發也失誤。",["雙發失誤，A 失分","重發","再發一次","B 失分"],"連續兩次發球失誤失分（網球規則 24）。"),
+ q("混合比賽與其他",["22"],"A 發球擦網後落在正確的發球區內。",["重發（該次發球重來）","好球","發球失誤","A 得分"],"發球觸網後落在正確發球區，判重發（網球規則 22）。"),
+ q("混合比賽與其他",["12"],"球落地時壓到底線。",["界內","界外","重打","由主審決定"],"球觸及線即視為落在該線所界定的區域內（網球規則 12）。"),
+];
+const SIGNALS=[];
+const FIGS={};
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"wt:2nd",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"A",p:H(16,150)},{k:"ball",p:H(18,140)}],m:[{t:0,k:"num",x:70,y:150,s:"1"},{t:0,k:"num",x:24,y:206,s:"2"},{t:0,k:"arrow",x:250,y:90,x2:74,y2:146},{t:0,k:"txt",x:120,y:228,s:"第 2 次彈跳在場外",sz:9}]},1),q:"球第 1 次彈跳在場內，第 2 次彈跳在場外，A 選手在第三次彈跳前回擊過網進場。判決？",opts:["合法，比賽繼續","A 失分","重發","界外"],exp:"輪椅網球允許兩次彈跳，第二次可在場外（輪椅網球規則 a）。",art:["wt"]},
+ {key:"wt:serve",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"A",p:H(200-176,126)}],m:[{t:0,k:"star",x:30,y:120,r:6},{t:0,k:"txt",x:96,y:110,s:"車輪壓到中線延長線",sz:9}]},1),q:"A 發球時，一個車輪壓到中線延長線（星號處）。判決？",opts:["發球失誤","合法","重發","A 失分"],exp:"發球全程車輪不得觸及中線延長線等區域（輪椅網球規則 c.ii）。",art:["wt"]},
+];
+const CLIPS=[];
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "wt":{t:"輪椅網球規則（ITF）",s:["a. 兩次彈跳：第三次彈跳前要回擊；第二次彈跳可在場內或場外。","b. 輪椅視為身體的一部分。","c. 發球：先靜止，再推一次就要擊球；發球全程車輪不得碰到底線後、中線與邊線延長線以外區域；Quad 選手可讓球落地彈跳後擊球，但整場要用同一方法。","d. 失分：三次彈跳前沒回擊；球在比賽中用腳或下肢接觸地面或車輪；觸球時沒有一側臀部接觸座椅。","e. 輪椅：只能用車輪推動，不得裝轉向、煞車、齒輪；座椅高度固定；電動輪椅時速不超過 15 公里。","f. 准許用一隻腳推輪椅的選手，揮拍向前到擊球、發球動作到擊球期間，腳不得碰地。","g. 與一般選手比賽：輪椅選手兩次彈跳，一般選手一次。","下肢＝臀部、髖部、大腿、小腿、腳踝和腳。"]},
+ "12":{t:"網球規則 12 球觸及邊線",s:["球觸線即為界內。"]},
+ "19":{t:"網球規則 19、20 發球失誤與二發",s:["連續兩次發球失誤失分。"]},
+ "22":{t:"網球規則 22 發球時的重發",s:["發球觸網後落在正確發球區：重發。"]},
+ "24":{t:"網球規則 24 失分",s:["球在比賽中觸及球員身體或穿著物（輪椅視為身體）：失分。"]},
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

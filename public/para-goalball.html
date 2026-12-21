@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盲人門球裁判判決訓練器</title>
+<meta name="description" content="依國際盲人運動總會（IBSA）2025 門球規則（英文）；台灣查不到協會公告的中文版">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="盲人門球裁判判決訓練器">
+<meta property="og:description" content="依國際盲人運動總會（IBSA）2025 門球規則（英文）；台灣查不到協會公告的中文版">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-goalball.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f6fc;--panel:#ffffff;--panel2:#e2eaf7;--line:#bfd0ee;--ink:#0d1d38;--mute:#4a5d7a;--orange:#1f5fbf;--orange2:#164a94;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(31,95,191,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1f5fbf"/><text x="24" y="31" font-size="22" text-anchor="middle">🔔</text></svg></div>
+    <div style="flex:1">
+      <h1>盲人門球裁判判決訓練器</h1>
+      <p class="sub">依國際盲人運動總會（IBSA）2025 門球規則（英文）；台灣查不到協會公告的中文版</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。台灣查不到協會公告的盲人門球中文規則（中華帕拉林匹克總會規則頁也沒有），題目依 IBSA 2025 門球規則英文版自行整理；正式比賽以英文原文為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">IBSA 2025 門球規則重點（英文規則自行整理）</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://ibsasport.org/news/new-2025-ibsa-goalball-rules/"><b>IBSA 2025 門球規則公告</b><span>國際盲人運動總會（英文）</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 盲人門球內容包（台灣查不到協會公告的中文規則；依 IBSA 2025 門球規則英文版，自行改寫） ===================== */
+const GB_SRC="https://ibsasport.org/news/new-2025-ibsa-goalball-rules/";
+const SPORT={
+  id:"para-goalball", name:"盲人門球", storeKey:"refTrainer:para-goalball:",
+  title:"盲人門球裁判判決訓練器", sub:"依國際盲人運動總會（IBSA）2025 門球規則（英文）；台灣查不到協會公告的中文版",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#1f2a44",collar:"#f2f2f2",badge:"#2563eb",floor:"#5a7fa8",floor2:"#4a6f98"},
+  artLabel:a=>a==="sig"?"裁判手勢":"IBSA 門球規則 "+a,
+  sigArt:["sig"],
+  cats:["場地與器材","比賽時間與勝負","投擲違例","個人罰球","球隊罰球","比賽進行"],
+  calls:["得分","高球","長球","短球","10 秒","眼罩","提早投擲","非法防守","延誤比賽","噪音","非法指導","球出界","死球","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷違例與罰球"},
+   {id:"pen",kind:"cat",cats:["投擲違例","個人罰球","球隊罰球"],ic:"🔔",name:"違例與罰球專練",desc:"高球、長球、短球、10 秒、眼罩與噪音"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖做判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的門球重點"},
+  ],
+  docsInline:`台灣查不到協會公告的盲人門球中文規則。本頁依 <a href="${GB_SRC}">IBSA 2025 Goalball Rules and Regulations（英文）</a> 自行整理；正式比賽以英文原文為準。`,
+  overlays:{},
+};
+/* ---------- 球場（俯視；18 × 9 公尺，每 3 公尺一區） ---------- */
+const GCOURT=`<rect width="400" height="220" fill="#1a1613"/><rect x="20" y="40" width="360" height="150" fill="#5a7fa8" stroke="#fff" stroke-width="2"/>
+ ${[1,2,3,4,5].map(i=>`<line x1="${20+i*60}" y1="40" x2="${20+i*60}" y2="190" stroke="#fff" stroke-width="${i===3?2.4:1.2}" ${i===2||i===4?'stroke-dasharray="6 4"':""}/>`).join("")}
+ <rect x="12" y="40" width="8" height="150" fill="#ddd"/><rect x="380" y="40" width="8" height="150" fill="#ddd"/>
+ <text x="50" y="32" font-size="8" fill="#ddd" text-anchor="middle">定向區</text><text x="110" y="32" font-size="8" fill="#ddd" text-anchor="middle">落地區</text><text x="200" y="32" font-size="8" fill="#ddd" text-anchor="middle">中立區</text>
+ <text x="290" y="32" font-size="8" fill="#ddd" text-anchor="middle">落地區</text><text x="350" y="32" font-size="8" fill="#ddd" text-anchor="middle">定向區</text>
+ <text x="80" y="206" font-size="9" fill="#ffd166" text-anchor="middle">A 隊（球隊區 6 公尺）</text><text x="320" y="206" font-size="9" fill="#9cc3ff" text-anchor="middle">B 隊</text>`;
+SPORT.bg={court:{vb:"0 0 400 220",svg:GCOURT,pr:9,br:7,ball:"#2b5fd9"}};
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("場地與器材",["1"],"門球場地多大？",["18 × 9 公尺","20 × 10 公尺","28 × 15 公尺","12 × 6 公尺"],"場地 18.0 × 9.0 公尺，每 3 公尺分成一區，共六區（規則 1.1）。"),
+ q("場地與器材",["3"],"球門寬多少？",["整個端線寬 9 公尺，高 1.3 公尺","3 公尺","5 公尺","7.32 公尺"],"球門寬 9.0 公尺、高 1.3 公尺（規則 3.1）。"),
+ q("場地與器材",["4"],"門球的球有什麼特別？",["內有鈴鐺，重 1.25 公斤","比籃球輕","沒有聲音","是軟式海綿球"],"球直徑 24～25 公分、重 1.25 公斤，內有鈴鐺，讓選手靠聲音判斷位置（規則 4.1）。"),
+ q("場地與器材",["1"],"場上的線為什麼摸得出來？",["線下面有細繩，讓選手觸摸定位","因為是凸起的木條","只是顏色不同","為了好看"],"場地線寬 5 公分，線下有細繩，選手可以用手摸出位置（規則 1.4）。"),
+ q("場地與器材",["6"],"為什麼每位選手都要戴眼罩？",["讓不同視力程度的選手條件相同","防止受傷而已","只有全盲選手要戴","裁判決定"],"所有選手從眼罩檢查到每半場結束都要戴眼罩，讓不同視力程度的選手條件相同（規則 6）。"),
+ q("比賽時間與勝負",["12"],"門球比賽時間？",["上下半場各 12 分鐘，中場休息 5 分鐘","各 20 分鐘","四節各 10 分鐘","各 15 分鐘"],"正規比賽 24 分鐘，分兩個 12 分鐘半場；中場 5 分鐘（規則 12.1、12.5）。"),
+ q("比賽時間與勝負",["14"],"比賽中一隊領先到 10 球。",["比賽立即結束（領先 10 球規則）","繼續打完","要領先 15 球","只在下半場適用"],"一隊領先 10 球時，比賽立即結束（規則 14.5）。"),
+ q("比賽時間與勝負",["36","37"],"需要分勝負的比賽，正規時間打平。",["延長賽 6 分鐘，先進球者勝；再平手就加罰球決勝","直接加罰球","重賽","擲硬幣"],"延長賽一節 6 分鐘、黃金進球；仍平手則以加罰球（extra throws）決勝（規則 36、37）。"),
+ q("比賽時間與勝負",["15"],"正規時間每隊有幾次暫停？",["4 次，每次 45 秒，上半場至少用 1 次","2 次 1 分鐘","3 次 30 秒","不限"],"每隊正規時間 4 次 45 秒暫停，上半場至少 1 次；延長賽 1 次（規則 15）。"),
+ q("比賽時間與勝負",["19"],"正規時間每隊有幾次換人機會？",["4 次，上半場至少 1 次","不限","2 次","6 次"],"每隊正規時間 4 次換人，上半場至少 1 次；延長賽 1 次；醫療換人不計（規則 19、20）。"),
+ q("投擲違例",["24"],"A3 投球，球在空中飛過了自己隊的落地區，第一次落地在中立區。",["高球：罰球（個人）","合法","長球","短球"],"投出的球必須在投擲方球隊區內、6 公尺高球線之前觸地，否則為高球（規則 24.1）。"),
+ q("投擲違例",["25"],"A3 投出的球在自己隊區落地後彈起，直接飛過整個中立區，到 B 隊區才再落地。",["長球：罰球（個人）","合法","高球","死球"],"球在投擲過程中也必須在中立區觸地，否則為長球（規則 25.1）。"),
+ q("投擲違例",["23"],"A3 投出的球滾得太慢，在中立區就停住，沒有到 B 隊區。",["短球：B 隊得球","高球","合法","死球"],"球的前進在到達防守方球隊區前就停止，為短球，球交給對方（規則 23.1）。"),
+ q("投擲違例",["21"],"裁判還沒喊「Play」，A4 就把球投出去。",["提早投擲：個人罰球","合法","重投","警告"],"在裁判喊「Play」之前投擲是提早投擲（規則 21.1）。"),
+ q("個人罰球",["26"],"比賽中 B2 為了調整，自己摸了眼罩。",["眼罩：個人罰球","合法","警告","死球"],"未經裁判同意故意觸碰自己或他人的眼罩，判個人罰球（規則 26.1）。"),
+ q("個人罰球",["14"],"B2 撲救時，球撞到他的頭，眼罩被撞歪了。",["比賽繼續，不罰","眼罩罰球","重新開始","球隊罰球"],"球撞動防守者的眼罩，比賽繼續（規則 14.3）。"),
+ q("個人罰球",["27"],"B5 第一次接觸來球時，整個身體都在球隊區外的中立區。",["非法防守：個人罰球","合法","短球","球隊罰球"],"第一次防守接觸必須由身體某部分在球隊區內的球員完成，否則為非法防守（規則 27.1）。"),
+ q("個人罰球",["29"],"同一名球員在一場比賽中被判兩次個人不運動精神罰球。",["驅逐出該場比賽","只再罰球","警告","下場比賽停賽"],"一場比賽中兩次個人不運動精神罰球即被驅逐（規則 29.1）。"),
+ q("個人罰球",["E"],"個人罰球時，由誰守門？",["被判罰的那名球員單獨守門","全隊三人","對方指定","教練指定"],"個人罰球由被判罰的球員獨自防守整個 9 公尺球門；若他受傷或被驅逐，由投擲方從場上另兩人中指定（第 E 節）。"),
+ q("球隊罰球",["31"],"B 隊接到球後超過 10 秒還沒把球投過中線。",["10 秒：球隊罰球","合法","短球","死球"],"從第一次防守接觸起，球隊要在 10 秒內讓球越過中線（或邊線），否則判球隊罰球（規則 31）。"),
+ q("球隊罰球",["35"],"A 隊投球後，A 隊選手在球被碰到前一直拍地發出聲音。",["噪音：球隊罰球","合法","警告","個人罰球"],"投擲方在球被觸及、出界或擊中門柱前發出不必要的噪音，判球隊罰球（規則 35.1）。"),
+ q("球隊罰球",["34"],"裁判喊了「Quiet please」之後，A 隊教練還在對場上喊話指導。",["非法指導：球隊罰球","合法","警告","個人罰球"],"裁判喊「Quiet please」後，球員席必須停止溝通，否則判非法指導（規則 34.2）。"),
+ q("球隊罰球",["F"],"球隊罰球時，由誰守門？",["投擲方從防守隊場上球員中指定一人","全隊三人","防守隊自己選","教練"],"球隊罰球由投擲方指定防守隊場上的一名球員單獨防守（第 F 節）。"),
+ q("比賽進行",["22"],"B4 擋到球後，球反彈越過中線回到中立區另一半。",["Ball over：球交還 B 隊（從被擋出的球隊區重新開始）","A 隊得球","B 隊罰球","合法，繼續比賽"],"防守者擋球後反彈越過中線，裁判喊「ball over」，球交回該隊球隊區（規則 22.1）。"),
+ q("比賽進行",["13"],"A 隊投出的球停在 B 隊球隊區內，B 隊沒有人碰到球。",["死球：球給 B 隊","A 隊得分","重投","A 隊罰球"],"投出的球沒被觸及就停在防守方球隊區，判死球，球交給防守隊（規則 13.11）。"),
+ q("比賽進行",["14"],"進球的條件是什麼？",["比賽計時鐘運轉、球在比賽中，球完全越過球門線","球碰到球門線就算","球碰到門柱","裁判吹哨後越線也算"],"球必須完全越過球門線且計時中、球在比賽中才算進球（規則 14.1）。"),
+ q("比賽進行",["10"],"下半場誰先投？",["上半場先防守第一球的隊伍","上半場先投的隊伍","擲硬幣","落後的一隊"],"上半場結束換邊；上半場防守第一球的隊伍在下半場先投（規則 10.6）。"),
+];
+const SIGNALS=[];
+const FIGS={};
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"gb:high",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"3",p:H(40,115)},{k:"ball",p:H(170,100)}],m:[{t:0,k:"arrow",x:46,y:112,x2:166,y2:102},{t:0,k:"star",x:170,y:100,r:6},{t:0,k:"txt",x:170,y:80,s:"第一次落地",sz:9}]},1),q:"A3 投球，球第一次落地在星號處（中立區）。判決？",opts:["高球：A3 個人罰球","合法","長球","短球"],exp:"球必須在投擲方球隊區、6 公尺高球線之前觸地；第一次落在中立區是高球（規則 24.1）。",art:["24"]},
+ {key:"gb:long",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"3",p:H(40,115)},{k:"ball",p:H(270,120)}],m:[{t:0,k:"num",x:100,y:112,s:"1"},{t:0,k:"num",x:270,y:140,s:"2"},{t:0,k:"arrow",x:104,y:110,x2:264,y2:118},{t:0,k:"txt",x:200,y:178,s:"中間沒有在中立區落地",sz:9}]},1),q:"A3 的球在自己隊區落地（1）後，直接飛到 B 隊區才再落地（2）。判決？",opts:["長球：A3 個人罰球","合法","高球","死球"],exp:"投擲過程中球也必須在中立區觸地，否則為長球（規則 25.1）。",art:["25"]},
+];
+const CLIPS=[];
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "1":{t:"規則 1 場地",s:["18 × 9 公尺，每 3 公尺一區：定向區、落地區（合稱球隊區 6 公尺）、中立區（6 公尺，中線分兩半）。","線寬 5 公分，線下有繩子可以摸。"]},
+ "3":{t:"規則 3 球門",s:["寬 9 公尺、高 1.3 公尺。"]},
+ "4":{t:"規則 4 球",s:["直徑 24～25 公分、1.25 公斤、內有鈴鐺。"]},
+ "6":{t:"規則 6 眼罩與眼貼",s:["所有選手都要戴眼罩；IPC、IBSA 錦標賽還要貼眼貼。"]},
+ "10":{t:"規則 10 換邊",s:["上半場結束換邊；上半場防守第一球的隊伍下半場先投。"]},
+ "12":{t:"規則 12 比賽時間",s:["2 × 12 分鐘，中場 5 分鐘。"]},
+ "13":{t:"規則 13 比賽進行",s:["裁判喊「Quiet please」→「Play」開始計時。","死球：投出的球沒被碰到就停在防守方球隊區，球給防守隊。"]},
+ "14":{t:"規則 14 進球",s:["計時中、球在比賽中、球完全越過球門線才算。","球撞歪防守者的眼罩：比賽繼續。","領先 10 球比賽立即結束。"]},
+ "15":{t:"規則 15 暫停",s:["正規時間每隊 4 次 45 秒，上半場至少 1 次；延長賽 1 次。"]},
+ "19":{t:"規則 19、20 換人",s:["正規時間每隊 4 次，上半場至少 1 次；延長賽 1 次；醫療換人不計。"]},
+ "21":{t:"規則 21 提早投擲",s:["裁判喊「Play」前投擲：個人罰球。"]},
+ "22":{t:"規則 22 Ball over",s:["擋球後球反彈越過中線：球交回該隊。"]},
+ "23":{t:"規則 23 短球",s:["球在到達防守方球隊區前停止：球交給對方。"]},
+ "24":{t:"規則 24 高球",s:["球要在投擲方球隊區、6 公尺高球線之前觸地。"]},
+ "25":{t:"規則 25 長球",s:["投擲過程中球也要在中立區觸地。"]},
+ "26":{t:"規則 26 眼罩",s:["未經同意故意觸碰眼罩：個人罰球。"]},
+ "27":{t:"規則 27 非法防守",s:["第一次防守接觸者身體要有部分在球隊區內。"]},
+ "29":{t:"規則 29 個人不運動精神",s:["一場兩次：驅逐出場。"]},
+ "31":{t:"規則 31 10 秒",s:["從第一次防守接觸起，10 秒內球要越過中線：否則球隊罰球。"]},
+ "34":{t:"規則 34 非法指導",s:["「Quiet please」後球員席不得溝通。"]},
+ "35":{t:"規則 35 噪音",s:["投擲方在球被觸及前發出不必要噪音：球隊罰球。"]},
+ "36":{t:"規則 36～38 延長與決勝",s:["延長賽 6 分鐘，先進球者勝；再平手以加罰球、驟死決勝。"]},
+ "E":{t:"第 E 節 個人罰球",s:["被判罰球員獨自守門。"]},
+ "F":{t:"第 F 節 球隊罰球",s:["由投擲方指定防守隊場上一人守門。"]},
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

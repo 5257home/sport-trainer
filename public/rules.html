@@ -55,8 +55,12 @@ a{color:var(--orange)}
 <script src="rules-docs.js"></script>
 <script>
 const sets=Object.entries(RULE_SETS);
-document.getElementById("jump").innerHTML=sets.map(([k,s])=>`<a class="chip" href="#${k}">${s.ic} ${s.name}</a>`).join("");
-document.getElementById("list").innerHTML=sets.map(([k,s])=>`<section class="sport" id="${k}"><h2>${s.ic} ${s.name}</h2>${s.docs.map(ruleDocHTML).join("")}</section>`).join("");
+/* 帕運項目（id 以 para 開頭）與一般運動分開列 */
+const isPara=k=>/^para[A-Z]/.test(k), norm=sets.filter(([k])=>!isPara(k)), para=sets.filter(([k])=>isPara(k));
+const chips=l=>l.map(([k,s])=>`<a class="chip" href="#${k}">${s.ic} ${s.name}</a>`).join("");
+const secs=l=>l.map(([k,s])=>`<section class="sport" id="${k}"><h2>${s.ic} ${s.name}</h2>${s.docs.map(ruleDocHTML).join("")}</section>`).join("");
+document.getElementById("jump").innerHTML=chips(norm)+(para.length?`<div style="width:100%;margin-top:6px;font-weight:700">♿ 帕運項目</div>`+chips(para):"");
+document.getElementById("list").innerHTML=secs(norm)+(para.length?`<h2 style="margin:22px 0 10px">♿ 帕運項目</h2>`+secs(para):"");
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
 </script>
 <script src="firebase-config.js"></script>

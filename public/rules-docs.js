@@ -118,6 +118,28 @@
     footvolley: { ic: "⚽", name: "足排球", docs: [
       X("Footvolley Rules（英文）", "台灣查不到足排球協會或中文規則；依國際足排球規則", "https://footvolley.org/wp-content/uploads/2021/07/rules_en.pdf", "國際足排球（FIFV 體系）"),
     ]},
+    paraWheelchairBasketball: { ic: "🏀", name: "輪椅籃球", docs: [
+      D("ctpc-wheelchair-basketball-2024-zh.pdf", "2024 國際輪椅籃球規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；IWBF 規則與輪椅規格（2025/2/3 版）", 122, 2.4, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraSittingVolleyball: { ic: "🏐", name: "坐式排球", docs: [
+      D("ctpc-sitting-volleyball-2022-2024-zh.pdf", "2022–2024 坐地排球規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；World ParaVolley 官方規則中譯", 82, 3.3, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraBoccia: { ic: "🎯", name: "地板滾球", docs: [
+      D("ctpc-boccia-2025-2028-zh.pdf", "2025–2028 地板滾球國際規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；World Boccia 規則中譯（115 年裁判委員會通過）", 34, 1.5, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraWheelchairTennis: { ic: "🎾", name: "輪椅網球", docs: [
+      D("ctpc-wheelchair-tennis-2026-zh.pdf", "2026 年輪椅網球規則（中文版）", "中華帕拉林匹克總會「國際規則」頁公告；ITF 網球規則＋輪椅網球規則", 40, 0.8, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+    ]},
+    paraTabletennis: { ic: "🏓", name: "帕拉桌球", docs: [
+      D("ctpc-table-tennis-2025-zh.pdf", "國際桌球總會規則（2025 中文版）", "中華帕拉林匹克總會「國際規則」頁公告；身障條文在第 2.6.7、2.8.3、2.9.1.5、2.10.1.14 條", 212, 2.5, "https://www.ctsod.org.tw/public/web_page.aspx?id=247", "中華帕拉林匹克總會"),
+      D("laws-of-table-tennis-2026-27.pdf", "The Laws of Table Tennis 2026–27", "最新版規則第 2 章（英文）；輪椅雙打 2.8.3 已改為「至少一人坐輪椅」", 7, 0.3, "https://www.tabletennisengland.co.uk/content/uploads/2026/07/Laws-of-Table-Tennis-2026-27.pdf", "英格蘭桌球協會轉載 ITTF 條文"),
+    ]},
+    paraGoalball: { ic: "🔔", name: "盲人門球", docs: [
+      X("IBSA Goalball Rules and Regulations 2025（英文）", "台灣查不到協會公告的中文規則；依國際盲人運動總會官方規則", "https://ibsasport.org/news/new-2025-ibsa-goalball-rules/", "IBSA"),
+    ]},
+    paraBlindFootball: { ic: "⚽", name: "盲人足球", docs: [
+      X("IBSA Football Laws of the Game 2026（英文）", "台灣查不到協會公告的中文規則；依國際盲人運動總會官方規則（德國球會轉載原檔）", "https://fcstpauli-blindenfussball.de/media/bmonuoof/2026-ibsa-football-laws-of-the-game_20260108111642669.pdf", "IBSA"),
+    ]},
   };
   const PAGE_SET = {
     "basketball": "basketball", "player-basketball": "basketball", "coach-basketball": "basketball",
@@ -127,6 +149,7 @@
     "handball": "handball", "icehockey": "icehockey", "woodball": "woodball",
     "lele-baseball": "leleBaseball", "lele-football": "leleFootball",
     "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "beach-volleyball": "beachVolleyball", "sandpaper": "tabletennis", "footvolley": "footvolley",
+    "para-wheelchair-basketball": "paraWheelchairBasketball", "para-sitting-volleyball": "paraSittingVolleyball", "para-boccia": "paraBoccia", "para-wheelchair-tennis": "paraWheelchairTennis", "para-tabletennis": "paraTabletennis", "para-goalball": "paraGoalball", "para-blind-football": "paraBlindFootball",
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file

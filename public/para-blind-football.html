@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盲人足球裁判判決訓練器</title>
+<meta name="description" content="依國際盲人運動總會（IBSA）2026 足球規則（五人制盲人足球，英文）；台灣查不到協會公告的中文版">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="盲人足球裁判判決訓練器">
+<meta property="og:description" content="依國際盲人運動總會（IBSA）2026 足球規則（五人制盲人足球，英文）；台灣查不到協會公告的中文版">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-blind-football.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f4f9f3;--panel:#ffffff;--panel2:#e0f0dc;--line:#c0dfba;--ink:#0f2410;--mute:#4b6a4c;--orange:#2f8a3b;--orange2:#22682b;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(47,138,59,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#2f8a3b"/><text x="24" y="31" font-size="20" text-anchor="middle">⚽🔔</text></svg></div>
+    <div style="flex:1">
+      <h1>盲人足球裁判判決訓練器</h1>
+      <p class="sub">依國際盲人運動總會（IBSA）2026 足球規則（五人制盲人足球，英文）；台灣查不到協會公告的中文版</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。台灣查不到協會公告的盲人足球中文規則，題目依 IBSA 足球規則 2026 英文版自行整理；正式比賽以英文原文為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">IBSA 盲人足球規則重點（英文規則自行整理）</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://fcstpauli-blindenfussball.de/media/bmonuoof/2026-ibsa-football-laws-of-the-game_20260108111642669.pdf"><b>IBSA Football Laws of the Game 2026</b><span>國際盲人運動總會規則原檔（英文，德國球會轉載）</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 盲人足球內容包（台灣查不到協會公告的中文規則；依 IBSA 足球規則 2026 英文版，自行改寫） ===================== */
+const BF_SRC="https://fcstpauli-blindenfussball.de/media/bmonuoof/2026-ibsa-football-laws-of-the-game_20260108111642669.pdf";
+const SPORT={
+  id:"para-blind-football", name:"盲人足球", storeKey:"refTrainer:para-blind-football:",
+  title:"盲人足球裁判判決訓練器", sub:"依國際盲人運動總會（IBSA）2026 足球規則（五人制盲人足球，英文）；台灣查不到協會公告的中文版",
+  uniform:{shirt:"#1b1b1f",shirtD:"#0c0c0f",pants:"#1b1b1f",shorts:true,socks:"#1b1b1f",collar:"#e0e0e0",badge:"#2f8a3b",floor:"#2f8a3b",floor2:"#277a32"},
+  artLabel:a=>a==="sig"?"裁判手勢":"IBSA 足球規則第 "+a+" 條",
+  sigArt:["sig"],
+  cats:["場地與人數","引導員與眼罩","喊 Voy 與犯規","累積犯規與罰球","守門員","比賽進行與恢復"],
+  calls:["直接自由球","間接自由球","罰球（6 公尺）","雙重罰球（8 公尺）","踢入","角球","比賽繼續","黃牌","紅牌","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷犯規與恢復比賽方式"},
+   {id:"bf",kind:"cat",cats:["引導員與眼罩","喊 Voy 與犯規","累積犯規與罰球","守門員"],ic:"🔔",name:"盲人足球專屬規則",desc:"Voy、眼罩、引導員分區、守門員區與雙重罰球"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖做判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的盲人足球重點"},
+  ],
+  docsInline:`台灣查不到協會公告的盲人足球中文規則。本頁依 <a href="${BF_SRC}">IBSA Football Laws of the Game 2026（英文）</a> 自行整理；沒有特別規定的部分大多和五人制足球相同。`,
+  overlays:{},
+};
+/* ---------- 球場（俯視；40 × 20 公尺，兩側有擋板，三等分區） ---------- */
+const FCOURT=`<rect width="400" height="240" fill="#1a1613"/><rect x="20" y="30" width="360" height="180" fill="#2f8a3b" stroke="#fff" stroke-width="2"/>
+ <rect x="20" y="22" width="360" height="8" fill="#c9c9c9"/><rect x="20" y="210" width="360" height="8" fill="#c9c9c9"/>
+ <line x1="200" y1="30" x2="200" y2="210" stroke="#fff" stroke-width="2"/><circle cx="200" cy="120" r="45" fill="none" stroke="#fff" stroke-width="1.5"/>
+ <line x1="128" y1="30" x2="128" y2="210" stroke="#fff" stroke-width="1" stroke-dasharray="5 4"/><line x1="272" y1="30" x2="272" y2="210" stroke="#fff" stroke-width="1" stroke-dasharray="5 4"/>
+ <path d="M20,66 A54,54 0 0 1 74,120 A54,54 0 0 1 20,174" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M380,66 A54,54 0 0 0 326,120 A54,54 0 0 0 380,174" fill="none" stroke="#fff" stroke-width="1.5"/>
+ <rect x="20" y="94" width="18" height="52" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="362" y="94" width="18" height="52" fill="none" stroke="#fff" stroke-width="1.5"/>
+ <rect x="12" y="104" width="8" height="32" fill="#ddd"/><rect x="380" y="104" width="8" height="32" fill="#ddd"/>
+ <circle cx="74" cy="120" r="2" fill="#fff"/><circle cx="92" cy="120" r="2" fill="#fff"/><circle cx="326" cy="120" r="2" fill="#fff"/><circle cx="308" cy="120" r="2" fill="#fff"/>
+ <text x="74" y="16" font-size="8" fill="#ddd" text-anchor="middle">守門員指揮</text><text x="200" y="16" font-size="8" fill="#ddd" text-anchor="middle">教練指揮</text><text x="326" y="16" font-size="8" fill="#ddd" text-anchor="middle">引導員指揮（A 隊進攻）</text>
+ <text x="200" y="234" font-size="8" fill="#ddd" text-anchor="middle">擋板（Kickboard）</text>`;
+SPORT.bg={court:{vb:"0 0 400 240",svg:FCOURT,pr:9,br:5,ball:"#ffffff"}};
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("場地與人數",["1"],"國際比賽的盲人足球場多大？兩側有什麼？",["長 38～42 公尺、寬 20 公尺，兩側有 1～1.2 公尺高的擋板","105 × 68 公尺","40 × 20 公尺，沒有擋板","28 × 15 公尺，四周有牆"],"國際比賽場地長 38～42 公尺、寬 20 公尺；兩側邊線設 1.0～1.2 公尺高的擋板（第 1 條）。"),
+ q("場地與人數",["1"],"球門多大？",["寬 3.66 公尺、高 2.14 公尺","寬 3 公尺、高 2 公尺","7.32 × 2.44 公尺","9 × 1.3 公尺"],"球門內寬 3.66 公尺、橫木下緣離地 2.14 公尺（第 1 條）。"),
+ q("場地與人數",["1"],"罰球點和第二罰球點（雙重罰球）離球門多遠？",["6 公尺與 8 公尺","10 與 12 公尺","6 與 10 公尺","7 與 9 公尺"],"罰球點離球門中點 6 公尺，第二罰球點 8 公尺（第 1 條）。"),
+ q("場地與人數",["3"],"每隊上場幾人？",["5 人（4 名場上球員＋1 名守門員），另有 1 名引導員","6 人","7 人","4 人"],"每隊 5 人：4 名場上球員與 1 名守門員，另加一名引導員（第 3 條）。"),
+ q("場地與人數",["3"],"男子組場上球員是哪一級視障？守門員呢？",["場上球員都是 B1；守門員可以是明眼或弱視","全部都是 B1","全部明眼","B1～B3 都可以"],"男子組場上球員必須是 B1；女子組可為 B1～B3；守門員可明眼或弱視（第 3 條）。"),
+ q("引導員與眼罩",["5"],"誰可以在哪一區指揮球員？",["防守三分之一由守門員、中場三分之一由教練、進攻三分之一由球門後的引導員","全場由教練","只有守門員","只有引導員"],"三個區域各由不同人指揮：守門員（防守區）、教練（中場）、引導員（進攻區，站在對方球門後）（第 5 條）。"),
+ q("引導員與眼罩",["4"],"場上球員比賽時要戴什麼？",["雙眼貼眼貼，再戴有襯墊的眼罩","只戴眼罩","太陽眼鏡","不用戴"],"場上球員要雙眼貼眼貼並戴有襯墊的眼罩（第 4 條）。"),
+ q("引導員與眼罩",["12"],"比賽中 A7 故意推了一下眼罩想看到光線。",["間接自由球（並可警告）","直接自由球","合法","罰球"],"球在比賽中，為了取得光感而故意碰眼罩或眼貼，判間接自由球（第 12 條）。"),
+ q("喊 Voy 與犯規",["12"],"B4 去搶 A7 腳下的球，沒有喊「Voy」。",["直接自由球給 A 隊","合法","間接自由球","警告"],"找球、搶球或鏟球時沒有清楚喊「go」或「voy」，判直接自由球（第 12 條）。"),
+ q("喊 Voy 與犯規",["12"],"為什麼防守者一定要喊「Voy」？",["讓持球的盲人球員知道有人靠近，避免碰撞","為了嚇對手","讓裁判聽到","沒有原因"],"Voy（西班牙文「我來了」）提醒對手自己的位置，是盲人足球保護安全的重要規定。"),
+ q("喊 Voy 與犯規",["5","7"],"比賽中觀眾一直大聲喊叫，球員聽不到球的鈴聲。",["裁判可要求透過廣播請觀眾保持安靜","繼續比賽不管","判主隊犯規","比賽沒收"],"裁判用廣播系統維持場邊安靜；比賽進行中觀眾應保持安靜（第 5、7 條）。"),
+ q("累積犯規與罰球",["14"],"上半場 A 隊第 3 次累積犯規。",["直接自由球，B 隊可以排人牆","雙重罰球","罰球","間接自由球"],"每半場第 1～4 次累積犯規為直接自由球，防守方可排人牆（第 14 條）。"),
+ q("累積犯規與罰球",["14"],"上半場 A 隊第 5 次累積犯規。",["雙重罰球：不能排人牆，主罰者要直接射門","直接自由球","罰球","比賽繼續"],"從每半場第 5 次累積犯規起，執行雙重罰球：不得排人牆，主罰者必須射門，其他人離球 5 公尺（第 14 條）。"),
+ q("累積犯規與罰球",["15"],"罰球（6 公尺）時，守門員要站在哪裡？",["球門線上、兩門柱之間","可以往前","站在守門員區線上","任何位置"],"罰球時守門員留在球門線上兩門柱間；其他球員在 5 公尺外、罰球區外；4 秒內要踢（第 15 條）。"),
+ q("累積犯規與罰球",["15"],"罰球踢出後，球撞到門柱再進門。",["進球","重踢","球門球","間接自由球"],"球撞到門柱、橫木或守門員後進門，進球有效（第 15 條）。"),
+ q("守門員",["12"],"守門員在守門員區外救球。",["判罰球給對方","合法","間接自由球","警告"],"守門員在守門員區（5.82 × 2 公尺）外踢球或干擾比賽，判罰球（第 12 條）。"),
+ q("守門員",["12"],"守門員拿到球，抱著超過 4 秒才丟出。",["間接自由球給對方","合法","直接自由球","罰球"],"可以出球時持球超過 4 秒，判間接自由球（第 12 條）。"),
+ q("守門員",["12","17"],"守門員把球直接丟過中線，球在自己半場沒有落地。",["間接自由球，在中線執行","合法","直接自由球","角球"],"守門員出球必須在本方半場觸地、彈跳或碰到擋板，否則對方在中線獲得間接自由球（第 12、17 條）。"),
+ q("守門員",["12"],"A 隊後衛把球回傳給守門員（球沒過中線、對方也沒碰），守門員用手接住。",["間接自由球給對方","合法","罰球","直接自由球"],"隊友回傳（未過中線也未經對方觸碰）時守門員再用手觸球，判間接自由球（第 12 條）。"),
+ q("比賽進行與恢復",["8"],"比賽時間？",["上下半場各 20 分鐘，死球時停錶；中場休息不超過 10 分鐘","各 45 分鐘","各 25 分鐘跑錶","四節各 10 分鐘"],"兩個 20 分鐘半場，定位球、受傷、換人、進球與暫停時停錶；中場不超過 10 分鐘（第 8 條）。"),
+ q("比賽進行與恢復",["8"],"每隊可以請暫停嗎？",["每半場 1 次 1 分鐘，只能在本隊控球時請求","不能暫停","每節 2 次","不限"],"每隊每半場一次 1 分鐘暫停，只能在本隊控球時請求（第 8 條）。"),
+ q("比賽進行與恢復",["16"],"球整顆從擋板上方飛出場外。",["踢入（kick-in）給對方，從出界處執行","界外球（手擲）","球門球","比賽繼續"],"球完全越過擋板上方時，由對方在越出處踢入恢復比賽，球離擋板不超過 1 公尺、4 秒內執行（第 16 條）。"),
+ q("比賽進行與恢復",["16"],"球撞到擋板彈回場內。",["比賽繼續","踢入","界外球","間接自由球"],"擋板是場地的一部分；只有球完全越過擋板上方才算出界（第 16 條）。"),
+ q("比賽進行與恢復",["3"],"盲人足球換人有限制嗎？",["人數不限，但每半場只有 5 次換人時機","不限任何時候","每場 3 人","每半場 2 人"],"換人次數不限，但每半場有 5 次換人時機：3 次球隊請求、本隊暫停 1 次、對方暫停 1 次（第 3 條）。"),
+ q("比賽進行與恢復",["CR"],"淘汰賽打平，要用罰球決勝。",["雙方各踢 3 球，再平手驟死；守門員不能主罰","各踢 5 球","直接延長賽","擲硬幣"],"罰球決勝雙方各輪流踢 3 球，再平手驟死；守門員不得主罰（競賽規程）。"),
+];
+const SIGNALS=[];
+const FIGS={};
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"bf:gk",svg:sceneSVG({bg:"court",e:[{k:"B",lab:"GK",p:H(52,150)},{k:"A",lab:"7",p:H(70,160)},{k:"ball",p:H(60,158)}],m:[{t:0,k:"star",x:52,y:150,r:6},{t:0,k:"txt",x:120,y:190,s:"守門員衝出守門員區踢球",sz:9}]},1),q:"B 隊守門員衝出守門員區（白框）外，把 A7 腳下的球踢走。判決？",opts:["A 隊罰球","合法","間接自由球","直接自由球"],exp:"守門員在守門員區外踢球或干擾比賽，判罰球（第 12 條）。",art:["12"]},
+ {key:"bf:kick",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"7",p:H(240,40)},{k:"ball",p:H(250,14)}],m:[{t:0,k:"arrow",x:242,y:36,x2:250,y2:18},{t:0,k:"txt",x:250,y:70,s:"球飛過擋板上方",sz:9}]},1),q:"A7 最後觸球，球整顆從擋板上方飛出場外。判決？",opts:["B 隊踢入（kick-in）","A 隊踢入","B 隊手擲界外球","比賽繼續"],exp:"球完全越過擋板上方，由最後觸球者的對方踢入（第 16 條）。",art:["16"]},
+];
+const CLIPS=[];
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "1":{t:"第 1 條 場地",s:["國際比賽 38～42 × 20 公尺；兩側擋板高 1.0～1.2 公尺。","球門 3.66 × 2.14 公尺；守門員區 5.82 × 2 公尺。","罰球點 6 公尺、第二罰球點 8 公尺；場地分成三等分。"]},
+ "3":{t:"第 3 條 球員與換人",s:["每隊 5 人（4 場上＋1 守門員）＋引導員；開賽至少 4 人。","男子場上球員須為 B1；女子 B1～B3；守門員可明眼或弱視。","換人不限人數，每半場 5 次換人時機。"]},
+ "4":{t:"第 4 條 裝備",s:["場上球員雙眼貼眼貼並戴有襯墊的眼罩。"]},
+ "5":{t:"第 5 條 裁判與指揮分區",s:["防守三分之一：守門員；中場：教練；進攻三分之一：對方球門後的引導員。","裁判以廣播維持場邊安靜。"]},
+ "7":{t:"第 7 條 比賽進行",s:["比賽進行中觀眾保持安靜。"]},
+ "8":{t:"第 8 條 比賽時間",s:["2 × 20 分鐘停錶；中場不超過 10 分鐘。","每隊每半場一次 1 分鐘暫停，只能在本隊控球時請求。"]},
+ "12":{t:"第 12 條 犯規與不當行為",s:["找球、搶球時沒喊「Voy」：直接自由球。","故意碰眼罩、眼貼取得光感：間接自由球。","守門員在守門員區外踢球或干擾：罰球。","持球超過 4 秒、守門員出球沒在本方半場落地、回傳用手接：間接自由球。"]},
+ "14":{t:"第 14 條 累積犯規",s:["每半場第 1～4 次：直接自由球，可排人牆。","第 5 次起：雙重罰球，不得排人牆，主罰者必須射門，其他人離 5 公尺。"]},
+ "15":{t:"第 15 條 罰球",s:["守門員在球門線上；其他人 5 公尺外；4 秒內要踢。","撞門柱、橫木或守門員後進門算進球。"]},
+ "16":{t:"第 16 條 踢入",s:["球完全越過擋板上方：對方在越出處踢入；離擋板不超過 1 公尺、4 秒內。"]},
+ "17":{t:"第 17 條 球門球",s:["守門員在守門員區內手擲出球；球未落地就越過中線：對方中線間接自由球。"]},
+ "CR":{t:"競賽規程：決勝",s:["淘汰賽平手：各踢 3 球罰球，再平手驟死；守門員不得主罰。"]},
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
