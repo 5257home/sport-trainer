@@ -35,17 +35,28 @@ a{color:var(--orange)}
   <h1>💬 使用者回饋</h1>
   <p class="sub">網站上每一頁左下角的「💬 回饋」和題目的「🚩 回報這題有錯」送來的內容。只有管理員帳號看得到。</p>
   <div class="bar" id="bar"></div>
+  <div class="bar" id="tbar" style="margin-top:6px"></div>
+  <div class="bar" id="pbar" style="margin-top:6px"></div>
   <div id="list"><p class="note">載入中…</p></div>
 </div>
 <script>
 const TYPE={bug:"🚩 題目有錯",site:"🐞 網站問題",idea:"💡 建議",other:"💬 其他"};
 const esc=s=>String(s==null?"":s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
-let rows=[],filt="new";
+let rows=[],filt="new",tf="all",pf="all";
+const okS=r=>filt==="all"||(filt==="new"?r.status!=="done":r.status==="done"),okT=r=>tf==="all"||(r.type||"other")===tf,okP=r=>pf==="all"||(r.page||"")===pf;
 function draw(){
-  const n=k=>rows.filter(r=>k==="all"||(k==="new"?r.status!=="done":r.status==="done")).length;
+  const n=k=>rows.filter(r=>(k==="all"||(k==="new"?r.status!=="done":r.status==="done"))&&okT(r)&&okP(r)).length;
   document.getElementById("bar").innerHTML=[["new","未處理"],["done","已處理"],["all","全部"]].map(([k,t])=>`<button class="chip ${k===filt?"on":""}" data-f="${k}">${t}（${n(k)}）</button>`).join("");
   document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;draw()});
-  const L=rows.filter(r=>filt==="all"||(filt==="new"?r.status!=="done":r.status==="done"));
+  /* 依類型分類 */
+  const nt=k=>rows.filter(r=>okS(r)&&okP(r)&&(k==="all"||(r.type||"other")===k)).length;
+  document.getElementById("tbar").innerHTML=[["all","全部類型"],...Object.entries(TYPE)].map(([k,t])=>`<button class="chip ${k===tf?"on":""}" data-t="${k}">${t}（${nt(k)}）</button>`).join("");
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tf=b.dataset.t;draw()});
+  /* 依頁面（運動項目）篩選 */
+  const pages=[...new Map(rows.map(r=>[r.page||"",String(r.title||r.page||"").replace(/｜.*$/,"")])).entries()].sort((a,b)=>a[1].localeCompare(b[1],"zh-Hant"));
+  document.getElementById("pbar").innerHTML=`<select id="psel" style="font:inherit;padding:6px 10px;border-radius:10px;border:1px solid #ccc"><option value="all">全部頁面（運動項目）</option>${pages.map(([p,t])=>`<option value="${esc(p)}" ${p===pf?"selected":""}>${esc(t)}（${rows.filter(r=>(r.page||"")===p&&okS(r)&&okT(r)).length}）</option>`).join("")}</select>`;
+  document.getElementById("psel").onchange=e=>{pf=e.target.value;draw()};
+  const L=rows.filter(r=>okS(r)&&okT(r)&&okP(r));
   document.getElementById("list").innerHTML=L.length?L.map(r=>`<div class="item ${r.status==="done"?"done":""}">
     <div class="meta"><b>${TYPE[r.type]||esc(r.type)}</b><span>${r.at?new Date(r.at.seconds*1000).toLocaleString("zh-TW"):""}</span><span><a href="${esc(r.page)}">${esc(r.title||r.page)}</a></span>${r.name?`<span>👤 ${esc(r.name)}</span>`:""}${r.contact?`<span>📮 ${esc(r.contact)}</span>`:""}</div>
     ${r.qtext?`<div class="q">${esc(r.qtext)}${r.answer?`<br>本站答案：${esc(r.answer)}`:""}<br><span class="note" style="font-size:.75rem">題目代號：${esc(r.qkey)}</span></div>`:""}
