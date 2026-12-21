@@ -240,6 +240,21 @@
     skateboarding: { ic: "🛹", name: "滑板", docs: [
       X("World Skate 滑板規則（英文）", "台灣查不到協會公告的中文規則；依 World Skate 滑板規則（英文）", "https://www.worldskate.org/skateboarding/about/regulations.html", "World Skate 滑板規則"),
     ]},
+    poomsae: { ic: "🥋", name: "跆拳道品勢", docs: [
+      D("ctta-wt-poomsae-rules-2024-zh-en.pdf", "世界跆拳道品勢競賽規則（2024 修訂，中英對照）", "中華民國跆拳道協會官網「跆拳道規則」頁公告的最新品勢規則", 48, 1.1, "https://www.tpetkd.org.tw/跆拳道規則", "中華民國跆拳道協會"),
+    ]},
+    wushuTaolu: { ic: "🥋", name: "武術套路", docs: [
+      X("IWUF Wushu Taolu Competition Rules and Judging Methods 2024（英文）", "台灣查不到協會公告的套路中文規則；國際武術總會 2024 版（澳洲武術協會轉載）", "https://kungfuwushuaustralia.com/wp-content/uploads/WUSHU-TAOLU-COMPETITION-RULES-AND-JUDGING-METHODS-2024-1.pdf-1.pdf", "IWUF"),
+    ]},
+    beachHandball: { ic: "🤾", name: "沙灘手球", docs: [
+      X("IHF Rules of the Game: Beach Handball（2026-04-01）", "台灣查不到協會公告的中文規則；國際手球總會官方規則下載頁", "https://www.ihf.info/regulations-documents/361", "IHF"),
+    ]},
+    slowpitch: { ic: "🥎", name: "慢速壘球", docs: [
+      X("WBSC 慢速壘球規則重點", "台灣查不到協會公告的慢壘中文規則；世界棒壘球總會慢壘介紹（中文頁）", "https://www.wbsc.org/zh/organisation/softball/slow-pitch-softball", "WBSC"),
+    ]},
+    snooker: { ic: "🎱", name: "司諾克", docs: [
+      X("WPBSA Official Rules of the Games of Snooker and English Billiards（英文）", "台灣查不到司諾克中文規則；WPBSA 官方規則", "https://wpbsa.com/wp-content/uploads/Rulebook-Website-Updated-May-2022.pdf", "WPBSA"),
+    ]},
     canoeSlalom: { ic: "🛶", name: "激流輕艇", docs: [
       X("ICF Canoe Slalom Competition Rules（英文）", "台灣查不到協會公告的中文規則；依國際輕艇總會激流與輕艇越野規則", "https://www.canoeicf.com/rules", "國際輕艇總會 ICF"),
     ]},
@@ -432,7 +447,7 @@
     "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "beach-volleyball": "beachVolleyball", "sandpaper": "tabletennis", "footvolley": "footvolley",
     "athletics": "athletics", "swimming": "swimming", "taekwondo": "taekwondo", "judo": "judo", "karate": "karate", "tugofwar": "tugofwar", "archery": "archery", "weightlifting": "weightlifting",
     "rugby": "rugby", "gateball": "gateball", "korfball": "korfball", "golf": "golf", "bowling": "bowling", "billiards": "billiards", "hockey": "hockey", "squash": "squash",
-    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe", "canoe-slalom": "canoeSlalom", "beachsprint": "beachsprint",
+    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe", "canoe-slalom": "canoeSlalom", "poomsae": "poomsae", "wushu-taolu": "wushuTaolu", "shotgun": "shooting", "beach-handball": "beachHandball", "slowpitch": "slowpitch", "snooker": "snooker", "beachsprint": "beachsprint",
     "waterpolo": "waterpolo", "netball": "netball", "floorball": "floorball", "flagfootball": "flagfootball", "ultimate": "ultimate", "curling": "curling", "cycling": "cycling", "dragonboat": "dragonboat",
     "rollerskating": "rollerskating", "diving": "diving", "triathlon": "triathlon", "equestrian": "equestrian", "sailing": "sailing", "skateboarding": "skateboarding", "climbing": "climbing", "breaking": "breaking", "surfing": "surfing", "speedskating": "speedskating", "shorttrack": "shorttrack", "figureskating": "figureskating", "alpineskiing": "alpineskiing", "crosscountry": "crosscountry", "skijumping": "skijumping", "nordiccombined": "nordiccombined", "biathlon": "biathlon", "snowboard": "snowboard", "freestyleski": "freestyleski", "luge": "luge", "bobsleigh": "bobsleigh", "skeleton": "skeleton", "skimo": "skimo",
     "modernpentathlon": "modernpentathlon", "artisticswimming": "artisticswimming", "openwater": "openwater", "rhythmic": "rhythmic", "trampoline": "trampoline", "bmx": "bmx", "mtb": "mtb", "lacrosse": "lacrosse", "cricket": "cricket", "baseball5": "baseball5",

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沙灘手球裁判判決訓練器</title>
+<meta name="description" content="依國際手球總會（IHF）沙灘手球規則（2026 年 4 月 1 日起）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="沙灘手球裁判判決訓練器">
+<meta property="og:description" content="依國際手球總會（IHF）沙灘手球規則（2026 年 4 月 1 日起）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/beach-handball.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🤾</text></svg></div>
+    <div style="flex:1">
+      <h1>沙灘手球裁判判決訓練器</h1>
+      <p class="sub">依國際手球總會（IHF）沙灘手球規則（2026 年 4 月 1 日起）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際手球總會（IHF）2026 年 4 月 1 日起實施的沙灘手球規則整理；台灣查不到協會公告的中文規則，所以連結為國際總會版本。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">沙灘手球規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ihf.info/regulations-documents/361"><b>IHF Rules of the Game: Beach Handball（2026-04-01）</b><span>IHF</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 沙灘手球內容包（依國際手球總會 IHF 沙灘手球規則（2026 年 4 月 1 日版），自行改寫） ===================== */
+const AL={"2": "規則 2 比賽時間", "1": "規則 1 場地", "4": "規則 4 球員", "9": "規則 9 得分", "9s": "規則 9 Shoot-out", "16": "規則 16 處罰"};
+const SPORT={
+  id:"beach-handball", name:"沙灘手球", storeKey:"refTrainer:beach-handball:",
+  title:"沙灘手球裁判判決訓練器", sub:"依國際手球總會（IHF）沙灘手球規則（2026 年 4 月 1 日起）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["比賽時間與勝負", "得分", "球員與換人", "處罰"],
+  calls:["1 分", "2 分", "黃金進球", "Shoot-out", "驅逐出場", "取消資格", "6 公尺球", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"沙灘手球規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("比賽時間與勝負",["2"],"沙灘手球一場比賽怎麼打？",["兩局各 10 分鐘，兩局分別計分", "兩個半場各 30 分鐘、總分計", "三局兩勝、每局 15 分", "四節各 10 分鐘"],"兩局各 10 分鐘，每局分開計算勝負，中場休息 5 分鐘。"),
+ q("比賽時間與勝負",["2"],"第一局結束時比分 14:14。怎麼處理？",["黃金進球：繼續比，先進球者贏這一局", "這局和局", "直接 Shoot-out", "加時 5 分鐘"],"一局打平時以黃金進球決定該局勝負。"),
+ q("比賽時間與勝負",["2"],"A 隊第一局以 20:10 大勝，第二局以 12:14 輸。結果？",["各贏一局，進行 Shoot-out", "A 隊勝（總分較多）", "B 隊勝（贏最後一局）", "和局"],"兩局分開計算，各贏一局就要 Shoot-out，總分不計。"),
+ q("比賽時間與勝負",["2"],"A 隊兩局都贏了。比賽結果怎麼記？",["A 隊 2:0 獲勝", "以兩局總分記", "A 隊 1:0 獲勝", "要再打 Shoot-out"],"同一隊贏兩局，以 2:0 獲勝。"),
+ q("比賽時間與勝負",["9s"],"Shoot-out 一開始，射手把球交給誰？",["傳給自己的守門員，由守門員 3 秒內射門或長傳給奔跑的射手", "直接自己射門", "交給裁判", "交給對方守門員"],"射手站在邊線與球門區線交點，把球傳給己方守門員，守門員 3 秒內射門或傳給衝向對方球門的射手。"),
+ q("比賽時間與勝負",["9s"],"Shoot-out 每隊輪 5 人後仍同分。怎麼辦？",["換邊再輪 5 人，之後同樣次數一方領先即勝", "抽籤", "以兩局總分決定", "重賽"],"第一輪後仍同分，換邊再由 5 人輪流，從此只要同樣次數後一方領先就結束。"),
+ q("得分",["9"],"球員在空中轉身 360 度後射門得分。算幾分？",["2 分", "1 分", "3 分", "由裁判決定 1 或 3 分"],"空中轉身射門屬精彩進球，算 2 分。"),
+ q("得分",["9"],"球員跳起在空中接到傳球，落地前就射門得分（Kung fu）。算幾分？",["2 分", "1 分", "不算，屬走步", "3 分"],"空中接球射門（Kung fu）在能控制球的情況下算 2 分；只是拍進或推進只算 1 分。"),
+ q("得分",["9"],"守門員把球一路帶到對方球門射進。算幾分？",["2 分", "1 分", "不算", "3 分"],"守門員進球算 2 分。"),
+ q("得分",["9"],"6 公尺球（相當於罰球）射進。算幾分？",["2 分", "1 分", "3 分", "不算"],"6 公尺球進球算 2 分。"),
+ q("得分",["9"],"球員一般站立射門得分。算幾分？",["1 分", "2 分", "3 分", "0 分"],"一般進球算 1 分。"),
+ q("得分",["9"],"球員做出花式動作只是為了嘲弄對手而射進。算幾分？",["不給 2 分（屬不運動精神）", "2 分", "3 分", "1 分加警告"],"以嘲弄對手為目的的花式進球視為不運動精神，不能算 2 分。"),
+ q("球員與換人",["4"],"每隊場上最多幾人？",["4 人（3 名場上球員＋1 名守門員）", "5 人", "6 人", "7 人"],"沙灘手球場上最多 4 人。"),
+ q("球員與換人",["4"],"換人有什麼限制？",["可隨時在換人區進行", "只能死球時換", "每局限換 3 次", "要先通知裁判"],"換人可以隨時從己隊換人區進行，不必等死球。"),
+ q("球員與換人",["1"],"沙灘手球的場地多大？",["27 × 12 公尺", "40 × 20 公尺", "18 × 9 公尺", "20 × 10 公尺"],"比賽場地 27×12 公尺，含兩個球門區；球門區線距球門 6 公尺。"),
+ q("處罰",["16"],"球員被驅逐出場（exclusion），他什麼時候可以回場或由隊友補上？",["下一次兩隊之間球權轉換時", "2 分鐘後", "該局結束後", "整場不能回"],"沙灘手球的驅逐出場不計時，只要兩隊之間發生球權轉換，就可回場或補人。"),
+ q("處罰",["16"],"同一名球員第二次被驅逐出場。結果？",["取消資格", "再驅逐一次", "該隊判輸", "警告"],"同一名球員第二次驅逐出場即取消資格。"),
+ q("處罰",["16"],"Shoot-out 時，球員故意拖延時間。處理？",["屬不運動精神，可取消資格", "不處理", "扣 1 分", "警告後重來"],"Shoot-out 中的不運動精神行為（如故意拖延）可判取消資格。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={"2": {"t": "規則 2 比賽時間", "s": ["兩局各 10 分鐘，中場休息 5 分鐘；兩局分別計分。", "一局打平：黃金進球（Golden Goal），先進球者贏該局。", "同一隊贏兩局即勝（2:0）；各贏一局則以 Shoot-out 決勝。"]}, "1": {"t": "規則 1 場地", "s": ["比賽場地 27 × 12 公尺（含兩個球門區）；球門區線距球門 6 公尺。"]}, "4": {"t": "規則 4 球員", "s": ["場上最多 4 人：3 名場上球員＋1 名守門員。", "換人可隨時在換人區進行。"]}, "9": {"t": "規則 9 得分", "s": ["一般進球 1 分。", "精彩進球（如空中轉身 360 度射門、空中接球射門 Kung fu）2 分。", "守門員進球 2 分；6 公尺球進球 2 分。"]}, "9s": {"t": "規則 9 Shoot-out", "s": ["每隊 5 人輪流：射手把球傳給自己的守門員，守門員 3 秒內直接射門或傳給奔跑中的射手。", "5 輪後同分，換邊再輪 5 人；第二輪起，一隊在同樣次數後領先即勝。"]}, "16": {"t": "規則 16 處罰", "s": ["驅逐出場：該隊少一人，直到球權轉換後才可回場或補人。", "同一名球員第二次驅逐出場即取消資格。"]}};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

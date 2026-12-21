@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跆拳道品勢裁判判決訓練器</title>
+<meta name="description" content="依中華民國跆拳道協會編譯的世界跆拳道品勢競賽規則（2024 修訂）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="跆拳道品勢裁判判決訓練器">
+<meta property="og:description" content="依中華民國跆拳道協會編譯的世界跆拳道品勢競賽規則（2024 修訂）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/poomsae.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🥋</text></svg></div>
+    <div style="flex:1">
+      <h1>跆拳道品勢裁判判決訓練器</h1>
+      <p class="sub">依中華民國跆拳道協會編譯的世界跆拳道品勢競賽規則（2024 修訂）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依中華民國跆拳道協會官網「跆拳道規則」頁公告的《世界跆拳道 2024 最新品勢競賽規則（中英文雙語版）》整理。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">跆拳道品勢競賽規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="rules/ctta-wt-poomsae-rules-2024-zh-en.pdf"><b>世界跆拳道品勢競賽規則（2024 修訂，中英對照）</b><span>中華民國跆拳道協會</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 跆拳道品勢內容包（依中華民國跆拳道協會編譯 WT 品勢競賽規則 2024，自行改寫） ===================== */
+const AL={"5":"第 5 條 競賽類別","7":"第 7 條 競賽方式","8":"第 8 條 指定品勢","10":"第 10 條 競賽時間","12":"第 12 條 違規與罰則","13":"第 13 條 競賽程序","15":"第 15 條 計分標準","16":"第 16 條 計分方式","18":"第 18 條 裁決","19":"第 19 條 暫停競賽","3":"第 3 條 競賽場地"};
+const SPORT={
+  id:"poomsae", name:"跆拳道品勢", storeKey:"refTrainer:poomsae:",
+  title:"跆拳道品勢裁判判決訓練器", sub:"依中華民國跆拳道協會編譯的世界跆拳道品勢競賽規則（2024 修訂）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||"第 "+a+" 條",
+  sigArt:[],
+  cats:["公認品勢扣分","表現性與自由品勢","時間、場地與扣分","程序、罰則與勝負"],
+  calls:["扣 0.1","扣 0.3","扣 0.6","警告","失格","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷扣分與勝負"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊評分"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"品勢競賽規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：跆拳道協會編譯的品勢競賽規則（中英對照）。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("公認品勢扣分",["15"],"公認品勢滿分 10 分，怎麼分配？",["正確性 4.0 分＋表現性 6.0 分","正確性 6.0＋表現性 4.0","正確性 5.0＋表現性 5.0","技術 6.0＋表現 4.0"],"公認品勢：正確性 4.0、表現性 6.0。"),
+ q("公認品勢扣分",["16"],"選手的前屈立步幅稍微不標準（輕微失誤）。正確性扣多少？",["0.1 分","0.3 分","0.6 分","不扣"],"立姿或手部動作輕微失誤，每次扣 0.1。"),
+ q("公認品勢扣分",["16"],"選手把「下端擋」做成「上端擋」。正確性扣多少？",["0.3 分（嚴重失誤）","0.1 分","0.6 分","失格"],"做錯動作屬嚴重失誤，每次扣 0.3。"),
+ q("公認品勢扣分",["16"],"選手該做後屈立，卻做成騎馬立。扣多少？",["0.3 分","0.1 分","0.6 分","不扣"],"立姿做錯屬嚴重失誤，扣 0.3。"),
+ q("公認品勢扣分",["16"],"選手忘了在規定的地方喊聲（Kihap）。扣多少？",["0.3 分","0.1 分","不扣","警告"],"沒有喊聲或喊聲時機錯誤，屬嚴重失誤，扣 0.3。"),
+ q("公認品勢扣分",["16"],"選手忘記下一個動作，停了 3 秒以上。扣多少？",["0.3 分","0.1 分","0.6 分","失格"],"忘記動作停滯 3 秒或更久，屬嚴重失誤，扣 0.3。"),
+ q("公認品勢扣分",["16"],"選手做鶴立時，抬起的腳碰到地面。扣多少？",["0.3 分","0.1 分","不扣","0.6 分"],"鶴立時上抬腳碰地，屬嚴重失誤，扣 0.3。"),
+ q("公認品勢扣分",["16"],"選手的視線沒有跟著動作方向。扣多少？",["0.3 分","0.1 分","不扣，屬表現性","警告"],"視線未依循動作方向，屬嚴重失誤，扣 0.3。"),
+ q("公認品勢扣分",["16"],"選手打到一半做錯，要求重新開始整套品勢。扣多少？",["0.6 分","0.3 分","不扣","失格"],"重新展演品勢扣 0.6 分，不論已做了幾個動作。"),
+ q("公認品勢扣分",["16"],"選手呼吸換氣的聲音過大。扣多少？",["0.3 分","不扣","0.1 分","警告"],"呼吸換氣過大聲列為嚴重失誤，扣 0.3。"),
+ q("表現性與自由品勢",["16"],"表現性 6.0 分包含哪三項（各 2.0 分）？",["速度與力量、剛柔與節奏、精氣神","正確性、平衡、速度","創意、音樂、服裝","踢擊、跳躍、旋轉"],"表現性：速度與力量 2.0、剛柔－速度－節奏 2.0、精氣神表現 2.0。"),
+ q("表現性與自由品勢",["16"],"表現性要對每一個小失誤逐次扣分嗎？",["不用，依整套品勢的整體表現評分","要，每次 0.1","要，每次 0.3","只扣嚴重失誤"],"表現性不逐項扣分，以整體表現評分。"),
+ q("表現性與自由品勢",["15"],"自由品勢滿分 10 分怎麼分配？",["技術技能 6.0＋表現性 4.0","正確性 4.0＋表現性 6.0","技術 5.0＋表現 5.0","難度 8.0＋表現 2.0"],"自由品勢：技術技能 6.0（踢擊難度 5.0、基本動作與實用性 1.0）、表現性 4.0。"),
+ q("表現性與自由品勢",["16"],"自由品勢的踢擊難度評哪五項？",["跳躍側踢、跳躍踢擊數、旋轉度數、連續踢擊、特技踢擊","前踢、側踢、旋踢、後踢、下壓","擊破、對打、套路、防身、音樂","速度、力量、節奏、精氣神、平衡"],"五項：跳躍側踢高度、跳躍中踢擊數、旋轉踢擊度數、對打風格連續踢擊（7–10 次）、特技踢擊。"),
+ q("表現性與自由品勢",["9"],"自由品勢的演武線和音樂由誰決定？",["選手自行選擇","大會指定","抽籤決定","裁判指定"],"自由品勢的演武線、音樂與編排都由選手自選，但技術須在邊界線內完成。"),
+ q("時間、場地與扣分",["10"],"公認品勢的展演時間上限？",["90 秒","60 秒","120 秒","沒有限制"],"公認品勢個人、配對、團體最長 90 秒。"),
+ q("時間、場地與扣分",["10"],"自由品勢的展演時間規定？",["90 到 100 秒","最長 90 秒","60 到 90 秒","120 秒以上"],"自由品勢為 90 至 100 秒。"),
+ q("時間、場地與扣分",["16"],"自由品勢在 85 秒就結束了。扣多少？",["總分扣 0.3","不扣","扣 0.1","失格"],"提早或逾時完成，總分扣 0.3。"),
+ q("時間、場地與扣分",["16"],"選手展演中踩出邊界線。扣多少？",["總分扣 0.3","扣 0.1","失格","不扣"],"逾越邊界線，總分扣 0.3。"),
+ q("時間、場地與扣分",["3"],"公認品勢的競賽區多大？",["10 公尺 × 10 公尺（自由品勢團體 12 × 12）","8 × 8 公尺","12 × 12 公尺（所有組別）","20 × 20 公尺"],"競賽區 10×10 公尺；自由品勢團體為 12×12 公尺。"),
+ q("時間、場地與扣分",["10"],"兩個指定品勢之間至少休息多久？",["30 秒","10 秒","1 分鐘","不休息"],"第一與第二指定品勢之間至少等待 30 秒。"),
+ q("程序、罰則與勝負",["16"],"7 位裁判評分後，最終分數怎麼算？",["正確性與表現性各去掉最高、最低分後平均再相加","7 位直接平均","取中位數","只看主審"],"正確性（或技術技能）與表現性分開計，各自去掉最高與最低後平均。"),
+ q("程序、罰則與勝負",["12"],"選手被判第二次「警告」。結果？",["失格","扣 0.3","再警告一次","扣 0.6"],"同一選手兩次警告，主審宣告失格。"),
+ q("程序、罰則與勝負",["13"],"競賽協調員喊「出場（Chool-jeon）」後，選手仍沒有進場。結果？",["視為棄權","延後 5 分鐘","扣 0.3","警告"],"宣告出場後未進入競賽區，視為自動棄權。"),
+ q("程序、罰則與勝負",["18"],"兩位選手公認品勢總分相同。先比什麼？",["表現性分數較高者勝","正確性較高者勝","年紀較輕者勝","直接加賽"],"同分先比表現性（自由品勢比技術技能）；再同分比含最高最低的總分；仍同分由技術代表指定品勢加賽。"),
+ q("程序、罰則與勝負",["7"],"每一輪比賽，選手要展演幾個指定品勢？",["2 個","1 個","3 個","自選數量"],"初賽、複賽到決賽，每場都要展演 2 個指定品勢。"),
+ q("程序、罰則與勝負",["5"],"一名選手最多可以參加幾種類別的競賽？",["2 種","1 種","3 種","不限"],"除性別與年齡限制外，選手最多參加二種類別。"),
+ q("程序、罰則與勝負",["19"],"選手因個人因素中斷比賽，90 秒內都沒有表現出繼續的意願。結果？",["主審判對手獲勝","重新開始","扣 0.6","等到選手準備好"],"個人因素停賽，90 秒內無競賽意願，判對方勝。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={
+"3":{"t":"第 3 條 競賽場地","s":["競賽區 10×10 公尺；自由品勢團體 12×12 公尺。","7 位裁判：4 位在選手前方、3 位在後方（也可 5 人制）。"]},
+"5":{"t":"第 5 條 競賽類別","s":["公認品勢、自由品勢、混合品勢；選手最多參加二種類別。"]},
+"7":{"t":"第 7 條 競賽方式","s":["單淘汰、循環、篩選資格賽或組合賽制。","每場展演 2 個指定品勢。"]},
+"9":{"t":"第 9 條 自由品勢","s":["跆拳道技術結合音樂與舞藝；演武線、音樂、編排由選手自選。"]},
+"10":{"t":"第 10 條 競賽時間","s":["公認品勢最長 90 秒；自由品勢 90–100 秒。","兩個指定品勢之間至少休息 30 秒。"]},
+"12":{"t":"第 12 條 違規與罰則","s":["罰則分警告與失格；兩次警告即失格。"]},
+"13":{"t":"第 13 條 競賽程序","s":["口令：出場、立正、行禮、準備、開始；結束後歸位、立正、行禮。","宣告出場後未進場，視為棄權。"]},
+"15":{"t":"第 15 條 計分標準","s":["公認品勢：正確性 4.0、表現性 6.0。","自由品勢：技術技能 6.0、表現性 4.0。"]},
+"16":{"t":"第 16 條 計分方式","s":["正確性：輕微失誤每次 −0.1，嚴重失誤每次 −0.3，重新展演 −0.6。","嚴重失誤例：做錯動作或立姿、沒喊聲或時機錯、停滯 3 秒以上、視線錯、鶴立腳碰地、換氣過大聲。","表現性：速度與力量、剛柔－速度－節奏、精氣神各 2.0，整體評分。","提早／逾時、出界：總分各 −0.3。","各項去掉最高與最低分後平均。"]},
+"18":{"t":"第 18 條 裁決","s":["同分：先比表現性（自由品勢比技術技能），再比含最高最低的總分，仍同分則指定品勢加賽。"]},
+"19":{"t":"第 19 條 暫停競賽","s":["個人因素中斷，90 秒內無競賽意願，判對方勝。"]}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
