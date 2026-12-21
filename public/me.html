@@ -101,10 +101,12 @@ function myApps(apps){const out=[];
       daily:J(key+"daily"),exam:J(key+"exam")||[],key})}
   return out}
 
+/* 管理員（與 firestore.rules 的 isAdmin 名單一致）才看得到回饋後台入口 */
+const ADMINS=["5257home@gmail.com"];
 function acct(){const u=window.RH&&RH.user,box=document.getElementById("acct");
   if(u){box.innerHTML=`<div class="row" style="gap:12px;flex-wrap:nowrap"><div class="av">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:"👤"}</div>
     <div style="flex:1;min-width:0"><b>${esc(u.displayName||"已登入")}</b><div class="kbd">☁️ 練習紀錄會自動同步到雲端，換手機也看得到</div></div></div>
-    <div class="row" style="margin-top:12px"><a class="btn sm" href="teams.html" style="text-decoration:none">👥 我的球隊</a><button class="btn sm ghost" id="out">登出</button></div>`;
+    <div class="row" style="margin-top:12px"><a class="btn sm" href="teams.html" style="text-decoration:none">👥 我的球隊</a>${ADMINS.includes(String(u.email||"").toLowerCase())?`<a class="btn sm" href="feedback-admin.html" style="text-decoration:none;background:var(--orange2)">💬 回饋後台</a>`:""}<button class="btn sm ghost" id="out">登出</button></div>`;
     document.getElementById("out").onclick=()=>RH.signOut();return}
   box.innerHTML=window.RH&&RH.inApp?`<b>請用 Chrome 或 Safari 開啟</b><p class="kbd">LINE、Facebook 內建的瀏覽器不能用 Google 登入。請點右上角「⋯」，選「用瀏覽器開啟」。</p>`
     :`<div class="row" style="gap:12px;flex-wrap:nowrap"><div class="av">👤</div><div style="flex:1"><b>還沒登入</b><div class="kbd">不登入也能練習，但紀錄只存在這支手機。登入後可以跨裝置同步、加入球隊、交作業。</div></div></div>
