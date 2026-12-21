@@ -26,6 +26,17 @@ function localData(prefix) {
   return o;
 }
 const P = v => { try { return JSON.parse(v) } catch (e) { return undefined } };
+/* 本機資料屬於哪個帳號；換帳號登入時要清掉的個人資料（介面偏好保留） */
+const OWNER_KEY = "refHub:uid";
+const KEEP_HUB = new Set(["tab", "smode", "grp", "grpSet", "tourSeen", "favHintX", "uid"]);
+function clearUserData() {
+  const del = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i); if (!k) continue;
+    if (k.startsWith("refTrainer:") || k.startsWith("__dirty:") || k.startsWith("nav:") || (k.startsWith("refHub:") && !KEEP_HUB.has(k.slice(7)))) del.push(k);
+  }
+  del.forEach(k => localStorage.removeItem(k));
+}
 /* 合併規則：本機有未上傳的變更 → 逐項合併；否則以雲端為準 */
 function mergeData(local, cloud, dirty) {
   if (!cloud) return { ...local };
@@ -185,12 +196,18 @@ async function main() {
     RH.user = u; renderBox(box);
     if (!u) { document.dispatchEvent(new CustomEvent("rh:user", { detail: null })); return; }
     renderBox(box, "⏳ 同步中");
+    /* 換帳號：本機資料是上一個帳號的，先清掉，改用這個帳號的雲端資料（避免兩個帳號互相覆蓋） */
+    const prevUid = localStorage.getItem(OWNER_KEY);
+    let switched = false;
+    if (prevUid && prevUid !== u.uid) { clearUserData(); switched = true; }
+    origSet.call(localStorage, OWNER_KEY, u.uid);
+    if (switched) document.dispatchEvent(new CustomEvent("prof:change", { detail: window.Prof ? Prof.get() : null }));
     try {
       await setDoc(doc(db, "users", u.uid), { displayName: u.displayName || "", lastAt: serverTimestamp() }, { merge: true });
       if (isApp) {
         const r = await RH.pull(S.storeKey);
         if (r.needPush) await RH.push(S.storeKey, S.id);
-        if (r.changed && !sessionStorage.getItem("__rhReloaded")) { sessionStorage.setItem("__rhReloaded", "1"); location.reload(); return; }
+        if ((r.changed || switched) && !sessionStorage.getItem("__rhReloaded")) { sessionStorage.setItem("__rhReloaded", "1"); location.reload(); return; }
         sessionStorage.removeItem("__rhReloaded");
       } else {
         /* 首頁／球隊頁：把所有練習頁的雲端資料抓回來，更新各卡片的進度 */
