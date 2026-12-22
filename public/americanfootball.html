@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美式足球（11 人制）裁判判決訓練器</title>
+<meta name="description" content="依 BAFA 2026 美式足球規則（英文），並附國際總會 IFAF 2026 規則供對照；台灣查不到中文規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="美式足球（11 人制）裁判判決訓練器">
+<meta property="og:description" content="依 BAFA 2026 美式足球規則（英文），並附國際總會 IFAF 2026 規則供對照；台灣查不到中文規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/americanfootball.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🏈</text></svg></div>
+    <div style="flex:1">
+      <h1>美式足球（11 人制）裁判判決訓練器</h1>
+      <p class="sub">依 BAFA 2026 美式足球規則（英文），並附國際總會 IFAF 2026 規則供對照；台灣查不到中文規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目於 2026 年 12 月依本頁「官方文件」列出的規則整理；台灣目前查不到這項運動的裁判考照，所以不分 C／B／A 級。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">美式足球（11 人制）規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://rules.bafra.info/rulebook/bafa2026/index.htm"><b>BAFA 美式足球規則 2026（英文）</b><span>英國美式足球協會 BAFA</span></a><a class="doc" href="https://amerikanskeidretter.no/wp-content/uploads/2026/02/IFAF-Football-Rules-and-Interpretations-2026-med-norske-tilpasninger.pdf"><b>IFAF 美式足球規則 2026（英文 PDF）</b><span>IFAF</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 美式足球（11 人制）內容包（依英國美式足球協會（BAFA）2026 規則，自行改寫） ===================== */
+const AL={"game": "比賽與球場", "down": "進攻與首攻", "pass": "傳球", "kick": "踢球", "score": "得分", "foul": "犯規與罰則"};
+const SPORT={
+  id:"americanfootball", name:"美式足球（11 人制）", storeKey:"refTrainer:americanfootball:",
+  title:"美式足球（11 人制）裁判判決訓練器", sub:"依 BAFA 2026 美式足球規則（英文），並附國際總會 IFAF 2026 規則供對照；台灣查不到中文規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["比賽與球場", "進攻與首攻", "傳球", "踢球", "得分", "犯規與罰則"],
+  calls:["罰 5 碼", "罰 10 碼", "罰 15 碼", "得分", "球權轉換", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"美式足球（11 人制）規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("比賽與球場",["game"],"11 人制美式足球每隊最多幾人上場？",["11 人", "5 人", "15 人", "9 人"],"每隊最多 11 人；5 人是奧運的腰旗美式足球。"),
+ q("比賽與球場",["game"],"標準比賽時間？",["4 節，每節 15 分鐘", "2 節，每節 45 分鐘", "4 節，每節 10 分鐘", "3 節，每節 20 分鐘"],"共 60 分鐘；主辦單位可縮短，但各節要一樣長。"),
+ q("比賽與球場",["game"],"上半場某隊已用 3 次暫停，還想再叫一次。可以嗎？",["不行，每半場 3 次", "可以，每節 3 次", "可以，全場 6 次隨意用", "可以，但罰 5 碼"],"每半場每隊 3 次，不能跨半場使用。"),
+ q("進攻與首攻",["down"],"進攻方要在幾次進攻內推進 10 碼？",["4 次", "3 次", "5 次", "6 次"],"四次內推進 10 碼就得到新的首攻。"),
+ q("進攻與首攻",["down"],"第 4 次進攻還差 1 碼就被擒抱。結果？",["球權換給對方", "再給一次機會", "重新第 1 次進攻", "從 20 碼線開始"],"第四次進攻沒到首攻線，由對方取得球權。"),
+ q("進攻與首攻",["down"],"持球員絆倒，膝蓋碰地，沒有人碰他。結果？",["死球", "繼續比賽，沒被碰就不算", "掉球", "罰 5 碼"],"依本規則，手腳以外的部位著地就死球；NFL 職業規則則要被對手碰到才算。"),
+ q("傳球",["pass"],"四分衛已跑過攻防線才向前傳球。判決？",["非法傳球，罰 5 碼並失去該次進攻", "合法", "罰 15 碼", "掉球"],"向前傳球要在攻防線或其後方傳出。"),
+ q("傳球",["pass"],"四分衛快被擒抱，把球丟向沒有隊友的地方，人還在擒抱區內。判決？",["故意擲地，失去該次進攻", "傳球未完成，不處罰", "罰 15 碼", "掉球"],"在犯規地點執行，並失去該次進攻。"),
+ q("傳球",["pass"],"穿 72 號的線鋒接到向前傳球，也沒有人碰過球。這樣合法嗎？",["不合法，50～79 號不能接", "合法", "只要在端區就合法", "只有第四次進攻合法"],"合格接球員是 50～79 號以外的兩端線員和後場球員。"),
+ q("踢球",["kick"],"開賽開球只滾了 6 碼，對方沒碰到，踢球隊就搶下球。可以保有球權嗎？",["不行，要前進 10 碼或對方先碰到", "可以", "可以，但罰 5 碼", "要重踢兩次"],"踢球隊要等球前進 10 碼，或對方先碰到球。"),
+ q("踢球",["kick"],"接球員示意安全接球並接住球，對手仍擒抱他。判決？",["罰踢球隊 15 碼", "合法擒抱", "接球隊失去球權", "重踢"],"完成安全接球的人不能被擒抱或阻擋。"),
+ q("踢球",["kick"],"開賽開球直接進端區成回陣。接球隊從哪裡進攻？",["自己的 25 碼線", "自己的 20 碼線", "自己的 35 碼線", "中線"],"開賽開球的回陣是 25 碼線，其他回陣是 20 碼線。"),
+ q("得分",["score"],"達陣得幾分？",["6 分", "7 分", "3 分", "5 分"],"達陣 6 分，之後再進行加分。"),
+ q("得分",["score"],"達陣後，球隊選擇跑進端區加分並成功。加幾分？",["2 分", "1 分", "3 分", "6 分"],"踢進 1 分，跑或傳進端區 2 分。"),
+ q("得分",["score"],"進攻方在自己的端區內持球被擒抱。結果？",["安全分，對手得 2 分", "回陣，從 20 碼線進攻", "對手達陣", "死球後重來"],"對手得 2 分，並由對手取得球權。"),
+ q("得分",["score"],"射門（Field goal）成功得幾分？",["3 分", "1 分", "2 分", "6 分"],"射門 3 分。"),
+ q("犯規與罰則",["foul"],"開球前，攻方線鋒突然抖動一下。判決？",["搶先移動，罰 5 碼", "合法", "罰 10 碼", "罰 15 碼並首攻"],"False start，罰 5 碼。"),
+ q("犯規與罰則",["foul"],"攻方線鋒抓住防守球員的球衣不讓他過去。判決？",["拉人，罰 10 碼", "罰 5 碼", "罰 15 碼", "合法阻擋"],"攻方拉人（Holding）罰 10 碼。"),
+ q("犯規與罰則",["foul"],"防守球員抓住持球員的面罩把他扯倒。判決？",["罰 15 碼，自動首攻", "罰 5 碼", "罰 10 碼", "合法擒抱"],"抓面罩是人身犯規，罰 15 碼並給攻方首攻。"),
+ q("犯規與罰則",["foul"],"防守球員用頭盔頂端猛撞接球員的頭。判決？",["罰 15 碼並取消資格", "罰 15 碼但可繼續比賽", "罰 10 碼", "警告"],"瞄準頭部攻擊（Targeting）除罰 15 碼外，直接取消資格。"),
+ q("犯規與罰則",["foul"],"同一名球員第二次違反運動精神犯規。結果？",["取消資格", "再罰 15 碼，繼續比賽", "罰坐一節", "警告"],"累計兩次就取消資格。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={"game": {"t": "比賽與球場", "s": ["每隊最多 11 人上場；球場寬 160 呎，標準長 100 碼，兩端各有 10 碼端區。", "比賽 4 節，每節 15 分鐘；中場休息 20 分鐘。", "每半場每隊 3 次暫停。", "死球後 40 秒內要開球；罰則執行、暫停後等情況為 25 秒。", "第 2、4 節剩 2 分鐘時有兩分鐘警告。", "延長賽：兩隊輪流從對方 25 碼線開始進攻；第二輪起達陣後必須做兩分轉換，第三輪起直接比兩分轉換。"]}, "down": {"t": "進攻與首攻", "s": ["四次進攻機會內推進 10 碼，就得到新的四次機會（首攻）。", "第四次進攻沒推進到首攻線，球權給對方。", "開球瞬間攻方至少 5 名穿 50～79 號的球員在攻防線上，後場最多 4 人。", "移動換位後，全隊要靜止滿 1 秒才能開球。", "持球者手腳以外的部位著地、出界或頭盔脫落：死球。"]}, "pass": {"t": "傳球", "s": ["每次進攻只能向前傳球一次，而且要在攻防線或其後方傳出。", "穿 50～79 號的球員不能接向前傳球。", "傳球越過攻防線前，不合格接球員不能超過攻防線 3 碼。", "為避免被擒抱，把球丟到沒有合格接球員的地方：故意擲地，在犯規地點執行並失去該次進攻。傳球者離開擒抱區且球飛過攻防線則不算。"]}, "kick": {"t": "踢球", "s": ["開賽開球從自己的 35 碼線踢出；踢球隊要等球前進 10 碼或對方碰到球，才能碰球。", "開賽開球直接出界：接球隊可選擇在踢球線前方 30 碼處進攻。", "開賽開球進端區成回陣（Touchback）：從 25 碼線進攻；其他回陣從 20 碼線。", "安全接球：接球者不能被擒抱，也不能再推進。", "妨礙接踢球：罰 15 碼。"]}, "score": {"t": "得分", "s": ["達陣 6 分；達陣後踢進 1 分，跑或傳進端區 2 分。", "射門 3 分。", "安全分 2 分：持球方在自己端區內被擒抱等情況，對手得分並取得球權。", "達陣後加分從 3 碼線進行。", "球只要在持球者控制下碰到得分線的垂直面，就算達陣。"]}, "foul": {"t": "犯規與罰則", "s": ["5 碼：越位、搶先移動、延誤比賽、陣形違規、上場人數過多。", "10 碼：拉人（Holding）、背後阻擋。守方拉人再加自動首攻。", "15 碼：抓面罩、粗暴衝撞傳球者或踢球者、違反運動精神；守方犯規加自動首攻。", "瞄準頭部攻擊（Targeting）：15 碼並取消資格。", "守方妨礙接球：罰 15 碼加自動首攻；犯規點不到 15 碼時，球放在犯規點。攻方妨礙：罰 15 碼。", "同一人兩次違反運動精神犯規：取消資格。"]}};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
