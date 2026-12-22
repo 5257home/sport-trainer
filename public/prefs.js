@@ -23,6 +23,11 @@ html[data-theme=dark] body{background:var(--bg)!important}
 html[data-theme=dark] .card{background:linear-gradient(135deg,color-mix(in srgb,var(--acc,#1e4fa3) 22%,var(--panel)) 0,var(--panel) 55%)!important}
 html[data-theme=dark] #installCard{background:var(--panel)!important}
 html[data-theme=dark] .tab.on{color:var(--bg)!important}
+/* 深色模式：主題色（各頁 --orange）當文字時調亮，避免深藍、深棕字貼在深色底上看不見 */
+html[data-theme=dark]{--oText:color-mix(in srgb,var(--orange) 45%,#fff);--o2Text:color-mix(in srgb,var(--orange2) 42%,#fff)}
+html[data-theme=dark] :is(.best,.cap,.rh,.gl-cat,.mk .t,.note a,.rules a,.tag,.timer){color:var(--o2Text)!important}
+html[data-theme=dark] :is(.score,.exlv b,#quickBar button.has,span.go,.resume .go,.tourbtn,.smode button.on,.stat b,a:not([class]),a[class=""],.kbd a,p a,li a){color:var(--oText)!important}
+html[data-theme=dark] .tourbtn{border-color:var(--oText)!important}
 html[data-theme=light]{--bg:#f4f7fc;--panel:#ffffff;--panel2:#e9eff8;--line:#d5deec;--ink:#14213d;--mute:#5f6b80;--good:#2f8a3b;--bad:#c0392b;color-scheme:light}
 #uiBtn{all:unset;position:fixed;left:14px;bottom:14px;z-index:49;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--panel,#fff);border:1px solid var(--line,#ddd);color:var(--ink,#222);font-weight:700;font-size:15px;text-align:center;line-height:40px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 #uiPanel{position:fixed;left:14px;bottom:62px;z-index:49;background:var(--panel,#fff);border:1px solid var(--line,#ddd);color:var(--ink,#222);border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:14px;line-height:1.5}
