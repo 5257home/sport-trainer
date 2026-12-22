@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>坐式排球紀錄台練習</title>
+<meta name="description" content="記錄員、助理記錄員；依坐地排球規則 2022–2024 中文版（中華帕拉林匹克總會公告）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="坐式排球紀錄台練習">
+<meta property="og:description" content="記錄員、助理記錄員；依坐地排球規則 2022–2024 中文版（中華帕拉林匹克總會公告）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-sitting-volleyball-table.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#e1eef9;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#2b6cb0;--orange2:#1d4f85;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(43,108,176,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#2b6cb0"/><text x="24" y="31" font-size="22" text-anchor="middle">🏐</text></svg></div>
+    <div style="flex:1">
+      <h1>坐式排球紀錄台練習</h1>
+      <p class="sub">記錄員、助理記錄員；依坐地排球規則 2022–2024 中文版（中華帕拉林匹克總會公告）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。本工具為自學練習用。坐式排球的記錄程序大多和一般排球相同，本頁整理記錄台的基本職責，加上坐式排球規則中和記錄台有關的規定（登錄 14 名、替補與例外替補、非法替補處理、決勝局 8 分換場）。國內賽事以中華帕拉林匹克總會與賽會規程為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">坐式排球紀錄台重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 規則文件</div><a class="doc" href="rules.html#paraSittingVolleyball"><b>坐地排球規則 2022–2024 中文版</b><span>中華帕拉林匹克總會公告（規則資料庫）</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 坐式排球紀錄台內容包（依坐地排球規則 2022–2024 中文版，自行改寫） ===================== */
+const AL={"4": "第 4 條 球隊", "15": "第 15 條 替補", "19": "第 19 條 自由球員", "7": "第 7 條 位置", "18": "第 18 條 局間與交換場地", "12": "第 12 條 發球", "25": "記錄員職責"};
+const SPORT={
+  id:"para-sitting-volleyball-table", name:"坐式排球紀錄台", storeKey:"refTrainer:para-sitting-volleyball-table:",
+  title:"坐式排球紀錄台練習", sub:"記錄員、助理記錄員；依坐地排球規則 2022–2024 中文版（中華帕拉林匹克總會公告）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["賽前與名單", "得分與發球順序", "暫停與替補", "自由球員", "判罰與記錄", "局間與決勝局"],
+  calls:["記錄", "通知裁判", "按蜂鳴器", "不處理", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"坐式排球紀錄台重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」：坐地排球規則 2022–2024 中文版。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("賽前與名單",["4"],"坐式排球每隊最多可以登錄幾名球員？",["14 名", "12 名", "10 名", "16 名"],"每隊最多 14 名球員。"),
+ q("賽前與名單",["4"],"坐式排球球員登錄時要有什麼？",["國際分級卡（或待複查狀態）", "身分證就好", "教練證明", "不用"],"球員須持有國際分級卡或處於待複查狀態。"),
+ q("賽前與名單",["25"],"每局開始前，記錄員依據什麼登記先發位置？",["教練交的先發陣容單", "球員自己說", "上一局最後的位置", "第二裁判口頭告知"],"依先發陣容單登記。"),
+ q("賽前與名單",["19"],"每隊最多可以登錄幾名自由球員？",["2 名", "1 名", "3 名", "不限"],"每隊最多兩名自由球員。"),
+ q("得分與發球順序",["7"],"坐式排球判斷球員位置是看什麼？",["臀部接觸地面的位置", "腳的位置", "手的位置", "頭的位置"],"以臀部位置判斷。"),
+ q("得分與發球順序",["7"],"A 隊發球順序錯誤，被發現前得了 3 分。",["A 隊失一分、B 隊發球，更正輪轉，取消 A 隊錯誤期間的得分", "只更正輪轉", "重打這一局", "比數不變"],"和一般排球相同。"),
+ q("暫停與替補",["15"],"先發球員 A3 被替補後，同一局還能再上場嗎？",["可以一次，且只能回到原位置", "不可以", "可以無限次", "可以換到任何位置"],"先發球員一局只能進出一次。"),
+ q("暫停與替補",["15"],"替補球員 A9 上場後，能由誰換下？",["只能由他替換的先發球員", "任何球員", "自由球員", "不能換下"],"替補球員只能由原先的先發球員換回。"),
+ q("暫停與替補",["15"],"A5 受傷，A 隊常規替補已用完，由場外的 A11 例外替補。記錄員要做什麼？",["記錄這次例外替補（不算常規替補，但記入總次數），A5 不能再上場", "不用記錄", "算一次常規替補", "拒絕替補"],"例外替補不計為常規替補，但要記錄在替補次數總和內。"),
+ q("暫停與替補",["15"],"比賽恢復後才發現 A 隊剛才是非法替補。",["B 隊得一分並發球，更正替補，取消 A 隊犯規期間的得分", "不處理", "重打這一局", "只警告"],"非法替補的處理方式。"),
+ q("暫停與替補",["15"],"A 隊被驅逐出場的球員無法合法替補，也無法例外替補。",["判 A 隊未能完成比賽", "讓 A 隊少一人比賽", "暫停比賽", "改由自由球員上場"],"若不能例外替補，判該隊未能完成比賽。"),
+ q("自由球員",["25"],"誰負責記錄自由球員的替換？",["助理記錄員", "記錄員", "第一裁判", "線審"],"助理記錄員負責。"),
+ q("自由球員",["19"],"作賽中的自由球員可以被誰替換？",["原先被他換下的球員，或另一名自由球員", "任何球員", "只能是隊長", "不能被替換"],"作賽自由球員只可被該位置先前換下的球員或次選自由球員替換。"),
+ q("自由球員",["19"],"自由球員替換算一次替補嗎？",["不算", "算", "算半次", "每局限 3 次"],"自由球員替換不算替補。"),
+ q("判罰與記錄",["25"],"記錄員發現發球順序錯誤。怎麼做？",["在發球擊球後以蜂鳴器通知裁判", "大聲喊", "等局後再說", "不處理"],"記錄員以蜂鳴器通知。"),
+ q("判罰與記錄",["25"],"比賽結束後記錄員要做什麼？",["登記結果，取得隊長與裁判簽名", "直接離開", "交給教練", "不用做"],"和一般排球相同。"),
+ q("局間與決勝局",["18"],"決勝局什麼時候交換場地？",["一隊先得 8 分時", "一隊先得 13 分時", "不交換", "局開始前"],"決勝局領先一隊到 8 分時立即交換。"),
+ q("局間與決勝局",["18"],"除了決勝局，什麼時候交換場地？",["每局結束後", "每 8 分", "不交換", "只有第三局後"],"除決勝局外，每局比賽後交換場地。"),
+ q("局間與決勝局",["25"],"記錄員無法繼續執行職務時。",["助理記錄員代替", "比賽暫停", "第二裁判代替", "不記錄"],"助理記錄員代替。"),
+ q("局間與決勝局",["12"],"第一局和決勝局的首發隊怎麼決定？",["擲硬幣", "主隊先發", "上一局輸的隊", "抽籤"],"以擲硬幣決定。"),
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+"4": {
+"t": "第 4 條 球隊",
+"s": [
+"每隊最多 14 名球員，須持有國際分級卡（或待複查）。"
+]
+},
+"15": {
+"t": "第 15 條 替補",
+"s": [
+"先發球員一局只能進出一次，且回原位置；替補球員只能由原先的先發球員換回。",
+"例外替補：受傷、不適、驅逐或取消資格且無法合法替補時，由不在場上的球員（自由球員除外）替補，被替補者不得再上場；例外替補不算常規替補，但要記錄。",
+"非法替補：對隊得一分並發球、更正替補、取消犯規期間的得分。"
+]
+},
+"19": {
+"t": "第 19 條 自由球員",
+"s": [
+"每隊最多兩名自由球員；自由球員替換不算替補。",
+"後排球員可替換自由球員，作賽中的自由球員只能被原先換下的球員或另一名自由球員替換。"
+]
+},
+"7": {
+"t": "第 7 條 位置",
+"s": [
+"球員位置以臀部接觸地面的位置判斷。",
+"發球順序錯誤：失一分並由對方發球，錯誤期間的得分取消。"
+]
+},
+"18": {
+"t": "第 18 條 局間與交換場地",
+"s": [
+"每局結束交換場地；決勝局一隊先得 8 分時交換。"
+]
+},
+"12": {
+"t": "第 12 條 發球",
+"s": [
+"第一局與決勝局的首發隊以擲硬幣決定。"
+]
+},
+"25": {
+"t": "記錄員職責",
+"s": [
+"賽前登記球隊、球員號碼、隊長與自由球員並取得簽名；每局依先發陣容單登記位置。",
+"比賽中記錄得分、發球順序、暫停與替補、判罰，以蜂鳴器通知裁判。",
+"助理記錄員負責自由球員替換紀錄，記錄員無法執行職務時代替。"
+]
+}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
