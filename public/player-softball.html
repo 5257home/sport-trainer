@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>壘球球員訓練（術語・規則・戰術）</title>
+<meta name="description" content="給壘球選手的術語、實戰規則與戰術判斷；規則依WBSC 快速壘球規則 2026–2029（國內 2026 協會盃規程）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="壘球球員訓練（術語・規則・戰術）">
+<meta property="og:description" content="給壘球選手的術語、實戰規則與戰術判斷；規則依WBSC 快速壘球規則 2026–2029（國內 2026 協會盃規程）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/player-softball.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#fbfbe4;--panel:#fffff6;--panel2:#f2f2c8;--line:#e0e0a0;--ink:#2a2a0e;--mute:#6d6d45;--orange:#e3b505;--orange2:#806400;--on:#2a2a0e;}body{background-image:radial-gradient(circle at 8% 0%,rgba(227,181,5,.25),transparent 35%);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#e9f53b"/><path d="M10 8c6 8 6 24 0 32M38 8c-6 8-6 24 0 32" stroke="#c0392b" stroke-width="2" fill="none" stroke-dasharray="3 2"/></svg></div>
+    <div style="flex:1">
+      <h1>壘球球員訓練（術語・規則・戰術）</h1>
+      <p class="sub">給壘球選手的術語、實戰規則與戰術判斷；規則依WBSC 快速壘球規則 2026–2029（國內 2026 協會盃規程）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">球員版：術語與戰術說明為一般常見的講法與打法，不同教練、球隊的叫法和細節可能不同；規則題依WBSC 快速壘球規則 2026–2029（國內 2026 協會盃規程）整理，國內賽會可能另有競賽規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">國內版規則重點（壘球規則＋協會盃規程）</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1786515776524.pdf"><b>2026 協會盃全國壘球錦標賽競賽規程</b><span>中華民國壘球協會；本工具國內賽事題的出處</span></a><a class="doc" href="https://static.wbsc.org/uploads/federations/0/cms/documents/f9fd6a91-d7e9-9bb1-99eb-4f81b8abbe59.pdf"><b>WBSC Fast Pitch Playing Rules Changes 2026–2029</b><span>國際規則變更摘要（英文），可對照中文規則</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const VARIANT="tw";
+/* ===================== 壘球（快速壘球）內容包（國際版／國內版；VARIANT 由建置腳本注入） ===================== */
+const IS_TW=VARIANT==="tw";
+const FP_CH="https://static.wbsc.org/uploads/federations/0/cms/documents/f9fd6a91-d7e9-9bb1-99eb-4f81b8abbe59.pdf";
+const FP_PAGE="https://www.wbsc.org/en/organisation/softball/game-rules";
+const CTSA_2026="https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1786515776524.pdf";
+const SPORT={
+  id:IS_TW?"softball-tw":"softball-intl", name:"壘球", storeKey:"refTrainer:softball-"+VARIANT+":",
+  title:IS_TW?"壘球裁判判決訓練器（國內版）":"壘球裁判判決訓練器（國際版）",
+  sub:IS_TW?"依中華民國壘球協會 2026～2029 壘球規則（快速壘球），並收錄 2026 協會盃競賽規程":"依 WBSC《Official Rules of Softball – Fast Pitch 2026–2029》設計",
+  uniform:{shirt:"#2c3e66",shirtD:"#18233d",pants:"#6f737a",collar:"#0f1729",badge:"#0f1729",cap:"#17213a",floor:"#9a6a3c",floor2:"#7d5430"},
+  artLabel:a=>(RULES[a]&&RULES[a].src)||a,
+  sigArt:["sig"],
+  cats:IS_TW?["投球","打擊","跑壘","守備與妨礙","比賽進行","2026 新規","國內賽事規程"]:["投球","打擊","跑壘","守備與妨礙","比賽進行","2026 新規"],
+  calls:["好球","壞球","界內","界外","出局","安全上壘","不合法投球","不算投球（No pitch）","提早離壘","內野飛球","觸身球","妨礙","阻擋","延遲死球","申訴出局","暫停／死球","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，選出判決與跑者處置"},
+   {id:"new26",kind:"cat",cats:["2026 新規"],ic:"🆕",name:"2026–2029 新規則",desc:"提早離壘新認定、投手板規定、教練與跑者出局等"},
+   ...(IS_TW?[{id:"tw",kind:"cat",cats:["國內賽事規程"],ic:"🇹🇼",name:"國內賽事規程",desc:"以 2026 協會盃競賽規程為例"}]:[]),
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看好球帶、球場圖與手勢圖做判決"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"動畫片段",desc:"看完一段比賽動畫再判，可慢動作重播"},
+   {id:"sig",kind:"sig",ic:"✋",name:"裁判手勢",desc:"看手勢描述，說出代表的判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依主題整理的規則重點"},
+  ],
+  logo:`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#e9f53b"/><path d="M10 8c6 8 6 24 0 32M38 8c-6 8-6 24 0 32" stroke="#c0392b" stroke-width="2" fill="none" stroke-dasharray="3 2"/></svg>`,
+  note:IS_TW
+   ?`國內版：中華民國壘球協會賽事採用該會出版的 2026～2029 壘球規則（快速壘球）；「國內賽事規程」以 2026 協會盃全國壘球錦標賽競賽規程為例，各賽事規程可能不同。本工具為自學練習用，非官方原文，正式執法前請以中華民國壘球協會及賽會公告為準。`
+   :`國際版：依 WBSC 快速壘球規則 2026–2029 年版及其變更摘要整理。WBSC 賽事另有大會規程。本工具為自學練習用，非官方原文，正式執法前請以 WBSC 公告為準。`,
+  rulesub:IS_TW?"國內版規則重點（壘球規則＋協會盃規程）":"WBSC 快速壘球規則重點",
+  docs:IS_TW?[
+   ["2026 協會盃全國壘球錦標賽競賽規程","中華民國壘球協會；本工具國內賽事題的出處",CTSA_2026],
+   ["WBSC Fast Pitch Playing Rules Changes 2026–2029","國際規則變更摘要（英文），可對照中文規則",FP_CH],
+  ]:[
+   ["WBSC Fast Pitch Playing Rules Changes 2026–2029","2026–2029 年版規則變更摘要（英文 PDF）",FP_CH],
+   ["WBSC 壘球規則下載頁","規則書、案例集與裁判手冊",FP_PAGE],
+  ],
+  docsInline:IS_TW?`完整規定請見 <a href="${CTSA_2026}">2026 協會盃競賽規程</a>，國際規則可對照 <a href="${FP_CH}">WBSC 規則變更摘要</a>。`:`規則變更請見 <a href="${FP_CH}">WBSC 2026–2029 變更摘要（PDF）</a>；規則書可由 <a href="${FP_PAGE}">WBSC 下載頁</a> 取得。`,
+  overlays:{},
+};
+
+/* ---------- 場地 ---------- */
+const SFIELD=`<rect width="400" height="360" fill="#1a1613"/><path d="M200,330 L-30,100 A325 325 0 0 1 430,100 Z" fill="#3f7d3a"/>
+ <path d="M200,330 L100,230 Q200,110 300,230 Z" fill="#b07c4a"/>
+ <circle cx="200" cy="250" r="13" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="195" y="249" width="10" height="2.5" fill="#fff"/>
+ <g stroke="#fff" stroke-width="1.6"><line x1="200" y1="330" x2="-30" y2="100"/><line x1="200" y1="330" x2="430" y2="100"/></g>
+ <rect x="262" y="226" width="9" height="9" fill="#fff" transform="rotate(45 266.5 230.5)"/><rect x="270" y="234" width="9" height="9" fill="#f07c2a" transform="rotate(45 274.5 238.5)"/>
+ <rect x="195.5" y="160.5" width="9" height="9" fill="#fff" transform="rotate(45 200 165)"/><rect x="129" y="226" width="9" height="9" fill="#fff" transform="rotate(45 133.5 230.5)"/>
+ <path d="M195,300 L205,300 L205,305 L200,309 L195,305 Z" fill="#fff"/>
+ <text x="214" y="270" font-size="8" fill="#ddd">投手圈</text><text x="300" y="250" font-size="8" fill="#ddd">雙色壘包</text>`;
+const SZONE=`<rect width="300" height="320" fill="#1a1613"/><rect x="0" y="290" width="300" height="30" fill="#b07c4a"/>
+ <path d="M153,296 L223,296 L223,302 L188,312 L153,302 Z" fill="#fff"/>
+ <rect x="150" y="70" width="76" height="160" fill="#ffd166" fill-opacity=".12" stroke="#ffd166" stroke-dasharray="6 4" stroke-width="2.5"/>
+ <line x1="120" y1="70" x2="150" y2="70" stroke="#aaa" stroke-dasharray="2 3"/><text x="116" y="74" font-size="10" fill="#d8cfc4" text-anchor="end">上緣：腋下</text>
+ <line x1="120" y1="230" x2="150" y2="230" stroke="#aaa" stroke-dasharray="2 3"/><text x="116" y="234" font-size="10" fill="#d8cfc4" text-anchor="end">下緣：膝蓋上緣</text>
+ <text x="150" y="268" font-size="10" fill="#a99d90" text-anchor="middle">（從捕手後方看，本壘板正上方）</text>`;
+SPORT.bg={
+  field:{vb:"0 0 400 360",svg:SFIELD,pr:8,br:4,ball:"#e9f53b"},
+  zone:{vb:"0 0 300 320",svg:SZONE,pr:9,br:11,ball:"#e9f53b"},
+};
+
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp,v)=>({cat,art,q:qq,opts,exp,v});
+const ALLQ=[
+ q("投球",["illegal"],"一壘有人，投手不合法投球，打者沒有擊球。",["判一個壞球，跑者安全進一個壘","只判壞球，跑者不動","投手犯規，打者上一壘","重投"],"不合法投球：對打者判一個壞球，壘上跑者安全進一個壘。"),
+ q("投球",["illegal"],"二壘有人，投手不合法投球，但打者擊出安打上一壘，二壘跑者也進到三壘。",["比賽結果有效，不處理不合法投球","仍判壞球，重來","打者出局","跑者回原壘"],"不合法投球屬延遲死球；打者安全上一壘、所有跑者也至少進一個壘時，比賽結果有效。"),
+ q("投球",["deliv"],"快速壘球投手在投球時，跨出的腳踏在投手板寬度（61 公分）以外。",["不合法投球","合法","不算投球","警告"],"跨步必須向前朝本壘，並在投手板 61 公分寬度內，與球離手同時。"),
+ q("投球",["deliv"],"投手投球時，兩腳都在投手板上滑動、一直保持接觸，沒有向後離開投手板。",["合法，不算跨步","不合法投球","不算投球","警告"],"腳在投手板上滑動且保持接觸、沒有向後離開，不算一步。"),
+ q("投球",["sub2"],"投手手指沾口水後，沒有擦乾就直接拿球。",["不合法投球（須先擦乾才能觸球）","合法","警告後重投","投手驅逐出場"],"2026–2029 年版：投手弄濕持球手指後，須先擦乾才能觸球。"),
+ q("打擊",["zone"],"快速壘球的好球帶上下緣是？",["腋下到膝蓋上緣","肩膀到膝蓋下緣","腰帶到腳踝","胸口到大腿中段"],"打者採自然打擊姿勢時，本壘板正上方、腋下到膝蓋上緣之間。"),
+ q("打擊",["k3"],"一出局、一壘無人，第三個好球捕手漏接。",["打者可跑向一壘","打者三振出局","死球","保送"],"與棒球相同：一壘無人或兩出局時，第三好球未被接住，打者可跑一壘。"),
+ q("打擊",["strike"],"兩好球後，打者觸擊成界外球。",["三振出局","界外球，好球數不變","壞球","重打"],"兩好球後觸擊界外，判打者出局。"),
+ q("打擊",["fair"],"飛球直接打中外野標竿。",["界內（全壘打）","界外","二壘安打","重打"],"2026–2029 年版明訂：標竿屬界內，空中打中標竿的球是界內。"),
+ q("打擊",["fair"],"擊出的球在界內區上方先碰到裁判，再滾到界外。",["界內球","界外球","死球重打","由主審決定"],"2026–2029 年版明訂：球在界內區上方碰到裁判或球員，就是界內球。"),
+ q("打擊",["helmet"],"跑壘中的跑者在比賽進行中故意摘下頭盔。",["跑者出局","警告","不處理","死球，跑者回原壘"],"2026–2029 年版：比賽進行中故意摘下或不當配戴頭盔，判出局；意外掉落不罰。"),
+ q("跑壘",["early"],"一壘有人。投手跨出的腳還沒著地，一壘跑者就離壘起跑。",["跑者出局，宣告不算投球（No pitch），其他跑者回原壘","合法盜壘","警告","只判不算投球，跑者回壘"],"2026–2029 年版：跑者須持續接觸壘包，直到投手的非軸心腳在投球動作中著地；提早離壘判出局，並宣告不算投球。"),
+ q("跑壘",["early"],"2026–2029 年版起，跑者最早什麼時候可以離壘盜壘？",["投手的非軸心腳（跨出的腳）著地時","球離開投手的手時","投手開始揮臂時","投手雙手分開時"],"新規則：非軸心腳在投球動作中著地後，跑者即可離壘推進。"),
+ q("跑壘",["early"],"兩出局，三壘跑者提早離壘被判出局，成為第三出局。同時本壘有另一位跑者先踩到本壘。",["得分不算","得分有效","重來","申訴決定"],"因提早離壘造成第三出局時，該得分不算。"),
+ q("跑壘",["look"],"投手在投手圈內持球，一壘跑者離壘後停在壘間，既不回壘也不前進。",["跑者出局（違反持球離壘規定）","合法","投手不合法投球","死球"],"投手在投手圈內持球時，離壘的跑者須立即回壘或往下一壘推進，不得停留。"),
+ q("跑壘",["ifr"],"一出局，一二壘有人，內野高飛球可普通守備接到。",["內野飛球，打者出局","一般飛球","死球","故意落球"],"內野飛球規定與棒球相同。"),
+ q("跑壘",["reentry"],"先發球員被替換下場後，還能再上場嗎？",["可以回場一次，且必須回到原棒次","不能再上場","可以回場且換棒次","可以無限次進出"],"壘球的再上場規定：先發球員可退場後再上場一次，須回到原打擊順位。"),
+ q("跑壘",["temp"],"兩出局，前半局擔任投手的球員（下半局要繼續投球）正在壘上。攻方可以用臨時跑者替換她嗎？",["可以，規則允許對兩出局在壘的捕手或投手使用臨時跑者","不可以","只有受傷才可以","必須正式換人"],"2026–2029 年版：先發名單上的投捕在第一局上半，或前半局的投捕在兩出局時上壘，可使用臨時跑者。"),
+ q("守備與妨礙",["obs"],"跑者在一二壘間被沒有持球的守備員擋住。",["阻擋：延遲死球，給予跑者若無阻擋應到達的壘","打者妨礙","合法","立即死球，進兩個壘"],"阻擋為延遲死球；被阻擋的跑者及受影響的跑者，給予若無阻擋應到達的壘。"),
+ q("守備與妨礙",["obs"],"守備員沒有持球，卻做出假觸殺動作，使跑者減速。",["阻擋；假動作的守備員可被驅逐出場","合法","警告","打者出局"],"2026–2029 年版：假觸殺屬阻擋，做假動作的守備員可被驅逐出場。"),
+ q("守備與妨礙",["coachint"],"比賽進行中，三壘指導員往本壘方向跑，引導跑者。",["最接近本壘的跑者出局","不處理","警告","指導員驅逐"],"2026–2029 年版：活球時教練跑向本壘，判最接近本壘的跑者出局。"),
+ q("守備與妨礙",["coachint"],"休息區的隊員離開休息區，擠在壘包旁替跑者加油。",["跑者出局","警告","不處理","延遲死球"],"2026–2029 年版：包括休息區人員在內的隊員擠在壘包旁，判出局。"),
+ q("守備與妨礙",["noplay"],"守方隊員故意做出動作，想誘使投手不合法投球。",["不算投球；第一次警告，再犯驅逐出場","不合法投球","打者上一壘","不處理"],"2026–2029 年版：隊員試圖誘使不合法投球，宣告不算投球，警告後再犯驅逐。"),
+ q("比賽進行",["game"],"國際賽正規比賽打幾局？比賽滿幾局才算成立？",["7 局；滿 5 局成立","9 局；滿 5 局成立","7 局；滿 4 局成立","5 局；滿 3 局成立"],"正規比賽 7 局；完成 5 局（或後攻隊在 5 局以上領先）即成為正式比賽。"),
+ q("比賽進行",["runahead"],"打完 4 局，比數相差 11 分。",["提前結束（4 局差 10 分以上）","繼續比賽","打滿 5 局才能結束","由裁判決定"],"超前得分規定：3 局差 15 分、4 局差 10 分、5 局差 7 分。"),
+ q("比賽進行",["tb"],"7 局打完平手，第 8 局上半採突破僵局制。誰站上二壘？",["該半局排在最後一棒的打者","上一局最後出局的打者","由教練指定任何人","第一棒"],"突破僵局制：從第 8 局起，各半局以二壘有跑者開始，該跑者是此半局打序上最後一棒的打者。"),
+ q("比賽進行",["tb"],"突破僵局制放到二壘的跑者，進壘時須依序踏壘嗎？",["不必回頭踏一壘、本壘；規則明訂此為依序踏壘的例外","必須先回踏一壘","必須踏本壘再上二壘","由裁判決定"],"2026–2029 年版：依序踏壘的例外包括被阻擋，以及突破僵局制放置在二壘的跑者。"),
+ q("比賽進行",["protest"],"總教練想抗議主審對好壞球的判決。",["不受理：判斷性判決不能抗議","受理","繳保證金後受理","由技術委員決定"],"判斷性判決不得抗議；只有規則解釋錯誤、未適用正確規則或未給予正確罰則可以抗議。"),
+ q("比賽進行",["protest"],"抗議的通知須在什麼時候提出？",["下一球投出前（局末則在守方全員離開界內區前）","比賽結束當天","賽後 24 小時內","任何時候"],"抗議通知須在下一球投出前、局末守方離開界內區前，或比賽最後一個動作後裁判離場前提出。"),
+ q("比賽進行",["protest"],"WBSC 規則中，書面抗議通常須在什麼時限內提出？",["事件發生或比賽結束（較晚者）後 24 小時內","賽後 30 分鐘內","下一場比賽前","當局結束前"],"WBSC 2026–2029 年版：書面抗議一般在 24 小時內提出；但各賽事規程可能另訂較短時限。","intl"),
+ q("比賽進行",["equip"],"守備員戴的手套上有白色圓形圖案，看起來像球。",["不合法手套，須更換","合法","只限投手不得使用","警告即可"],"2026–2029 年版：手套上有白色、灰色或黃色、看似球的圓形圖案，屬不合法。"),
+ q("比賽進行",["equip"],"球員背號是 100 號。",["不得上場：背號須為 01–99 且不重複","可以上場","須改用 0 號","只要報備即可"],"2026–2029 年版：球員須穿 01 到 99 的整數背號且不得重複，沒有背號不得上場。"),
+ q("2026 新規",["early"],"三壘跑者在投手跨步腳著地前離壘，被裁判判提早離壘。比賽如何處理？",["該跑者出局，宣告不算投球，其他跑者回投球時所在的壘","該跑者回壘，重投","判一個壞球","不處理"],"2026–2029 年版的新認定：提早離壘判出局，並宣告不算投球，其他跑者回原壘。"),
+ q("2026 新規",["start"],"投手準備投球時，把軸心腳抬離投手板再放回去。",["不合法行為（不合法投球）","合法調整","不算投球","警告"],"2026–2029 年版：投球開始前軸心腳須接觸投手板；抬起再放回或前後搖動，都是不合法行為。"),
+ q("2026 新規",["noplay"],"打者練習揮棒時，球棒碰到捕手的手套。",["不算投球","捕手妨礙","打者妨礙","好球"],"2026–2029 年版：打者練習揮棒或後擺時球棒碰到捕手手套，宣告不算投球。"),
+ q("2026 新規",["noplay"],"界外球後，跑者還沒回踏原壘，投手就開始投球。",["不算投球","不合法投球","跑者出局","合法"],"2026–2029 年版：投手在界外球跑者回壘前就開始投球，宣告不算投球。"),
+ q("2026 新規",["coachint"],"指導員在指導區內妨礙守備。",["最接近本壘的跑者出局","不處理，指導區內不算","警告","指導員驅逐"],"2026–2029 年版：教練或非打者的妨礙（包括在指導區內），判最接近本壘的跑者出局。"),
+ q("2026 新規",["sub"],"替補球員上場前，教練沒有先告知主審。之後對方提出申訴。",["成為未報備替補，依規定處理","合法","比賽重來","沒收比賽"],"2026–2029 年版：換人只能在死球時進行，須先告知主審；未告知而被申訴成立，成為未報備替補。"),
+ q("國內賽事規程",["tw-rule"],"2026 協會盃全國壘球錦標賽採用哪一版規則？",["中華民國壘球協會出版的 2026～2029 壘球規則","2022～2025 壘球規則","棒球規則","由大會臨時決定"],"2026 協會盃規程：採中華民國壘球協會出版之 2026～2029 壘球規則。","tw"),
+ q("國內賽事規程",["tw-time"],"協會盃限時場次，時間到時攻方仍在進攻，且後攻隊落後。",["完成該局","立即結束比賽","完成該半局即結束","以平手計"],"規程：限時到時須完成該半局；若後攻隊落後，則須完成該局。","tw"),
+ q("國內賽事規程",["tw-time"],"協會盃比賽因雨中斷，已打完 5 局上半，後攻隊領先。",["裁定比賽成立","保留比賽，擇期再賽","重新比賽","以平手計"],"規程：滿 5 局（含 5 局上後攻隊領先）即裁定比賽；未滿 5 局者保留，名單不可更換。","tw"),
+ q("國內賽事規程",["tw-time"],"協會盃一般場次（非電視轉播），球隊攻守交換的時間限制？",["1 分鐘","2 分鐘","90 秒","不限"],"規程：球隊換場以 1 分鐘為限，電視轉播場次不限制。","tw"),
+ q("國內賽事規程",["tw-protest"],"協會盃書面抗議的時限與保證金？",["比賽結束後半小時內，保證金 5,000 元","賽後 24 小時內，免保證金","下一場比賽前，保證金 10,000 元","當局結束前，保證金 1,000 元"],"規程：書面抗議於比賽結束後半小時內提出，並繳保證金 5,000 元。國際規則一般為 24 小時，賽事規程可另訂。","tw"),
+ q("國內賽事規程",["tw-equip"],"協會盃比賽中，使用未經合格認證的球棒。",["罰款 1,000 元","罰款 3,000 元並禁賽","只要換棒即可","沒收比賽"],"規程：球棒須為 WBSC 認可的快壘比賽球棒；使用未經合格認證球棒罰 1,000 元，變造球棒罰 3,000 元並禁賽 0 至 2 場。","tw"),
+ q("國內賽事規程",["tw-rank"],"協會盃循環賽兩隊積分相同，第一個比較的項目是？",["相互比賽勝隊優先","TQB","團隊打擊率","擲銅板"],"規程：依序為相互比賽勝隊、相互比賽 TQB、相互比賽 ER-TQB、團隊打擊率、擲銅板。","tw"),
+];
+const SCEN=ALLQ.filter(x=>!x.v||x.v===VARIANT);
+
+/* ---------- 裁判手勢 ---------- */
+const SIGNALS=[
+ ["右手握拳由上往下揮（或向側邊伸出）","好球／出局"],
+ ["雙臂向兩側平伸","安全上壘"],
+ ["雙手高舉，掌心朝前","暫停（死球）"],
+ ["指向投手，示意開始","比賽開始（Play）"],
+ ["左臂向側邊平伸、握拳","延遲死球（不合法投球、阻擋等）"],
+ ["雙手高舉暫停後，喊「No pitch」","不算投球"],
+ ["右手食指向上指，喊「內野飛球，打者出局」","內野飛球"],
+ ["右手食指高舉在頭上繞圈","全壘打"],
+ ["一手比出好球數、一手比出壞球數","球數"],
+];
+const FIGS={
+  "好球／出局":ref([LD,{s:R0,e:[170,70],w:[160,30],p:"fist",ang:-10}],`<line x1="196" y1="10" x2="196" y2="80" stroke="#ffd166" stroke-width="3" marker-end="url(#ah)"/>`),
+  "安全上壘":ref([{s:L0,e:[50,96],w:[8,98],p:"flat",ang:-90},{s:R0,e:[190,96],w:[232,98],p:"flat",ang:90}],"","-50 -44 340 342"),
+  "暫停（死球）":ref([{s:L0,e:[88,50],w:[86,6],p:"open",ang:0},{s:R0,e:[152,50],w:[154,6],p:"open",ang:0}]),
+  "延遲死球（不合法投球、阻擋等）":ref([{s:L0,e:[52,95],w:[12,97],p:"fist",ang:-90},RD],"","-40 -44 300 342"),
+  "內野飛球":ref([LD,{s:R0,e:[152,48],w:[157,8],p:"point",ang:3}]),
+  "全壘打":ref([LD,{s:R0,e:[152,48],w:[157,8],p:"point",ang:3}],`<circle cx="160" cy="-26" r="16" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M176,-30 l-4,-9 l9,3 z" fill="#ffd166"/>`),
+  "球數":ref([{s:L0,e:[80,56],w:[73,14],p:"n3",ang:-6},{s:R0,e:[160,56],w:[167,14],p:"n2",ang:6}],`<text x="34" y="60" font-size="13" fill="#ffd166" font-weight="700">3 壞</text><text x="186" y="60" font-size="13" fill="#ffd166" font-weight="700">2 好</text>`),
+};
+
+/* ---------- 圖片題 ---------- */
+const zoneQ=(key,x,y,ans,why)=>({key,svg:sceneSVG({bg:"zone",e:[{k:"ball",p:H(x,y)}],m:[]}),q:"球通過本壘板上方時的位置如圖（虛線框為這位打者的好球帶），打者沒有揮棒。判決？",opts:ans==="好球"?["好球","壞球","不算投球","重投"]:["壞球","好球","不算投球","重投"],exp:why,art:["zone"]});
+const IMGQ=[
+ zoneQ("s:z1",188,64,"好球","球的下緣仍碰到好球帶上緣（腋下），是好球。"),
+ zoneQ("s:z2",188,250,"壞球","球完全在膝蓋上緣以下，是壞球。"),
+ zoneQ("s:z3",134,150,"壞球","球完全在本壘板外側，沒有碰到好球帶，是壞球。"),
+ {key:"s:tb",svg:sceneSVG({bg:"field",e:[{k:"A",lab:"9",p:H(212,168)},{k:"A",lab:"1",p:H(214,296)}],m:[{t:0,k:"txt",x:200,y:30,s:"第 8 局上半，本半局由第 1 棒開始",sz:11},{t:0,k:"txt",x:250,y:160,s:"二壘跑者？",sz:10,c:"#ffd166"}]}),q:"第 8 局上半採突破僵局制，本半局由第 1 棒開始打擊（如圖）。二壘跑者應該是誰？",opts:["第 9 棒（本半局打序的最後一棒）","上一局最後出局者","由教練指定","第 1 棒"],exp:"突破僵局制放在二壘的跑者，是該半局打序中排在最後的打者；本半局由第 1 棒開始，所以是第 9 棒。",art:["tb"]},
+ {key:"s:look",svg:sceneSVG({bg:"field",e:[{k:"B",lab:"P",p:H(200,250)},{k:"ball",p:H(207,247)},{k:"A",lab:"R1",p:H(238,200)}],m:[{t:0,k:"txt",x:250,y:188,s:"R1 停在壘間不動",sz:10,c:"#ffd166"},{t:0,k:"txt",x:200,y:276,s:"投手在投手圈內持球",sz:10}]}),q:"投手在投手圈內持球（如圖），一壘跑者停在一二壘間不回壘也不前進。判決？",opts:["跑者出局","合法","不合法投球","死球"],exp:"投手在投手圈內持球時，離壘跑者須立即回壘或推進，停留即判出局。",art:["look"]},
+];
+
+/* ---------- 動畫片段 ---------- */
+const CLIPS=[
+ {key:"sc:early",q:"一壘有人。注意投手跨出的腳「著地」與一壘跑者離壘的先後。判決？",opts:["跑者提早離壘出局，宣告不算投球","合法盜壘","不合法投球","警告"],exp:"2026–2029 年版：跑者須等投手非軸心腳著地後才能離壘；圖中跑者在腳著地前就起跑。",art:["early"],
+  c:{bg:"field",dur:3.2,e:[{k:"B",lab:"P",p:[[0,200,252],[1.4,200,252],[1.8,200,262]]},{k:"A",lab:"R1",p:[[0,268,224],[1.1,266,222],[2.4,232,192],[3.2,218,178]]},{k:"B",lab:"C",p:H(200,316)},
+   {k:"ball",p:[[0,206,252],[1.8,204,264],[2.4,200,312],[3.2,200,312]]}],
+   m:[{t:1.1,k:"txt",x:300,y:200,s:"R1 起跑",c:"#ffd166"},{t:1.8,k:"foot",x:200,y:272,s:"跨步腳著地"}],caps:[[0,1.0,"投手開始投球動作"],[1.1,1.7,"R1 起跑"],[1.8,2.4,"投手跨步腳著地、出手"],[2.4,3.2,"捕手接球"]]}},
+ {key:"sc:hit",q:"一壘跑者 R1 往二壘跑，打者擊出滾地球。判決？",opts:["R1 出局，死球，打者上一壘","比賽繼續","打者出局","R1 安全"],exp:"跑者被尚未經過內野手的界內滾地球打到，判跑者出局。",art:["hitrun"],
+  c:{bg:"field",dur:3.0,e:[{k:"A",lab:"R1",p:[[0,262,224],[1.6,232,196],[3,232,196]]},{k:"B",lab:"2B",p:H(224,182)},{k:"B",lab:"SS",p:H(170,186)},
+   {k:"ball",p:[[0,200,250],[0.5,200,300],[1.6,234,200],[3,236,202]]}],
+   m:[{t:1.6,k:"star",x:234,y:198}],caps:[[0,0.5,"投球"],[0.5,1.6,"擊出滾地球"],[1.6,3.0,"球打到 R1（二壘手在 R1 後方）"]]}},
+ {key:"sc:obs",q:"R1 在一二壘間奔跑，注意二壘手的位置與是否持球。判決？",opts:["阻擋：延遲死球，比賽結束後判給 R1 應得的壘","R1 出局","合法守備","打者妨礙"],exp:"未持球、也不在處理擊球的守備員擋住跑者路線，判阻擋（延遲死球）。",art:["obs"],
+  c:{bg:"field",dur:3.0,e:[{k:"A",lab:"R1",p:[[0,262,224],[1.2,240,204],[1.6,236,202],[3,212,174]]},{k:"B",lab:"2B",p:[[0,222,170],[1.0,238,196],[3,238,196]]},{k:"B",lab:"RF",p:[[0,320,110],[3,300,120]]},{k:"ball",p:[[0,330,90],[3,302,118]]}],
+   m:[{t:1.4,k:"star",x:238,y:200}],caps:[[0,1.0,"外野安打，R1 衝向二壘"],[1.0,1.6,"沒有持球的二壘手擋在路線上"],[1.6,3.0,"R1 被迫繞開"]]}},
+];
+
+/* ---------- 規則重點（自行整理） ---------- */
+/* 2026-12-22 補充題目（第二批） */
+SCEN.push(
+ q("投球",["deliv"],"快速壘球的投球方式是？",["下手投球，球出手時手要在臀部以下", "可以上肩投球", "側投或上投都可以", "只能用雙手投"],"快速壘球必須下手投球，放球時手在臀部以下。"),
+ q("比賽進行",["game"],"WBSC 女子快速壘球，投手板到本壘的距離是？",["43 呎（13.11 公尺）", "46 呎（14.02 公尺）", "60 呎 6 吋", "40 呎"],"女子 43 呎、男子 46 呎。"),
+ q("比賽進行",["game"],"WBSC 男子快速壘球，投手板到本壘的距離是？",["46 呎（14.02 公尺）", "43 呎（13.11 公尺）", "50 呎", "60 呎 6 吋"],"男子投手距離 46 呎。"),
+ q("比賽進行",["game"],"快速壘球的壘間距離是？",["60 呎（18.29 公尺）", "90 呎（27.43 公尺）", "65 呎", "55 呎"],"快速壘球壘距 60 呎。"),
+ q("比賽進行",["equip"],"快速壘球用球的圓周是？",["12 吋（約 30.5 公分）", "9 吋", "11 吋", "14 吋"],"快速壘球用 12 吋球。"),
+ q("比賽進行",["equip"],"正式比賽球棒的長度上限是？",["34 吋（約 86.4 公分）", "42 吋", "30 吋", "沒有限制"],"球棒長度不得超過 34 吋。"),
+ q("打擊",["strike"],"打者擊球時，一隻腳完全踩在打擊區外的地面上，擊中球。",["打者出局", "合法", "界外球", "好球"],"擊球時一腳完全踏出打擊區並著地，打者出局。"),
+ q("打擊",["fair"],"打者擊出的滾地球在本壘到一壘間的界內滾動，還沒過一壘就自己滾出界外停下。",["界外球", "界內球", "打者出局", "重打"],"還沒過一壘或三壘就滾到界外停下，是界外球。"),
+ q("守備與妨礙",["obs"],"打者揮擊時，球棒碰到捕手伸出的手套。",["捕手阻擋，打者獲得一壘（除非比賽結果對攻方更有利）", "打者出局", "好球", "比賽繼續不處理"],"捕手阻擋打者揮擊，打者獲一壘；若打者與跑者都至少前進一個壘，比賽照常。"),
+ q("比賽進行",["runahead"],"打完 5 局，比數相差 7 分。",["比賽結束（超前得分）", "繼續比", "打完 7 局才結束", "延長賽"],"超前得分：3 局 15 分、4 局 10 分、5 局 7 分。"),
+ q("打擊",["helmet"],"打者上場時要戴什麼頭盔？",["雙耳護盔", "單耳護盔", "不用戴", "只有跑者要戴"],"打者、跑者都要戴雙耳護盔。"),
+ q("打擊",["k3"],"兩出局、一壘有人，第三個好球捕手漏接。打者可以跑一壘嗎？",["可以，兩出局時一壘有人也可以跑", "不可以", "直接出局", "要等裁判宣告"],"兩出局時，即使一壘有人，第三好球沒被接住打者仍可跑一壘。"),
+);
+const RULES={
+ illegal:{src:"壘球規則 投球",t:"不合法投球",s:["效果：對打者判一個壞球，跑者安全進一個壘（延遲死球）。","打者安全上一壘且所有跑者都至少進一個壘時，比賽結果有效。"]},
+ start:{src:"規則 4.3.2 b)（2026 修訂）",t:"投球開始前",s:["投球開始前軸心腳須接觸投手板；抬起再放回，或前後搖動，都是不合法行為。"]},
+ deliv:{src:"規則 4.3.3 e)（2026 修訂）",t:"快速壘球的投球動作",s:["可用非軸心腳跨一步，須與球離手同時，向前朝本壘，且在投手板 61 公分寬度內。","腳在投手板上滑動且保持接觸、沒有向後離開，不算一步。"]},
+ sub2:{src:"規則 4.3.5 a)（2026 修訂）",t:"異物",s:["投手弄濕持球手指後，須先擦乾才能觸球。"]},
+ noplay:{src:"規則 4.5（2026 修訂）",t:"不算投球（No pitch）",s:["跑者提早離壘被判出局時。","界外球後跑者未回壘，投手就開始投球。","隊員試圖誘使投手不合法投球（警告，再犯驅逐）。","打者練習揮棒或後擺時球棒碰到捕手手套。"]},
+ zone:{src:"壘球規則 定義",t:"好球帶（快速壘球）",s:["打者採自然打擊姿勢時，本壘板正上方、腋下到膝蓋上緣之間的空間。"]},
+ strike:{src:"壘球規則 打擊",t:"好球與三振",s:["兩好球後觸擊界外，打者出局。"]},
+ k3:{src:"壘球規則 打擊",t:"第三好球未接住",s:["一壘無人或兩出局時，第三好球未被接住，打者可跑向一壘。"]},
+ fair:{src:"規則 5.1.16（2026 修訂）",t:"界內球",s:["球在界內區上方碰到裁判或球員，是界內球。","空中打中標竿的球是界內球；標竿屬界內。","發生妨礙時，以妨礙當時球的位置判斷界內外。"]},
+ helmet:{src:"規則 5.8（2026 修訂）",t:"頭盔",s:["打者須全程配戴合格頭盔。","比賽進行中故意摘下或不當配戴頭盔，判出局；意外掉落不罰。"]},
+ early:{src:"規則 5.10.3 b) 等（2026 修訂）",t:"提早離壘",s:["跑者須持續接觸壘包，直到投手的非軸心腳在投球動作中著地。","提早離壘：該跑者出局，宣告不算投球，其他跑者回投球時所在的壘。","非軸心腳著地後，跑者即可盜壘或推進。","因提早離壘造成第三出局時，得分不算。","跑者沒有足夠時間回壘時，不因離壘判出局。"]},
+ look:{src:"壘球規則 跑壘",t:"投手持球時的離壘跑者",s:["投手在投手圈內持球時，離壘的跑者須立即回壘或往下一壘推進，停留即判出局。"]},
+ ifr:{src:"壘球規則",t:"內野飛球",s:["未滿兩出局、一二壘或滿壘有人時，界內內野高飛球以普通守備可接到，打者出局。"]},
+ hitrun:{src:"壘球規則",t:"跑者被擊球打到",s:["跑者被尚未經過內野手、也未被觸及的界內球打到，判跑者出局，死球。"]},
+ reentry:{src:"壘球規則 3.2",t:"再上場",s:["先發球員可退場後再上場一次，須回到原打擊順位。"]},
+ temp:{src:"規則 3.2.7（2026 修訂）",t:"臨時跑者",s:["先發名單上的捕手或投手在第一局上半上壘，或前半局的投捕在兩出局時上壘，可使用臨時跑者。"]},
+ sub:{src:"規則 3.2.8（2026 修訂）",t:"換人",s:["只能在死球時換人，須先告知主審；替補在投出一球或發生比賽動作後才算合法上場。","未告知而被申訴成立，成為未報備替補；對方申訴前完成告知則不算違規。"]},
+ obs:{src:"規則 5.10.2 b)（2026 修訂）",t:"阻擋",s:["延遲死球；被阻擋與受影響的跑者，給予若無阻擋應到達的壘。","做出假觸殺動作的守備員可被驅逐出場。"]},
+ coachint:{src:"規則 5.10.3（2026 修訂）",t:"教練與隊員的違規",s:["活球時教練跑向本壘，判最接近本壘的跑者出局。","教練或非打者妨礙（包括在指導區內），判最接近本壘的跑者出局。","隊員（含休息區人員）擠在壘包旁，判出局。","跑者在活球時離開比賽進入休息區或離場，判出局。"]},
+ game:{src:"規則 1.2.1（2026 修訂）",t:"正式比賽",s:["正規比賽 7 局。","完成 5 局以上，或後攻隊在 5 局以上領先，或適用超前得分規定時，即為正式比賽。"]},
+ runahead:{src:"規則 1.2.3 a)",t:"超前得分規定",s:["3 局領先 15 分、4 局領先 10 分、5 局領先 7 分，比賽結束。"]},
+ tb:{src:"規則 5.9 a) 等",t:"突破僵局制",s:["正規局數平手後，從第 8 局起各半局以二壘有跑者開始進攻。","二壘跑者為該半局打序中排在最後的打者。","該跑者屬於依序踏壘的例外。"]},
+ protest:{src:"規則 1.2.8–1.2.12（2026 修訂）",t:"抗議",s:["判斷性判決不能抗議；規則解釋錯誤、未適用正確規則、未給予正確罰則可以抗議。","通知須在下一球投出前、局末守方離開界內區前，或最後一個動作後裁判離場前提出。","書面抗議一般在 24 小時內提出（賽事規程可另訂）；判決後投出一球，即不得再更改。","抗議成立時，從錯誤處重賽；名單球員資格不符則判該隊沒收比賽。"]},
+ equip:{src:"規則 2.4–2.5（2026 修訂）",t:"球具與服裝",s:["手套上有白、灰或黃色看似球的圓形圖案，屬不合法。","球員背號為 01–99 整數，不得重複；沒有背號不得上場。","球棒握把可換成其他合格握把；雷射或刻印的識別記號不算變造。"]},
+ sig:{src:"裁判手勢",t:"裁判手勢",s:["好球／出局、安全、暫停、延遲死球、不算投球、內野飛球、全壘打、球數等。"]},
+};
+if(IS_TW) Object.assign(RULES,{
+ "tw-rule":{src:"2026 協會盃規程 陸、一",t:"採用規則",s:["採中華民國壘球協會出版之 2026～2029 壘球規則。"]},
+ "tw-time":{src:"2026 協會盃規程 附則",t:"限時、比賽成立與換場",s:["限時場次時間到：完成該半局；後攻隊落後則完成該局。","風雨等因素中斷：滿 5 局（含 5 局上後攻隊領先）裁定比賽；未滿 5 局保留，名單不可更換。","換場以 1 分鐘為限，電視轉播場次不限。","正規局數或規定時間未分勝負，採突破僵局制。"]},
+ "tw-protest":{src:"2026 協會盃規程 拾",t:"抗議",s:["比賽結束後半小時內以書面提出，保證金 5,000 元。","規則或規程未規定的問題，由大會競賽組與裁判組會商決定，為最終判決。"]},
+ "tw-equip":{src:"2026 協會盃規程 陸、三",t:"球棒與用球",s:["球棒須為 WBSC 公告認可的快壘比賽球棒；未經合格認證罰 1,000 元，變造球棒罰 3,000 元、禁賽 0 至 2 場。","比賽用球為大會審定的黃色比賽用球。"]},
+ "tw-rank":{src:"2026 協會盃規程",t:"循環賽名次",s:["勝隊 3 分、敗隊 0 分。","積分相同：相互比賽勝隊、相互比賽 TQB、相互比賽 ER-TQB、團隊打擊率、擲銅板。"]},
+});
+
+/* ===================== 共用：訓練器邏輯 ===================== */
+
+/* ===================== 壘球球員版（覆蓋在裁判版內容包之上，2026-12-22） ===================== */
+Object.assign(SPORT,{id:"player-softball",storeKey:"refTrainer:player-softball:",title:"壘球球員訓練（術語・規則・戰術）",sub:"給壘球選手的術語、實戰規則與戰術判斷；規則依WBSC 快速壘球規則 2026–2029（國內 2026 協會盃規程）",
+  cats:["這樣可以嗎？","戰術情境"],calls:["好的選擇","錯過機會","犯規","其他"],
+  modes:[
+   {id:"learn",kind:"learn",tab:"gl",ic:"📚",name:"術語學習",desc:"位置、規則、技術術語，先學再考"},
+   {id:"gloss",kind:"gloss",ic:"🔤",name:"術語測驗",desc:"術語↔意思，雙向出題"},
+   {id:"canI",kind:"cat",cats:["這樣可以嗎？"],ic:"🙋",name:"這樣可以嗎？",desc:"從選手角度問規則：會不會被吹？"},
+   {id:"tsit",kind:"cat",cats:["戰術情境"],ic:"🎯",name:"戰術情境",desc:"比賽中該怎麼選？"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"術語與規則混合，每題 10 秒"},
+   {id:"sig",kind:"sig",ic:"✋",name:"看懂裁判手勢",desc:"看手勢描述，說出裁判判了什麼"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，標記好球與失誤"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的規則重點"},
+  ],
+  note:"球員版：術語與戰術說明為一般常見的講法與打法，不同教練、球隊的叫法和細節可能不同；規則題依WBSC 快速壘球規則 2026–2029（國內 2026 協會盃規程）整理，國內賽會可能另有競賽規程。",
+});
+const GLOSSARY=[
+ {"cat": "位置", "t": "投手", "en": "Pitcher", "d": "在投手圈內以下手投球的守備員。"},
+ {"cat": "位置", "t": "捕手", "en": "Catcher", "d": "在本壘後接球、配球的守備員。"},
+ {"cat": "位置", "t": "DP／FLEX", "en": "Designated player / Flex", "d": "壘球特有的指定球員制度：DP 只打擊，FLEX 只守備。"},
+ {"cat": "技術", "t": "風車式投法", "en": "Windmill pitch", "d": "手臂繞一圈加速後下手投球，是快速壘球最常見的投法。"},
+ {"cat": "技術", "t": "上飄球", "en": "Rise ball", "d": "下手投出、往上竄的球路，壘球特有。"},
+ {"cat": "技術", "t": "觸擊（短打）", "en": "Bunt", "d": "壘球壘距短，觸擊與搶分戰術使用得更多。"},
+ {"cat": "技術", "t": "拉打（Slap）", "en": "Slap hit", "d": "左打者邊跑邊打，把球打成內野滾地球搶上壘。"},
+ {"cat": "規則", "t": "提早離壘", "en": "Leaving early", "d": "2026–2029 年版：跑者要等投手跨出的腳著地後才能離壘。"},
+ {"cat": "規則", "t": "再上場", "en": "Re-entry", "d": "先發球員可以退場後再上場一次，但要回到原棒次。"},
+ {"cat": "規則", "t": "臨時跑者", "en": "Temporary runner", "d": "兩出局時在壘上的投捕，可由臨時跑者代跑（依規定）。"},
+ {"cat": "規則", "t": "超前得分", "en": "Run-ahead rule", "d": "3 局差 15、4 局差 10、5 局差 7 分提前結束。"},
+ {"cat": "規則", "t": "突破僵局制", "en": "Tiebreaker", "d": "第 8 局起每半局以二壘有跑者開始。"},
+];
+SCEN.length=0;
+const pq=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+SCEN.push(
+ pq("這樣可以嗎？",["early"],"我是一壘跑者，投手跨出的腳還沒著地我就起跑。會怎樣？",["我出局，宣告不算投球", "合法盜壘", "警告", "重投"],"2026–2029 年版：提早離壘判出局，並宣告不算投球。"),
+ pq("這樣可以嗎？",["early"],"2026–2029 年版，我最早什麼時候可以離壘盜壘？",["投手跨出的腳（非軸心腳）著地時", "球離手時", "投手揮臂時", "任何時候"],"非軸心腳在投球動作中著地後，跑者即可離壘。"),
+ pq("這樣可以嗎？",["look"],"投手在投手圈內持球，我離壘後停在壘間不動。會怎樣？",["我出局", "合法", "投手犯規", "死球"],"投手在投手圈內持球時，離壘跑者要立即回壘或往前推進。"),
+ pq("這樣可以嗎？",["helmet"],"跑壘中我故意把頭盔摘下來。會怎樣？",["我出局", "沒事", "警告", "換人"],"跑者在比賽進行中故意摘下頭盔，判出局。"),
+ pq("這樣可以嗎？",["k3"],"一出局、一壘無人，我被三振但捕手漏接。可以跑一壘嗎？",["可以", "不可以", "只有兩出局才可以", "看裁判"],"一壘無人或兩出局時，不死三振成立。"),
+ pq("這樣可以嗎？",["strike"],"兩好球後我觸擊成界外球。會怎樣？",["三振出局", "繼續打", "壞球", "重打"],"兩好球後觸擊成界外，判三振。"),
+ pq("這樣可以嗎？",["ifr"],"一出局、一二壘有人，我打出內野手可以普通接到的高飛球。會怎樣？",["內野高飛球，我直接出局", "要接住才出局", "跑者必須進壘", "重打"],"內野高飛球規則：打者直接出局。"),
+ pq("這樣可以嗎？",["reentry"],"我是先發球員，被換下場後還能再上場嗎？",["可以一次，且要回到原棒次", "不可以", "可以無限次", "可以換棒次"],"壘球再上場規定：先發球員可回場一次，回原打擊順位。"),
+ pq("這樣可以嗎？",["fair"],"我擊出的球打中外野標竿。算什麼？",["界內球（全壘打）", "界外球", "重打", "出局"],"標竿屬界內，飛球打中標竿為界內。"),
+ pq("這樣可以嗎？",["obs"],"我在一二壘間跑壘，被沒有持球的守備員擋住。會怎樣？",["阻擋，裁判判給我應得的壘", "我出局", "沒事", "重打"],"阻擋時，裁判判給跑者無阻擋時應能到達的壘。"),
+ pq("這樣可以嗎？",["deliv"],"快速壘球投手投球的方式是？",["下手投球", "上肩投球", "側投都可以", "隨意"],"快速壘球必須下手投球。"),
+ pq("這樣可以嗎？",["hitrun"],"我是二壘跑者，被還沒經過內野手的界內滾地球打到。會怎樣？",["我出局", "安全", "重打", "打者出局"],"跑者被尚未經過內野手的界內球打到，跑者出局。"),
+ pq("戰術情境",[],"無人出局、一壘有人，落後 1 分。我被下觸擊暗號，比較好的做法是？",["觸擊到一壘或三壘方向推進跑者", "全力揮擊", "故意三振", "打高飛"],"觸擊推進是壘球常用戰術。"),
+ pq("戰術情境",[],"我是左打、腳程快，內野手站得很後面。比較好的選擇是？",["用拉打（Slap）或觸擊搶上壘", "全力拉長打", "故意三振", "等四壞"],"內野退後時，短打與拉打最容易上壘。"),
+ pq("戰術情境",[],"我是三壘手，打者擺出觸擊姿勢。比較好的守備是？",["往前衝準備處理觸擊", "退到深處", "站在壘上", "不動"],"壘距短，觸擊要提早往前。"),
+ pq("戰術情境",[],"我是投手，打者很會打快速直球。比較好的配球是？",["用變速球或上飄球改變節奏", "一直投快速直球", "只投好球帶中間", "不配球"],"變化節奏讓打者難以掌握。"),
+ pq("戰術情境",[],"我是跑者，2026 新規下想盜壘。比較好的做法是？",["看準投手跨出的腳著地瞬間起跑", "球離手才起跑", "提早一點起跑沒關係", "不盜壘"],"提早離壘會出局，起跑時機要看非軸心腳著地。"),
+ pq("戰術情境",[],"突破僵局制，第 8 局上半我方二壘有人、無人出局。比較常見的做法是？",["觸擊把跑者推進到三壘", "全力長打", "故意三振", "盜本壘"],"推進到三壘後，高飛或滾地都可能得分。"),
+ pq("戰術情境",[],"兩出局、二壘有人，我是游擊手，滾地球打到我面前。比較好的做法是？",["傳一壘刺殺打者結束半局", "傳三壘", "傳本壘", "持球"],"兩出局刺殺打者最穩。"),
+ pq("戰術情境",[],"我是外野手，壘距短、跑者很快。回傳時比較好的做法是？",["快速、低平地傳回內野或轉傳", "高拋傳回", "慢慢撿球", "持球跑回內野"],"壘球節奏快，回傳要快。"),
+);
+IMGQ.length=0;
+CLIPS.length=0;
+
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
