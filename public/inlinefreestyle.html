@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自由式輪滑裁判判決訓練器</title>
+<meta name="description" content="依滑輪溜冰協會 114 年總統盃規程；其餘依 World Skate 自由式輪滑國際規則（國內採 2020 年版）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="自由式輪滑裁判判決訓練器">
+<meta property="og:description" content="依滑輪溜冰協會 114 年總統盃規程；其餘依 World Skate 自由式輪滑國際規則（國內採 2020 年版）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/inlinefreestyle.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🛼</text></svg></div>
+    <div style="flex:1">
+      <h1>自由式輪滑裁判判決訓練器</h1>
+      <p class="sub">依滑輪溜冰協會 114 年總統盃規程；其餘依 World Skate 自由式輪滑國際規則（國內採 2020 年版）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目於 2026 年 12 月依本頁「官方文件」列出的規則整理；實際比賽依各協會與賽會規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">自由式輪滑規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1736734511652.pdf"><b>114 年總統盃自由式輪滑錦標賽規程（中文 PDF）</b><span>中華民國滑輪溜冰協會</span></a><a class="doc" href="https://app-cdn.sportity.com/851278df-027e-4f9b-8bf2-cf13cc0f088c/f7df320d-957f-4f32-9cc0-55a231fda304_INLINE%20FREESTYLE%20RULEBOOK.pdf"><b>World Skate 自由式輪滑規則（英文 PDF）</b><span>World Skate</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 自由式輪滑內容包（依 World Skate 自由式輪滑規則與滑輪溜冰協會 114 年總統盃規程，自行改寫） ===================== */
+const AL={"speed": "速度過樁", "classic": "花式繞樁", "battle": "對抗賽（Battle）", "slide": "煞停", "jump": "跳高"};
+const SPORT={
+  id:"inlinefreestyle", name:"自由式輪滑", storeKey:"refTrainer:inlinefreestyle:",
+  title:"自由式輪滑裁判判決訓練器", sub:"依滑輪溜冰協會 114 年總統盃規程；其餘依 World Skate 自由式輪滑國際規則（國內採 2020 年版）",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["速度過樁", "花式繞樁", "對抗賽（Battle）", "煞停", "跳高"],
+  calls:["加 0.2 秒", "該回合無成績", "扣分", "起跑違規", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"自由式輪滑規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("速度過樁",["speed"],"速度過樁選手踢倒 3 個樁。成績怎麼處理？",["加 0.6 秒", "加 3 秒", "該回合無成績", "加 0.3 秒"],"每個樁加 0.2 秒，3 個就是 0.6 秒。"),
+ q("速度過樁",["speed"],"速度過樁選手踢倒和漏過的樁合計 5 個。判決？",["該回合無成績", "加 1 秒", "加 5 秒", "重滑一次"],"失誤超過 4 個，該回合無成績。"),
+ q("速度過樁",["speed"],"前溜單足 S 形，選手在終點線前浮足碰到地面。判決？",["該回合無成績", "加 0.2 秒", "加 1 秒", "不處罰"],"終點前換腳或浮足落地，該回合無成績。"),
+ q("速度過樁",["speed"],"計時賽裁判喊「Ready」後，選手要在幾秒內起跑？",["5 秒", "3 秒", "10 秒", "15 秒"],"超過 5 秒算 1 次起跑違規。"),
+ q("速度過樁",["speed"],"選手同一回合第 2 次起跑違規。判決？",["該回合無成績", "加 0.2 秒", "警告", "再給一次機會"],"2 次起跑違規，該回合無成績。"),
+ q("速度過樁",["speed"],"單足 S 形的樁距與樁數？",["80 公分、20 個", "50 公分、20 個", "120 公分、14 個", "120 公分、17 個"],"單足是 80 公分、20 個樁；國內雙足 S 形才是 120 公分、17 個。"),
+ q("速度過樁",["speed"],"速度過樁淘汰賽，幾趟定勝負？",["先贏 2 趟晉級", "一趟定勝負", "先贏 3 趟晉級", "5 趟時間加總"],"先贏 2 趟的人晉級。"),
+ q("花式繞樁",["classic"],"個人花式繞樁的表演時間？",["1 分 45 秒～2 分鐘", "1 分鐘整", "2 分 40 秒～3 分鐘", "4 分鐘"],"2 分 40 秒～3 分鐘是雙人花式繞樁。"),
+ q("花式繞樁",["classic"],"個人花式繞樁只表演了 1 分 30 秒。判決？",["罰 10 分", "罰 5 分", "失格", "不處罰"],"時間不在規定範圍內，罰 10 分。"),
+ q("花式繞樁",["classic"],"花式繞樁中，選手踢動了 1 個樁。扣幾分？",["1 分", "0.2 分", "5 分", "10 分"],"每個被踢倒或移動的樁扣 1 分；加 0.2 秒是速度過樁的罰則。"),
+ q("花式繞樁",["classic"],"選手有 7 個樁距沒有切過。判決？",["罰 5 分", "罰 7 分", "不處罰", "失格"],"未切過的樁距超過 5 個，罰 5 分。"),
+ q("花式繞樁",["classic"],"花式繞樁中途摔倒。扣幾分？",["依嚴重程度扣 2～5 分", "一律扣 1 分", "失格", "不扣分"],"摔倒扣 2～5 分；只是失去平衡扣 0.5～1.5 分。"),
+ q("對抗賽（Battle）",["battle"],"花式繞樁對抗賽，每人每一輪有多久？",["30 秒", "1 分鐘", "2 分鐘", "15 秒"],"30 秒，從選手碰到第一個樁開始倒數。"),
+ q("對抗賽（Battle）",["battle"],"花式繞樁對抗賽每組幾名晉級？",["前 2 名", "第 1 名", "前 3 名", "全部"],"每組 3 或 4 人，前 2 名晉級。"),
+ q("煞停",["slide"],"選手的單招煞停只滑了 1.5 公尺。判決？",["不算有效動作", "正常計分", "扣 1 分後計分", "失格"],"單招至少要滑 2 公尺。"),
+ q("煞停",["slide"],"煞停動作一路滑出 15 公尺的煞停區。距離怎麼算？",["只算煞停區內的距離", "全部都算", "整個動作一定歸零", "加倍計算"],"花式煞停超出煞停區的距離不計算。"),
+ q("煞停",["slide"],"【國內】花式煞停時，選手兩手都撐到地面。判決？",["該動作無效", "扣分但有效", "不處罰", "失格"],"國內規程：單手著地扣分，超過單手著地動作無效。"),
+ q("跳高",["jump"],"【國內】跳高比賽每個高度有幾次機會？",["2 次", "1 次", "3 次", "5 次"],"114 年總統盃規程：每個高度 2 次。"),
+ q("跳高",["jump"],"選手跳過橫桿沒有摔倒，但落地時手碰到地面。判決？",["失敗", "成功", "成功但扣分", "重跳"],"手、膝或身體其他部位觸地都算失敗。"),
+ q("跳高",["jump"],"選手想直接略過初始高度，從更高的高度開始。可以嗎？",["不行，初始高度一定要跳", "可以", "只有決賽可以", "要付一次試跳"],"成功跳過初始高度後，才能略過中間的高度。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={"speed": {"t": "速度過樁", "s": ["單足 S 形：20 個樁、樁距 80 公分、起跑距離 12 公尺。", "雙足 S 形（國內）：17 個樁、樁距 120 公分、起跑距離 8 公尺。", "每踢倒或漏過 1 個樁加 0.2 秒；失誤超過 4 個，該回合無成績。", "單足到終點前換腳或浮足落地：該回合無成績。", "計時賽「Ready」後 5 秒內起跑；同一回合 2 次起跑違規，該回合無成績。", "決賽淘汰制先贏 2 趟的人晉級。"]}, "classic": {"t": "花式繞樁", "s": ["個人 1 分 45 秒～2 分鐘；雙人 2 分 40 秒～3 分鐘，從音樂開始計時。時間不符罰 10 分。", "三排樁：樁距 50、80 公分各 20 個，120 公分 14 個。", "每踢倒或移動 1 個樁扣 1 分；沒切過的樁距超過 5 個，罰 5 分。", "失去平衡扣 0.5～1.5 分；摔倒扣 2～5 分。", "個人滿分 130：技術分 10～60、藝術分 0～70。"]}, "battle": {"t": "對抗賽（Battle）", "s": ["每組 3 或 4 人，每人每輪 30 秒，從碰到第一個樁開始倒數。", "每組前 2 名晉級。", "同分時加比最佳招式，最多試 2 次。"]}, "slide": {"t": "煞停", "s": ["加速區 25 公尺、煞停區 15 公尺；超出煞停區的距離不算。", "單招至少滑 2 公尺；組合招每個動作至少 2 公尺，轉換距離不得超過 1 公尺。", "國內：單手著地扣分，超過單手著地該動作無效。"]}, "jump": {"t": "跳高", "s": ["國內每個高度有 2 次機會，每次要在 5 秒內從起跑線出發。", "初始高度一定要跳，跳過後可以略過中間的高度。", "跳過後摔倒，或手、膝等部位觸地：失敗。碰落橫桿或從桿下通過：失敗。", "同高度：該高度試跳次數少者排前面，再比總試跳次數。"]}};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

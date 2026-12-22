@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花式溜冰（輪式）裁判判決訓練器</title>
+<meta name="description" content="依 World Skate 2026 花式溜冰技術規則（英文）；國內組別依滑輪溜冰協會 114 年理事長盃規程">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="花式溜冰（輪式）裁判判決訓練器">
+<meta property="og:description" content="依 World Skate 2026 花式溜冰技術規則（英文）；國內組別依滑輪溜冰協會 114 年理事長盃規程">
+<meta property="og:url" content="https://sport-trainer.pages.dev/artisticskating.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🛼</text></svg></div>
+    <div style="flex:1">
+      <h1>花式溜冰（輪式）裁判判決訓練器</h1>
+      <p class="sub">依 World Skate 2026 花式溜冰技術規則（英文）；國內組別依滑輪溜冰協會 114 年理事長盃規程</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目於 2026 年 12 月依本頁「官方文件」列出的規則整理；實際比賽依各協會與賽會規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">花式溜冰（輪式）規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1746090886321.pdf"><b>114 年理事長盃花式溜冰錦標賽規程（中文 PDF）</b><span>中華民國滑輪溜冰協會</span></a><a class="doc" href="https://www.worldskate.org/artistic/about/regulations/category/1526-artistic-technical-rules-2026.html"><b>World Skate 花式溜冰技術規則 2026（英文）</b><span>World Skate</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 花式溜冰（輪式）內容包（依 World Skate 2026 花式溜冰技術規則與滑輪溜冰協會 114 年理事長盃規程，自行改寫） ===================== */
+const AL={"free": "個人自由型（青年、成年組）", "pairs": "雙人花式（成年組）", "prec": "隊形花式", "ded": "扣分", "tw": "國內賽規定（114 年理事長盃）"};
+const SPORT={
+  id:"artisticskating", name:"花式溜冰（輪式）", storeKey:"refTrainer:artisticskating:",
+  title:"花式溜冰（輪式）裁判判決訓練器", sub:"依 World Skate 2026 花式溜冰技術規則（英文）；國內組別依滑輪溜冰協會 114 年理事長盃規程",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["個人自由型", "雙人花式", "隊形花式", "扣分", "國內賽規定"],
+  calls:["扣 0.5 分", "扣 1 分", "扣 2 分", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"花式溜冰（輪式）規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("個人自由型",["free"],"World Skate 成年組個人自由型長曲的時間？",["4 分鐘（±10 秒）", "2 分 45 秒（±5 秒）", "3 分鐘（±5 秒）", "5 分鐘（±10 秒）"],"長曲 4 分鐘±10 秒；短曲是 2 分 45 秒±5 秒。"),
+ q("個人自由型",["free"],"成年組長曲最多可以有幾個跳躍（不含連接用的一圈跳）？",["8 個", "5 個", "10 個", "不限"],"最多 8 個跳躍、3 個組合跳。"),
+ q("個人自由型",["free"],"選手長曲中完全沒有做 Axel 跳。符合規定嗎？",["不符合，Axel 是必要動作", "符合，Axel 只有短曲要做", "符合，可以用旋轉代替", "符合，只要跳滿 8 個"],"長曲一定要有 Axel（一圈、兩圈或三圈皆可）。"),
+ q("個人自由型",["free"],"長曲中，同一種兩圈跳要做兩次。有什麼條件？",["其中一次要在組合跳裡", "兩次都要單獨跳", "兩次要連續做", "沒有條件"],"同一種跳躍最多做兩次，且一次要在組合跳中。"),
+ q("個人自由型",["free"],"長曲的組合旋轉一定要包含哪一種姿勢？",["蹲轉", "飛燕轉", "直立轉", "後仰轉"],"其中一個旋轉必須是包含蹲轉的組合旋轉。"),
+ q("雙人花式",["pairs"],"單一姿勢的撐舉，男選手最多可以轉幾圈？",["4 圈", "2 圈", "8 圈", "不限"],"單一姿勢 4 圈；組合撐舉 8 圈。"),
+ q("雙人花式",["pairs"],"組合撐舉中，女選手最多可以換幾次姿勢？",["2 次", "1 次", "4 次", "不能換"],"最多換 2 次，也就是 3 種姿勢。"),
+ q("雙人花式",["pairs"],"成年組雙人長曲的時間？",["4 分 30 秒（±10 秒）", "3 分鐘（±5 秒）", "2 分 45 秒（±5 秒）", "5 分鐘（±10 秒）"],"長曲 4 分 30 秒；短曲 3 分鐘。"),
+ q("隊形花式",["prec"],"World Skate 隊形花式一隊有幾人上場？",["16 人", "8 人", "12 人", "20 人"],"16 人上場，另可有最多 4 名候補。"),
+ q("隊形花式",["prec"],"青年組（Junior）隊形花式做了一次撐舉。判決？",["違規動作，扣 1 分", "合法，最多 2 次", "合法，最多 1 次", "失格"],"青年組不得做撐舉，視為違規動作扣 1 分。"),
+ q("隊形花式",["ded"],"隊形花式中，兩名選手同時摔倒。扣多少？",["2 分", "1 分", "0.5 分", "不扣分"],"1 人摔倒扣 1 分，2 人以上同時摔倒扣 2 分。"),
+ q("扣分",["ded"],"個人自由型選手第一次摔倒。扣多少？",["1 分", "0.5 分", "2 分", "不扣分"],"第 1、2 次各扣 1 分，之後每次再多扣 0.5 分。"),
+ q("扣分",["ded"],"選手一手輕觸地面就站穩，體重仍在溜冰鞋上。算摔倒嗎？",["不算，超過一半體重離開溜冰鞋才算", "算，手觸地就是摔倒", "算，但只扣一半", "由選手自己認定"],"超過 50% 的體重由溜冰鞋以外的部位支撐才算摔倒。"),
+ q("扣分",["ded"],"音樂開始 14 秒後，選手才做第一個動作。判決？",["扣 0.5 分", "不扣分", "扣 2 分", "失格"],"音樂開始後 10 秒內要做出第一個動作。"),
+ q("扣分",["ded"],"選手的服裝違反規定。扣多少？",["1 分", "0.5 分", "2 分", "失格"],"服裝違規扣 1 分。"),
+ q("扣分",["ded"],"選手在節目中躺在地上 7 秒做造型。判決？",["扣 1 分", "不扣分", "扣 0.5 分", "失格"],"跪或躺超過一次，或超過 5 秒，扣 1 分。"),
+ q("扣分",["ded"],"選手滑行時碰到場邊圍欄。扣多少？",["0.5 分", "1 分", "2 分", "不扣分"],"碰到圍欄或滑出場地扣 0.5 分。"),
+ q("國內賽規定",["tw"],"【國內】理事長盃雙人花式國小組，選手做了撐舉。符合規定嗎？",["不符合，國小組不可做任何撐舉", "符合，最多 2 圈", "符合，只要不過肩", "符合，可做 1 個"],"114 年理事長盃規程：國小組不可做任何撐舉。"),
+ q("國內賽規定",["tw"],"【國內】理事長盃隊形花式的比賽人數？",["12～16 人", "8 人", "固定 16 人", "6～30 人"],"國內 12～16 人，候補最多 4 人；6～30 人是大型團花國中組。"),
+ q("國內賽規定",["tw"],"【國內】理事長盃雙人花式可以和別校選手組隊嗎？",["可以", "不行，必須同校", "只有大專組可以", "只有國小組可以"],"雙人花式與雙人冰舞可跨校組隊；隊形花式必須同校。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={"free": {"t": "個人自由型（青年、成年組）", "s": ["短曲 2 分 45 秒（±5 秒）；長曲 4 分鐘（±10 秒）。", "長曲最多 8 個跳躍（不含連接用的一圈跳），最多 3 個組合跳，每個組合最多 5 跳，一定要有 Axel。", "長曲最多 2 個旋轉，其中一個是包含蹲轉的組合旋轉。", "同一種跳躍最多做 2 次；做 2 次時，其中一次要在組合跳裡。", "短曲步法最多 40 秒；長曲編排步法最多 30 秒。"]}, "pairs": {"t": "雙人花式（成年組）", "s": ["短曲 3 分鐘（±5 秒）；長曲 4 分 30 秒（±10 秒）。", "單一姿勢撐舉：男選手最多轉 4 圈；組合撐舉最多 8 圈，女選手最多換 2 次姿勢。", "長曲有 3 個撐舉、1 個死亡迴旋、最多 2 個不同的拋跳。"]}, "prec": {"t": "隊形花式", "s": ["每隊 16 人，另可有最多 4 名候補。", "成年組 4 分 45 秒（±10 秒）；青年組 4 分 30 秒（±10 秒）。", "青年組不得做撐舉；成年組最多 2 次撐舉（含創意團體撐舉）。"]}, "ded": {"t": "扣分", "s": ["摔倒的定義：超過一半的體重由溜冰鞋以外的部位支撐。", "個人、雙人：第 1、2 次摔倒各扣 1 分，之後每次再多扣 0.5 分。", "隊形：1 人摔倒每次扣 1 分；2 人以上同時摔倒扣 2 分；同一動作最多扣 3 分。", "服裝違規扣 1 分；缺少必要動作或做違規動作扣 1 分。", "時間不符：每 10 秒（不足 10 秒也算）扣 0.5 分。", "音樂開始後超過 10 秒才做第一個動作：扣 0.5 分。", "碰到圍欄或滑出場地：扣 0.5 分。", "跪或躺在地上超過一次，或超過 5 秒：扣 1 分。"]}, "tw": {"t": "國內賽規定（114 年理事長盃）", "s": ["項目有個人花式、雙人花式、個人與雙人冰舞、直排花式、團體花式。", "雙人花式國小組不可做任何撐舉。", "雙人花式與雙人冰舞可以跨校組隊。", "隊形花式比賽人數 12～16 人，候補最多 4 人，須由同一所學校的選手組成。", "規程沒寫到的，依 World Skate 規則辦理。"]}};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

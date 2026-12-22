@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九人制排球裁判判決訓練器</title>
+<meta name="description" content="依國內競賽規程（台北市立大學、臺南市市長盃等）與學校整理的九人制規則；其餘依排球協會最新排球規則">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="九人制排球裁判判決訓練器">
+<meta property="og:description" content="依國內競賽規程（台北市立大學、臺南市市長盃等）與學校整理的九人制規則；其餘依排球協會最新排球規則">
+<meta property="og:url" content="https://sport-trainer.pages.dev/volleyball9.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🏐</text></svg></div>
+    <div style="flex:1">
+      <h1>九人制排球裁判判決訓練器</h1>
+      <p class="sub">依國內競賽規程（台北市立大學、臺南市市長盃等）與學校整理的九人制規則；其餘依排球協會最新排球規則</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目於 2026 年 12 月依本頁「官方文件」列出的規則整理；實際比賽依各協會與賽會規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">九人制排球規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1750388950031.pdf"><b>114 年度九人制排球競賽規程（中文 PDF）</b><span>國內競賽規程</span></a><a class="doc" href="https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1777968712324.pdf"><b>115 年臺南市市長盃排球錦標賽規程（中文 PDF）</b><span>臺南市政府體育局</span></a><a class="doc" href="http://sljh-hpedu.blogspot.com/2013/04/blog-post.html"><b>九人制排球規則（學校整理，中文）</b><span>沙鹿國中健體領域</span></a><a class="doc" href="https://www.jva.or.jp/wp-content/uploads/2026/04/9_manual_2026.pdf"><b>日本 9 人制裁判實務手冊 2026（日文 PDF）</b><span>日本排球協會</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 九人制排球內容包（依國內九人制競賽規程與校園整理規則，自行改寫） ===================== */
+const AL={"court": "場地與球隊", "score": "得分與勝負", "serve": "發球與站位", "attack": "攻擊與攔網", "jp": "日本九人制差異"};
+const SPORT={
+  id:"volleyball9", name:"九人制排球", storeKey:"refTrainer:volleyball9:",
+  title:"九人制排球裁判判決訓練器", sub:"依國內競賽規程（台北市立大學、臺南市市長盃等）與學校整理的九人制規則；其餘依排球協會最新排球規則",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["場地與球隊", "得分與勝負", "發球與站位", "攻擊與攔網", "日本九人制差異"],
+  calls:["得分", "失分", "合法", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"九人制排球規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("場地與球隊",["court"],"九人制排球每隊同時幾人上場？",["9 人", "6 人", "7 人", "12 人"],"九人制就是 9 人同時上場。"),
+ q("場地與球隊",["court"],"國內九人制排球的球場大小？",["和六人制相同，18×9 公尺", "比六人制大一倍", "16×8 公尺", "20×10 公尺"],"球場和六人制相同，主辦單位可依情況調整。"),
+ q("場地與球隊",["court"],"國內賽事的九人制（不分性別）常用網高？",["2.30 公尺", "2.43 公尺", "2.24 公尺", "2.00 公尺"],"國內規程九人制網高 230 公分；2.43、2.24 公尺是六人制男、女網高。"),
+ q("得分與勝負",["score"],"國內九人制排球一局打幾分？",["21 分", "25 分", "15 分", "30 分"],"先得 21 分且領先 2 分。"),
+ q("得分與勝負",["score"],"九人制比分 21:20。這局結束了嗎？",["還沒，要領先 2 分", "結束，先到 21 分就贏", "結束，20 分平手後一分定勝負", "由裁判決定"],"20:20 之後要打到領先 2 分。"),
+ q("得分與勝負",["score"],"【國內規程】九人制打到第三局。決勝局打幾分？",["21 分", "15 分", "25 分", "11 分"],"國內規程三局都是 21 分；六人制的決勝局才是 15 分。"),
+ q("得分與勝負",["score"],"九人制決勝局，什麼時候交換場地？",["任一隊先得 11 分時", "任一隊先得 8 分時", "任一隊先得 15 分時", "不交換"],"九人制是 11 分；六人制決勝局是 8 分。"),
+ q("得分與勝負",["score"],"接發球隊贏得一球。結果？",["得 1 分並取得發球權", "只取得發球權", "只得 1 分，對方續發", "重打"],"每球得分制。"),
+ q("發球與站位",["serve"],"九人制發球時，接發球隊前後位置和名單不同。判決？",["沒有犯規，站位不限制", "位置錯誤，對方得分", "警告", "重新發球"],"九人制對球員位置和輪轉沒有限制。"),
+ q("發球與站位",["serve"],"九人制的發球順序怎麼決定？",["依每局開始時的上場名單", "由隊長臨時指定", "由裁判抽籤", "誰得分誰發"],"名單決定發球順序，整局不能變動。"),
+ q("發球與站位",["serve"],"A 隊得分取得發球權，但發球的人不是名單上的下一位。判決？",["發球順序錯誤，對方得分", "合法，九人制不輪轉", "重發", "只給警告"],"站位不限制，但發球順序仍要照名單。"),
+ q("發球與站位",["serve"],"【國內】發球直接掛網。可以再發一次嗎？",["不行，失 1 分並換對方發球", "可以，每人有兩次發球", "可以，但要換人發", "只有第一局可以"],"國內九人制不能重發；日本九人制才有第二次發球。"),
+ q("攻擊與攔網",["attack"],"九人制中，站在後場的球員跑到網前跳起扣球。判決？",["合法，沒有前後排限制", "後排攻擊犯規", "只有發球後可以", "警告"],"九人制沒有前排、後排的分別。"),
+ q("攻擊與攔網",["attack"],"九人制中，任何球員都可以攔網嗎？",["可以", "只有三個人可以", "只有名單前六位可以", "不能攔網"],"沒有前後排限制，任何人都可以攔網。"),
+ q("攻擊與攔網",["attack"],"依國內九人制，球過網前每隊最多擊球幾次（不含攔網）？",["3 次", "4 次", "2 次", "不限"],"擊球次數依六人制規則，攔網觸球不算在內。"),
+ q("日本九人制差異",["jp"],"【日本】第一次發球失誤。結果？",["可以再發一次", "失 1 分", "換下一位發球", "重打整球"],"日本九人制連續兩次發球失誤才失分。"),
+ q("日本九人制差異",["jp"],"【日本】九人制每局每隊有幾次暫停？",["2 次，每次 30 秒", "1 次，每次 60 秒", "3 次，每次 30 秒", "沒有暫停"],"日本排協九人制規則：每局 2 次，每次 30 秒，可以連續使用。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={"court": {"t": "場地與球隊", "s": ["每隊 9 人同時上場。", "球場與六人制相同：長 18 公尺、寬 9 公尺。", "網高：男子與不分性別組常用 2.30 公尺，女子 2.15 公尺；實際依競賽規程。"]}, "score": {"t": "得分與勝負", "s": ["每球得分制。先得 21 分且領先 2 分贏一局；20:20 時打到領先 2 分。", "三局兩勝，國內規程的決勝局也是 21 分。", "決勝局任一隊先得 11 分時交換場地。"]}, "serve": {"t": "發球與站位", "s": ["每局開始時交的名單決定發球順序，整局不能改。", "球員站位沒有限制，也不必輪轉位置。", "發球失敗就失 1 分並失去發球權，不能重發。"]}, "attack": {"t": "攻擊與攔網", "s": ["沒有前排、後排的分別，任何球員都可以在網前攻擊和攔網。", "擊球次數、觸網、過中線等沒有另訂的，依六人制規則。", "六人制規則：每隊最多擊球 3 次，攔網觸球不算在內。"]}, "jp": {"t": "日本九人制差異", "s": ["日本排球協會有自己的九人制規則，和國內打法不同。", "發球可以打兩次：第一次失誤可再發一次，連續兩次失誤才失分。", "每局 2 次暫停，每次 30 秒。"]}};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

@@ -176,7 +176,8 @@
       X("World Squash Singles Rules（英文）", "台灣查不到壁球協會公告的中文規則；依世界壁球總會規則", "https://www.worldsquash.org/rules/", "World Squash"),
     ]},
     wrestling: { ic: "🤼", name: "角力", docs: [
-      X("UWW International Wrestling Rules（英文）", "台灣查不到角力協會公告的中文規則；依世界角力聯盟規則", "https://uww.org/governance/rules", "世界角力聯盟 UWW"),
+      X("角力比賽規則 2026（中文 PDF）", "角力協會 115 年 1 月裁判委員會通過的最新修正版", "https://tpewrestling.weebly.com/uploads/1/2/0/4/120421298/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E8%A7%92%E5%8A%9B%E5%8D%94%E6%9C%83%E6%9C%80%E6%96%B0%E4%BF%AE%E6%AD%A3%E8%A7%92%E5%8A%9B%E6%AF%94%E8%B3%BD%E8%A6%8F%E5%89%872026.pdf", "中華民國角力協會"),
+      X("UWW International Wrestling Rules（英文）", "國際規則", "https://uww.org/governance/rules", "世界角力聯盟 UWW"),
     ]},
     fencing: { ic: "🤺", name: "擊劍", docs: [
       X("FIE Rules（英文）", "台灣查不到擊劍協會公告的中文規則；依國際擊劍總會規則", "https://fie.org/fie/documents/rules", "國際擊劍總會 FIE"),
@@ -297,6 +298,30 @@
       X("114 年全國國小盃扯鈴錦標賽規程（中文 PDF）", "花式賽、指定動作賽、競速賽規則", "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1741664050848.pdf", "中華民國民俗體育運動協會"),
       X("114 年全國民俗運動匯演 扯鈴活動章程（中文 PDF）", "競速、雙人迴旋互拋、對抗賽", "https://custom.nutn.edu.tw/upload/contest/rule/2025101021421562.pdf", "運動部全民運動署"),
     ]},
+    artisticSkating: { ic: "🛼", name: "花式溜冰（輪式）", docs: [
+      X("114 年理事長盃花式溜冰錦標賽規程（中文 PDF）", "國內組別、時間與指定動作", "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1746090886321.pdf", "中華民國滑輪溜冰協會"),
+      X("World Skate 花式溜冰技術規則 2026（英文）", "個人、雙人、隊形、冰舞分冊下載；滑輪溜冰協會引用的國際規則", "https://www.worldskate.org/artistic/about/regulations/category/1526-artistic-technical-rules-2026.html", "World Skate"),
+    ]},
+    inlineFreestyle: { ic: "🛼", name: "自由式輪滑", docs: [
+      X("114 年總統盃自由式輪滑錦標賽規程（中文 PDF）", "速度過樁、花式繞樁、煞停、跳高的國內規定", "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1736734511652.pdf", "中華民國滑輪溜冰協會"),
+      X("World Skate 自由式輪滑規則（英文 PDF）", "國際規則；國內規程採 2020 年版", "https://app-cdn.sportity.com/851278df-027e-4f9b-8bf2-cf13cc0f088c/f7df320d-957f-4f32-9cc0-55a231fda304_INLINE%20FREESTYLE%20RULEBOOK.pdf", "World Skate"),
+    ]},
+    beachWrestling: { ic: "🏖️", name: "沙灘角力", docs: [
+      X("UWW 沙灘角力規則 2025（英文 PDF）", "找不到角力協會公開的沙灘角力中文規則；依世界角力聯盟規則", "https://www.japan-wrestling.jp/wp-content/uploads/2026/03/2025Beach-Rule-2-1.pdf", "UWW"),
+      X("UWW 2026 沙灘角力規則修訂說明（英文 PDF）", "2026 年 3 月公告的修訂項目", "https://cdn.uww.org/2026-03/06_beach_wrestling_rules_amendments.pdf", "UWW"),
+      X("2025 年霸味盃全國沙灘角力錦標賽規程（中文 PDF）", "國內組別、量級、服裝與賽制", "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1750215530501.pdf", "中華民國角力協會"),
+    ]},
+    volleyball9: { ic: "🏐", name: "九人制排球", docs: [
+      X("114 年度九人制排球競賽規程（中文 PDF）", "網高 230 公分、每局 21 分、三局兩勝", "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1750388950031.pdf", "國內競賽規程"),
+      X("115 年臺南市市長盃排球錦標賽規程（中文 PDF）", "公教機關九人制組", "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1777968712324.pdf", "臺南市政府體育局"),
+      X("九人制排球規則（學校整理，中文）", "排球協會網站找不到九人制規則；這份以協會 1997 年規則為基礎，僅供參考", "http://sljh-hpedu.blogspot.com/2013/04/blog-post.html", "沙鹿國中健體領域"),
+      X("日本 9 人制裁判實務手冊 2026（日文 PDF）", "日本九人制規則與國內不同，供對照", "https://www.jva.or.jp/wp-content/uploads/2026/04/9_manual_2026.pdf", "日本排球協會"),
+    ]},
+    freeride: { ic: "🏔️", name: "自由滑野雪（Freeride）", docs: [
+      X("FIS Freeride 世錦賽 2026 規則書（英文 PDF）", "台灣查不到協會公告的中文規則；依 FIS 規則", "https://assets.fis-ski.com/f/252177/x/478d2726b4/fis-freeride-world-championships-andorra-2026-rulebook_final.pdf", "FIS"),
+      X("FWT 2026 選手規則書（英文 PDF）", "NS、DNF、DNS、DQ 的判定", "https://assets.fis-ski.com/f/252177/x/9a69be1f38/2026-fwt-riders-rulebook-fis_final_public.pdf", "FWT"),
+      X("FWT 評分說明（英文）", "五項評分標準", "https://freerideworldtour.com/judging", "FWT"),
+    ]},
     jianqiu: { ic: "🪶", name: "毽球", docs: [
       X("踢毽比賽規則（2023，含隔網踢毽賽，中文 PDF）", "協會公告規則", "https://custom.nutn.edu.tw/upload/rule/2024091308353052.pdf", "中華民國民俗體育運動協會"),
       X("115 年全國會長盃毽球錦標賽規程（中文 PDF）", "三人制與五人制的賽制", "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1778045940137.pdf", "中華民國毽球協會"),
@@ -360,7 +385,9 @@
       X("ISU 規則（英文）", "台灣查不到協會公告的中文規則；依 ISU 短道競速規則（英文）", "https://www.isu.org/inside-isu/rules-regulations/", "ISU"),
     ]},
     figureskating: { ic: "⛸️", name: "花式滑冰", docs: [
-      X("ISU 規則（英文）", "台灣查不到協會公告的中文規則；依 ISU 花式滑冰規則（英文）", "https://www.isu.org/inside-isu/rules-regulations/", "ISU"),
+      X("ISU 單人、雙人、冰舞規則（2026/6/12 版，英文 PDF）", "台灣查不到協會公告的中文規則；依 ISU 規則，含扣分表", "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Governance/Isu-Regulations/3a--FS-Single---Pair-and-Ice-Dance-Sports-Rules-2026-1781102224-4036.pdf", "ISU"),
+      X("ISU 冰舞技術手冊 2026–27（英文 PDF）", "韻律舞與自由舞指定動作", "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-Ice-Dance-Technical-Panel-2026-27-1785741265-8548.pdf", "ISU"),
+      X("ISU 隊列滑冰規則 2026（英文 PDF）", "Synchro12-16 與 Synchro9", "https://isudam.blob.core.windows.net/isudamcontainer/2026-SYS-Sports-Rules-FINAL-20260511-as-of-1-June-2026-1780065543-2454.pdf", "ISU"),
     ]},
     alpineskiing: { ic: "⛷️", name: "高山滑雪", docs: [
       X("FIS 高山滑雪文件（英文）", "台灣查不到協會公告的中文規則；依 FIS 高山滑雪規則（英文）", "https://www.fis-ski.com/inside-fis/document-library/alpine-documents", "FIS 高山滑雪文件"),
@@ -519,7 +546,7 @@
       X("ICF 規則（英文）", "台灣查不到協會公告的中文規則；依 ICF 帕拉輕艇規則（英文）", "https://www.canoeicf.com/rules", "ICF"),
     ]},
     paraCycling: { ic: "🚴", name: "帕拉自由車", docs: [
-      X("UCI 規則（英文）", "台灣查不到協會公告的中文規則；依 UCI 帕拉自由車規則（英文）", "https://www.uci.org/regulations/3MyLDDrwJCJJ0BGGOFzOat", "UCI"),
+      X("UCI 帕拉自由車規則第 16 部（2026/10/1 版，英文 PDF）", "台灣查不到協會公告的中文規則；含公路、接力、場地與分級", "https://assets.ctfassets.net/761l7gh5x5an/2hSKKwLFWuz8ApFjJHZVWf/cdbade9308cf360207a9e432c130fa28/16-PAR-20261001-E.pdf", "UCI"),
     ]},
     paraEquestrian: { ic: "🏇", name: "帕拉馬術", docs: [
       X("FEI 帕拉馬術規則（英文）", "台灣查不到協會公告的中文規則；依 FEI 帕拉馬術規則（英文）", "https://inside.fei.org/fei/regulations/para-equestrian", "FEI 帕拉馬術規則"),
@@ -535,7 +562,7 @@
     "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "beach-volleyball": "beachVolleyball", "sandpaper": "tabletennis", "footvolley": "footvolley",
     "athletics": "athletics", "swimming": "swimming", "taekwondo": "taekwondo", "judo": "judo", "karate": "karate", "tugofwar": "tugofwar", "archery": "archery", "weightlifting": "weightlifting",
     "rugby": "rugby", "gateball": "gateball", "korfball": "korfball", "golf": "golf", "bowling": "bowling", "billiards": "billiards", "hockey": "hockey", "squash": "squash",
-    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe", "canoe-slalom": "canoeSlalom", "kickboxing": "kickboxing", "muaythai": "muaythai", "jiujitsu": "jiujitsu", "sumo": "sumo", "ropeskipping": "ropeskipping", "jianqiu": "jianqiu", "kuoshu": "kuoshu", "diabolo": "diabolo", "cupstacking": "cupstacking", "lifesaving": "lifesaving", "finswimming": "finswimming", "canoepolo": "canoepolo", "inlinehockey": "inlinehockey", "cheerleading": "cheerleading", "aerobic": "aerobic", "bodybuilding": "bodybuilding", "orienteering": "orienteering", "darts": "darts", "petanque": "petanque", "trackcycling": "trackcycling", "carom": "carom", "beachsoccer": "beachsoccer", "powerlifting": "powerlifting", "poomsae": "poomsae", "wushu-taolu": "wushuTaolu", "shotgun": "shooting", "beach-handball": "beachHandball", "slowpitch": "slowpitch", "snooker": "snooker", "beachsprint": "beachsprint",
+    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe", "canoe-slalom": "canoeSlalom", "kickboxing": "kickboxing", "muaythai": "muaythai", "jiujitsu": "jiujitsu", "sumo": "sumo", "ropeskipping": "ropeskipping", "jianqiu": "jianqiu", "artisticskating": "artisticSkating", "inlinefreestyle": "inlineFreestyle", "beach-wrestling": "beachWrestling", "volleyball9": "volleyball9", "freeride": "freeride", "kuoshu": "kuoshu", "diabolo": "diabolo", "cupstacking": "cupstacking", "lifesaving": "lifesaving", "finswimming": "finswimming", "canoepolo": "canoepolo", "inlinehockey": "inlinehockey", "cheerleading": "cheerleading", "aerobic": "aerobic", "bodybuilding": "bodybuilding", "orienteering": "orienteering", "darts": "darts", "petanque": "petanque", "trackcycling": "trackcycling", "carom": "carom", "beachsoccer": "beachsoccer", "powerlifting": "powerlifting", "poomsae": "poomsae", "wushu-taolu": "wushuTaolu", "shotgun": "shooting", "beach-handball": "beachHandball", "slowpitch": "slowpitch", "snooker": "snooker", "beachsprint": "beachsprint",
     "waterpolo": "waterpolo", "netball": "netball", "floorball": "floorball", "flagfootball": "flagfootball", "ultimate": "ultimate", "curling": "curling", "cycling": "cycling", "dragonboat": "dragonboat",
     "rollerskating": "rollerskating", "diving": "diving", "triathlon": "triathlon", "equestrian": "equestrian", "sailing": "sailing", "skateboarding": "skateboarding", "climbing": "climbing", "breaking": "breaking", "surfing": "surfing", "speedskating": "speedskating", "shorttrack": "shorttrack", "figureskating": "figureskating", "alpineskiing": "alpineskiing", "crosscountry": "crosscountry", "skijumping": "skijumping", "nordiccombined": "nordiccombined", "biathlon": "biathlon", "snowboard": "snowboard", "freestyleski": "freestyleski", "luge": "luge", "bobsleigh": "bobsleigh", "skeleton": "skeleton", "skimo": "skimo",
     "modernpentathlon": "modernpentathlon", "artisticswimming": "artisticswimming", "openwater": "openwater", "rhythmic": "rhythmic", "trampoline": "trampoline", "bmx": "bmx", "mtb": "mtb", "lacrosse": "lacrosse", "cricket": "cricket", "baseball5": "baseball5",

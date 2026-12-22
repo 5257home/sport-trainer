@@ -180,7 +180,7 @@ const EXAM_CFG={
   "exam-common":{src:"共同科目不會單獨考，題目會混在各協會的教練、裁判筆試裡。這裡用預設：50 題、40 分鐘，及格 70／80／85 分。"},
 };
 /* 台灣沒有裁判證照考試的運動（沒有協會或協會不辦資格檢定）：模擬考不分級，只有一種 */
-const NO_LV=/^(teqball|footvolley|air-volleyball|kickball|lele-baseball|lele-football|sandpaper|para-goalball|para-blind-football|ultimate|cupstacking)$/.test(S.id)||/^player-/.test(S.id);
+const NO_LV=/^(teqball|footvolley|air-volleyball|kickball|lele-baseball|lele-football|sandpaper|para-goalball|para-blind-football|ultimate|cupstacking|freeride)$/.test(S.id)||/^player-/.test(S.id);
 const EXAM_LV=NO_LV?{exam:{lv:"-",i:0,basic:.5}}:{exam:{lv:"C",i:0,basic:.7},examB:{lv:"B",i:1,basic:.5},examA:{lv:"A",i:2,basic:.3}};
 const isEx=id=>!!EXAM_LV[id];
 const exName=id=>NO_LV?"模擬考":"模擬考・"+EXAM_LV[id].lv+" 級";

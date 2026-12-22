@@ -136,7 +136,7 @@
       <span class="kbd">花式滑冰評分重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.isu.org/inside-isu/rules-regulations/"><b>ISU 規則（英文）</b><span>ISU</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Governance/Isu-Regulations/3a--FS-Single---Pair-and-Ice-Dance-Sports-Rules-2026-1781102224-4036.pdf"><b>ISU 單人、雙人、冰舞規則（2026/6/12 版，英文 PDF）</b><span>ISU</span></a><a class="doc" href="https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-Ice-Dance-Technical-Panel-2026-27-1785741265-8548.pdf"><b>ISU 冰舞技術手冊 2026–27（英文 PDF）</b><span>ISU</span></a><a class="doc" href="https://isudam.blob.core.windows.net/isudamcontainer/2026-SYS-Sports-Rules-FINAL-20260511-as-of-1-June-2026-1780065543-2454.pdf"><b>ISU 隊列滑冰規則 2026（英文 PDF）</b><span>ISU</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -239,6 +239,31 @@ const RULES={
 ]
 }
 };
+
+/* ---------- 2026-12-22 分項補充 ---------- */
+SPORT.cats.push("雙人","冰舞","隊列滑冰","Synchro9（九人）");
+AL["pair"]="雙人（2026–27 成年組）";
+RULES["pair"]={"t": "雙人（2026–27 成年組）", "s": ["短曲 2 分 40 秒、自由滑 4 分鐘（各 ±10 秒）。", "自由滑：2 個不同組的撐舉、1 個拋轉（Twist）、2 個不同的拋跳、1 個死亡迴旋，另有編排撐舉與編排雙人旋轉。", "摔倒：一人摔倒扣 1 分，兩人都摔倒扣 2 分。", "違規動作：每次扣 2 分。"]};
+AL["dance"]="冰舞（2026–27 成年組）";
+RULES["dance"]={"t": "冰舞（2026–27 成年組）", "s": ["分成韻律舞與自由舞；自由舞 4 分鐘（±10 秒）。", "短撐舉最多 8 秒，組合撐舉最多 13 秒，超過每次扣 1 分。", "自由舞：3 個短撐舉，或 1 個短撐舉加 1 個組合撐舉；編排動作 2 個。", "摔倒：一人扣 1 分，兩人都摔倒扣 2 分；多做動作扣 1 分；音樂不符規定扣 2 分。"]};
+AL["sync"]="隊列滑冰（Synchro12-16）";
+RULES["sync"]={"t": "隊列滑冰（Synchro12-16）", "s": ["每隊 12～16 人，候補最多 4 人。", "成年組短曲最長 2 分 50 秒，自由滑 4 分鐘（±10 秒）。", "特技式撐舉（例如只抓著冰刀或腳把人甩起來）屬違規動作。"]};
+AL["syn9"]="Synchro9（九人隊列）";
+RULES["syn9"]={"t": "Synchro9（九人隊列）", "s": ["每隊 9 人，候補最多 1 人。", "2030 冬奧新增項目，九個國家各一隊。", "採分組、準決賽、決賽，另有兩隊同時上冰、每次 30 秒的對戰。"]};
+SCEN.push(
+ {"cat": "雙人", "art": ["pair"], "q": "【雙人】自由滑中，兩位選手同時摔倒。扣多少？", "opts": ["2 分", "1 分", "3 分", "不扣分"], "exp": "一人摔倒扣 1 分，兩人都摔倒扣 2 分。"},
+ {"cat": "雙人", "art": ["pair"], "q": "【雙人】成年組自由滑的時間？", "opts": ["4 分鐘（±10 秒）", "2 分 40 秒（±10 秒）", "3 分鐘（±10 秒）", "5 分鐘（±10 秒）"], "exp": "短曲 2 分 40 秒，自由滑 4 分鐘。"},
+ {"cat": "雙人", "art": ["pair"], "q": "【雙人】選手做了一次規則禁止的違規動作。扣多少？", "opts": ["2 分", "1 分", "0.5 分", "失格"], "exp": "違規動作每次扣 2 分。"},
+ {"cat": "雙人", "art": ["pair"], "q": "【雙人】自由滑的兩個拋跳可以是同一種跳躍嗎？", "opts": ["不行，必須不同", "可以", "只有三圈跳可以", "只有決賽可以"], "exp": "自由滑最多 2 個拋跳，而且要不同。"},
+ {"cat": "冰舞", "art": ["dance"], "q": "【冰舞】冰舞比賽分成哪兩段？", "opts": ["韻律舞、自由舞", "短曲、自由滑", "規定圖形、自由舞", "技術舞、藝術舞"], "exp": "冰舞是韻律舞加自由舞。"},
+ {"cat": "冰舞", "art": ["dance"], "q": "【冰舞】短撐舉持續了 10 秒。判決？", "opts": ["超時，扣 1 分", "合法，上限 13 秒", "扣 2 分", "不計分但不扣分"], "exp": "短撐舉最多 8 秒；13 秒是組合撐舉的上限。"},
+ {"cat": "冰舞", "art": ["dance"], "q": "【冰舞】一位舞者摔倒，舞伴沒有摔倒。扣多少？", "opts": ["1 分", "2 分", "0.5 分", "不扣分"], "exp": "一人摔倒扣 1 分，兩人都摔倒扣 2 分。"},
+ {"cat": "冰舞", "art": ["dance"], "q": "【冰舞】音樂不符合規定。扣多少？", "opts": ["2 分", "1 分", "0.5 分", "失格"], "exp": "音樂要求違規，每套節目扣 2 分。"},
+ {"cat": "隊列滑冰", "art": ["sync"], "q": "【隊列】Synchro12-16 一隊幾人上場？", "opts": ["12～16 人", "9 人", "6～8 人", "20 人"], "exp": "12～16 人，候補最多 4 人。"},
+ {"cat": "隊列滑冰", "art": ["sync"], "q": "【隊列】選手被隊友只抓著冰刀甩起來轉圈。這個撐舉？", "opts": ["違規，屬於特技式撐舉", "合法，難度加分", "合法，但要 2 人抓", "只有自由滑可以"], "exp": "只抓冰刀、腳或腿把人甩起來，是危險的特技式撐舉。"},
+ {"cat": "Synchro9（九人）", "art": ["syn9"], "q": "【Synchro9】一隊最多可以有幾名候補？", "opts": ["1 名", "4 名", "2 名", "沒有候補"], "exp": "9 人上場，候補最多 1 人。"},
+ {"cat": "Synchro9（九人）", "art": ["syn9"], "q": "【Synchro9】兩隊同時上冰的對戰，每次多久？", "opts": ["30 秒", "1 分鐘", "2 分 50 秒", "4 分鐘"], "exp": "對戰每次 30 秒。"}
+);
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

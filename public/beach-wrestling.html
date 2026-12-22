@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沙灘角力裁判判決訓練器</title>
+<meta name="description" content="依世界角力聯盟（UWW）沙灘角力規則 2025 年版（英文）；國內賽依角力協會競賽規程">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="沙灘角力裁判判決訓練器">
+<meta property="og:description" content="依世界角力聯盟（UWW）沙灘角力規則 2025 年版（英文）；國內賽依角力協會競賽規程">
+<meta property="og:url" content="https://sport-trainer.pages.dev/beach-wrestling.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🏖️</text></svg></div>
+    <div style="flex:1">
+      <h1>沙灘角力裁判判決訓練器</h1>
+      <p class="sub">依世界角力聯盟（UWW）沙灘角力規則 2025 年版（英文）；國內賽依角力協會競賽規程</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目於 2026 年 12 月依本頁「官方文件」列出的規則整理；實際比賽依各協會與賽會規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">沙灘角力規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.japan-wrestling.jp/wp-content/uploads/2026/03/2025Beach-Rule-2-1.pdf"><b>UWW 沙灘角力規則 2025（英文 PDF）</b><span>UWW</span></a><a class="doc" href="https://cdn.uww.org/2026-03/06_beach_wrestling_rules_amendments.pdf"><b>UWW 2026 沙灘角力規則修訂說明（英文 PDF）</b><span>UWW</span></a><a class="doc" href="https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1750215530501.pdf"><b>2025 年霸味盃全國沙灘角力錦標賽規程（中文 PDF）</b><span>中華民國角力協會</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 沙灘角力內容包（依 UWW 沙灘角力規則，自行改寫） ===================== */
+const AL={"bout": "場地與比賽", "pts": "得分", "win": "勝負", "pass": "消極與警告", "tw": "國內賽規定（霸味盃）"};
+const SPORT={
+  id:"beach-wrestling", name:"沙灘角力", storeKey:"refTrainer:beach-wrestling:",
+  title:"沙灘角力裁判判決訓練器", sub:"依世界角力聯盟（UWW）沙灘角力規則 2025 年版（英文）；國內賽依角力協會競賽規程",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["場地與比賽", "得分", "勝負", "消極與警告", "國內賽規定"],
+  calls:["1 分", "3 分", "警告", "消極", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"沙灘角力規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("場地與比賽",["bout"],"沙灘角力的比賽時間？",["一局 3 分鐘", "兩局各 3 分鐘", "一局 5 分鐘", "三局各 1 分鐘"],"沙灘角力只有一局 3 分鐘；一般角力才是兩局各 3 分鐘。"),
+ q("場地與比賽",["bout"],"沙灘角力比賽圈的直徑？",["7 公尺", "9 公尺", "5 公尺", "12 公尺"],"直徑 7 公尺，沙深至少 30 公分。"),
+ q("場地與比賽",["bout"],"選手把對手摔倒後，想在地上繼續翻對手得分。裁判怎麼做？",["停止，回到站立重新開始", "繼續，翻過來得 2 分", "繼續 30 秒", "判警告"],"沙灘角力只比站立，沒有地面攻防。"),
+ q("場地與比賽",["bout"],"選手用腿勾絆對手，讓對手倒地。合法嗎？",["合法", "犯規，不能用腿", "只有男子組可以", "只能勾單腳"],"沙灘角力的動作可以用腿。"),
+ q("場地與比賽",["bout"],"選手想穿角力鞋上場。可以嗎？",["不行，必須赤腳", "可以", "軟底鞋可以", "裁判同意就可以"],"沙灘角力禁止穿鞋。"),
+ q("得分",["pts"],"紅方把藍方推出圈外。紅方得幾分？",["1 分", "2 分", "3 分", "不得分"],"推出圈外得 1 分。"),
+ q("得分",["pts"],"藍方被拉得單膝跪到沙地上（不是在進攻）。結果？",["紅方得 1 分", "紅方得 3 分", "不得分", "藍方警告"],"手掌以外的部位碰地，對手得 1 分。"),
+ q("得分",["pts"],"紅方把藍方摔成背部著地。紅方得幾分？",["3 分", "1 分", "2 分", "5 分"],"背部著地 3 分，也等於直接獲勝。"),
+ q("得分",["pts"],"藍方只有手掌撐到沙地。紅方得分嗎？",["不得分", "得 1 分", "得 2 分", "得 3 分"],"手掌以外的部位碰地才得分。"),
+ q("勝負",["win"],"紅方比分到 3:1，時間還剩 1 分鐘。結果？",["紅方立即獲勝", "繼續比到時間到", "要領先 10 分才結束", "休息後再比"],"先得 3 分者立即獲勝。"),
+ q("勝負",["win"],"時間到 1:1，最後得分的是藍方。誰贏？",["藍方", "紅方", "體重較輕者", "加時再比"],"同分先看最後得分者。"),
+ q("勝負",["win"],"時間到 0:0，雙方都沒得分。接著比什麼？",["過磅體重較輕者勝", "體重較重者勝", "加時 1 分鐘", "裁判投票"],"沒有最後得分者時，看過磅體重較輕者，再看抽籤號碼較小者。"),
+ q("消極與警告",["pass"],"選手第一次消極。裁判怎麼處理？",["口頭警告", "對手得 1 分", "判警告（Caution）", "判輸"],"第一次口頭警告，再犯才進入 30 秒積極期。"),
+ q("消極與警告",["pass"],"消極的紅方進入 30 秒積極期，時間到仍沒得分。結果？",["藍方得 1 分", "紅方失格", "重新計時 30 秒", "沒有處罰"],"30 秒內沒得分，對手得 1 分。"),
+ q("消極與警告",["pass"],"比賽到 1 分 30 秒仍是 0:0。裁判要做什麼？",["指定一名選手消極", "雙方各加 1 分", "結束比賽", "讓雙方休息"],"1 分 30 秒還是 0:0，裁判必須指定一方消極。"),
+ q("消極與警告",["pass"],"選手拉扯對手的頭髮。判決？",["警告，對手得 1 分", "口頭提醒", "對手得 3 分", "合法"],"禁止動作判警告，對手得 1 分。"),
+ q("消極與警告",["win"],"選手同一場被判第 3 次警告。結果？",["判輸", "扣 3 分後繼續", "暫停 30 秒", "換下一場補賽"],"累計 3 次警告結束比賽，對手獲勝。"),
+ q("消極與警告",["pass"],"選手提出挑戰，影片確認原判決正確。結果？",["失去挑戰權，對手得 1 分", "沒有處罰", "判警告但不給分", "判輸"],"挑戰失敗會失去挑戰權，對手得 1 分。"),
+ q("國內賽規定",["tw"],"【國內】霸味盃全國沙灘角力錦標賽採什麼賽制？",["單淘汰", "雙敗淘汰", "單循環", "瑞士制"],"2025、2026 年規程都採單淘汰。"),
+ q("國內賽規定",["tw"],"【國內】霸味盃高中女子選手可以穿一般角力衣出賽嗎？",["可以", "不行", "只有決賽可以", "只有國小組可以"],"高中（含）以下女子選手可穿角力衣。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={"bout": {"t": "場地與比賽", "s": ["比賽圈直徑 7 公尺，沙深至少 30 公分。", "一局 3 分鐘，中間不休息；所有年齡組相同。", "只比站立，沒有地面攻防；動作可以用腿。", "赤腳比賽，不能穿鞋。", "受傷暫停每人每場合計最多 4 分鐘。"]}, "pts": {"t": "得分", "s": ["1 分：讓對手手掌以外的任何部位碰到沙地。", "1 分：把對手推出圈外。", "3 分：把對手摔成背部著地。", "對手被判警告，或消極者在 30 秒內沒得分：得 1 分。"]}, "win": {"t": "勝負", "s": ["先得 3 分者立即獲勝。", "時間到同分，依序比：最後得分者、過磅體重較輕者、抽籤號碼較小者。", "同一場累計 3 次警告判輸。"]}, "pass": {"t": "消極與警告", "s": ["第一次消極口頭警告；再犯進入 30 秒積極期，沒得分則對手得 1 分。", "1 分 30 秒還是 0:0，裁判必須指定一名選手消極。", "關節技、扭頸、咬、打、踢、頭撞、拉頭髮：禁止動作，判警告，對手得 1 分。", "挑戰失敗：失去挑戰權，對手得 1 分。"]}, "tw": {"t": "國內賽規定（霸味盃）", "s": ["比賽依角力協會頒布的最新沙灘角力規則，賽制採單淘汰。", "上場須穿協會規定的沙灘角力服；高中以下女子選手可穿角力衣。", "選手依實際體重報名，不得越級參賽。"]}};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
