@@ -126,6 +126,12 @@ function tacPlayer(c,svg,cap,box){
     box.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",x===b))});
   draw();return P;
 }
+/* 3D 戰術觀看（SPORT.three 有設定才顯示按鈕；tac3d.js 按下時才載入） */
+const HAS3D=!!S.three;
+function open3D(c,meta){if(!c||!S.three)return;const go=()=>{const B=S.bg[S.three.bg||"full"]||S.bg[c.bg];
+  Tac3D.open(c,Object.assign({cfg:Object.assign({tex:B.svg,vb:B.vb},S.three),vb:(S.bg[c.bg]||B).vb},meta||{}))};
+  if(window.Tac3D)return go();const sc=document.createElement("script");sc.src="tac3d.js";sc.onload=go;document.head.appendChild(sc)}
+const btn3D=(attr)=>HAS3D?`<button class="btn sm ghost" ${attr}>🧊 3D 觀看</button>`:"";
 let LT="gl",LV="全部"; const MINI=[];
 function stopMini(){MINI.forEach(m=>m.stop());MINI.length=0}
 function playMini(i){
@@ -146,8 +152,9 @@ function renderLearn(){
   }else{
     const lvOf=t=>t.mine?"我的":(t.lv||"基礎"), lvs=["全部",...["基礎","進階","我的"].filter(l=>TAC.some(t=>lvOf(t)===l))];
     const idxs=TAC.map((t,i)=>i).filter(i=>(LV==="全部"||lvOf(TAC[i])===LV)&&(!f||(TAC[i].name+(TAC[i].en||"")+TAC[i].desc).includes(f)));
-    $("#learnList").innerHTML=(lvs.length>2?`<div class="row" style="margin-bottom:10px">${lvs.map(l=>`<button class="chip ${l===LV?"on":""}" data-lv="${l}">${l}</button>`).join("")}</div>`:"")+(idxs.length?idxs.map(i=>{const t=TAC[i];return `<div class="tac"><h4>${t.name}${t.mine?`<span class="mine">我的</span>`:t.lv==="進階"?`<span class="mine" style="background:#7c3aed">進階</span>`:""}${t.en?` <span class="kbd">${t.en}</span>`:""}</h4><p style="margin:0">${t.desc}</p>${t.steps?`<ol>${t.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}${t.key?`<p class="kbd" style="margin:6px 0 0">重點：${t.key}</p>`:""}${t.c?`<svg id="tsvg${i}" viewBox="${S.bg[t.c.bg].vb}">${drawScene(t.c,0)}</svg><div class="cap" id="tcap${i}"></div><div id="tctl${i}"><button class="btn sm" data-p="${i}">▶ 播放動畫</button></div>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的戰術。</p>`);
+    $("#learnList").innerHTML=(lvs.length>2?`<div class="row" style="margin-bottom:10px">${lvs.map(l=>`<button class="chip ${l===LV?"on":""}" data-lv="${l}">${l}</button>`).join("")}</div>`:"")+(idxs.length?idxs.map(i=>{const t=TAC[i];return `<div class="tac"><h4>${t.name}${t.mine?`<span class="mine">我的</span>`:t.lv==="進階"?`<span class="mine" style="background:#7c3aed">進階</span>`:""}${t.en?` <span class="kbd">${t.en}</span>`:""}</h4><p style="margin:0">${t.desc}</p>${t.steps?`<ol>${t.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}${t.key?`<p class="kbd" style="margin:6px 0 0">重點：${t.key}</p>`:""}${t.c?`<svg id="tsvg${i}" viewBox="${S.bg[t.c.bg].vb}">${drawScene(t.c,0)}</svg><div class="cap" id="tcap${i}"></div><div id="tctl${i}"><button class="btn sm" data-p="${i}">▶ 播放動畫</button> ${btn3D(`data-p3="${i}"`)}</div>`:""}</div>`}).join(""):`<p class="kbd">找不到符合的戰術。</p>`);
     document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{LV=b.dataset.lv;renderLearn()});
+    document.querySelectorAll("[data-p3]").forEach(b=>b.onclick=()=>{const t=TAC[+b.dataset.p3];if(t&&t.c)open3D(t.c,{title:String(t.name).replace(/<[^>]*>/g,""),desc:String(t.key?"重點："+t.key:"").replace(/<[^>]*>/g,"")})});
     document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>playMini(+b.dataset.p));
   }
 }
@@ -605,11 +612,11 @@ function tacModal(t,embed){
     #tacModal .tmh h3{margin:0;font-size:1.1rem}
     #tacModal svg{width:100%;display:block;border-radius:10px;background:#1a1613}
     #tacModal .tmx{all:unset;cursor:pointer;font-size:1.3rem;padding:2px 10px;border-radius:8px}
-    body.tacEmbed>*:not(#tacModal){display:none!important}
+    body.tacEmbed>*:not(#tacModal):not(#t3d){display:none!important}
     body.tacEmbed #tacModal{background:transparent;padding:0;align-items:flex-start}
     body.tacEmbed #tacModal .tm{box-shadow:none;border-radius:0;width:100%}`;document.head.appendChild(st)}
   const m=document.createElement("div");m.id="tacModal";
-  m.innerHTML=`<div class="tm" role="dialog" aria-modal="true"><div class="tmh"><h3></h3><button class="tmx" aria-label="關閉">✕</button></div>
+  m.innerHTML=`<div class="tm" role="dialog" aria-modal="true"><div class="tmh"><h3></h3><span>${btn3D('data-t3d="1"')}<button class="tmx" aria-label="關閉">✕</button></span></div>
     <svg></svg><div class="cap"></div><div class="tmc"></div><p class="kbd tmd" style="margin:8px 0 0"></p></div>`;
   m.querySelector("h3").textContent="▶ "+(t.name||"戰術");
   m.querySelector(".tmd").textContent=[t.desc,t.key?"重點："+t.key:""].filter(Boolean).join("　");
@@ -617,6 +624,7 @@ function tacModal(t,embed){
   let P=null;
   if(t.frames&&t.frames.length>=2){const c=bdConv(t).c;m.querySelector("svg").setAttribute("viewBox",S.bg[c.bg].vb);P=tacPlayer(c,m.querySelector("svg"),m.querySelector(".cap"),m.querySelector(".tmc"));setTimeout(()=>P.toggle(),250)}
   else m.querySelector(".cap").textContent="這個戰術還沒有動作步驟，沒有動畫可以播放。";
+  const b3=m.querySelector("[data-t3d]");if(b3){if(t.frames&&t.frames.length>=2)b3.onclick=()=>{if(P)P.stop();open3D(bdConv(t).c,{title:t.name||"戰術",desc:[t.desc,t.key?"重點："+t.key:""].filter(Boolean).join("　")})};else b3.remove()}
   const onKey=e=>{if(e.key==="Escape")close();else if(e.key===" "&&P){e.preventDefault();P.toggle()}};
   const close=()=>{if(P)P.stop();m.remove();document.removeEventListener("keydown",onKey);if(embed)try{parent.postMessage("tacClose","*")}catch(e){}};
   m.__close=close;
@@ -776,6 +784,7 @@ if(BDC){
   $("#bdNext").onclick=()=>{bdStop();const t=BD.cur,f=t.frames[BD.f];t.frames.splice(BD.f+1,0,{cap:"",p:JSON.parse(JSON.stringify(f.p))});BD.f++;renderBoard();$("#bdCap").focus()};
   $("#bdDelF").onclick=()=>{if(BD.f===0)return;BD.cur.frames.splice(BD.f,1);BD.f--;renderBoard()};
   $("#bdPlay").onclick=bdPlay;
+  if(HAS3D&&!$("#bdPlay3")){$("#bdPlay").insertAdjacentHTML("afterend",`<button class="btn sm ghost" id="bdPlay3">🧊 3D 觀看</button>`);$("#bdPlay3").onclick=()=>{const t=BD.cur;if(!t||t.frames.length<2){$("#bdPlayCap").textContent="至少要有「＋ 下一步」做出一步，才有動畫可播。";return}bdStop();open3D(bdConv(t).c,{title:t.name||"我的戰術",desc:t.desc||""})}}
   $("#bdUndo").onclick=()=>bdUndoRedo(false);$("#bdRedo").onclick=()=>bdUndoRedo(true);
   document.addEventListener("keydown",e=>{
     if(!BD.cur||$("#bdEdit").classList.contains("hidden")||document.getElementById("tacModal"))return;
