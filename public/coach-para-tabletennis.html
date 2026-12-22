@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帕拉桌球教練訓練（臨場・規則・練習）</title>
+<meta name="description" content="給帕拉桌球教練的臨場決策、帶隊規則與練習規劃；規則依ITTF 桌球規則中的帕拉條文（中華帕拉林匹克總會公告 2025 版，含 2026–27 修訂）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="帕拉桌球教練訓練（臨場・規則・練習）">
+<meta property="og:description" content="給帕拉桌球教練的臨場決策、帶隊規則與練習規劃；規則依ITTF 桌球規則中的帕拉條文（中華帕拉林匹克總會公告 2025 版，含 2026–27 修訂）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/coach-para-tabletennis.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#fbf4f3;--panel:#ffffff;--panel2:#f4e0de;--line:#e8c2bf;--ink:#2a0e0c;--mute:#6c4744;--orange:#b0302a;--orange2:#82231f;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(176,48,42,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#b0302a"/><text x="24" y="31" font-size="20" text-anchor="middle">♿🏓</text></svg></div>
+    <div style="flex:1">
+      <h1>帕拉桌球教練訓練（臨場・規則・練習）</h1>
+      <p class="sub">給帕拉桌球教練的臨場決策、帶隊規則與練習規劃；規則依ITTF 桌球規則中的帕拉條文（中華帕拉林匹克總會公告 2025 版，含 2026–27 修訂）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">教練版：臨場決策與練習規劃是一般常見的教練觀念，實際做法會依選手功能分級、程度與對手不同，答案不是唯一正解；規則題依ITTF 桌球規則中的帕拉條文（中華帕拉林匹克總會公告 2025 版，含 2026–27 修訂）整理，國內賽會依各自規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">帕拉桌球（身障條文）重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 帕拉桌球內容包（依中華帕拉林匹克總會公告之 2025 國際桌總規則中文版，及 ITTF 2026–27 規則；自行改寫） ===================== */
+const PT_RULES="rules/ctpc-table-tennis-2025-zh.pdf";
+const SPORT={
+  id:"para-tabletennis", name:"帕拉桌球", storeKey:"refTrainer:para-tabletennis:",
+  title:"帕拉桌球裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的國際桌總規則中文版（2025）與 ITTF 2026–27 規則的身障條文",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#1f2a44",collar:"#f2f2f2",badge:"#c0392b",floor:"#7a2f2f",floor2:"#6a2525"},
+  artLabel:a=>a==="sig"?"裁判手勢":a==="cls"?"帕拉桌球分級":"規則 "+a,
+  sigArt:["sig"],
+  cats:["分級","輪椅發球與重發","輪椅選手失分","雙打","一般規則","2026–27 新規"],
+  calls:["重發","得分","失分","發球放寬","比賽繼續","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷重發、得失分"},
+   {id:"chair",kind:"cat",cats:["輪椅發球與重發","輪椅選手失分","雙打"],ic:"♿",name:"輪椅專屬規則",desc:"輪椅發球重發、大腿接觸座椅、雙打回擊順序"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球檯圖做判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"new2627",kind:"cat",cats:["2026–27 新規"],ic:"🆕",name:"2026–27 新規則",desc:"輪椅雙打的定義改了"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"身障桌球條文重點"},
+  ],
+  docsInline:`中文條文請見 <a href="${PT_RULES}">國際桌球總會規則中文版（中華帕拉林匹克總會）</a> 第 2.6.7、2.8.3、2.9.1.5、2.10.1.14、2.10.1.15 條；最新英文條文見 <a href="rules/laws-of-table-tennis-2026-27.pdf">The Laws of Table Tennis 2026–27</a>。`,
+  overlays:{},
+};
+/* ---------- 球檯（俯視） ---------- */
+const PTABLE=`<rect width="400" height="240" fill="#1a1613"/><rect x="60" y="50" width="280" height="140" fill="#1f5f8a" stroke="#fff" stroke-width="3"/>
+ <line x1="60" y1="120" x2="340" y2="120" stroke="#fff" stroke-width="1.2"/><line x1="200" y1="40" x2="200" y2="200" stroke="#ddd" stroke-width="3"/>
+ <line x1="0" y1="120" x2="60" y2="120" stroke="#fff" stroke-width="1" stroke-dasharray="4 4"/><line x1="340" y1="120" x2="400" y2="120" stroke="#fff" stroke-width="1" stroke-dasharray="4 4"/>
+ <text x="200" y="34" font-size="8.5" fill="#ddd" text-anchor="middle">球網</text><text x="30" y="112" font-size="8" fill="#ddd" text-anchor="middle">中線延長</text>
+ <text x="40" y="214" font-size="8.5" fill="#ffd166">A 方</text><text x="340" y="214" font-size="8.5" fill="#9cc3ff">B 方（接發球）</text>`;
+SPORT.bg={court:{vb:"0 0 400 240",svg:PTABLE,pr:10,br:5,ball:"#ffffff"}};
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("2026–27 新規",["2.8.3"],"2026–27 規則：一隊一人坐輪椅、一人站立，回擊順序怎麼算？",["發球、接發球後任一人都可以回擊", "嚴格輪流", "只有坐輪椅的人能回擊", "只有站立的人能回擊"],"2026–27 規則 2.8.3 改成同隊「至少一人」坐輪椅就適用：發球、接發球後該隊任一人都可回擊。"),
+ q("2026–27 新規",["2.8.3"],"舊版（2025）規則的輪椅雙打特別順序，適用在什麼情況？",["雙方四人都坐輪椅", "至少一人坐輪椅", "只有混雙", "所有雙打"],"舊版是雙方都坐輪椅才適用；2026–27 起改為同隊至少一人坐輪椅。"),
+ q("分級",["cls"],"帕拉桌球的分級中，哪些是坐輪椅比賽的級別？",["第 1～5 級","第 6～10 級","第 11 級","第 1～3 級"],"帕拉桌球第 1～5 級為輪椅組，第 6～10 級為站立組，第 11 級為智能障礙組；同組內數字越小，障礙程度越重。"),
+ q("分級",["cls"],"第 11 級是哪一類選手？",["智能障礙","站立組最輕度","輪椅組","視障"],"第 11 級為智能障礙選手。"),
+ q("分級",["cls"],"站立組是哪幾級？",["第 6～10 級","第 1～5 級","第 11～15 級","第 1～10 級"],"第 6～10 級為站立組；第 10 級障礙程度最輕。"),
+ q("輪椅發球與重發",["2.9.1.5"],"接發球員坐輪椅。A 正確發球，球落在 B 的檯區後往球網方向彈回來。",["重發","A 得分","B 得分","比賽繼續"],"接發球員坐輪椅時，正確的發球觸及接發球方檯區後往球網方向彈回，判重發（2.9.1.5.1）。"),
+ q("輪椅發球與重發",["2.9.1.5"],"接發球員坐輪椅。A 的發球落在 B 檯區後停在檯面上。",["重發","A 得分","B 得分","比賽繼續"],"發球觸及接發球方檯區後停在檯面上，判重發（2.9.1.5.2）。"),
+ q("輪椅發球與重發",["2.9.1.5"],"單打，接發球員坐輪椅。A 的發球落在 B 檯區後從邊線出檯。",["重發","A 得分","B 得分","比賽繼續"],"單打時發球觸及接發球方檯區後由邊線出檯，判重發（2.9.1.5.3）。"),
+ q("輪椅發球與重發",["2.9.1.5"],"單打，接發球員坐輪椅。A 的發球落在 B 檯區後從端線出檯，B 沒接到。",["A 得分（這是合法發球）","重發","B 得分","發球失誤"],"只有往回彈、停在檯面、從邊線出檯三種情況重發；從端線出檯是正常的有效發球。"),
+ q("輪椅發球與重發",["2.9.1.5"],"站立選手 B 接發球（沒有坐輪椅）。A 的發球從邊線出檯。",["有效發球，B 要回擊","重發","B 得分","發球失誤"],"2.9.1.5 只適用於坐輪椅的接發球員。"),
+ q("輪椅發球與重發",["2.6.7"],"選手因身體障礙，無法把球拋高 16 公分。",["裁判員可酌予放寬發球標準","一律發球失誤","不能參賽","只能下手發球"],"當球員因身體障礙無法嚴格遵守發球規則時，裁判員可酌予放寬執行標準（2.6.7）。"),
+ q("輪椅選手失分",["2.10.1.14"],"雙方都坐輪椅。B 擊球時大腿後側完全離開座椅與坐墊。",["A 得分","合法","重發","警告"],"雙方都坐輪椅時，對方擊球時沒有以大腿後側與座椅或坐墊保持最低限度接觸，判失分（2.10.1.14.1）。"),
+ q("輪椅選手失分",["2.10.1.14"],"雙方都坐輪椅。B 擊球前用非執拍手扶住球檯。",["A 得分","合法","重發","警告"],"雙方都坐輪椅時，擊球前任何一隻手觸及球檯，判失分（2.10.1.14.2）。"),
+ q("輪椅選手失分",["2.10.1.14"],"雙方都坐輪椅。比賽中 B 的腳踏板碰到地面。",["A 得分","合法","重發","警告"],"雙方都坐輪椅時，比賽中輪椅腳踏板或腳觸及地面，判失分（2.10.1.14.3）。"),
+ q("輪椅選手失分",["2.10.1.14"],"B 坐輪椅，A 是站立選手。B 擊球前用手扶了球檯。",["不適用 2.10.1.14（必須雙方都坐輪椅）","A 得分","重發","B 得分"],"2.10.1.14 的失分條件只在雙方球員（或雙打兩對）都坐輪椅時適用。"),
+ q("雙打",["2.8.3"],"輪椅雙打（同隊至少一人坐輪椅）：發球、接發球之後的回擊順序？",["之後同隊任一人都可以回擊","嚴格輪流","只能由坐輪椅者回擊","由裁判指定"],"同隊至少一人坐輪椅時，發球員先發、接發球員回擊，之後該隊任一球員都可回擊（2.8.3，2026–27 規則）。"),
+ q("雙打",["2.10.1.15"],"B 隊雙打是一人坐輪椅、一人站立。比賽中 B 隊站立選手的腳越過球檯中線的假想延長線。",["A 隊得分","合法","重發","警告"],"雙打隊伍中有坐輪椅選手時，該隊輪椅任何部分或站立選手的腳越過球檯中線的假想延長線，對方得分（2.10.1.15）。"),
+ q("一般規則",["3.2.1.4"],"輪椅比賽的球檯，桌腳離端線至少多遠？",["40 公分","20 公分","60 公分","沒有規定"],"輪椅比賽使用的球檯桌腳應離端線至少 40 公分，讓輪椅可以靠近（3.2.1.4）。"),
+ q("一般規則",["2.11"],"一局幾分？",["11 分（10:10 後要領先 2 分）","21 分","15 分","7 分"],"一局先得 11 分者勝；10:10 後要領先 2 分（2.11）。"),
+ q("一般規則",["2.10"],"B 的非執拍手在比賽中按住檯面。",["A 得分","合法","重發","警告"],"非執拍手觸及比賽檯面判失分（2.10.1.11）。"),
+];
+const SIGNALS=[];
+const FIGS={};
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"pt:back",svg:sceneSVG({bg:"court",e:[{k:"B",lab:"B♿",p:H(370,120)},{k:"ball",p:H(290,140)}],m:[{t:0,k:"arrow",x:120,y:100,x2:286,y2:138},{t:0,k:"arrow",x:292,y:142,x2:240,y2:150,c:"#ff6b6b"},{t:0,k:"txt",x:270,y:178,s:"落地後往球網彈回",sz:9}]},1),q:"B 坐輪椅接發球。A 的發球正確，落在 B 檯區後往球網方向彈回（紅色箭頭）。判決？",opts:["重發","A 得分","B 得分","比賽繼續"],exp:"接發球員坐輪椅時，發球落檯後往球網方向彈回判重發（2.9.1.5.1）。",art:["2.9.1.5"]},
+ {key:"pt:side",svg:sceneSVG({bg:"court",e:[{k:"B",lab:"B♿",p:H(370,120)},{k:"ball",p:H(300,186)}],m:[{t:0,k:"arrow",x:120,y:100,x2:290,y2:160},{t:0,k:"arrow",x:292,y:164,x2:306,y2:200,c:"#ff6b6b"},{t:0,k:"txt",x:300,y:220,s:"從邊線出檯",sz:9}]},1),q:"單打，B 坐輪椅接發球。發球落在 B 檯區後從邊線出檯。判決？",opts:["重發","A 得分","B 得分","發球失誤"],exp:"單打時，發球觸及接發球方檯區後由邊線出檯判重發（2.9.1.5.3）。",art:["2.9.1.5"]},
+];
+const CLIPS=[];
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "cls":{t:"帕拉桌球分級",s:["第 1～5 級：輪椅組。","第 6～10 級：站立組。","第 11 級：智能障礙。","同組內數字越小，障礙程度越重。"]},
+ "2.6.7":{t:"2.6.7 發球放寬",s:["因身體障礙無法嚴格遵守發球規則時，裁判員可酌予放寬。"]},
+ "2.8.3":{t:"2.8.3 輪椅雙打順序",s:["同隊至少一人坐輪椅：發球、接發球後，該隊任一人都可回擊（2026–27 規則；舊版為雙方都坐輪椅）。"]},
+ "2.9.1.5":{t:"2.9.1.5 輪椅接發球的重發",s:["接發球員坐輪椅、發球本身正確時，下列情況重發：","1. 落檯後往球網方向彈回；","2. 停在接發球方檯面上；","3. 單打時落檯後從邊線出檯。"]},
+ "2.10":{t:"2.10 一分",s:["非執拍手觸及比賽檯面、移動檯面、觸網等都判失分。"]},
+ "2.10.1.14":{t:"2.10.1.14 雙方都坐輪椅時的失分",s:["擊球時大腿後側沒有和座椅或坐墊保持最低限度接觸。","擊球前任何一隻手觸及球檯。","比賽中腳踏板或腳觸及地面。"]},
+ "2.10.1.15":{t:"2.10.1.15 輪椅雙打的中線",s:["對方雙打有坐輪椅選手時，輪椅任何部分或站立選手的腳越過球檯中線的假想延長線：失分。"]},
+ "2.11":{t:"2.11 一局",s:["11 分；10:10 後領先 2 分。"]},
+ "3.2.1.4":{t:"3.2.1.4 輪椅比賽球檯",s:["桌腳離端線至少 40 公分。"]},
+};
+
+/* ===================== 帕拉桌球球員版（覆蓋在裁判版內容包之上，2026-12-22） ===================== */
+Object.assign(SPORT,{id:"player-para-tabletennis",storeKey:"refTrainer:player-para-tabletennis:",title:"帕拉桌球球員訓練（術語・規則・戰術）",sub:"給帕拉桌球選手的術語、實戰規則與戰術判斷；規則依ITTF 桌球規則中的帕拉條文（中華帕拉林匹克總會公告 2025 版，含 2026–27 修訂）",
+  cats:["這樣可以嗎？","戰術情境"],calls:["好的選擇","錯過機會","犯規","其他"],
+  modes:[
+   {id:"learn",kind:"learn",tab:"gl",ic:"📚",name:"術語學習",desc:"位置、規則、技術術語，先學再考"},
+   {id:"gloss",kind:"gloss",ic:"🔤",name:"術語測驗",desc:"術語↔意思，雙向出題"},
+   {id:"canI",kind:"cat",cats:["這樣可以嗎？"],ic:"🙋",name:"這樣可以嗎？",desc:"從選手角度問規則：會不會被吹？"},
+   {id:"tsit",kind:"cat",cats:["戰術情境"],ic:"🎯",name:"戰術情境",desc:"比賽中該怎麼選？"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"術語與規則混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，標記好球與失誤"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的規則重點"},
+  ],
+  note:"球員版：術語與戰術說明為一般常見的講法與打法，不同教練、球隊的叫法和細節可能不同；規則題依ITTF 桌球規則中的帕拉條文（中華帕拉林匹克總會公告 2025 版，含 2026–27 修訂）整理，國內賽會可能另有競賽規程。",
+});
+const GLOSSARY=[
+ {"cat": "等級", "t": "第 1～5 級", "en": "Wheelchair classes", "d": "輪椅組；數字越小障礙程度越重。"},
+ {"cat": "等級", "t": "第 6～10 級", "en": "Standing classes", "d": "站立組；數字越小障礙程度越重。"},
+ {"cat": "等級", "t": "第 11 級", "en": "Intellectual impairment", "d": "智能障礙組。"},
+ {"cat": "規則", "t": "輪椅發球重發", "en": "Wheelchair service let", "d": "接發球員坐輪椅時，發球落檯後往網方向彈回、停在檯面或從邊線出檯，判重發。"},
+ {"cat": "規則", "t": "大腿接觸座椅", "en": "Thigh contact", "d": "雙方都坐輪椅時，擊球時大腿後側要和座椅或坐墊保持最低限度接觸。"},
+ {"cat": "規則", "t": "輪椅雙打中線", "en": "Doubles centre line", "d": "對方有輪椅選手時，輪椅或腳不能越過球檯中線的假想延長線。"},
+ {"cat": "技術", "t": "近台控制", "en": "Close-to-table play", "d": "輪椅選手移動範圍小，多以近台快撥、控制落點為主。"},
+ {"cat": "技術", "t": "大角度", "en": "Wide angle", "d": "把球打到球檯兩側大角度，讓輪椅選手難以移動接到。"},
+ {"cat": "技術", "t": "短球", "en": "Short ball", "d": "落在網前的短球，對輪椅選手很難處理。"},
+];
+SCEN.length=0;
+const pq=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+SCEN.push(
+ pq("這樣可以嗎？",["2.9.1.5"],"我坐輪椅接發球，對方發球落檯後往球網方向彈回。怎麼判？",["重發", "對方得分", "我失分", "繼續比賽"],"接發球員坐輪椅時，發球落檯後往網的方向彈回，判重發。"),
+ pq("這樣可以嗎？",["2.9.1.5"],"我坐輪椅接發球，單打時對方發球落檯後從邊線出檯。怎麼判？",["重發", "對方得分", "我失分", "繼續"],"單打時落檯後從邊線出檯，判重發。"),
+ pq("這樣可以嗎？",["2.9.1.5"],"我坐輪椅接發球，對方的發球落檯後停在我這邊的檯面上。怎麼判？",["重發", "對方得分", "我失分", "繼續"],"停在接發球方檯面上，判重發。"),
+ pq("這樣可以嗎？",["2.10.1.14"],"雙方都坐輪椅，我擊球時大腿後側完全離開座椅。怎麼判？",["我失分", "合法", "重發", "警告"],"擊球時大腿後側要和座椅或坐墊保持最低限度接觸。"),
+ pq("這樣可以嗎？",["2.10.1.14"],"雙方都坐輪椅，我擊球前用一隻手撐在球檯上。怎麼判？",["我失分", "合法", "重發", "只警告"],"擊球前任何一隻手觸及球檯，判失分。"),
+ pq("這樣可以嗎？",["2.10.1.14"],"雙方都坐輪椅，比賽中我的腳踏板碰到地面。怎麼判？",["我失分", "合法", "重發", "對方失分"],"比賽中腳踏板或腳觸及地面，判失分。"),
+ pq("這樣可以嗎？",["2.6.7"],"我因為身體障礙沒辦法完全照規定拋球發球。可以怎麼辦？",["裁判員可以酌予放寬", "一定要照規定", "不能比賽", "由對手決定"],"因身體障礙無法嚴格遵守發球規則時，裁判員可酌予放寬。"),
+ pq("這樣可以嗎？",["2.10"],"比賽中我的不執拍手觸到比賽檯面。怎麼判？",["我失分", "合法", "重發", "看是不是輪椅組"],"不執拍手觸及比賽台面，判失分（一般規則）。"),
+ pq("這樣可以嗎？",["2.11"],"帕拉桌球一局打幾分？",["11 分，10:10 後領先 2 分", "21 分", "15 分", "7 分"],"和一般桌球相同。"),
+ pq("這樣可以嗎？",["2.10.1.15"],"雙打，對方有輪椅選手，我的輪椅越過球檯中線的延長線。怎麼判？",["我方失分", "合法", "重發", "警告"],"輪椅任何部分或站立選手的腳越過中線假想延長線，失分。"),
+ pq("這樣可以嗎？",["cls"],"我是第 3 級選手。我是哪一組？",["輪椅組", "站立組", "智能障礙組", "視障組"],"第 1～5 級為輪椅組。"),
+ pq("這樣可以嗎？",["cls"],"第 11 級是哪一組？",["智能障礙組", "輪椅組", "站立組", "視障組"],"第 11 級為智能障礙組。"),
+ pq("戰術情境",[],"對方是輪椅選手。比較有效的落點是？",["大角度與網前短球，讓對方移動困難", "一直打正中間", "都打長球到他正手", "放高球"],"輪椅選手移動範圍有限，大角度與短球最難處理。"),
+ pq("戰術情境",[],"我是輪椅選手，對方一直打大角度。比較好的做法是？",["近台站位、提早預判，用快撥控制落點", "退到離檯很遠", "站起來", "放棄大角度球"],"輪椅選手要近台、預判。"),
+ pq("戰術情境",[],"我坐輪椅接發球，對方發了往網回彈的球。我比較好的做法是？",["不必勉強去接，這球會判重發", "一定要撲過去", "抗議對手", "用手擋"],"這種發球對輪椅接發球員判重發。"),
+ pq("戰術情境",[],"雙打，我方一人坐輪椅、一人站立。比較好的分工是？",["依 2026–27 規則，發球、接發球後任一人都可回擊，依位置分工", "一定要交替擊球", "站立選手全部負責", "輪椅選手全部負責"],"同隊至少一人坐輪椅時，發接發後任一人可回擊（2026–27 規則）。"),
+ pq("戰術情境",[],"我想用網前短球得分。要注意什麼？",["對方坐輪椅接發球時，發球停在檯面會判重發，對打中才有效", "發球也一樣有效", "短球都不算", "沒有限制"],"短球在對打中很有效，但輪椅接發球的發球有特別規定。"),
+ pq("戰術情境",[],"10:10 平手，我發球。比較好的做法是？",["用最穩定、合法的發球", "冒險發不熟的球", "故意拖延", "發往網回彈的球"],"關鍵分以穩定為主。"),
+ pq("戰術情境",[],"我是站立組選手，移動比對手慢。比較好的戰術是？",["縮短回合，發球搶攻、主動變化", "和對方長時間相持", "只防守", "一直放高球"],"移動較慢時主動結束回合較有利。"),
+ pq("戰術情境",[],"我想擊球時伸手撐球檯幫忙穩定身體。比較好的做法是？",["不要撐檯，練好軀幹穩定", "偷偷撐一下沒關係", "只有關鍵分撐", "用拍子撐"],"撐球檯會失分。"),
+);
+IMGQ.length=0;
+CLIPS.length=0;
+
+/* ===================== 帕拉桌球教練版（覆蓋在球員版之上） ===================== */
+Object.assign(SPORT,{id:"coach-para-tabletennis",storeKey:"refTrainer:coach-para-tabletennis:",title:"帕拉桌球教練訓練（臨場・規則・練習）",sub:"給帕拉桌球教練的臨場決策、帶隊規則與練習規劃；規則依ITTF 桌球規則中的帕拉條文（中華帕拉林匹克總會公告 2025 版，含 2026–27 修訂）",calls:["暫停時機","換人","戰術執行好","戰術執行差","犯規","其他"]});
+SPORT.cats=["臨場決策","教練與換人規則","練習規劃","戰術情境","這樣可以嗎？"];
+SPORT.modes.length=0;
+SPORT.modes.push(
+ {id:"live",kind:"cat",cats:["臨場決策"],ic:"⏱️",name:"臨場決策",desc:"暫停、換人、陣容與關鍵時刻的選擇"},
+ {id:"crule",kind:"cat",cats:["教練與換人規則"],ic:"⚖️",name:"教練與換人規則",desc:"暫停、換人、分級點數、教練相關判罰"},
+ {id:"plan",kind:"cat",cats:["練習規劃"],ic:"🏋️",name:"練習規劃",desc:"選手出了什麼問題？該安排哪種練習"},
+ {id:"tsit",kind:"cat",cats:["戰術情境"],ic:"🎯",name:"戰術情境",desc:"攻防選擇"},
+ {id:"canI",kind:"cat",cats:["這樣可以嗎？"],ic:"🙋",name:"選手常見犯規",desc:"教選手之前先確認：這樣會不會被吹？"},
+ {id:"learn",kind:"learn",tab:"gl",ic:"📚",name:"術語學習",desc:"教練術語與選手術語"},
+ {id:"gloss",kind:"gloss",ic:"🔤",name:"術語測驗",desc:"術語↔意思，雙向出題"},
+ {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"各類題目混合，每題 10 秒"},
+ {id:"vid",kind:"vid",ic:"📹",name:"比賽影片檢討",desc:"載入比賽影片，標記暫停時機、戰術執行"},
+ {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的規則重點"},
+);
+SPORT.note="教練版：臨場決策與練習規劃是一般常見的教練觀念，實際做法會依選手功能分級、程度與對手不同，答案不是唯一正解；規則題依ITTF 桌球規則中的帕拉條文（中華帕拉林匹克總會公告 2025 版，含 2026–27 修訂）整理，國內賽會依各自規程。";
+GLOSSARY.push(
+ {"cat": "教練管理", "t": "等級分組", "en": "Class", "d": "輪椅 1～5 級、站立 6～10 級、智障 11 級，比賽依等級分組。"},
+ {"cat": "教練管理", "t": "暫停與指導", "en": "Time-out and advice", "d": "和一般桌球相同：每場一次 1 分鐘暫停，對打中以外可指導。"},
+ {"cat": "教練管理", "t": "輪椅比賽球檯", "en": "Wheelchair table", "d": "輪椅比賽用球檯桌腳離端線至少 40 公分，方便輪椅靠近。"},
+);
+SCEN.push(
+ pq("教練與換人規則",["3.2.1.4"],"輪椅比賽的球檯有什麼特別規定？",["桌腳離端線至少 40 公分", "檯面比較低", "網比較低", "沒有差別"],"輪椅比賽球檯桌腳離端線至少 40 公分。"),
+ pq("教練與換人規則",["2.8.3"],"2026–27 規則，雙打同隊至少一人坐輪椅時，回擊順序是？",["發球、接發球後，該隊任一人都可以回擊", "一定要交替擊球", "只有輪椅選手可以回擊", "只有站立選手可以回擊"],"2026–27 規則修訂 2.8.3：同隊至少一人坐輪椅即適用。"),
+ pq("教練與換人規則",["2.8.3"],"2.8.3 舊版（2025 年以前）的條件是？",["雙方都坐輪椅", "至少一人坐輪椅", "站立選手", "沒有規定"],"舊版為雙方都坐輪椅，2026–27 改為同隊至少一人坐輪椅。"),
+ pq("教練與換人規則",["2.6.7"],"選手因身體障礙無法嚴格照規定發球。誰可以放寬？",["裁判員", "教練", "對手", "選手自己"],"裁判員可以酌予放寬。"),
+ pq("教練與換人規則",["cls"],"同一組內，等級數字越小代表？",["障礙程度越重", "障礙程度越輕", "年紀越小", "排名越高"],"同組內數字越小，障礙程度越重。"),
+ pq("教練與換人規則",["2.10.1.14"],"雙方都坐輪椅，選手擊球前手碰球檯。怎麼判？",["失分", "合法", "重發", "警告"],"擊球前任何一隻手觸及球檯，失分。"),
+ pq("教練與換人規則",["2.9.1.5"],"接發球員坐輪椅，什麼情況下發球判重發？",["發球正確，但落檯後往網彈回、停在檯面，或單打從邊線出檯", "任何短球", "任何擦網球", "任何長球"],"只有發球本身正確時，這三種情況重發。"),
+ pq("教練與換人規則",["2.11"],"一局幾分？",["11 分，10 平後領先 2 分", "21 分", "15 分", "25 分"],"和一般桌球相同。"),
+ pq("教練與換人規則",["2.10.1.15"],"雙打對方有輪椅選手時，什麼情況失分？",["輪椅或站立選手的腳越過球檯中線的假想延長線", "打到中線", "發球到右半區", "擦網"],"輪椅雙打中線規定。"),
+ pq("教練與換人規則",["2.10"],"選手移動了比賽檯面。怎麼判？",["失分", "重發", "沒事", "警告"],"移動比賽台面判失分，和一般桌球相同。"),
+ pq("臨場決策",[],"我方輪椅選手一直被對方大角度調動。比較好的指導是？",["提醒近台站位、預判，用快撥回大角度", "叫他退後", "叫他站起來", "不處理"],"近台預判是輪椅選手的關鍵。"),
+ pq("臨場決策",[],"選手一直被判擊球時大腿離座。比較好的處理是？",["提醒保持大腿接觸座椅，以軀幹轉動代替抬起", "叫他抬更高", "不處理", "換輪椅"],"大腿接觸是輪椅雙方比賽的規定。"),
+ pq("臨場決策",[],"對方是輪椅接發球員。我方發球比較好的策略是？",["避免往網回彈或停在檯面的發球，改發長球或斜線", "一直發往網回彈的球", "發高拋", "不管規則"],"那幾種發球會判重發，沒有效果。"),
+ pq("臨場決策",[],"雙打，我方一輪椅一站立。比較好的安排是？",["依 2026–27 規則，讓站立選手補大角度與遠台球", "都交給輪椅選手", "兩人都站近台", "不安排"],"新規則讓任一人都能回擊，分工更彈性。"),
+ pq("臨場決策",[],"選手連續失分、情緒不穩。比較好的處理是？",["用暫停穩定情緒，給 1～2 個具體調整", "不處理", "責罵", "要求換球拍"],"暫停每場一次，要用在關鍵時。"),
+ pq("練習規劃",[],"輪椅選手近台反應慢。可以安排什麼練習？",["近台快撥與左右大角度的多球練習", "只練發球", "只練遠台", "多跑步"],"輪椅選手以近台技術為主。"),
+ pq("練習規劃",[],"選手擊球時常抬起身體。可以加強？",["軀幹轉動與核心穩定的練習", "練跳躍", "不練", "只練手腕"],"核心穩定讓選手不需要抬起。"),
+ pq("練習規劃",[],"選手發球不合法。可以怎麼練？",["依身體狀況調整的合法發球練習，必要時向裁判說明", "不練", "發更低", "只練接發"],"有身體障礙時，裁判可以放寬。"),
+ pq("練習規劃",[],"雙打搭檔（一輪椅一站立）配合不好。可以練？",["依新規則分區的雙打配合練習", "只練單打", "不練", "各練各的"],"分區配合要事先練熟。"),
+ pq("練習規劃",[],"練習前要特別檢查什麼？",["輪椅、坐墊與綁帶，以及球檯是否為輪椅規格", "只看球拍", "不用檢查", "只看球"],"裝備與球檯規格會影響比賽。"),
+);
+
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
