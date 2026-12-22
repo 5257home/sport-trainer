@@ -204,7 +204,7 @@ function draw(){
   const seg=(id,opts,cur,set)=>{const el=document.getElementById(id);el.innerHTML=mine?"":opts.map(([k,n])=>`<button class="${k===cur?"on":""}" data-v="${k}">${n}</button>`).join("");
     el.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(b.dataset.v);draw()})};
   seg("season",[["all","全部季節"],["summer","☀️ 夏季"],["winter","❄️ 冬季"]],season,v=>{season=v;LS("refHub:season",v)});
-  seg("oly",[["all","全部項目"],["oly",smode==="para"?"🏅 帕運項目":"🏅 奧運項目"],["non",smode==="para"?"非帕運項目":"非奧運項目"]],oly,v=>{oly=v;LS("refHub:oly",v)});
+  seg("oly",[["all","全部項目"],["oly",smode==="para"?"🏅 帕拉林運動":"🏅 奧運項目"],["non",smode==="para"?"非帕拉林運動":"非奧運項目"]],oly,v=>{oly=v;LS("refHub:oly",v)});
   const paraTabs=new Set(["ref",...[["player",PLAYERS],["coach",COACHES],["table",TABLES]].filter(([k,L])=>L.some(x=>isPara(x.id))).map(([k])=>k)]);
   const tabs=mine?TABS.filter(t=>P.roles.includes(t[0])):smode==="para"?TABS.filter(t=>paraTabs.has(t[0])):TABS;
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
