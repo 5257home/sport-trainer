@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>有氧體操裁判判決訓練器</title>
-<meta name="description" content="依國際體操總會（FIG）有氧體操規則">
+<meta name="description" content="依國際體操總會（FIG）2025–2028 有氧體操評分規則">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="有氧體操裁判判決訓練器">
-<meta property="og:description" content="依國際體操總會（FIG）有氧體操規則">
+<meta property="og:description" content="依國際體操總會（FIG）2025–2028 有氧體操評分規則">
 <meta property="og:url" content="https://sport-trainer.pages.dev/aerobic.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🤸</text></svg></div>
     <div style="flex:1">
       <h1>有氧體操裁判判決訓練器</h1>
-      <p class="sub">依國際體操總會（FIG）有氧體操規則</p>
+      <p class="sub">依國際體操總會（FIG）2025–2028 有氧體操評分規則</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際體操總會（FIG）有氧體操規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">有氧體操規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.gymnastics.sport/site/rules/"><b>FIG Aerobic Gymnastics Code of Points（英文）</b><span>FIG</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.fig-aerobic.com/Rules_a1253.html"><b>FIG 有氧體操評分規則 2025–2028（英文）</b><span>FIG</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 有氧體操內容包（依國際體操總會（FIG）有氧體操規則重點，自行改寫） ===================== */
+/* ===================== 有氧體操內容包（依國際體操總會（FIG）2025–2028 有氧體操評分規則，自行改寫） ===================== */
 const AL={"evt": "項目與場地", "score": "評分"};
 const SPORT={
   id:"aerobic", name:"有氧體操", storeKey:"refTrainer:aerobic:",
-  title:"有氧體操裁判判決訓練器", sub:"依國際體操總會（FIG）有氧體操規則",
+  title:"有氧體操裁判判決訓練器", sub:"依國際體操總會（FIG）2025–2028 有氧體操評分規則",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -204,13 +204,13 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("項目與場地",["evt"],"有氧體操的成套時間？",["1 分 20 秒（±5 秒）", "2 分 30 秒", "1 分鐘整", "3 分鐘"],"FIG 有氧體操成套時間 1 分 20 秒，誤差 5 秒。"),
- q("項目與場地",["evt"],"有氧體操個人項目的場地大小？",["7 × 7 公尺", "12 × 12 公尺", "10 × 10 公尺", "5 × 5 公尺"],"個人、雙人、三人 7×7 公尺；五人團體 10×10 公尺。"),
- q("評分",["score"],"有氧體操由哪三組裁判評分？",["藝術、完成、難度", "速度、力量、耐力", "技術、表現、服裝", "時間、距離、高度"],"由藝術（Artistic）、完成（Execution）、難度（Difficulty）三組評分。"),
- q("評分",["score"],"選手做動作時一腳踩出邊線。結果？",["由裁判長扣分", "不影響", "重做", "失格"],"踩出邊線由裁判長扣分。"),
+ q("項目與場地",["evt"],"2025–2028 規則，成年組有氧體操的成套音樂長度？",["1 分 25 秒（±5 秒）", "2 分 30 秒", "1 分鐘整", "3 分鐘"],"2025–2028 週期為 1 分 25 秒，誤差 5 秒。"),
+ q("項目與場地",["evt"],"2025–2028 規則，個人項目的比賽場地大小？",["10 × 10 公尺", "7 × 7 公尺", "12 × 12 公尺", "5 × 5 公尺"],"所有項目都用 10 × 10 公尺。"),
+ q("項目與場地",["evt"],"選手踩在 5 公分寬的邊線上，沒有超出。算出界嗎？",["不算，邊線包含在場地內", "算", "只有團體算", "由選手決定"],"場地尺寸包含邊線寬度。"),
+ q("評分",["score"],"有氧體操的三組評分裁判是？",["難度、完成、藝術", "速度、力量、耐力", "技術、表現、服裝", "時間、距離、高度"],"由難度（D）、完成（E）、藝術（A）三組裁判評分。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"evt": {"t": "項目與場地", "s": ["項目：女子個人、男子個人、混合雙人、三人、五人團體。", "成套時間 1 分 20 秒（±5 秒）。", "個人、雙人、三人場地 7×7 公尺；五人團體 10×10 公尺。"]}, "score": {"t": "評分", "s": ["由藝術、完成、難度三組裁判評分。", "踩出邊線、時間不符、托舉次數超過規定等由裁判長扣分。"]}};
+const RULES={"evt": {"t": "項目與場地", "s": ["所有項目的比賽場地都是 10 × 10 公尺，5 公分寬的邊線包含在內。", "成年組成套音樂 1 分 25 秒（±5 秒）；青少年分齡組 1 分 15 秒（±5 秒）。"]}, "score": {"t": "評分", "s": ["分難度（D）、完成（E）、藝術（A）三組裁判。", "另有裁判長、線審與計時裁判。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

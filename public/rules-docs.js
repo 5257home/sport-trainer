@@ -268,55 +268,59 @@
       X("IPF Technical Rules Book（英文）", "台灣查不到協會公告的中文規則；國際健力總會技術規則", "https://www.powerlifting.sport/rules/codes/info/technical-rules", "IPF"),
     ]},
     kickboxing: { ic: "🥊", name: "踢拳", docs: [
-      X("WAKO Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://wako.sport/rules/", "WAKO"),
+      X("WAKO 規則總覽（英文，含 2026 修訂公告）", "查到的協會網站沒有中文規則全文；依國際總會規則", "https://www.wako.sport/rules-overview", "WAKO"),
     ]},
     muaythai: { ic: "🥊", name: "泰拳", docs: [
-      X("IFMA Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://muaythai.sport/", "IFMA"),
+      X("IFMA Rules and Regulations（英文 PDF）", "查到的協會資料沒有中文規則全文；依國際總會規則", "https://muaythai.sport/wp-content/uploads/2020/08/IFMA-Rules-and-Regulations-V2.01.pdf", "IFMA"),
     ]},
     jiujitsu: { ic: "🥋", name: "柔術（巴西柔術）", docs: [
-      X("IBJJF Rules Book（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://ibjjf.com/books-videos", "IBJJF"),
+      X("IBJJF Rules Book（英文）", "國內賽事採 JJIF 規則（台灣柔術總會審定中文版，網路上未找到全文）；本頁依 IBJJF 規則第 4 版對照", "https://ibjjf.com/books-videos", "IBJJF"),
     ]},
     sumo: { ic: "🤼", name: "相撲", docs: [
-      X("IFS 業餘相撲規則（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://www.ifs-sumo.org/", "IFS"),
+      X("日本相撲聯盟 審判規定（日文 PDF）", "查不到相撲協會公告的中文規則；依業餘相撲審判規定", "https://www.nihonsumo-renmei.jp/about/pdf/shinpankitei.pdf", "日本相撲聯盟"),
     ]},
     ropeskipping: { ic: "🪢", name: "跳繩", docs: [
-      X("IJRU Competition Manual（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://ijru.sport/rules-and-regulations", "IJRU"),
+      X("114 年全國民俗運動匯演 跳繩活動章程（中文 PDF）", "採中華民國民俗體育運動協會規則", "https://cses.chc.edu.tw/storage/074601/posts/2109/files/114%E5%B9%B4%E6%B0%91%E4%BF%97%E9%AB%94%E8%82%B2%E8%B7%B3%E7%B9%A9%E6%AF%94%E8%B3%BD%E7%AB%A0%E7%A8%8B.pdf", "運動部全民運動署"),
+      X("IJRU Competition Manual 5.0.0（英文 PDF）", "國際賽項目與時間", "https://archive.ijru.sport/ijru/rule-books/5.0.0/%5B5.0.0%5D%20IJRU%20Rule%20Book%20-%20Competition%20Manual.pdf", "IJRU"),
     ]},
     jianqiu: { ic: "🪶", name: "毽球", docs: [
-      X("毽球介紹（維基百科）", "台灣查不到協會公告的毽球規則全文；國內比賽依各賽會規程", "https://zh.wikipedia.org/wiki/毽球", "維基百科"),
+      X("踢毽比賽規則（2023，含隔網踢毽賽，中文 PDF）", "協會公告規則", "https://custom.nutn.edu.tw/upload/rule/2024091308353052.pdf", "中華民國民俗體育運動協會"),
+      X("115 年全國會長盃毽球錦標賽規程（中文 PDF）", "三人制與五人制的賽制", "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1778045940137.pdf", "中華民國毽球協會"),
     ]},
     cupstacking: { ic: "🥤", name: "競技疊杯", docs: [
       X("WSSA Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://www.thewssa.com/rules", "WSSA"),
     ]},
     lifesaving: { ic: "🛟", name: "水上救生", docs: [
-      X("ILS Competition Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://www.ilsf.org/sport/rulebook/", "ILS"),
+      X("ILS 2025 年版游泳池競賽規則（中文 PDF）", "國際救生總會公布的中文版", "https://www.ilsf.org/wp-content/uploads/2025/08/ILS2025%E5%B9%B4%E7%89%88%E6%B8%B8%E6%B3%B3%E6%B1%A0%E7%AB%B6%E8%B3%BD%E8%A6%8F%E5%89%87-PDF.pdf", "ILS"),
+      X("ILS 2021 競賽規則（中文 PDF，含沙灘項目）", "中華民國水上救生協會發行", "https://ilsf.org/wp-content/uploads/2021/05/2021Rules-and-RegulationsChinese.pdf", "中華民國水上救生協會"),
     ]},
     finswimming: { ic: "🤿", name: "蹼泳", docs: [
-      X("CMAS Finswimming Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://www.cmas.org/finswimming", "CMAS"),
+      X("CMAS Finswimming Rules 2025（英文 PDF）", "台灣查不到協會公告的中文規則；依國際總會規則", "https://koe.org.gr/uploads/docs/807225-cmas-finswimming-rulesv202502en-493e2.pdf", "CMAS"),
     ]},
     canoepolo: { ic: "🛶", name: "輕艇水球", docs: [
-      X("ICF Canoe Polo Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://www.canoeicf.com/rules", "ICF"),
+      X("ICF Canoe Polo Rules 2025（英文 PDF）", "輕艇協會規程指定採 ICF 最新規則；查不到中文版", "https://cdn.paddleworldwide.com/media/2025_icf_competition_rules_canoe_polo_-_final.pdf", "ICF"),
     ]},
     inlinehockey: { ic: "🏒", name: "直排輪曲棍球", docs: [
-      X("World Skate Inline Hockey Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://www.worldskate.org/inline-hockey.html", "World Skate"),
+      X("World Skate Inline Hockey Rulebook 2027（英文）", "滑輪溜冰協會規程採 World Skate 規則；查不到中文版", "https://www.worldskate.org/inline-hockey/about/regulations.html", "World Skate"),
     ]},
     cheerleading: { ic: "📣", name: "啦啦隊", docs: [
-      X("ICU Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://cheerunion.org/", "ICU"),
+      X("2026 競技啦啦隊規則（中文）", "協會公告的比賽規定、安全規則與評分標準", "https://www.ctca-cheer.org.tw/運動規則", "中華民國台灣競技啦啦隊協會"),
     ]},
     aerobic: { ic: "🤸", name: "有氧體操", docs: [
-      X("FIG Aerobic Gymnastics Code of Points（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://www.gymnastics.sport/site/rules/", "FIG"),
+      X("FIG 有氧體操評分規則 2025–2028（英文）", "體操協會賽事採 FIG 規則；查不到中文版", "https://www.fig-aerobic.com/Rules_a1253.html", "FIG"),
     ]},
     bodybuilding: { ic: "💪", name: "健美", docs: [
-      X("IFBB Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://ifbb.com/rules/", "IFBB"),
+      X("IFBB 男子健美規則 2026（英文 PDF）", "台灣查不到協會公告的中文規則；依國際總會規則", "https://ifbb.com/wp-content/uploads/2025/07/Mens-Bodybuilding-Rules-2026-1.pdf", "IFBB"),
     ]},
     orienteering: { ic: "🧭", name: "定向越野", docs: [
-      X("IOF Competition Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://orienteering.sport/iof/rules/", "IOF"),
+      X("IOF 徒步定向規則 2024（英文 PDF）", "台灣查不到協會公告的中文規則；依國際總會規則", "https://orienteering.sport/wp-content/uploads/2024/05/iof-rules-2024-v1.12.pdf", "IOF"),
     ]},
     darts: { ic: "🎯", name: "飛鏢", docs: [
-      X("WDF Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://www.dartswdf.com/rules", "WDF"),
+      X("WDF Playing and Tournament Rules（英文 PDF）", "台灣查不到協會公告的中文規則；依國際總會規則", "https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf", "WDF"),
     ]},
     petanque: { ic: "⚪", name: "法式滾球", docs: [
-      X("FIPJP 官方規則（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://www.fipjp.org/", "FIPJP"),
+      X("FIPJP 官方規則（英文 PDF）", "滾球協會網站有中文規則專區，本頁依英文版對照", "https://petanque.ee/wp-content/uploads/2024/09/Rahvusvahelised-reeglid.pdf", "FIPJP"),
+      X("法式滾球規則專區（中文）", "協會網站", "https://petanquetpe.blogspot.com/search/label/%E6%B3%95%E5%BC%8F%E6%BB%BE%E7%90%83%E8%A6%8F%E5%89%87", "中華民國滾球協會"),
     ]},
     canoeSlalom: { ic: "🛶", name: "激流輕艇", docs: [
       X("ICF Canoe Slalom Competition Rules（英文）", "台灣查不到協會公告的中文規則；依國際輕艇總會激流與輕艇越野規則", "https://www.canoeicf.com/rules", "國際輕艇總會 ICF"),

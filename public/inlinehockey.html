@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>直排輪曲棍球裁判判決訓練器</title>
-<meta name="description" content="依世界滑輪運動總會（World Skate）直排輪曲棍球規則">
+<meta name="description" content="依世界滑輪運動總會（World Skate）2027 直排輪曲棍球規則書">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="直排輪曲棍球裁判判決訓練器">
-<meta property="og:description" content="依世界滑輪運動總會（World Skate）直排輪曲棍球規則">
+<meta property="og:description" content="依世界滑輪運動總會（World Skate）2027 直排輪曲棍球規則書">
 <meta property="og:url" content="https://sport-trainer.pages.dev/inlinehockey.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🏒</text></svg></div>
     <div style="flex:1">
       <h1>直排輪曲棍球裁判判決訓練器</h1>
-      <p class="sub">依世界滑輪運動總會（World Skate）直排輪曲棍球規則</p>
+      <p class="sub">依世界滑輪運動總會（World Skate）2027 直排輪曲棍球規則書</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依世界滑輪運動總會（World Skate）直排輪曲棍球規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">直排輪曲棍球規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.worldskate.org/inline-hockey.html"><b>World Skate Inline Hockey Rules（英文）</b><span>World Skate</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.worldskate.org/inline-hockey/about/regulations.html"><b>World Skate Inline Hockey Rulebook 2027（英文）</b><span>World Skate</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 直排輪曲棍球內容包（依世界滑輪運動總會（World Skate）直排輪曲棍球規則重點，自行改寫） ===================== */
+/* ===================== 直排輪曲棍球內容包（依世界滑輪運動總會（World Skate）2027 直排輪曲棍球規則書，自行改寫） ===================== */
 const AL={"gen": "比賽與球員", "pen": "犯規與處罰"};
 const SPORT={
   id:"inlinehockey", name:"直排輪曲棍球", storeKey:"refTrainer:inlinehockey:",
-  title:"直排輪曲棍球裁判判決訓練器", sub:"依世界滑輪運動總會（World Skate）直排輪曲棍球規則",
+  title:"直排輪曲棍球裁判判決訓練器", sub:"依世界滑輪運動總會（World Skate）2027 直排輪曲棍球規則書",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -204,14 +204,17 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("比賽與球員",["gen"],"直排輪曲棍球每隊場上幾人？",["4 名場上球員＋1 名守門員", "5＋1", "6＋1", "3＋1"],"直排輪曲棍球場上 4 人加守門員。"),
- q("比賽與球員",["gen"],"直排輪曲棍球有越位規定嗎？",["沒有", "有，和冰球一樣", "只有藍線越位", "只有決賽有"],"直排輪曲棍球沒有越位，也沒有死球（Icing）。"),
- q("比賽與球員",["gen"],"選手用身體把對手撞向圍板。判決？",["犯規，不准身體衝撞", "合法", "只在中區合法", "警告"],"直排輪曲棍球禁止身體衝撞。"),
- q("犯規與處罰",["pen"],"選手被判小罰（Minor）。要坐幾分鐘？",["2 分鐘", "5 分鐘", "10 分鐘", "1 分鐘"],"小罰 2 分鐘、大罰 5 分鐘。"),
- q("犯規與處罰",["pen"],"選手持桿高於肩膀揮到對手。判決？",["高桿犯規，判罰", "合法", "警告", "對方得分"],"高桿屬犯規。"),
+ q("比賽與球員",["gen"],"直排輪曲棍球每隊場上最多幾人？",["4 名場上球員＋1 名守門員", "5＋1", "6＋1", "3＋1"],"場上最多 4 名場上球員加 1 名守門員。"),
+ q("比賽與球員",["gen"],"國際賽的比賽時間？",["上下半場各 20 分鐘", "三節各 20 分鐘", "四節各 10 分鐘", "上下半場各 45 分鐘"],"兩個半場各 20 分鐘，中場休息 5 分鐘。"),
+ q("比賽與球員",["gen"],"球隊在自己守區抱球拖延、不往前推進，這是該半場第二次。判決？",["小罰", "只爭球", "罰球", "沒有處罰"],"第一次爭球，同一半場第二次判小罰。"),
+ q("犯規與處罰",["pen"],"選手被判小罰（Minor）。要坐多久？",["90 秒", "2 分鐘", "5 分鐘", "10 分鐘"],"直排輪曲棍球小罰是 90 秒，和冰球的 2 分鐘不同。"),
+ q("犯規與處罰",["pen"],"選手被判大罰（Major）。要坐多久？",["4 分鐘", "5 分鐘", "2 分鐘", "10 分鐘"],"大罰 4 分鐘，和冰球的 5 分鐘不同。"),
+ q("犯規與處罰",["pen"],"選手跑起來衝撞對手（Charging）。判決？",["判罰", "合法", "只在中區合法", "由對方決定"],"衝撞依程度判小罰、大罰，或大罰加驅逐出場。"),
+ q("犯規與處罰",["pen"],"選手把球桿的桿刃舉得比肩膀高。判決？",["高桿，不允許", "合法", "只有守門員不行", "對方得分"],"桿刃不能舉高過正常肩膀高度。"),
+ q("犯規與處罰",["pen"],"選手伸手拉住對手的球衣。判決？",["抓人（Holding），判罰", "合法", "重新爭球就好", "只在攻區犯規"],"用手、腳、球桿或任何方式抓住對手都是 Holding。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"gen": {"t": "比賽與球員", "s": ["每隊場上 4 名場上球員＋1 名守門員。", "沒有越位、沒有死球（Icing）規定。", "不准身體衝撞（Body checking）。"]}, "pen": {"t": "犯規與處罰", "s": ["小罰（Minor）2 分鐘；大罰（Major）5 分鐘。", "高桿、絆人、勾人、推擠衝撞等判罰；明顯得分機會被犯規可判罰球。"]}};
+const RULES={"gen": {"t": "比賽與球員", "s": ["每隊場上最多 4 名場上球員＋1 名守門員。", "國際賽上下半場各 20 分鐘，中場休息 5 分鐘。國內賽依規程，例如國中 15 分鐘、國小 10 分鐘。", "規則書沒有越位和死球（Icing）條文，但在自己守區控球時要持續往前推進，第一次違反爭球，同一半場第二次小罰。"]}, "pen": {"t": "犯規與處罰", "s": ["小罰（Minor）90 秒；大罰（Major）4 分鐘；不當行為（Misconduct）10 分鐘；全場驅逐（Match）4 分鐘。", "衝撞（Charging）、把人撞上圍板（Boarding）、從背後衝撞、勾人、抓人、阻擋沒有球的對手：判罰。", "球桿的桿刃不能舉高過肩。", "從背後犯規、剝奪持球者在攻區的合理得分機會：可判罰球。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

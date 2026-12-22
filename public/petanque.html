@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>法式滾球裁判判決訓練器</title>
-<meta name="description" content="依國際法式滾球總會（FIPJP）規則">
+<meta name="description" content="依國際法式滾球總會（FIPJP）規則（2020 年 12 月版）">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="法式滾球裁判判決訓練器">
-<meta property="og:description" content="依國際法式滾球總會（FIPJP）規則">
+<meta property="og:description" content="依國際法式滾球總會（FIPJP）規則（2020 年 12 月版）">
 <meta property="og:url" content="https://sport-trainer.pages.dev/petanque.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">⚪</text></svg></div>
     <div style="flex:1">
       <h1>法式滾球裁判判決訓練器</h1>
-      <p class="sub">依國際法式滾球總會（FIPJP）規則</p>
+      <p class="sub">依國際法式滾球總會（FIPJP）規則（2020 年 12 月版）</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際法式滾球總會（FIPJP）規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">法式滾球規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.fipjp.org/"><b>FIPJP 官方規則（英文）</b><span>FIPJP</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://petanque.ee/wp-content/uploads/2024/09/Rahvusvahelised-reeglid.pdf"><b>FIPJP 官方規則（英文 PDF）</b><span>FIPJP</span></a><a class="doc" href="https://petanquetpe.blogspot.com/search/label/%E6%B3%95%E5%BC%8F%E6%BB%BE%E7%90%83%E8%A6%8F%E5%89%87"><b>法式滾球規則專區（中文）</b><span>中華民國滾球協會</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 法式滾球內容包（依國際法式滾球總會（FIPJP）規則重點，自行改寫） ===================== */
-const AL={"gen": "比賽與器材", "throw": "投擲與計分"};
+/* ===================== 法式滾球內容包（依國際法式滾球總會（FIPJP）規則（2020 年 12 月版），自行改寫） ===================== */
+const AL={"gen": "比賽與器材", "throw": "投擲與計分", "pen": "罰則"};
 const SPORT={
   id:"petanque", name:"法式滾球", storeKey:"refTrainer:petanque:",
-  title:"法式滾球裁判判決訓練器", sub:"依國際法式滾球總會（FIPJP）規則",
+  title:"法式滾球裁判判決訓練器", sub:"依國際法式滾球總會（FIPJP）規則（2020 年 12 月版）",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -205,13 +205,15 @@ const SPORT={
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
  q("比賽與器材",["gen"],"法式滾球三人賽每人有幾顆球？",["2 顆", "3 顆", "4 顆", "1 顆"],"三人賽每人 2 顆；單人、雙人每人 3 顆。"),
- q("比賽與器材",["gen"],"比賽先得幾分獲勝？",["13 分", "21 分", "11 分", "15 分"],"先得 13 分者勝。"),
- q("投擲與計分",["throw"],"選手投擲時，球還沒落地，一腳就踏出投擲圈。判決？",["犯規", "合法", "重投", "對方加 1 分"],"球落地前雙腳須留在投擲圈內。"),
- q("投擲與計分",["throw"],"目標小球（Jack）要拋多遠？",["6 到 10 公尺", "2 到 5 公尺", "10 到 15 公尺", "不限"],"小球須拋到 6–10 公尺之間。"),
- q("投擲與計分",["throw"],"一局結束，A 隊有 2 顆球都比 B 隊最近的球更靠近小球。A 隊得幾分？",["2 分", "1 分", "3 分", "0 分"],"比對方最近球更近的球有幾顆，就得幾分。"),
+ q("比賽與器材",["gen"],"比賽先得幾分獲勝？",["13 分", "21 分", "7 分", "15 分"],"先得 13 分者勝；聯賽與資格賽可打到 11 分。"),
+ q("投擲與計分",["throw"],"選手投擲時，球還沒落地，一腳就踏出投擲圈。判決？",["犯規", "合法", "重投", "對方加 1 分"],"球落地前雙腳須完全留在投擲圈內。"),
+ q("投擲與計分",["throw"],"成年組的目標小球（Jack）要拋多遠？",["6 到 10 公尺", "2 到 5 公尺", "10 到 15 公尺", "不限"],"小球須拋到 6–10 公尺之間。"),
+ q("投擲與計分",["throw"],"每位球員有多少時間投出一顆球？",["1 分鐘", "10 秒", "3 分鐘", "不限"],"每人最多 1 分鐘。"),
+ q("投擲與計分",["throw"],"一局結束，A 隊有 2 顆球都比 B 隊最近的球更靠近小球。A 隊得幾分？",["2 分", "1 分", "3 分", "0 分"],"比對方最近的球更近的有幾顆，就得幾分。"),
+ q("投擲與計分",["pen"],"裁判出示橘牌。代表什麼？",["取消一顆球", "警告", "球員離場", "比賽結束"],"黃牌警告、橘牌取消一顆球、紅牌球員離場。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"gen": {"t": "比賽與器材", "s": ["單人、雙人每人 3 顆球；三人每人 2 顆球。", "先得 13 分的隊伍勝。"]}, "throw": {"t": "投擲與計分", "s": ["投擲圈直徑 35–50 公分，投擲時雙腳須在圈內，球落地前不得離開。", "目標小球（Jack）須拋到 6–10 公尺遠。", "每局結束時，一隊有幾顆球比對方最近的球更靠近目標球，就得幾分。", "每次投擲有 1 分鐘時間限制。"]}};
+const RULES={"gen": {"t": "比賽與器材", "s": ["三人賽每人 2 顆球；單人、雙人每人 3 顆球。", "先得 13 分的隊伍勝；聯賽與資格賽可以打到 11 分。"]}, "throw": {"t": "投擲與計分", "s": ["畫的投擲圈直徑 35–50 公分，預製圈內徑 50 公分；雙腳須完全在圈內，球落地前不得離開或踩線。", "目標小球（Jack）青少年與成年組須拋到 6–10 公尺。", "每人有 1 分鐘投球。", "每局結束時，一隊有幾顆球比對方最近的球更靠近小球，就得幾分。"]}, "pen": {"t": "罰則", "s": ["警告（黃牌）、取消一顆球（橘牌）、球員離場（紅牌），嚴重時全隊失格。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

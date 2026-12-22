@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>毽球裁判判決訓練器</title>
-<meta name="description" content="依國內毽球比賽常用規則（亞洲毽球聯合會規則）規則">
+<meta name="description" content="依中華民國民俗體育運動協會網毽賽規則（2023）與毽球協會 115 年會長盃規程">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="毽球裁判判決訓練器">
-<meta property="og:description" content="依國內毽球比賽常用規則（亞洲毽球聯合會規則）規則">
+<meta property="og:description" content="依中華民國民俗體育運動協會網毽賽規則（2023）與毽球協會 115 年會長盃規程">
 <meta property="og:url" content="https://sport-trainer.pages.dev/jianqiu.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🪶</text></svg></div>
     <div style="flex:1">
       <h1>毽球裁判判決訓練器</h1>
-      <p class="sub">依國內毽球比賽常用規則（亞洲毽球聯合會規則）規則</p>
+      <p class="sub">依中華民國民俗體育運動協會網毽賽規則（2023）與毽球協會 115 年會長盃規程</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國內毽球比賽常用規則（亞洲毽球聯合會規則）規則重點整理；國內賽事另依各協會與賽會規程。各地賽會的網高、局數可能不同。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。各地賽會的網高、局數可能不同。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">毽球規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://zh.wikipedia.org/wiki/毽球"><b>毽球介紹（維基百科）</b><span>維基百科</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://custom.nutn.edu.tw/upload/rule/2024091308353052.pdf"><b>踢毽比賽規則（2023，含隔網踢毽賽，中文 PDF）</b><span>中華民國民俗體育運動協會</span></a><a class="doc" href="https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1778045940137.pdf"><b>115 年全國會長盃毽球錦標賽規程（中文 PDF）</b><span>中華民國毽球協會</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 毽球內容包（依國內毽球比賽常用規則（亞洲毽球聯合會規則）規則重點，自行改寫） ===================== */
-const AL={"court": "比賽與場地", "touch": "觸球規定", "score": "計分"};
+/* ===================== 毽球內容包（依中華民國民俗體育運動協會網毽賽規則（2023）與毽球協會 115 年會長盃規程，自行改寫） ===================== */
+const AL={"court": "比賽與場地", "touch": "網毽賽觸毽規定", "score": "計分"};
 const SPORT={
   id:"jianqiu", name:"毽球", storeKey:"refTrainer:jianqiu:",
-  title:"毽球裁判判決訓練器", sub:"依國內毽球比賽常用規則（亞洲毽球聯合會規則）規則",
+  title:"毽球裁判判決訓練器", sub:"依中華民國民俗體育運動協會網毽賽規則（2023）與毽球協會 115 年會長盃規程",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -204,16 +204,19 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("比賽與場地",["court"],"三人毽球每隊上場幾人？",["3 人", "2 人", "6 人", "4 人"],"三人賽每隊 3 人。"),
- q("比賽與場地",["court"],"男子毽球的球網高度？",["1.60 公尺", "2.43 公尺", "1.55 公尺", "1.20 公尺"],"男子網高 1.60 公尺、女子 1.50 公尺。"),
- q("觸球規定",["touch"],"球員用手把毽球撥過網。判決？",["犯規，不能用手或手臂觸球", "合法", "重發", "警告"],"毽球不得用手或手臂觸球。"),
- q("觸球規定",["touch"],"同一位球員連續踢了 3 次才傳給隊友。判決？",["犯規，每人連續最多 2 次", "合法", "重發", "警告"],"每位球員連續最多觸球 2 次。"),
- q("觸球規定",["touch"],"全隊總共踢了 5 次才過網。判決？",["犯規，全隊最多 4 次", "合法", "重發", "對方重發"],"一隊最多觸球 4 次就要過網。"),
- q("觸球規定",["touch"],"球員用頭把球頂過網。判決？",["合法", "犯規", "重發", "只有發球時合法"],"除手和手臂外，身體各部位都可以觸球。"),
- q("計分",["score"],"毽球一局打到幾分？",["21 分（20 平後須領先 2 分）", "15 分", "25 分", "11 分"],"每局 21 分，三局兩勝。"),
+ q("比賽與場地",["court"],"網毽賽的網高？",["155 公分", "243 公分", "120 公分", "180 公分"],"民俗體育運動協會網毽賽網高 155 公分。"),
+ q("比賽與場地",["court"],"115 年全國會長盃的「國際毽球」項目，一隊同時上場幾人？",["3 人", "2 人", "6 人", "5 人"],"國際毽球採三人制；台灣毽球是五人制。"),
+ q("觸球規定",["touch"],"網毽賽中，球員用手把毽撥過網。判決？",["犯規", "合法", "重發", "警告"],"不得用手部擊毽。"),
+ q("觸球規定",["touch"],"網毽賽中，球員用頭把毽頂過網。判決？",["犯規，頭頸部不能碰毽", "合法", "重發", "只有發毽時合法"],"民俗體育運動協會規則禁止用手部或頭頸部擊毽。"),
+ q("觸球規定",["touch"],"網毽雙人賽，同一位球員連續踢了 3 次才傳給隊友。判決？",["犯規，每人最多連續 2 次", "合法", "重發", "警告"],"每名隊員最多連續擊毽 2 次。"),
+ q("觸球規定",["touch"],"網毽雙人賽，一隊踢了 4 次才過網。判決？",["犯規，雙人賽最多 3 次", "合法", "重發", "對方重發"],"雙人賽 3 次內要過網，個人賽 2 次內。"),
+ q("觸球規定",["touch"],"網毽賽進行中，球員的肩膀碰到網。判決？",["失 1 分", "沒關係", "重發", "警告"],"比賽中身體任何部位觸網即失 1 分。"),
+ q("觸球規定",["touch"],"網毽賽中，毽擦到網，從兩根網柱之間落到對方場內。判決？",["合法，繼續比賽", "犯規", "重發", "失 1 分"],"觸網毽從兩網柱之間過網是合法的。"),
+ q("計分",["score"],"網毽賽一局打到幾分？",["11 分，須領先 2 分，最高 15 分", "21 分", "25 分", "7 分"],"每局 11 分，10 比 10 後須領先 2 分，最高到 15 分。"),
+ q("計分",["score"],"網毽賽決勝局，什麼時候交換場區？",["一方先得 6 分時", "一方先得 11 分時", "不交換", "每 5 分鐘"],"決勝局一方先得 6 分時交換，比分不變。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"court": {"t": "比賽與場地", "s": ["三人賽每隊 3 人，另有單打、雙打。", "球網高度：男子 1.60 公尺、女子 1.50 公尺。"]}, "touch": {"t": "觸球規定", "s": ["不得用手或手臂觸球，可用腳、腿、身體、頭。", "每位球員連續最多觸球 2 次；全隊最多 4 次就要過網。", "發球要用腳將球直接踢過網。"]}, "score": {"t": "計分", "s": ["每球得分制，每局 21 分，三局兩勝。", "20 平後須領先 2 分。"]}};
+const RULES={"court": {"t": "比賽與場地", "s": ["網毽賽（民俗體育運動協會）：個人賽每隊 1 人、雙人賽每隊 2 人，網高 155 公分。", "會長盃（毽球協會）：國際毽球三人制，採國際毽球聯合會規則；台灣毽球五人制，採協會民國 105 年規則。"]}, "touch": {"t": "網毽賽觸毽規定", "s": ["不能用手部或頭頸部碰毽。", "個人賽最多 2 次內過網，雙人賽最多 3 次內過網；每人最多連續擊毽 2 次。", "身體任何部位碰到網：失 1 分。不能在對方場區上方擊毽。", "毽碰到網，但從兩根網柱之間過網：合法。", "裁判鳴哨後 5 秒內要發出。"]}, "score": {"t": "計分", "s": ["網毽賽每球得分制，每局 11 分，須領先 2 分，最高到 15 分；三局兩勝。", "網毽賽決勝局有一方先得 6 分時交換場區；每局每隊可暫停 2 次，每次 30 秒。", "會長盃三人制、五人制都是三局兩勝，依隊數採每局 15 分或 21 分。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

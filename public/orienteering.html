@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>定向越野裁判判決訓練器</title>
-<meta name="description" content="依國際定向越野總會（IOF）規則">
+<meta name="description" content="依國際定向越野總會（IOF）2024 徒步定向規則">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="定向越野裁判判決訓練器">
-<meta property="og:description" content="依國際定向越野總會（IOF）規則">
+<meta property="og:description" content="依國際定向越野總會（IOF）2024 徒步定向規則">
 <meta property="og:url" content="https://sport-trainer.pages.dev/orienteering.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🧭</text></svg></div>
     <div style="flex:1">
       <h1>定向越野裁判判決訓練器</h1>
-      <p class="sub">依國際定向越野總會（IOF）規則</p>
+      <p class="sub">依國際定向越野總會（IOF）2024 徒步定向規則</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際定向越野總會（IOF）規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">定向越野規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://orienteering.sport/iof/rules/"><b>IOF Competition Rules（英文）</b><span>IOF</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://orienteering.sport/wp-content/uploads/2024/05/iof-rules-2024-v1.12.pdf"><b>IOF 徒步定向規則 2024（英文 PDF）</b><span>IOF</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 定向越野內容包（依國際定向越野總會（IOF）規則重點，自行改寫） ===================== */
+/* ===================== 定向越野內容包（依國際定向越野總會（IOF）2024 徒步定向規則，自行改寫） ===================== */
 const AL={"map": "器材與地圖", "rule": "比賽規定"};
 const SPORT={
   id:"orienteering", name:"定向越野", storeKey:"refTrainer:orienteering:",
-  title:"定向越野裁判判決訓練器", sub:"依國際定向越野總會（IOF）規則",
+  title:"定向越野裁判判決訓練器", sub:"依國際定向越野總會（IOF）2024 徒步定向規則",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -204,15 +204,16 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("器材與地圖",["map"],"定向越野的檢查點旗標是什麼顏色？",["橘白相間", "紅黃相間", "全綠色", "藍白相間"],"檢查點旗標為橘白相間。"),
- q("器材與地圖",["map"],"比賽中選手用手機 GPS 導航找點。判決？",["違規，失格", "合法", "只要不打電話就合法", "警告"],"定向越野只能用地圖與指北針，不得使用 GPS 導航。"),
- q("器材與地圖",["map"],"短距離（Sprint）賽的地圖比例常見是？",["1:4000", "1:50000", "1:15000", "1:100000"],"短距離賽常用 1:4000（或 1:3000）。"),
- q("比賽規定",["rule"],"選手漏打了第 5 個檢查點，其他都打到。結果？",["失格（Mispunch）", "扣 1 分", "加時 5 分鐘", "有效"],"漏打檢查點即失格。"),
- q("比賽規定",["rule"],"選手為了抄近路穿過地圖上標示的禁區。結果？",["失格", "有效", "警告", "加時"],"進入禁區失格。"),
- q("比賽規定",["rule"],"一般賽中，選手先跑第 4 點再跑第 3 點。結果？",["失格（須依順序）", "有效", "扣時", "警告"],"一般賽須依規定順序通過檢查點。"),
+ q("器材與地圖",["map"],"定向越野的檢查點旗標是什麼顏色？",["橘白", "紅黃", "全綠色", "藍白"],"旗標每一面都是一半白、一半橘。"),
+ q("器材與地圖",["map"],"選手戴著 GPS 手錶，並用它導航找點。判決？",["違規，GPS 不能用來導航", "合法", "只要不打電話就合法", "只有決賽違規"],"GPS 設備可以攜帶，但不能用於導航或通訊。"),
+ q("器材與地圖",["map"],"短距離（Sprint）賽的地圖比例？",["1:4000", "1:50000", "1:15000", "1:100000"],"短距離賽 1:4000。"),
+ q("器材與地圖",["map"],"長距離賽的地圖比例？",["1:15000", "1:4000", "1:50000", "1:2000"],"長距離賽 1:15000，中距離與接力 1:10000。"),
+ q("比賽規定",["rule"],"選手漏打了第 5 個檢查點，其他都打到。結果？",["不列名次", "扣 1 分", "加時 5 分鐘", "有效"],"漏掉檢查點就不列名次。"),
+ q("比賽規定",["rule"],"選手為了抄近路穿過地圖上標示的禁區。判決？",["違規，禁區不可進入", "有效", "只要不受傷就有效", "加時 1 分鐘"],"選手不可進入、沿著或穿越禁區。"),
+ q("比賽規定",["rule"],"有指定順序的比賽，選手先跑第 4 點再跑第 3 點。結果？",["不列名次", "有效", "扣 1 分", "加時"],"順序錯誤就不列名次。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"map": {"t": "器材與地圖", "s": ["檢查點以橘白相間的旗標標示，用電子指卡打卡。", "一般徒步賽地圖比例 1:15000 或 1:10000；短距離（Sprint）1:4000。", "可以用指北針，不得用 GPS 導航。"]}, "rule": {"t": "比賽規定", "s": ["一般賽（Classic）須依地圖上的順序到每個檢查點。", "漏打或打錯檢查點（Mispunch）：失格。", "進入地圖標示的禁區：失格。"]}};
+const RULES={"map": {"t": "器材與地圖", "s": ["檢查點旗標由三面方形組成，每面一半白、一半橘。", "地圖比例：長距離 1:15000；中距離與接力 1:10000；短距離（Sprint）1:4000。", "GPS 手錶可以戴，但不能用來導航或通訊；主辦單位也可以禁止。", "從隔離區到終點，沒有主辦單位同意不能帶可以收發資訊的通訊設備。"]}, "rule": {"t": "比賽規定", "s": ["有指定順序的路線，要依順序到每個檢查點。", "漏掉檢查點、順序錯誤或遺失指卡：不列名次。", "不可進入、沿著或穿越地圖上標示的禁區。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

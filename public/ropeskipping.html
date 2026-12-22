@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>跳繩裁判判決訓練器</title>
-<meta name="description" content="依國際跳繩聯盟（IJRU）規則">
+<meta name="description" content="依 114 年全國民俗運動匯演跳繩章程（採民俗體育運動協會規則）；國際項目依 IJRU">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="跳繩裁判判決訓練器">
-<meta property="og:description" content="依國際跳繩聯盟（IJRU）規則">
+<meta property="og:description" content="依 114 年全國民俗運動匯演跳繩章程（採民俗體育運動協會規則）；國際項目依 IJRU">
 <meta property="og:url" content="https://sport-trainer.pages.dev/ropeskipping.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🪢</text></svg></div>
     <div style="flex:1">
       <h1>跳繩裁判判決訓練器</h1>
-      <p class="sub">依國際跳繩聯盟（IJRU）規則</p>
+      <p class="sub">依 114 年全國民俗運動匯演跳繩章程（採民俗體育運動協會規則）；國際項目依 IJRU</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際跳繩聯盟（IJRU）規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">跳繩規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://ijru.sport/rules-and-regulations"><b>IJRU Competition Manual（英文）</b><span>IJRU</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://cses.chc.edu.tw/storage/074601/posts/2109/files/114%E5%B9%B4%E6%B0%91%E4%BF%97%E9%AB%94%E8%82%B2%E8%B7%B3%E7%B9%A9%E6%AF%94%E8%B3%BD%E7%AB%A0%E7%A8%8B.pdf"><b>114 年全國民俗運動匯演 跳繩活動章程（中文 PDF）</b><span>運動部全民運動署</span></a><a class="doc" href="https://archive.ijru.sport/ijru/rule-books/5.0.0/%5B5.0.0%5D%20IJRU%20Rule%20Book%20-%20Competition%20Manual.pdf"><b>IJRU Competition Manual 5.0.0（英文 PDF）</b><span>IJRU</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 跳繩內容包（依國際跳繩聯盟（IJRU）規則重點，自行改寫） ===================== */
-const AL={"spd": "速度與耐力", "fs": "花式", "evt": "比賽項目"};
+/* ===================== 跳繩內容包（依 114 年全國民俗運動匯演跳繩章程（採民俗體育運動協會規則）；國際項目依 IJRU，自行改寫） ===================== */
+const AL={"spd": "競速（計次）", "fs": "花式", "evt": "國際項目"};
 const SPORT={
   id:"ropeskipping", name:"跳繩", storeKey:"refTrainer:ropeskipping:",
-  title:"跳繩裁判判決訓練器", sub:"依國際跳繩聯盟（IJRU）規則",
+  title:"跳繩裁判判決訓練器", sub:"依 114 年全國民俗運動匯演跳繩章程（採民俗體育運動協會規則）；國際項目依 IJRU",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -204,16 +204,18 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("速度與耐力",["spd"],"30 秒速度賽，計次裁判怎麼數？",["只數右腳著地次數", "兩腳都數", "數繩子經過頭頂次數", "看電子計數器"],"速度賽通常只計右腳著地次數。"),
- q("速度與耐力",["spd"],"選手在開始訊號響起前就開始跳。判決？",["搶跑，依規定罰次或扣分", "有效", "重新開始不處罰", "取消資格"],"訊號前開始屬搶跑，依規定處罰。"),
- q("速度與耐力",["spd"],"耐力賽的常見時間？",["3 分鐘", "30 秒", "10 分鐘", "1 分鐘"],"耐力賽常見 3 分鐘。"),
- q("速度與耐力",["spd"],"速度賽中選手被繩子絆到停了一下。怎麼處理？",["不計那一下，繼續跳、繼續計次", "重新開始", "取消成績", "扣 10 次"],"速度賽失誤只會少計次數，選手可繼續跳。"),
- q("花式",["fs"],"花式跳繩怎麼評分？",["難度、表現、必要動作", "只看次數", "只看時間", "只看服裝"],"花式由難度、表現、必要動作評分。"),
- q("花式",["fs"],"花式套路中繩子絆到腳、動作中斷。結果？",["失誤扣分", "不影響", "重跳", "取消資格"],"失誤會扣分。"),
- q("比賽進行",["evt"],"交互繩（Double Dutch）是什麼？",["兩人搖兩條繩，一人在中間跳", "一人跳兩條繩", "兩人跳一條繩", "四人接力"],"交互繩是兩名搖繩者轉兩條繩，跳繩者在中間跳。"),
+ q("速度與耐力",["spd"],"國內賽 30 秒跑步跳，計次裁判怎麼數？",["只數右腳過繩的次數", "兩腳都數", "數繩子經過頭頂的次數", "看選手自己報數"],"跑步跳只計右腳連續過繩的累計次數。"),
+ q("速度與耐力",["spd"],"競速賽中選手踩到繩子，繩子停了。怎麼處理？",["那一次不計，重新起跳、次數累加", "從 0 重新計算", "取消成績", "扣 10 次"],"踩繩、勾繩那一次不計，選手可以重新起跳並累加。"),
+ q("速度與耐力",["spd"],"國內賽個人二迴旋的比賽時間？",["30 秒", "1 分鐘", "3 分鐘", "10 秒"],"個人二迴旋 30 秒。"),
+ q("速度與耐力",["spd"],"IJRU 國際賽的單人耐力賽時間？",["3 分鐘", "30 秒", "10 分鐘", "1 分鐘"],"單人速度耐力賽 180 秒。"),
+ q("速度與耐力",["spd"],"IJRU 國際賽，選手的繩子在開始訊號前就開始轉。判決？",["搶跑，成績會被扣次", "有效", "重新開始不處罰", "取消資格"],"訊號前繩子開始轉就是搶跑，過半數裁判同意即扣次。"),
+ q("花式",["fs"],"國內賽花式跳繩的配分？",["技術 30、藝術 30、實作 40", "技術 50、藝術 50", "只看次數", "技術 100"],"總分 100：技術 30、藝術 30、實作 40。"),
+ q("花式",["fs"],"個人花式中繩子絆到腳、動作中斷一次。扣幾分？",["0.25 分", "1 分", "2 分", "5 分"],"個人與雙人花式每次失誤扣 0.25 分。"),
+ q("花式",["fs"],"個人花式的時間比規定少 3 秒。扣分嗎？",["不扣，5 秒內不扣分", "扣 2 分", "扣 5 分", "失格"],"超出或不足 5 秒內不扣分。"),
+ q("比賽進行",["evt"],"交互繩（Double Dutch）是什麼？",["兩人搖兩條繩，跳繩者在中間跳", "一人跳兩條繩", "兩人跳一條繩", "四人接力"],"交互繩由兩名搖繩者轉兩條繩。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"spd": {"t": "速度與耐力", "s": ["速度賽常見 30 秒單人速度；耐力賽 3 分鐘。", "計次裁判通常只計右腳著地（每跳一次右腳一次）。", "搶跑（訊號前就開始）、交棒過早：依規定扣次或罰。"]}, "fs": {"t": "花式", "s": ["由難度、表現、必要動作三方面評分。", "失誤（繩子絆到、中斷）扣分。", "有時間限制，超時或不足扣分。"]}, "evt": {"t": "比賽項目", "s": ["單人繩、雙人、交互繩（Double Dutch：兩條繩、兩人搖、一人跳）。"]}};
+const RULES={"spd": {"t": "競速（計次）", "s": ["個人跑步跳 30 秒：只計右腳過繩的次數，雙腳要輪流跳。", "個人二迴旋、3 人相繞繩 30 秒；開叉跳與團體競速 1 分鐘。", "踩繩或勾繩讓繩子停下，那一次不計；可以重新起跳，次數累加。", "IJRU 國際賽：單人速度 30 秒、單人耐力 3 分鐘；訊號前繩子就開始轉算搶跑，會扣次數。"]}, "fs": {"t": "花式", "s": ["總分 100 分：技術 30、藝術 30、實作 40。", "個人與雙人花式每次失誤扣 0.25 分；團體小失誤 0.25 分、大失誤 0.5 分。", "時間：個人 1 分 30 秒到 2 分鐘；雙人 2 分到 2 分 30 秒；團體 7 到 8 分鐘。", "超出或不足 5 秒內不扣分；個人與雙人 10 秒內扣 2 分、15 秒內扣 3 分。"]}, "evt": {"t": "國際項目", "s": ["交互繩（Double Dutch）：兩人搖兩條繩，跳繩者在中間跳。", "IJRU：身體任何部位碰到界線外的地面算出界，等於一次失誤。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

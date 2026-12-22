@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>啦啦隊裁判判決訓練器</title>
-<meta name="description" content="依國際啦啦隊總會（ICU）規則">
+<meta name="description" content="依中華民國台灣競技啦啦隊協會 2026 競技啦啦隊規則">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="啦啦隊裁判判決訓練器">
-<meta property="og:description" content="依國際啦啦隊總會（ICU）規則">
+<meta property="og:description" content="依中華民國台灣競技啦啦隊協會 2026 競技啦啦隊規則">
 <meta property="og:url" content="https://sport-trainer.pages.dev/cheerleading.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">📣</text></svg></div>
     <div style="flex:1">
       <h1>啦啦隊裁判判決訓練器</h1>
-      <p class="sub">依國際啦啦隊總會（ICU）規則</p>
+      <p class="sub">依中華民國台灣競技啦啦隊協會 2026 競技啦啦隊規則</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際啦啦隊總會（ICU）規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">啦啦隊規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://cheerunion.org/"><b>ICU Rules（英文）</b><span>ICU</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctca-cheer.org.tw/運動規則"><b>2026 競技啦啦隊規則（中文）</b><span>中華民國台灣競技啦啦隊協會</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 啦啦隊內容包（依國際啦啦隊總會（ICU）規則重點，自行改寫） ===================== */
-const AL={"evt": "項目", "score": "評分與扣分", "safe": "安全規定"};
+/* ===================== 啦啦隊內容包（依中華民國台灣競技啦啦隊協會 2026 競技啦啦隊規則，自行改寫） ===================== */
+const AL={"evt": "項目與時間", "score": "評分與扣分", "safe": "分級與安全"};
 const SPORT={
   id:"cheerleading", name:"啦啦隊", storeKey:"refTrainer:cheerleading:",
-  title:"啦啦隊裁判判決訓練器", sub:"依國際啦啦隊總會（ICU）規則",
+  title:"啦啦隊裁判判決訓練器", sub:"依中華民國台灣競技啦啦隊協會 2026 競技啦啦隊規則",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -204,13 +204,16 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("項目",["evt"],"下列哪一項屬於競技啦啦（Cheer）？",["托舉、金字塔、翻騰", "彩球舞", "嘻哈舞", "爵士舞"],"競技啦啦包含托舉、金字塔、拋接、翻騰等；彩球、嘻哈、爵士屬舞蹈啦啦。"),
- q("評分與扣分",["score"],"競技啦啦的成套時間通常最長多久？",["2 分 30 秒", "1 分鐘", "5 分鐘", "不限"],"競技啦啦成套常見上限 2 分 30 秒。"),
- q("評分與扣分",["score"],"托舉中上層隊員掉落到地上。結果？",["扣分", "不影響", "重做", "取消資格"],"掉落屬失誤，會被扣分。"),
- q("安全規定",["safe"],"青少年初級組做出該組別不允許的高難度拋接。結果？",["違反安全規定，扣分或違規", "加分", "不影響", "重做一次"],"超出組別允許的難度屬安全違規。"),
+ q("項目",["evt"],"競技啦啦隊團體組的整體流程（含口號）最長多久？",["3 分鐘", "1 分 30 秒", "5 分鐘", "不限"],"音樂流程 2 分鐘以內，口號至少 30 秒，整體不得超過 3 分鐘。"),
+ q("項目",["evt"],"團體組的口號至少要多長？",["30 秒", "10 秒", "1 分鐘", "不需要口號"],"團體組須包含至少 30 秒口號。"),
+ q("評分與扣分",["score"],"表演中隊員一腳踩出場地邊線。怎麼處理？",["沒有出界罰則，不扣分", "扣 1 分", "扣 5 分", "取消資格"],"協會 2026 規則沒有出界罰則。"),
+ q("評分與扣分",["score"],"團體組音樂流程超時 8 秒。扣幾分？",["1 分", "3 分", "5 分", "不扣"],"超時 5–10 秒扣 1 分，11–30 秒扣 3 分。"),
+ q("評分與扣分",["score"],"有五位裁判評分時，怎麼算總分？",["去掉最高與最低分後加總", "全部加總", "取中位數", "主審決定"],"去掉最高與最低分後加總；只有三位裁判時不去除。"),
+ q("安全規定",["safe"],"第一級隊伍做了籃型拋投。判決？",["違反安全規則", "合法", "加分", "只要有保護人員就合法"],"第一級不可做籃型拋投。"),
+ q("安全規定",["safe"],"第六級隊伍做 3 層 2.5 段金字塔，每位第三層人員要有幾位地面保護人員？",["2 位", "0 位", "1 位", "5 位"],"每位第三層人員須有 2 位地面保護人員。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"evt": {"t": "項目", "s": ["競技啦啦（Cheer）：托舉（Stunt）、金字塔、拋接、翻騰、跳躍、舞蹈。", "舞蹈啦啦（Performance Cheer）：彩球（Pom）、爵士、嘻哈。", "依年齡與難度分組。"]}, "score": {"t": "評分與扣分", "s": ["競技啦啦成套時間通常最長 2 分 30 秒。", "掉落、失誤、出界、超時都會扣分。"]}, "safe": {"t": "安全規定", "s": ["每個組別有允許的動作難度上限；做出超出規定的動作會扣分或判違規。", "托舉與拋接須有底層、保護員依規定站位。"]}};
+const RULES={"evt": {"t": "項目與時間", "s": ["團體組：音樂流程 2 分鐘以內，另含至少 30 秒口號，整體不得超過 3 分鐘。", "個人全能組 1 分 30 秒以內。", "唱名後 20 秒內進場並開始，結束後 20 秒內離場。", "場地 12.80 × 16.46 公尺，沒有出界罰則。"]}, "score": {"t": "評分與扣分", "s": ["每隊以 100 分計，去掉最高與最低分後加總（只有三位裁判時不去除）。", "團體組評分項目有口號、舞伴技巧、金字塔、騰翻、流暢度、整體；第二級以上加籃型拋投。", "超時 5–10 秒扣 1 分，11–30 秒扣 3 分。"]}, "safe": {"t": "分級與安全", "s": ["依年齡與難度分第一到第六級。", "第一級不可做籃型拋投；第二級不可做單足延伸技巧。", "第六級最高可到 3 層 2.5 段金字塔，每位第三層人員須有 2 位地面保護人員。", "違反安全規則可能被扣分或取消資格。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

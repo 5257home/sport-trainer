@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>相撲裁判判決訓練器</title>
-<meta name="description" content="依國際相撲聯盟（IFS）業餘相撲規則">
+<meta name="description" content="依日本相撲聯盟業餘相撲審判規定">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="相撲裁判判決訓練器">
-<meta property="og:description" content="依國際相撲聯盟（IFS）業餘相撲規則">
+<meta property="og:description" content="依日本相撲聯盟業餘相撲審判規定">
 <meta property="og:url" content="https://sport-trainer.pages.dev/sumo.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🤼</text></svg></div>
     <div style="flex:1">
       <h1>相撲裁判判決訓練器</h1>
-      <p class="sub">依國際相撲聯盟（IFS）業餘相撲規則</p>
+      <p class="sub">依日本相撲聯盟業餘相撲審判規定</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際相撲聯盟（IFS）業餘相撲規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">相撲規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ifs-sumo.org/"><b>IFS 業餘相撲規則（英文）</b><span>IFS</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.nihonsumo-renmei.jp/about/pdf/shinpankitei.pdf"><b>日本相撲聯盟 審判規定（日文 PDF）</b><span>日本相撲聯盟</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 相撲內容包（依國際相撲聯盟（IFS）業餘相撲規則重點，自行改寫） ===================== */
+/* ===================== 相撲內容包（依日本相撲聯盟業餘相撲審判規定，自行改寫） ===================== */
 const AL={"win": "勝負判定", "foul": "禁止技（反則）", "start": "比賽進行"};
 const SPORT={
   id:"sumo", name:"相撲", storeKey:"refTrainer:sumo:",
-  title:"相撲裁判判決訓練器", sub:"依國際相撲聯盟（IFS）業餘相撲規則",
+  title:"相撲裁判判決訓練器", sub:"依日本相撲聯盟業餘相撲審判規定",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -204,17 +204,19 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("勝負判定",["win"],"雙方角力中，A 的手掌先撐到地面。結果？",["A 負", "繼續比賽", "重來", "A 勝"],"腳底以外任何部位先觸地即判負。"),
- q("勝負判定",["win"],"B 的腳跟踩到土俵邊線外的沙地。結果？",["B 負", "沒關係，腳還在線內", "重來", "警告"],"身體任何部位先碰到土俵外地面即判負。"),
+ q("勝負判定",["win"],"雙方角力中，A 的膝蓋先碰到地面。結果？",["A 負", "繼續比賽", "重來", "A 勝"],"腳底以外的部位先著地即判負（護手等例外除外）。"),
+ q("勝負判定",["win"],"B 被推得一腳踩到土俵外的地面。結果？",["B 負", "另一腳還在線內就沒關係", "重來", "警告"],"先出土俵的一方負。"),
  q("勝負判定",["win"],"相撲土俵的直徑是多少？",["4.55 公尺", "6 公尺", "3 公尺", "8 公尺"],"土俵直徑 4.55 公尺。"),
- q("勝負判定",["win"],"比賽中選手的兜襠布脫落。結果？",["該選手負", "重新繫好繼續", "重來", "警告"],"兜襠布脫落判負。"),
- q("禁止技（反則）",["foul"],"選手用握拳打對手的臉。判決？",["反則負", "合法", "警告", "重來"],"握拳打擊屬禁止技，判反則負。"),
- q("禁止技（反則）",["foul"],"選手抓對手的頭髮把他拉倒。判決？",["反則負", "合法", "勝", "重來"],"拉頭髮屬禁止技。"),
- q("禁止技（反則）",["foul"],"選手掐住對手的喉嚨推。判決？",["反則負", "合法", "警告", "重來"],"掐喉屬禁止技（以手推喉嚨的喉輪是不同技術，但抓握喉嚨禁止）。"),
- q("比賽進行",["start"],"立合時，A 單手碰地就衝出去，B 還沒準備好。裁判會？",["判重來（待った）", "A 勝", "B 負", "繼續"],"立合時雙方都要雙拳碰地；未對齊可判重來。"),
+ q("勝負判定",["win"],"比賽中選手兜襠布的前袋鬆脫掉落。結果？",["該選手負", "重新繫好繼續", "重來", "警告"],"前袋鬆脫掉落判負。"),
+ q("勝負判定",["win"],"選手兜襠布的摺邊碰到地面，身體沒有著地。結果？",["不算輸，繼續比賽", "判負", "重來", "警告"],"摺邊著地不構成敗負。"),
+ q("禁止技（反則）",["foul"],"選手用握拳打對手的臉。判決？",["禁止技，停止比賽並經協議判負", "合法", "只給警告", "重來"],"握拳打擊屬禁止技。"),
+ q("禁止技（反則）",["foul"],"選手抓對手的頭髮把他拉倒。判決？",["禁止技，判負", "合法", "勝", "重來"],"抓頭髮屬禁止技。"),
+ q("禁止技（反則）",["foul"],"選手抓住對手的喉嚨。判決？",["禁止技，判負", "合法", "警告", "重來"],"抓喉嚨屬禁止技。"),
+ q("比賽進行",["start"],"立合時，A 的手只碰地一瞬間就衝出去。主審會？",["喊「待った」重來", "A 勝", "B 負", "繼續"],"手只碰一瞬間的立合不被承認，主審會叫停重來。"),
+ q("比賽進行",["start"],"成年男子比賽打滿 5 分鐘還沒分出勝負。怎麼辦？",["停止並重新比（取直）", "體重輕者勝", "兩人都負", "繼續到分出勝負"],"時間上限 5 分鐘，超過就停止並取直。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"win": {"t": "勝負判定", "s": ["腳底以外的身體任何部位先碰到地面，判負。", "身體任何部位先踩出或碰到土俵外的地面，判負。", "土俵直徑 4.55 公尺。", "兜襠布（Mawashi）脫落，判負。"]}, "foul": {"t": "禁止技（反則）", "s": ["握拳打擊、拉頭髮、戳眼、掐喉、踢胸腹、抓兜襠布前方垂直部分：反則負。"]}, "start": {"t": "比賽進行", "s": ["立合（Tachiai）時雙方雙拳都要碰地後才能出發；不同步可判重來（待った）。", "業餘賽有體重級別與無差別級。"]}};
+const RULES={"win": {"t": "勝負判定", "s": ["先把對手推出土俵，或讓對手腳底以外的部位先著地，就獲勝。", "護手（かばい手）等規定的例外，先著地不算輸。", "比賽中兜襠布的前袋鬆脫掉落，判負。兜襠布的摺邊碰地不算輸。", "土俵直徑 4.55 公尺（約 15 英尺）。"]}, "foul": {"t": "禁止技（反則）", "s": ["握拳打、踢胸腹、攻擊要害、抓頭髮、抓喉嚨、抓兜襠布前袋、反折手指、咬人：禁止技。", "出現禁止技，主審立即停止比賽，經協議後判使用者負。"]}, "start": {"t": "比賽進行", "s": ["立合時雙手都要放在仕切線後方的地面，只碰一瞬間不算。", "主審確認雙方手都放好，喊「ハッケヨイ」後開始；不適當就喊「待った」重來。", "比賽時間上限 5 分鐘；女子、國小、國中 3 分鐘。超過就停止並重新比（取直）。", "對判定有異議，審判員要在主審判定後立刻舉右手，由協議決定。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

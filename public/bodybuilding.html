@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>健美裁判判決訓練器</title>
-<meta name="description" content="依國際健美總會（IFBB）規則">
+<meta name="description" content="依國際健美總會（IFBB）2026 男子健美規則">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="健美裁判判決訓練器">
-<meta property="og:description" content="依國際健美總會（IFBB）規則">
+<meta property="og:description" content="依國際健美總會（IFBB）2026 男子健美規則">
 <meta property="og:url" content="https://sport-trainer.pages.dev/bodybuilding.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">💪</text></svg></div>
     <div style="flex:1">
       <h1>健美裁判判決訓練器</h1>
-      <p class="sub">依國際健美總會（IFBB）規則</p>
+      <p class="sub">依國際健美總會（IFBB）2026 男子健美規則</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際健美總會（IFBB）規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">健美規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://ifbb.com/rules/"><b>IFBB Rules（英文）</b><span>IFBB</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://ifbb.com/wp-content/uploads/2025/07/Mens-Bodybuilding-Rules-2026-1.pdf"><b>IFBB 男子健美規則 2026（英文 PDF）</b><span>IFBB</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 健美內容包（依國際健美總會（IFBB）規則重點，自行改寫） ===================== */
-const AL={"run": "比賽流程", "pose": "規定姿勢（男子健美）", "score": "評分"};
+/* ===================== 健美內容包（依國際健美總會（IFBB）2026 男子健美規則，自行改寫） ===================== */
+const AL={"run": "比賽流程", "pose": "規定姿勢（男子健美）", "score": "評分與服裝"};
 const SPORT={
   id:"bodybuilding", name:"健美", storeKey:"refTrainer:bodybuilding:",
-  title:"健美裁判判決訓練器", sub:"依國際健美總會（IFBB）規則",
+  title:"健美裁判判決訓練器", sub:"依國際健美總會（IFBB）2026 男子健美規則",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -206,11 +206,14 @@ const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
  q("規定姿勢",["pose"],"男子健美有幾個規定姿勢？",["7 個", "5 個", "10 個", "3 個"],"男子健美規定姿勢共 7 個。"),
  q("規定姿勢",["pose"],"下列哪一個是男子健美的規定姿勢？",["正面雙肱二頭肌", "單手倒立", "劈腿", "後空翻"],"正面雙肱二頭肌是第一個規定姿勢。"),
- q("比賽流程",["run"],"決賽的自選姿勢大約多長？",["約 60 秒，配音樂", "10 分鐘", "5 秒", "不限"],"自選姿勢約 60 秒，配合音樂展示。"),
- q("評分",["score"],"9 位裁判給名次後，怎麼計算？",["去掉最高、最低各 2 個名次，加總其餘，總和越小名次越前", "9 位平均", "取中位數", "主審決定"],"去掉最高與最低各兩個名次後加總，名次總和最小者勝。"),
+ q("比賽流程",["run"],"第一輪結束後，幾名選手進決賽？",["6 名", "3 名", "10 名", "全部"],"前 6 名進決賽。"),
+ q("比賽流程",["run"],"決賽的自由比拚（Posedown）怎麼計分？",["不計分", "占一半", "每位裁判 10 分", "由觀眾投票"],"Posedown 30 到 60 秒，不計分。"),
+ q("評分",["score"],"9 位裁判給名次後，怎麼計算？",["去掉最高、最低各 2 個，加總其餘，總和越小越前", "9 位平均", "取中位數", "主審決定"],"9 位裁判時去掉最高與最低各 2 個名次。"),
+ q("評分",["score"],"預賽第一名在決賽開始時有領先分數嗎？",["沒有，決賽從 0 開始", "有，帶入預賽分數", "領先 1 分", "由主審決定"],"決賽重新計分，不帶入預賽分數。"),
+ q("評分",["score"],"選手塗了一抹就掉色的助曬劑。可以上台嗎？",["不可以", "可以", "只有決賽不行", "擦乾淨一半就可以"],"會掉色的助曬劑禁止使用，不能上台。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"run": {"t": "比賽流程", "s": ["預賽：比較（四分之一轉身）與規定姿勢比較。", "決賽：自選姿勢（約 60 秒，配音樂）與規定姿勢。"]}, "pose": {"t": "規定姿勢（男子健美）", "s": ["正面雙肱二頭肌、正面擴背、側面胸部、背面雙肱二頭肌、背面擴背、側面三頭肌、腹部與大腿，共 7 個。"]}, "score": {"t": "評分", "s": ["通常 9 位裁判排名次，去掉最高與最低各 2 個，加總其餘名次，總和最小者排名最高。"]}};
+const RULES={"run": {"t": "比賽流程", "s": ["同組超過 15 人時先辦淘汰賽，比 4 個規定姿勢；7 人以下不辦第一輪。", "第一輪：4 個規定姿勢，再做 7 個規定姿勢的比較，選出前 6 名進決賽。", "決賽：7 個規定姿勢加自由比拚（Posedown，30 到 60 秒，不計分）。"]}, "pose": {"t": "規定姿勢（男子健美）", "s": ["正面雙肱二頭肌、正面擴背、側面胸部、背面雙肱二頭肌、背面擴背、側面三頭肌、腹部與大腿，共 7 個。"]}, "score": {"t": "評分與服裝", "s": ["9 位裁判排名次，去掉 2 個最高和 2 個最低，加總其餘；少於 9 位時各去掉 1 個。總和最小者名次最前。", "決賽重新從 0 開始，不帶入預賽分數。", "泳褲須單色、不透明、不可加墊；會掉色的助曬劑、亮粉和金色塗料都禁止。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

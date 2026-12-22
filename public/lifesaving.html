@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>水上救生裁判判決訓練器</title>
-<meta name="description" content="依國際救生總會（ILS）規則">
+<meta name="description" content="依國際救生總會（ILS）競賽規則中文版（游泳池 2025、沙灘 2021）">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="水上救生裁判判決訓練器">
-<meta property="og:description" content="依國際救生總會（ILS）規則">
+<meta property="og:description" content="依國際救生總會（ILS）競賽規則中文版（游泳池 2025、沙灘 2021）">
 <meta property="og:url" content="https://sport-trainer.pages.dev/lifesaving.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🛟</text></svg></div>
     <div style="flex:1">
       <h1>水上救生裁判判決訓練器</h1>
-      <p class="sub">依國際救生總會（ILS）規則</p>
+      <p class="sub">依國際救生總會（ILS）競賽規則中文版（游泳池 2025、沙灘 2021）</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際救生總會（ILS）規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">水上救生規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ilsf.org/sport/rulebook/"><b>ILS Competition Rules（英文）</b><span>ILS</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ilsf.org/wp-content/uploads/2025/08/ILS2025%E5%B9%B4%E7%89%88%E6%B8%B8%E6%B3%B3%E6%B1%A0%E7%AB%B6%E8%B3%BD%E8%A6%8F%E5%89%87-PDF.pdf"><b>ILS 2025 年版游泳池競賽規則（中文 PDF）</b><span>ILS</span></a><a class="doc" href="https://ilsf.org/wp-content/uploads/2021/05/2021Rules-and-RegulationsChinese.pdf"><b>ILS 2021 競賽規則（中文 PDF，含沙灘項目）</b><span>中華民國水上救生協會</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 水上救生內容包（依國際救生總會（ILS）規則重點，自行改寫） ===================== */
-const AL={"pool": "泳池項目", "beach": "海灘與海洋項目", "dq": "犯規"};
+/* ===================== 水上救生內容包（依國際救生總會（ILS）競賽規則中文版（游泳池 2025、沙灘 2021），自行改寫） ===================== */
+const AL={"pool": "泳池項目", "beach": "海灘項目", "dq": "犯規"};
 const SPORT={
   id:"lifesaving", name:"水上救生", storeKey:"refTrainer:lifesaving:",
-  title:"水上救生裁判判決訓練器", sub:"依國際救生總會（ILS）規則",
+  title:"水上救生裁判判決訓練器", sub:"依國際救生總會（ILS）競賽規則中文版（游泳池 2025、沙灘 2021）",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -204,15 +204,19 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("泳池項目",["pool"],"障礙游泳的規定？",["途中要從水下障礙物下方穿過", "要從障礙物上方翻過", "可以繞過", "障礙物可推開"],"障礙游泳須從障礙物下方穿過。"),
- q("泳池項目",["pool"],"拖帶假人時，假人的臉沉入水中。判決？",["失格", "有效", "加罰時間", "警告"],"拖帶時假人臉部須保持在水面上，否則失格。"),
- q("泳池項目",["pool"],"拋繩救生項目在比什麼？",["把繩拋給水中的溺者並在時間內拉回池邊", "比誰拋得遠", "比游泳速度", "比打結"],"拋繩救生是把繩拋給溺者，限時內拉回。"),
- q("海灘與海洋項目",["beach"],"沙灘搶旗開始時選手是什麼姿勢？",["面朝下趴在沙灘上，背對旗子", "站立面向旗子", "蹲踞", "坐著"],"沙灘搶旗選手面朝下趴著，聽到訊號起身轉身搶旗。"),
- q("海灘與海洋項目",["beach"],"沙灘搶旗每一輪會怎樣？",["旗子比人少，沒搶到的人被淘汰", "每人都有旗", "比時間", "兩人一組"],"旗子比選手少，沒搶到的淘汰。"),
- q("犯規",["dq"],"障礙游泳選手從障礙物上方越過。判決？",["失格", "有效", "加 5 秒", "警告"],"沒有從下方穿過即失格。"),
+ q("泳池項目",["pool"],"障礙游泳要怎麼通過障礙網？",["從下方穿過", "從上方翻過", "從旁邊繞過", "把網推開"],"障礙游泳須從障礙網下方穿過。"),
+ q("泳池項目",["pool"],"200 公尺障礙游泳總共要通過幾次障礙網？",["8 次", "4 次", "2 次", "16 次"],"200 公尺 8 次，100 公尺 4 次。"),
+ q("泳池項目",["pool"],"障礙游泳時，選手的頭撞到障礙網，但有從下方通過。判決？",["不算犯規", "失格", "加 5 秒", "重賽"],"游進或撞到障礙網本身不算犯規。"),
+ q("泳池項目",["pool"],"拋繩救生，選手超過 45 秒才把溺者拉回。結果？",["記為未完成（DNF），不是失格", "失格", "加 10 秒", "有效"],"時限 45 秒，沒完成記為 DNF。"),
+ q("泳池項目",["pool"],"拖假人過了 10 公尺線後，假人的臉沉在水面下。判決？",["失格", "有效", "加罰時間", "警告"],"拖帶時假人的臉必須在水面上。"),
+ q("海灘與海洋項目",["beach"],"沙灘搶旗開始時選手是什麼姿勢？",["俯臥，雙手上下交疊", "站立面向旗子", "蹲踞", "坐著"],"選手俯臥，雙手在指尖到手腕處交疊，聽到訊號起身。"),
+ q("海灘與海洋項目",["beach"],"沙灘搶旗每一輪會怎樣？",["棍子比人少，沒拿到的人淘汰", "每人都有", "比時間", "兩人一組"],"棍子數量總是比選手少。"),
+ q("海灘與海洋項目",["beach"],"沙灘搶旗中，一名選手一次拿了兩支棍子。判決？",["失格", "有效", "交還一支就好", "重賽"],"拿取或擋住一支以上的棍子會失格。"),
+ q("犯規",["dq"],"障礙游泳選手從障礙網上方越過，沒有回頭就繼續游。判決？",["失格", "有效", "加 5 秒", "警告"],"越過後要立即返回，再從下方通過，否則失格。"),
+ q("犯規",["dq"],"選手在出發信號前就出發。判決？",["失格", "第一次警告", "加 2 秒", "重新出發不處罰"],"信號前出發一律失格。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"pool": {"t": "泳池項目", "s": ["障礙游泳：途中要從水下障礙物下方穿過。", "拖帶假人：假人的臉須保持在水面以上。", "拋繩救生：救生員把繩拋給水中的「溺者」，在時間內把人拉回池邊。"]}, "beach": {"t": "海灘與海洋項目", "s": ["沙灘搶旗：選手面朝下趴著，聽到訊號起身搶旗，旗子比人少，每輪淘汰。", "另有救生板、衝浪艇、海泳、沙灘短跑等項目。"]}, "dq": {"t": "犯規", "s": ["障礙游泳沒有從障礙物下方穿過：失格。", "拖帶假人時假人臉部沉入水中：失格。", "搶跑、妨礙他人：失格。"]}};
+const RULES={"pool": {"t": "泳池項目", "s": ["障礙游泳：從障礙網下方穿過；200 公尺共 8 次、100 公尺共 4 次。入水後、每次過網後和轉身後都要出水面。", "碰到或撞到障礙網本身不算犯規。", "拖假人：過了 10 公尺線後要用救援浮標拖，假人的臉必須在水面上。", "拋繩：45 秒內把溺者拉回終點；沒完成記為「未完成」，不是失格。拋繩者至少一腳要在拋繩區內。"]}, "beach": {"t": "海灘項目", "s": ["沙灘搶旗：選手俯臥、雙手上下交疊，聽到訊號起身搶棍；棍子比人少，沒拿到的淘汰。", "公開組距離 20 公尺，壯年組 15 公尺。", "拿超過一支棍子或擋住別人的棍子：失格。"]}, "dq": {"t": "犯規", "s": ["從障礙網上方通過後，沒有立即返回再從下方通過：失格。", "拖假人時假人的臉在水面下：失格。", "出發信號前就出發：一律失格。", "沒有碰觸終點池壁：失格。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>柔術（巴西柔術）裁判判決訓練器</title>
-<meta name="description" content="依國際巴西柔術聯盟（IBJJF）與國際柔術總會（JJIF）寢技規則">
+<meta name="description" content="依國際巴西柔術聯盟（IBJJF）規則">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="柔術（巴西柔術）裁判判決訓練器">
-<meta property="og:description" content="依國際巴西柔術聯盟（IBJJF）與國際柔術總會（JJIF）寢技規則">
+<meta property="og:description" content="依國際巴西柔術聯盟（IBJJF）規則">
 <meta property="og:url" content="https://sport-trainer.pages.dev/jiujitsu.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🥋</text></svg></div>
     <div style="flex:1">
       <h1>柔術（巴西柔術）裁判判決訓練器</h1>
-      <p class="sub">依國際巴西柔術聯盟（IBJJF）與國際柔術總會（JJIF）寢技規則</p>
+      <p class="sub">依國際巴西柔術聯盟（IBJJF）規則</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際巴西柔術聯盟（IBJJF）與國際柔術總會（JJIF）寢技規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 柔術（巴西柔術）內容包（依國際巴西柔術聯盟（IBJJF）與國際柔術總會（JJIF）寢技規則重點，自行改寫） ===================== */
+/* ===================== 柔術（巴西柔術）內容包（依國際巴西柔術聯盟（IBJJF）規則，自行改寫） ===================== */
 const AL={"pt": "得分", "win": "勝負", "foul": "犯規"};
 const SPORT={
   id:"jiujitsu", name:"柔術（巴西柔術）", storeKey:"refTrainer:jiujitsu:",
-  title:"柔術（巴西柔術）裁判判決訓練器", sub:"依國際巴西柔術聯盟（IBJJF）與國際柔術總會（JJIF）寢技規則",
+  title:"柔術（巴西柔術）裁判判決訓練器", sub:"依國際巴西柔術聯盟（IBJJF）規則",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -204,19 +204,21 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("得分",["pt"],"選手從底下把對手翻轉、變成自己在上方（Sweep）。得幾分？",["2 分", "3 分", "4 分", "1 分"],"掃技翻轉得 2 分。"),
+ q("得分",["pt"],"選手從底下把對手翻轉、變成自己在上方（Sweep），並維持 3 秒。得幾分？",["2 分", "3 分", "4 分", "1 分"],"掃技翻轉得 2 分。"),
+ q("得分",["pt"],"選手把站立的對手摔倒並控制住。得幾分？",["2 分", "3 分", "4 分", "1 分"],"摔倒得 2 分。"),
  q("得分",["pt"],"選手通過對手的防守（Guard pass）並控制住。得幾分？",["3 分", "2 分", "4 分", "1 分"],"過腿得 3 分。"),
  q("得分",["pt"],"選手取得騎乘（Mount）並維持住。得幾分？",["4 分", "3 分", "2 分", "5 分"],"騎乘 4 分。"),
- q("得分",["pt"],"選手從背後控制、雙腳勾住對手。得幾分？",["4 分", "3 分", "2 分", "不給分"],"背後控制 4 分。"),
- q("得分",["pt"],"選手做出膝壓腹（Knee on belly）。得幾分？",["2 分", "3 分", "4 分", "1 分"],"膝壓腹 2 分。"),
- q("得分",["pt"],"選手取得騎乘，但只維持 1 秒就被翻掉。給分嗎？",["不給 4 分（須維持 3 秒），可能給優勢", "給 4 分", "給 2 分", "犯規"],"得分姿勢須穩定維持 3 秒；接近得分但未完成時可給優勢。"),
- q("勝負",["win"],"比賽中選手被關節技鎖住，拍了對手兩下。結果？",["降服，對手勝", "繼續比賽", "給對手 4 分", "重新開始"],"拍擊表示認輸，降服即結束比賽。"),
- q("勝負",["win"],"時間到，雙方點數相同。先比什麼？",["優勢（Advantage）多者勝", "犯規少者勝", "體重輕者勝", "加時"],"點數相同先比優勢，再比犯規，最後裁判判定。"),
- q("犯規",["foul"],"選手抓住對手兩根手指往後扳。判決？",["犯規（扭少於 3 根手指）", "合法", "得 2 分", "給優勢"],"扭少於三根手指屬犯規。"),
- q("犯規",["foul"],"雙方都在原地不動、不進攻很久。裁判會？",["判拖延（Stalling）犯規", "加分給防守方", "直接結束比賽", "不處理"],"刻意不進攻屬拖延，判犯規。"),
+ q("得分",["pt"],"選手取得背後控制並維持住。得幾分？",["4 分", "3 分", "2 分", "不給分"],"背後控制 4 分。"),
+ q("得分",["pt"],"選手做出膝壓腹（Knee on belly）並維持住。得幾分？",["2 分", "3 分", "4 分", "1 分"],"膝壓腹 2 分。"),
+ q("得分",["pt"],"選手取得騎乘，但只維持 1 秒就被翻掉。怎麼給？",["給優勢，不給 4 分", "給 4 分", "給 2 分", "犯規"],"得分姿勢須維持 3 秒；到位但沒撐滿，給 1 個優勢。"),
+ q("勝負",["win"],"比賽中選手被關節技鎖住，清楚地拍了對手兩下。結果？",["降服，對手勝", "繼續比賽", "給對手 4 分", "重新開始"],"清楚拍擊兩下就是認輸，比賽結束。"),
+ q("勝負",["win"],"時間到，雙方點數相同。先比什麼？",["優勢（Advantage）多者勝", "犯規少者勝", "體重輕者勝", "加時"],"先比優勢，再比犯規，最後由裁判判定。"),
+ q("犯規",["foul"],"選手把對手的手指往後扳。判決？",["技術犯規，失格", "合法", "得 2 分", "給優勢"],"往後扳手指屬於技術犯規，當下判失格。"),
+ q("犯規",["foul"],"選手一直不進攻，裁判會先數幾秒再判犯規？",["20 秒", "3 秒", "60 秒", "5 秒"],"消極不進攻，裁判連續數 20 秒後判犯規。"),
+ q("犯規",["foul"],"成年組選手第 3 次一般犯規。結果？",["對手得 2 分", "對手得 1 個優勢", "只記錄", "直接失格"],"第 1 次記錄、第 2 次給優勢、第 3 次給 2 分、第 4 次失格。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"pt": {"t": "得分", "s": ["摔倒對手（Takedown）2 分；掃技翻轉（Sweep）2 分；膝壓腹（Knee on belly）2 分。", "過腿（Guard pass）3 分。", "騎乘（Mount）4 分；背後控制（勾腳）4 分。", "得分姿勢須維持 3 秒。"]}, "win": {"t": "勝負", "s": ["降服（拍擊認輸）、對手被判失格、或時間到點數較多者勝。", "點數相同比優勢（Advantage），再同比犯規少者，再由裁判判定。"]}, "foul": {"t": "犯規", "s": ["禁止拳打腳踢、咬、拉頭髮、扭手指（少於 3 指）、扣眼睛。", "拖延（Stalling）會被判犯規。"]}};
+const RULES={"pt": {"t": "得分", "s": ["摔倒（Takedown）2 分；掃技翻轉（Sweep）2 分；膝壓腹（Knee on belly）2 分。", "過腿（Guard pass）3 分。", "騎乘（Mount）、背後騎乘、背後控制都是 4 分。", "得分姿勢須穩定維持 3 秒；到了位置但沒撐滿 3 秒，或降服技造成真正危險，給優勢。"]}, "win": {"t": "勝負", "s": ["降服：清楚地拍擊兩下、口頭認輸，或被鎖住時痛叫。", "時間到先比點數，再比優勢，再比犯規少者，最後由裁判判定。", "成年組比賽時間：白帶 5 分、藍帶 6 分、紫帶 7 分、棕帶 8 分、黑帶 10 分鐘（準決賽以前）。"]}, "foul": {"t": "犯規", "s": ["把對手的手指往後扳屬技術犯規，會被判失格。", "消極不進攻：裁判數 20 秒後判犯規。", "一般犯規累計：第 1 次記錄；第 2 次對手得 1 個優勢；第 3 次對手得 2 分；第 4 次失格（15 歲以下另有規定）。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

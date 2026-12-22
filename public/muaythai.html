@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>泰拳裁判判決訓練器</title>
-<meta name="description" content="依國際業餘泰拳總會（IFMA）規則">
+<meta name="description" content="依國際泰拳總會（IFMA）規則">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="泰拳裁判判決訓練器">
-<meta property="og:description" content="依國際業餘泰拳總會（IFMA）規則">
+<meta property="og:description" content="依國際泰拳總會（IFMA）規則">
 <meta property="og:url" content="https://sport-trainer.pages.dev/muaythai.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🥊</text></svg></div>
     <div style="flex:1">
       <h1>泰拳裁判判決訓練器</h1>
-      <p class="sub">依國際業餘泰拳總會（IFMA）規則</p>
+      <p class="sub">依國際泰拳總會（IFMA）規則</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際業餘泰拳總會（IFMA）規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">泰拳規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://muaythai.sport/"><b>IFMA Rules（英文）</b><span>IFMA</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://muaythai.sport/wp-content/uploads/2020/08/IFMA-Rules-and-Regulations-V2.01.pdf"><b>IFMA Rules and Regulations（英文 PDF）</b><span>IFMA</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,15 +183,15 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 泰拳內容包（依國際業餘泰拳總會（IFMA）規則重點，自行改寫） ===================== */
-const AL={"evt": "比賽與裝備", "tech": "技術與得分", "foul": "犯規"};
+/* ===================== 泰拳內容包（依國際泰拳總會（IFMA）規則，自行改寫） ===================== */
+const AL={"evt": "比賽與裝備", "tech": "技術與得分", "foul": "犯規與讀秒"};
 const SPORT={
   id:"muaythai", name:"泰拳", storeKey:"refTrainer:muaythai:",
-  title:"泰拳裁判判決訓練器", sub:"依國際業餘泰拳總會（IFMA）規則",
+  title:"泰拳裁判判決訓練器", sub:"依國際泰拳總會（IFMA）規則",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
-  cats:["比賽與裝備", "技術與得分", "犯規"],
+  cats:["比賽與裝備", "技術與得分", "犯規與讀秒"],
   calls:["有效", "犯規", "警告", "扣分", "讀秒", "其他"],
   modes:[
    {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
@@ -204,18 +204,20 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("比賽與裝備",["evt"],"泰拳比賽開始前，選手會做什麼傳統儀式？",["拜師舞（Wai Kru）", "鞠躬即可", "握手擁抱", "沒有儀式"],"泰拳賽前會行拜師舞 Wai Kru。"),
- q("比賽與裝備",["evt"],"IFMA 成年業餘泰拳常見的回合安排？",["3 回合，每回合 3 分鐘", "3 回合，每回合 2 分鐘", "5 回合，每回合 3 分鐘", "1 回合"],"成年組常見 3 回合、每回合 3 分鐘。"),
- q("技術與得分",["tech"],"成年組選手用手肘攻擊對手頭部。判決？",["合法，泰拳允許肘擊（青少年組除外）", "犯規", "只能攻擊身體", "警告"],"泰拳是「八肢藝術」，成年組允許肘擊；青少年組禁止。"),
- q("技術與得分",["tech"],"選手抱住對手頸部連續膝擊身體。判決？",["合法", "犯規", "只能一次", "警告"],"泰拳允許抱頸並做膝擊。"),
- q("技術與得分",["tech"],"評分時，哪一類技術通常分數較高？",["乾淨有力的踢擊與膝擊", "輕拳", "推擠", "閃躲"],"泰拳評分重視有效、有力的踢擊和膝擊。"),
- q("犯規",["foul"],"選手用頭撞對手。判決？",["犯規", "合法", "得分", "警告後得分"],"頭撞是犯規。"),
- q("犯規",["foul"],"選手對對手的膝蓋做關節技。判決？",["犯規", "合法", "得 2 分", "只要不受傷就合法"],"關節技是犯規。"),
- q("犯規",["foul"],"選手把對手摔倒後，追擊倒地的對手。判決？",["犯規", "合法", "得分", "由選手決定"],"不得攻擊倒地的對手。"),
- q("犯規",["foul"],"青少年組選手用肘擊。判決？",["犯規，青少年組禁止肘擊", "合法", "得分", "警告後合法"],"IFMA 青少年組禁止肘擊。"),
+ q("比賽與裝備",["evt"],"泰拳第一回合開始前，選手必須做什麼？",["行拜師舞（Wai Kru）", "鞠躬即可", "握手擁抱", "沒有規定"],"IFMA 規定每位選手第一回合前都要行 Wai Kru。"),
+ q("比賽與裝備",["evt"],"IFMA 成年組的回合安排？",["3 回合，每回合 3 分鐘", "3 回合，每回合 2 分鐘", "5 回合，每回合 3 分鐘", "1 回合"],"成年組與 U23 都是 3 回合、每回合 3 分鐘，休息 1 分鐘。"),
+ q("比賽與裝備",["evt"],"成年男子選手沒有戴護肘就上場。可以嗎？",["不行，各組別都必須戴護肘", "可以，只有青少年要戴", "可以，由選手決定", "只有決賽要戴"],"頭盔、護脛、護肘是所有組別的必備裝備。"),
+ q("技術與得分",["tech"],"選手的踢擊打在對手格擋的手臂上，沒有打到得分部位。算得分嗎？",["不算，被擋住不得分", "算 1 個得分技術", "算 2 個", "由選手決定"],"技術必須沒被擋住、擊中得分部位才算。"),
+ q("技術與得分",["tech"],"一回合中，雙方有效得分技術的數量相同。先比什麼？",["力道", "身高", "犯規次數", "體重"],"數量相同時先比力道，再比其他標準。"),
+ q("技術與得分",["tech"],"一回合結束，A 明顯優勢。給分方式？",["A 得 10 分，對手得較低分", "A 得 5 分", "雙方各 10 分", "A 得 1 分"],"每回合 10 分制，至少一方得 10 分，另一方依差距得 9、8 或 7 分。"),
+ q("犯規與讀秒",["foul"],"選手用頭撞對手。判決？",["犯規", "合法", "得分", "警告後得分"],"頭撞是犯規。"),
+ q("犯規與讀秒",["foul"],"選手把對手的手臂反折鎖住。判決？",["犯規", "合法", "得 2 分", "只要不受傷就合法"],"鎖住或過度伸展手、腳、頭頸、背部關節都是犯規。"),
+ q("犯規與讀秒",["foul"],"對手正從地上爬起來，選手補上一腳。判決？",["犯規", "合法", "得分", "由選手決定"],"不得攻擊倒地或正在起身的對手。"),
+ q("犯規與讀秒",["foul"],"12–13 歲組選手用膝蓋攻擊對手頭部。判決？",["犯規，這個組別不可用肘或膝攻擊頭部", "合法", "得 1 分", "只有決賽不行"],"12–13 歲禁止肘、膝攻擊頭部；10–11 歲完全禁止攻擊頭部。"),
+ q("犯規與讀秒",["foul"],"選手抓住對手踢過來的腳，一直往前推了四步都沒出招。判決？",["犯規，最多兩步", "合法", "得 1 分", "合法，但只能推四步"],"抓腳前推超過兩步而沒有使用泰拳技術是犯規。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"evt": {"t": "比賽與裝備", "s": ["賽前行拜師舞（Wai Kru）。", "業餘賽常見 3 回合、每回合 3 分鐘（青少年較短）。", "業餘賽須戴頭盔、護齒、護襠，並依組別戴護肘、護脛、護身。"]}, "tech": {"t": "技術與得分", "s": ["可以用拳、腳、膝、肘（青少年組禁止肘擊）。", "可以抱頸（Clinch）並做膝擊。", "有效、乾淨、有力的踢擊與膝擊，評分高於輕拳。"]}, "foul": {"t": "犯規", "s": ["頭撞、咬人、攻擊下體、關節技、摔投後再攻擊倒地者：犯規。", "抓住對手的腳不放、推出界外拖延：警告。"]}};
+const RULES={"evt": {"t": "比賽與裝備", "s": ["每位選手第一回合前都要行拜師舞（Wai Kru）；青少年可以只做跪拜。", "成年組與 U23：3 回合、每回合 3 分鐘、休息 1 分鐘；青少年 14–17 歲每回合 2 分鐘，12–13 歲 1 分 30 秒，10–11 歲 1 分鐘。", "必備：頭盔、護脛、護肘、護齒、護襠；U23 與青少年另須穿護身，成年女子須戴護胸。"]}, "tech": {"t": "技術與得分", "s": ["泰拳技術沒被擋住、確實擊中得分部位，就算 1 個得分技術。", "每回合採 10 分制：勝方 10 分，另一方依差距 9、8、7 分。", "得分技術數量相同時，先比力道。"]}, "foul": {"t": "犯規與讀秒", "s": ["咬、頭撞、吐口水、按眼睛、攻擊鼠蹊、鎖關節、過肩或抱腿摔、攻擊倒地或正在起身的對手、抓圍繩攻擊：犯規。", "抓住對手的腳往前推超過兩步而沒有出招：犯規。", "12–13 歲組不可用肘或膝攻擊頭部；10–11 歲組不可攻擊頭部。", "同類勸告累計 3 次變成 1 次警告；3 次警告失格。", "強制讀秒至少讀到 8；讀到 10 判擊倒。成年組同一回合 3 次或全場 4 次強制讀秒即停止比賽。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>輕艇水球裁判判決訓練器</title>
-<meta name="description" content="依國際輕艇總會（ICF）輕艇水球規則">
+<meta name="description" content="依國際輕艇總會（ICF）2025 輕艇水球規則">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="輕艇水球裁判判決訓練器">
-<meta property="og:description" content="依國際輕艇總會（ICF）輕艇水球規則">
+<meta property="og:description" content="依國際輕艇總會（ICF）2025 輕艇水球規則">
 <meta property="og:url" content="https://sport-trainer.pages.dev/canoepolo.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🛶</text></svg></div>
     <div style="flex:1">
       <h1>輕艇水球裁判判決訓練器</h1>
-      <p class="sub">依國際輕艇總會（ICF）輕艇水球規則</p>
+      <p class="sub">依國際輕艇總會（ICF）2025 輕艇水球規則</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依國際輕艇總會（ICF）輕艇水球規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">輕艇水球規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.canoeicf.com/rules"><b>ICF Canoe Polo Rules（英文）</b><span>ICF</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://cdn.paddleworldwide.com/media/2025_icf_competition_rules_canoe_polo_-_final.pdf"><b>ICF Canoe Polo Rules 2025（英文 PDF）</b><span>ICF</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 輕艇水球內容包（依國際輕艇總會（ICF）輕艇水球規則重點，自行改寫） ===================== */
+/* ===================== 輕艇水球內容包（依國際輕艇總會（ICF）2025 輕艇水球規則，自行改寫） ===================== */
 const AL={"gen": "比賽與場地", "ball": "持球與搶球", "card": "犯規與罰則"};
 const SPORT={
   id:"canoepolo", name:"輕艇水球", storeKey:"refTrainer:canoepolo:",
-  title:"輕艇水球裁判判決訓練器", sub:"依國際輕艇總會（ICF）輕艇水球規則",
+  title:"輕艇水球裁判判決訓練器", sub:"依國際輕艇總會（ICF）2025 輕艇水球規則",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -205,14 +205,17 @@ const SPORT={
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
  q("比賽與場地",["gen"],"輕艇水球每隊場上幾人？",["5 人", "7 人", "6 人", "4 人"],"每隊場上 5 人。"),
- q("比賽與場地",["gen"],"輕艇水球的球門位置？",["懸掛在水面上方 2 公尺", "浮在水面", "在岸邊", "1 公尺高"],"球門 1.5×1 公尺，懸掛在水面上方 2 公尺。"),
- q("持球與搶球",["ball"],"持球的選手抱著球超過 5 秒沒有出手。判決？",["犯規，球權給對方", "合法", "警告", "重新開始"],"持球者須在 5 秒內出手或把球放回水面。"),
- q("持球與搶球",["ball"],"防守者用手推持球者的肩膀，把他推翻。判決？",["合法的手推搶球（Hand tackle）", "犯規", "黃牌", "重來"],"對持球者可以用手推肩膀或上臂。"),
- q("持球與搶球",["ball"],"防守者用槳打對手的手臂想搶球。判決？",["犯規", "合法", "得分", "警告"],"用槳打人是危險犯規。"),
- q("犯規與罰則",["card"],"選手被出示黃牌。結果？",["離場 2 分鐘", "警告", "本場不得再上", "罰球"],"黃牌離場 2 分鐘；綠牌警告；紅牌不得再上場。"),
+ q("比賽與場地",["gen"],"輕艇水球的球門位置？",["下緣離水面 2 公尺", "浮在水面", "在岸邊", "離水面 1 公尺"],"球門高 1 公尺、寬 1.5 公尺，下緣離水面 2 公尺。"),
+ q("持球與搶球",["ball"],"選手拿著球超過 5 秒沒有處理。判決？",["犯規，須在 5 秒內處理", "合法", "合法，上限 10 秒", "重新開始"],"持球後 5 秒內要把球處理掉。"),
+ q("持球與搶球",["ball"],"防守者用一隻張開的手，推持球者的背。判決？",["合法的手推搶球（Hand tackle）", "犯規", "黃牌", "重來"],"可以用一隻張開的手推持球者的背、肩或側面。"),
+ q("持球與搶球",["ball"],"防守者用手推一名沒有持球的對手。判決？",["犯規", "合法", "得分", "只有守門員不行"],"手推搶球只能對持球者做。"),
+ q("持球與搶球",["ball"],"防守者的槳打到對手的手臂。判決？",["犯規", "合法", "得分", "只要搶到球就合法"],"用槳接觸對手身體是犯規。"),
+ q("持球與搶球",["ball"],"2025 規則，進攻方須在幾秒內射門？",["60 秒", "24 秒", "30 秒", "90 秒"],"60 秒；2027 年起，射門後仍持球時改為 30 秒。"),
+ q("犯規與罰則",["card"],"選手被出示綠牌。球隊會怎樣？",["最多 2 分鐘不能補人，對方進球提早結束", "只有口頭警告，沒有影響", "全場少一人", "直接輸球"],"2025 規則中綠牌也會讓球員離場，不再只是警告。"),
+ q("犯規與罰則",["card"],"選手被出示一般紅牌。球隊多久可以補人？",["2 分鐘後", "馬上", "全場不能補", "下半場"],"該球員不能再上場，球隊 2 分鐘後可補人；驅逐紅牌才是全場不能補。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"gen": {"t": "比賽與場地", "s": ["每隊場上 5 人（名單最多 8 人），坐在輕艇上比賽。", "上下半場各 10 分鐘。", "球門長 1.5 公尺、高 1 公尺，懸掛在水面上方 2 公尺。", "守門員可以舉槳防守。"]}, "ball": {"t": "持球與搶球", "s": ["持球者須在 5 秒內傳球、射門或運球（把球放回水面）。", "進攻時間 60 秒內須射門。", "可以用手推持球者的肩膀或上臂（Hand tackle）。", "不可以用槳打人或打對手的槳去搶球（球在可及範圍除外）。"]}, "card": {"t": "犯規與罰則", "s": ["綠牌：警告；黃牌：離場 2 分鐘；紅牌：本場不得再上場。"]}};
+const RULES={"gen": {"t": "比賽與場地", "s": ["每隊場上 5 人，一隊最多登錄 10 人。", "上下半場各 10 分鐘（最短各 7 分鐘），中場休息 3 分鐘。", "球門內側高 1 公尺、寬 1.5 公尺，下緣離水面 2 公尺。"]}, "ball": {"t": "持球與搶球", "s": ["持球後 5 秒內要處理掉。", "進攻方須在 60 秒內射門；2027 年 1 月 1 日起，射門後仍持球，下一次射門時限改為 30 秒。", "手推搶球（Hand tackle）只能用一隻張開的手，推持球者的背、肩或側面；不能碰正在投球的手臂。", "用槳碰到對手的身體是犯規。"]}, "card": {"t": "犯規與罰則", "s": ["故意或危險的犯規可出示制裁牌，順序為綠、黃、紅。", "綠牌、黃牌：球員離場，球隊最多 2 分鐘不能補人；對方進球就提早結束。", "紅牌：該球員不能再上場，2 分鐘內不能補人。", "驅逐紅牌：該球員離場到比賽結束，球隊不能補人，並停賽 1 場。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>

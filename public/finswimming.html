@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>蹼泳裁判判決訓練器</title>
-<meta name="description" content="依世界水中運動聯合會（CMAS）蹼泳規則">
+<meta name="description" content="依世界水中運動聯合會（CMAS）2025 蹼泳規則">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="蹼泳裁判判決訓練器">
-<meta property="og:description" content="依世界水中運動聯合會（CMAS）蹼泳規則">
+<meta property="og:description" content="依世界水中運動聯合會（CMAS）2025 蹼泳規則">
 <meta property="og:url" content="https://sport-trainer.pages.dev/finswimming.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🤿</text></svg></div>
     <div style="flex:1">
       <h1>蹼泳裁判判決訓練器</h1>
-      <p class="sub">依世界水中運動聯合會（CMAS）蹼泳規則</p>
+      <p class="sub">依世界水中運動聯合會（CMAS）2025 蹼泳規則</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依世界水中運動聯合會（CMAS）蹼泳規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">蹼泳規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.cmas.org/finswimming"><b>CMAS Finswimming Rules（英文）</b><span>CMAS</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://koe.org.gr/uploads/docs/807225-cmas-finswimming-rulesv202502en-493e2.pdf"><b>CMAS Finswimming Rules 2025（英文 PDF）</b><span>CMAS</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,11 +183,11 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 蹼泳內容包（依世界水中運動聯合會（CMAS）蹼泳規則重點，自行改寫） ===================== */
+/* ===================== 蹼泳內容包（依世界水中運動聯合會（CMAS）2025 蹼泳規則，自行改寫） ===================== */
 const AL={"evt": "項目", "dq": "犯規"};
 const SPORT={
   id:"finswimming", name:"蹼泳", storeKey:"refTrainer:finswimming:",
-  title:"蹼泳裁判判決訓練器", sub:"依世界水中運動聯合會（CMAS）蹼泳規則",
+  title:"蹼泳裁判判決訓練器", sub:"依世界水中運動聯合會（CMAS）2025 蹼泳規則",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
@@ -204,14 +204,17 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("項目",["evt"],"水面蹼泳選手用什麼器材？",["單蹼與呼吸管", "只有泳鏡", "氣瓶", "划槳"],"水面蹼泳使用單蹼（Monofin）和呼吸管。"),
- q("項目",["evt"],"閉氣潛泳是什麼？",["閉氣在水中游完全程", "背氣瓶在水下游", "在水面游", "邊游邊換氣"],"閉氣潛泳全程不換氣在水中游完。"),
- q("項目",["evt"],"器材潛泳的選手帶什麼？",["氣瓶", "呼吸管", "浮板", "不帶任何器材"],"器材潛泳背著壓縮空氣瓶在水下游。"),
- q("犯規",["dq"],"50 公尺閉氣潛泳途中，選手頭部浮出水面換氣。判決？",["失格", "有效", "加罰 1 秒", "警告"],"閉氣潛泳途中換氣或浮出水面即失格。"),
- q("犯規",["dq"],"水面蹼泳中，選手在中段潛入水下長距離游進。判決？",["失格（除出發與轉身後規定距離外須在水面）", "有效", "加罰時間", "警告"],"水面項目只有出發和轉身後一段距離可以潛泳，其餘須在水面。"),
+ q("項目",["evt"],"水面蹼泳（SF）選手用什麼器材？",["單蹼與呼吸管", "只有泳鏡", "氣瓶", "划槳"],"水面蹼泳使用單蹼（Monofin）和呼吸管。"),
+ q("項目",["evt"],"屏氣蹼泳可以使用呼吸管嗎？",["不可以", "可以", "只有轉身後可以", "成年組可以"],"屏氣蹼泳不可使用呼吸管。"),
+ q("項目",["evt"],"器泳的選手帶什麼？",["壓縮空氣瓶", "呼吸管", "浮板", "不帶任何器材"],"器泳使用壓縮空氣的水下呼吸器材，不可用高氧。"),
+ q("犯規",["dq"],"50 公尺屏氣蹼泳途中，選手的臉離開水面。判決？",["違規，全程臉部要在水中", "有效", "加罰 1 秒", "只要不換氣就有效"],"規則要求全程臉部都要在水中。"),
+ q("犯規",["dq"],"水面蹼泳選手轉身後潛泳了 20 公尺才浮出。判決？",["違規，最多 15 公尺", "有效", "有效，最多 25 公尺", "只有決賽違規"],"出發與每次轉身後最多潛 15 公尺。"),
+ q("犯規",["dq"],"選手在途中掉了一隻蹼，還是游到終點。判決？",["失格", "有效", "加 5 秒", "重賽"],"比賽中遺失或丟棄部分器材，抵達後判失格。"),
+ q("犯規",["dq"],"選手游進隔壁水道，擋到別人。判決？",["失格", "有效", "警告", "加罰時間"],"越過水道或以任何方式妨礙他人即失格。"),
+ q("犯規",["dq"],"選手太累，在淺水區站在池底休息，但沒有走動。判決？",["可以，不算違規", "失格", "加 10 秒", "警告"],"可以站在池底，但不能行走。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"evt": {"t": "項目", "s": ["水面蹼泳：使用單蹼（Monofin）與呼吸管。", "雙蹼（Bi-fins）項目。", "閉氣潛泳：閉氣在水中游完全程（例如 50 公尺）。", "器材潛泳：背氣瓶在水下游。"]}, "dq": {"t": "犯規", "s": ["閉氣潛泳途中換氣或頭部浮出水面：失格。", "水面蹼泳除了出發、轉身後一段距離，選手須在水面游進。"]}};
+const RULES={"evt": {"t": "項目", "s": ["水面蹼泳（SF）：單蹼與呼吸管；世界紀錄項目 50 到 1500 公尺。", "雙蹼（BF）：50 到 400 公尺。", "屏氣蹼泳（AP）：50 公尺，不可使用呼吸管。", "器泳（IM）：背壓縮空氣瓶在水下游，100、200、400 公尺；不可用高氧。"]}, "dq": {"t": "犯規", "s": ["水面項目只有出發與每次轉身後 15 公尺內可以潛泳，其餘時間身體或器材要有一部分露出水面。", "屏氣蹼泳全程臉部都要在水中。", "出發信號前出發：失格。", "游進別人的水道、妨礙他人：失格。", "途中遺失或丟棄器材：失格。", "不可拉水道繩；可以站在池底，但不能走。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>
