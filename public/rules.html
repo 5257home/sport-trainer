@@ -41,6 +41,12 @@ a{color:var(--orange)}
 .doc:hover{border-color:var(--orange)}
 .doc b{display:block}
 .doc span{font-size:.84rem;color:var(--mute)}
+.chip.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.rq{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:1rem;margin:12px 0 0;background:var(--panel)}
+.hint{color:var(--mute);text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:16px}
+.sport .back{float:right;font-size:.82rem}
+#toTop{position:fixed;right:16px;bottom:18px;z-index:20;display:none;padding:10px 16px;border-radius:999px;border:0;background:var(--orange);color:#fff;font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
+#toTop.show{display:block}
 @media (min-width:1100px){.wrap{max-width:1100px}}
 </style>
 </head>
@@ -48,8 +54,10 @@ a{color:var(--orange)}
 <div class="wrap">
   <div class="top"><h1>📄 規則資料庫</h1><a class="chip" href="index.html">← 所有運動</a></div>
   <p class="sub">每項運動的規則全文 PDF，下載自各國際總會或國內協會公開的最新版本，並附上原始出處。正式執法請以官方最新公告為準。</p>
+  <input class="rq" id="rq" type="search" placeholder="🔍 搜尋運動，例如：籃球、輪椅、滑雪">
   <div class="jump" id="jump"></div>
   <div id="list"></div>
+  <button id="toTop" type="button">↑ 回到頂端</button>
   <p class="kbd">規則文件的著作權屬於各發行單位，本站僅為方便查閱而收錄原檔，未做任何修改。若官方發布新版，請以出處連結中的最新版本為準。</p>
 </div>
 <script src="rules-docs.js"></script>
@@ -57,11 +65,25 @@ a{color:var(--orange)}
 const sets=Object.entries(RULE_SETS);
 /* 帕運項目（id 以 para 開頭）與一般運動分開列 */
 const isPara=k=>/^para[A-Z]/.test(k), norm=sets.filter(([k])=>!isPara(k)), para=sets.filter(([k])=>isPara(k));
-const chips=l=>l.map(([k,s])=>`<a class="chip" href="#${k}">${s.ic} ${s.name}</a>`).join("");
-const secs=l=>l.map(([k,s])=>`<section class="sport" id="${k}"><h2>${s.ic} ${s.name}</h2>${s.docs.map(ruleDocHTML).join("")}</section>`).join("");
-document.getElementById("jump").innerHTML=chips(norm)+(para.length?`<div style="width:100%;margin-top:6px;font-weight:700">♿ 帕運項目</div>`+chips(para):"");
-document.getElementById("list").innerHTML=secs(norm)+(para.length?`<h2 style="margin:22px 0 10px">♿ 帕運項目</h2>`+secs(para):"");
-if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
+const chip=([k,s])=>`<a class="chip" data-k="${k}" href="#${k}">${s.ic} ${s.name}</a>`;
+const sec=([k,s])=>`<section class="sport" id="sec-${k}"><a class="chip back" href="#" data-top="1">← 選其他運動</a><h2>${s.ic} ${s.name}</h2>${s.docs.map(ruleDocHTML).join("")}</section>`;
+const jump=document.getElementById("jump"),list=document.getElementById("list"),rq=document.getElementById("rq"),toTop=document.getElementById("toTop");
+function drawChips(){const t=rq.value.trim().toLowerCase(),f=l=>l.filter(([k,s])=>!t||s.name.toLowerCase().includes(t)||k.toLowerCase().includes(t)),a=f(norm),b=f(para);
+  jump.innerHTML=(a.map(chip).join("")||(t&&!b.length?'<span class="kbd">找不到符合的運動</span>':""))+(b.length?`<div style="width:100%;margin-top:6px;font-weight:700">♿ 帕運項目</div>`+b.map(chip).join(""):"");mark()}
+function mark(){const k=location.hash.slice(1);jump.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k))}
+function show(scroll){const k=location.hash.slice(1),e=sets.find(([x])=>x===k);
+  list.innerHTML=e?sec(e):"";mark();
+  jump.style.display=rq.style.display=e?"none":"";
+  if(e)scrollTo({top:Math.max(0,list.offsetTop-12)});else if(lastY!=null)scrollTo({top:lastY});}
+let lastY=null;
+jump.addEventListener("click",e=>{if(e.target.closest(".chip"))lastY=scrollY});
+const goTop=e=>{if(e)e.preventDefault();if(location.hash){history.pushState(null,"",location.pathname);show()}else scrollTo({top:0,behavior:"smooth"})};
+rq.oninput=drawChips;
+addEventListener("hashchange",()=>show(true));addEventListener("popstate",()=>show());
+list.addEventListener("click",e=>{if(e.target.closest("[data-top]"))goTop(e)});
+toTop.onclick=goTop;
+addEventListener("scroll",()=>toTop.classList.toggle("show",scrollY>300),{passive:true});
+drawChips();show(!!location.hash);
 </script>
 <script src="firebase-config.js"></script>
 <script type="module" src="auth.js"></script>

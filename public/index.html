@@ -214,7 +214,7 @@ function draw(){
   const tabName=TABS.find(t=>t[0]===tab)[1];
   document.getElementById("tabDesc").textContent=mine?(tabs.length>1?"":tabName+"：")+TABS.find(t=>t[0]===tab)[2]:smode==="para"?"身心障礙運動（帕拉林匹克運動）的裁判練習；規則依國際總會與中華帕拉林匹克總會公告的版本。":TABS.find(t=>t[0]===tab)[2];
   const list=mine?LISTS[tab].filter(s=>favs.has(baseOf(s.id))||s.id==="exam-common"&&favs.has("exam-common"))
-    :LISTS[tab].filter(s=>smode==="para"?isPara(s.id):!isPara(s.id)).filter(s=>s.id==="exam-common"||
+    :LISTS[tab].filter(s=>s.id==="exam-common"||(smode==="para"?isPara(s.id):!isPara(s.id))).filter(s=>s.id==="exam-common"||
       (season==="all"||(season==="winter")===Prof.isWinter(s.id))&&(oly==="all"||(oly==="oly")===Prof.isOly(s.id)));
   const card=s=>{
     let prog="";
