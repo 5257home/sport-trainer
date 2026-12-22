@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扯鈴裁判判決訓練器</title>
+<meta name="description" content="依民俗體育運動協會 114 年全國國小盃扯鈴賽規程與 114 年全國民俗運動匯演扯鈴章程">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="扯鈴裁判判決訓練器">
+<meta property="og:description" content="依民俗體育運動協會 114 年全國國小盃扯鈴賽規程與 114 年全國民俗運動匯演扯鈴章程">
+<meta property="og:url" content="https://sport-trainer.pages.dev/diabolo.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#fbefe0;--line:#d5deec;--ink:#0c1a3a;--mute:#4a5677;--orange:#e07a10;--orange2:#b0600c;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,122,16,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🪀</text></svg></div>
+    <div style="flex:1">
+      <h1>扯鈴裁判判決訓練器</h1>
+      <p class="sub">依民俗體育運動協會 114 年全國國小盃扯鈴賽規程與 114 年全國民俗運動匯演扯鈴章程</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">扯鈴規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1741664050848.pdf"><b>114 年全國國小盃扯鈴錦標賽規程（中文 PDF）</b><span>中華民國民俗體育運動協會</span></a><a class="doc" href="https://custom.nutn.edu.tw/upload/contest/rule/2025101021421562.pdf"><b>114 年全國民俗運動匯演 扯鈴活動章程（中文 PDF）</b><span>運動部全民運動署</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 扯鈴內容包（依民俗體育運動協會 114 年全國國小盃扯鈴賽規程與 114 年全國民俗運動匯演扯鈴章程，自行改寫） ===================== */
+const AL={"free": "花式賽", "set": "指定動作賽（國小盃花式乙類）", "spd": "競速賽", "duo": "雙人迴旋互拋（匯演）", "bat": "扯鈴對抗賽（匯演）"};
+const SPORT={
+  id:"diabolo", name:"扯鈴", storeKey:"refTrainer:diabolo:",
+  title:"扯鈴裁判判決訓練器", sub:"依民俗體育運動協會 114 年全國國小盃扯鈴賽規程與 114 年全國民俗運動匯演扯鈴章程",
+  uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
+  artLabel:a=>AL[a]||a,
+  sigArt:[],
+  cats:["花式賽", "指定動作賽", "競速賽", "雙人迴旋互拋與對抗賽"],
+  calls:["有效", "不計次", "扣分", "失格", "其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒，看你反應多快"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"扯鈴規則重點"},
+  ],
+  docsInline:"完整條文請見上方「📄 規則全文」。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("花式賽",["free"],"國小盃花式甲類賽，技術和藝術各占多少？",["各 50%", "技術 70%、藝術 30%", "技術 30%、藝術 70%", "只看技術"],"技術、藝術各 50%，經 T 分數轉換後以席次法排名。"),
+ q("花式賽",["free"],"高年級個人花式賽規定 3 分 30 秒到 4 分鐘，選手只演出 3 分鐘。判決？",["扣原始分數 10 分", "失格", "不處理", "每秒扣 1 分"],"不符合規定時間，扣原始分數 10 分。"),
+ q("花式賽",["free"],"花式賽什麼時候停止計時？",["鈴停的時候", "音樂結束的時候", "選手敬禮的時候", "裁判吹哨的時候"],"音樂、肢體或器材任一開始就計時，鈴停就結束。"),
+ q("花式賽",["free"],"選手在花式賽中使用雨傘當道具。可以嗎？",["不行，可能被判失格", "可以，增加藝術分", "可以，但扣 1 分", "只有團體賽可以"],"只能用扯鈴、鈴棍、鈴繩，其他物品都算道具。"),
+ q("花式賽",["free"],"選手使用會發光的電子扯鈴參加國小盃花式賽。可以嗎？",["不行，發光器材視為道具", "可以", "只有決賽可以", "只要音樂配合就可以"],"為了公平，用電發光的器材和服裝都視為道具。"),
+ q("花式賽",["free"],"國小盃花式甲類賽中，選手追鈴時踩出場地線。判決？",["不扣分", "扣 1 分", "失格", "重新開始"],"這類比賽沒有出界或踩線扣分，場地大小只供編排參考。"),
+ q("花式賽",["free"],"男女混合的隊伍要報哪一組？",["男子組", "女子組", "混合組", "自由選擇"],"團體可以男女混合，但要報男子組。"),
+ q("指定動作賽",["set"],"指定動作賽超過 2 分鐘還沒做完。結果？",["失格並停止動作", "可以做完，加 5 秒", "扣 10 分", "再給 1 分鐘"],"超過 2 分鐘判失格，請選手停止。"),
+ q("指定動作賽",["set"],"選手跳過第 3 個動作，直接做第 4 個。可以嗎？",["不行，要依序做，不可跳做", "可以，最後再補", "可以，加 5 秒", "由選手決定"],"動作要依序完成，不可缺做或跳做。"),
+ q("指定動作賽",["set"],"「拋鈴過頭 10 次」拋到第 8 次時掉鈴。怎麼繼續？",["從第 8 次接著算", "從第 1 次重來", "直接失格", "跳到下一個動作"],"累計次數的動作可以接著算，從第 8 次繼續。"),
+ q("指定動作賽",["set"],"選手按鈴停表時，扯鈴沒有放在器材區內。處理？",["成績加 5 秒", "失格", "不處理", "重做全部動作"],"結束時選手和器材不符規定，成績加 5 秒。"),
+ q("指定動作賽",["set"],"選手做動作時踩到施作區的線。處理？",["該動作要重新做", "失格", "加 5 秒", "不處理"],"動作要在施作區內完成，踩線、越線都要重做。"),
+ q("競速賽",["spd"],"競速賽的比賽時間？",["1 分鐘", "30 秒", "2 分鐘", "3 分鐘"],"競速賽都是 1 分鐘計次。"),
+ q("競速賽",["spd"],"第一聲哨音響起前，選手的扯鈴已經在轉。可以嗎？",["不行，哨音前扯鈴必須靜止", "可以", "轉慢一點就可以", "只有低年級可以"],"所有競速項目在哨音前扯鈴都要靜止。"),
+ q("競速賽",["spd"],"個人拋鈴跳繩，選手拋一次鈴跳了兩下繩。怎麼計次？",["這次不計次", "算 2 次", "算 1 次", "扣 1 次"],"匯演章程規定一圈一跳，拋一次跳兩下以上不計次。"),
+ q("競速賽",["spd"],"雙人互拋競速，選手越過 2 公尺線拋鈴。怎麼計算？",["這次拋鈴不計", "照算", "扣 5 次", "失格"],"兩人至少相距 2 公尺，越線拋鈴不計。"),
+ q("雙人迴旋互拋與對抗賽",["duo"],"雙人迴旋互拋中，互拋沒接到、鈴落地。計分？",["該組不得分，再扣 1 分", "只是不得分", "扣 5 分", "失格"],"該組不加分，還要扣 1 分；可以重做這一組或做下一組。"),
+ q("雙人迴旋互拋與對抗賽",["duo"],"雙人迴旋互拋目前 0 分，又失誤一次。分數？",["維持 0 分", "-1 分", "失格", "重新計時"],"扣到 0 分就不再往下扣。"),
+ q("雙人迴旋互拋與對抗賽",["bat"],"扯鈴對抗賽的裁判可以判平手嗎？",["不行，裁判人數為奇數，多數決", "可以", "只有預賽可以", "由觀眾決定"],"裁判人數是奇數，一定要分出勝負。"),
+ q("雙人迴旋互拋與對抗賽",["bat"],"對抗賽中，選手在台上灑紙片增加效果。可以嗎？",["不行，不得破壞場地", "可以，加創意分", "只有冠軍賽可以", "清掉就可以"],"灑水、灑花、灑碎紙都會妨礙比賽，不允許。"),
+];
+const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
+const RULES={"free": {"t": "花式賽", "s": ["國小盃高年級個人、雙人賽 3 分 30 秒到 4 分鐘；時間不符扣原始分數 10 分。", "音樂、肢體或器材任何一項開始就計時；鈴停就停止計時。", "評分：技術 50%、藝術 50%；以席次法排名。", "只能用扯鈴、鈴棍、鈴繩，不能用其他道具，也不能用發光的器材或服裝。", "國小盃花式甲類賽沒有出界或踩線扣分。", "國小盃團體賽可以男女混合，但要報男子組。"]}, "set": {"t": "指定動作賽（國小盃花式乙類）", "s": ["依序完成指定動作，不可缺做或跳做，完成後按鈴停表，比時間。", "超過 2 分鐘失格並停止動作。", "結束時器材沒放回器材區等不符規定：成績加 5 秒。", "踩線或越線：該動作要重新做。", "掉鈴、停鈴：依動作類型重做，或從失誤前的次數接著算。"]}, "spd": {"t": "競速賽", "s": ["比賽時間 1 分鐘；第一聲哨音才能起鈴，第二聲哨音停止。", "哨音前扯鈴必須靜止；每人最多準備 2 鈴、2 副棍線。", "繞腳、拋鈴跳繩：次數最多者勝。拋鈴跳繩為一圈一跳，拋一次跳兩下以上不計次。", "國小盃雙人互拋：兩人至少相距 2 公尺，越線拋鈴不計。"]}, "duo": {"t": "雙人迴旋互拋（匯演）", "s": ["1 分鐘內依序做第 1 到第 5 組動作，每完成一組得 1 分。", "落地、不同步、順序錯、停鈴、兩人動作不同、踩到 2 公尺線：該組不得分，再扣 1 分。", "扣到 0 分就不再往下扣。"]}, "bat": {"t": "扯鈴對抗賽（匯演）", "s": ["一對一輪流表演，決賽每回合每人 30 秒；一般 2 回合，冠軍賽 3 回合。", "裁判人數為奇數，多數決定勝負，不能判平手。", "不可干擾對手或破壞場地，例如灑水、灑紙片。"]}};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

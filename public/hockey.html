@@ -136,7 +136,7 @@
       <span class="kbd">曲棍球規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://sites.google.com/view/roc-hockey/曲棍球規則"><b>中華民國曲棍球協會「曲棍球規則」頁</b><span>中華民國曲棍球協會</span></a><a class="doc" href="https://www.fih.hockey/about-fih/official-documents/rules-of-hockey"><b>FIH Rules of Hockey（英文）</b><span>國際曲棍球總會 FIH</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://sites.google.com/view/roc-hockey/曲棍球規則"><b>中華民國曲棍球協會「曲棍球規則」頁</b><span>中華民國曲棍球協會</span></a><a class="doc" href="https://www.fih.hockey/about-fih/official-documents/rules-of-hockey"><b>FIH Rules of Hockey（英文）</b><span>國際曲棍球總會 FIH</span></a><a class="doc" href="https://www.fih.hockey/static-assets/pdf/fih-rules-of-indoor-hockey-dec-2022.pdf"><b>FIH 室內曲棍球規則（英文 PDF）</b><span>FIH</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -303,7 +303,9 @@ SCEN.push(
  {"cat": "室內曲棍球", "art": ["indoor"], "q": "【室內】室內曲棍球每隊場上幾人？", "opts": ["6 人（5 名場上球員＋守門員）", "11 人", "7 人", "5 人"], "exp": "室內曲棍球場上 6 人。"},
  {"cat": "室內曲棍球", "art": ["indoor"], "q": "【室內】室內曲棍球的球員大力揮桿擊球（Hit）。判決？", "opts": ["犯規，室內只能推球", "合法", "只有射門可以", "警告"], "exp": "室內曲棍球只能推球，不能大力擊球。"},
  {"cat": "室內曲棍球", "art": ["indoor"], "q": "【室內】球員在中場把球挑起傳給隊友。判決？", "opts": ["犯規，除了射門外球不得挑起", "合法", "只要不危險就可以", "對方得短角球"], "exp": "室內曲棍球除射門外，球不得刻意挑起。"},
- {"cat": "室內曲棍球", "art": ["indoor"], "q": "【室內】場上球員跪在地上用球桿擋球。判決？", "opts": ["犯規，場上球員不能躺或跪著打球", "合法", "只有守門員才犯規", "警告即可"], "exp": "除守門員外，球員不得躺著、跪著或用身體撐地打球。"}
+ {"cat": "室內曲棍球", "art": ["indoor"], "q": "【室內】場上球員跪在地上用球桿擋球。判決？", "opts": ["犯規，場上球員不能躺或跪著打球", "合法", "只有守門員才犯規", "警告即可"], "exp": "除守門員外，球員不得躺著打球，也不能膝蓋、手臂或手撐地打球（握桿的手除外）。"},
+ {"cat": "室內曲棍球", "art": ["indoor"], "q": "【室內】傳球時球不小心彈起約 5 公分，附近沒有對手。判決？", "opts": ["不算犯規，繼續比賽", "犯規，判自由推球", "判短角球", "警告"], "exp": "非故意讓球離地未滿 10 公分，附近也沒有能打到球的對手，不算犯規。"},
+ {"cat": "室內曲棍球", "art": ["indoor"], "q": "【室內】室內曲棍球的比賽時間？", "opts": ["4 節，每節 10 分鐘", "4 節，每節 15 分鐘", "2 節，每節 35 分鐘", "3 節，每節 20 分鐘"], "exp": "FIH 室內賽事規程：4 節各 10 分鐘，中場休息 5 分鐘。"}
 );
 </script>
 <script src="engine-b.js"></script>

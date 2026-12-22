@@ -149,6 +149,7 @@
       D("ctrfu-rugby-laws-2021-zh.pdf", "橄欖球比賽規則（繁體中文版，2021）", "中華民國橄欖球協會官網「最新橄欖球中文規則-繁體中文版」", 154, 6.5, "https://www.rocrugby.org.tw/rule.php?id=1", "中華民國橄欖球協會"),
       D("ctrfu-rugby-law-changes-2022-zh.pdf", "2022 世界橄欖球規則修正通知", "50:22、達陣線反攻踢等正式納入規則", 6, 0.4, "https://www.rocrugby.org.tw/rule.php?id=1", "中華民國橄欖球協會"),
       X("World Rugby Laws of the Game（英文線上版）", "2022 之後的修訂以世界橄欖球總會英文版為準", "https://laws.worldrugby.org/?charter=all", "World Rugby"),
+      X("World Rugby 七人制變通規則（英文）", "七人制與十五人制的差異", "https://passport.world.rugby/laws-of-the-game/variations/sevens/", "World Rugby"),
     ]},
     gateball: { ic: "🔨", name: "槌球", docs: [
       X("臺中市全市運動大會 槌球競賽規程（115 年）", "中華民國槌球協會未公告規則全文；國內比賽依各賽會競賽規程與世界槌球聯盟規則", "https://www.wuri.taichung.gov.tw/media/1342318/9-115年臺中市第十六屆全市運動大會-槌球-競賽規程.pdf", "臺中市政府"),
@@ -169,6 +170,7 @@
     hockey: { ic: "🏑", name: "曲棍球", docs: [
       X("中華民國曲棍球協會「曲棍球規則」頁", "FIH 賽事規程 2026 中文版與國內補充規定", "https://sites.google.com/view/roc-hockey/曲棍球規則", "中華民國曲棍球協會"),
       X("FIH Rules of Hockey（英文）", "國際曲棍球總會比賽規則", "https://www.fih.hockey/about-fih/official-documents/rules-of-hockey", "國際曲棍球總會 FIH"),
+      X("FIH 室內曲棍球規則（英文 PDF）", "室內曲棍球分類依據", "https://www.fih.hockey/static-assets/pdf/fih-rules-of-indoor-hockey-dec-2022.pdf", "FIH"),
     ]},
     squash: { ic: "🎾", name: "壁球", docs: [
       X("World Squash Singles Rules（英文）", "台灣查不到壁球協會公告的中文規則；依世界壁球總會規則", "https://www.worldsquash.org/rules/", "World Squash"),
@@ -188,6 +190,7 @@
     shooting: { ic: "🎯", name: "射擊", docs: [
       X("ISSF 規則中譯（2025 年版，2026/1/1 生效）", "中華民國射擊協會官網公告的中譯 PDF（從這裡下載不了，連到協會原檔）", "http://www.shootingsport.org.tw/ezfiles/713/1713/img/9685/118628973.pdf", "中華民國射擊協會"),
       X("ISSF Rules（英文）", "國際射擊運動聯盟規則", "https://www.issf-sports.org/theissf/rules.ashx", "ISSF"),
+      X("ISSF 2026/7/1 規則修訂摘要（英文 PDF）", "含飛靶決賽與加射的修訂", "https://www.asia-shooting.org/wp-content/uploads/2026/07/Summary-of-amendments-ISSF-Rules-01.07.2026.pdf", "亞洲射擊聯盟"),
     ]},
     gymnastics: { ic: "🤸", name: "體操", docs: [
       X("FIG Code of Points（英文）", "台灣查不到體操協會公告的中文評分規則；依國際體操總會規則", "https://www.gymnastics.sport/site/rules/", "國際體操總會 FIG"),
@@ -214,7 +217,7 @@
       X("WFDF Rules of Ultimate（英文）", "台灣查不到協會公告的中文規則；依世界飛盤聯盟規則", "https://rules.wfdf.sport/", "WFDF"),
     ]},
     curling: { ic: "🥌", name: "冰壺", docs: [
-      X("World Curling Rules（英文）", "台灣查不到協會公告的中文規則；依世界冰壺總會規則", "https://worldcurling.org/competitions/rules/", "World Curling"),
+      X("World Curling 規則（2026 年 9 月版，英文 PDF）", "台灣查不到協會公告的中文規則；含混合雙人", "https://worldcurling.org/wp-content/uploads/2026/08/Rules2026.pdf", "World Curling"),
     ]},
     cycling: { ic: "🚴", name: "自由車", docs: [
       X("UCI Regulations（英文）", "台灣查不到自由車協會公告的中文規則；依國際自由車總會規則", "https://www.uci.org/regulations/3MyLDDrwJCJJ0BGGOFzOat", "UCI"),
@@ -235,7 +238,7 @@
       X("FEI 規則（英文）", "台灣查不到協會公告的中文規則；依 FEI 規則（英文）", "https://inside.fei.org/fei/regulations", "FEI"),
     ]},
     sailing: { ic: "⛵", name: "帆船", docs: [
-      X("World Sailing RRS（英文）", "台灣查不到協會公告的中文規則；依 World Sailing 帆船競賽規則（英文）", "https://www.sailing.org/inside-world-sailing/rules-regulations/racing-rules-of-sailing/", "World Sailing RRS"),
+      X("帆船競賽規則 RRS 2025–2028（英文 PDF）", "台灣查不到協會公告的中文規則；含附錄 B 風浪板、附錄 F 風箏衝浪", "https://static.cal-sailing.org/files/2025-2028-RRS-with-Changes-and-Corrections.pdf", "World Sailing"),
     ]},
     skateboarding: { ic: "🛹", name: "滑板", docs: [
       X("World Skate 滑板規則（英文）", "台灣查不到協會公告的中文規則；依 World Skate 滑板規則（英文）", "https://www.worldskate.org/skateboarding/about/regulations.html", "World Skate 滑板規則"),
@@ -253,19 +256,22 @@
       X("WBSC 慢速壘球規則重點", "台灣查不到協會公告的慢壘中文規則；世界棒壘球總會慢壘介紹（中文頁）", "https://www.wbsc.org/zh/organisation/softball/slow-pitch-softball", "WBSC"),
     ]},
     snooker: { ic: "🎱", name: "司諾克", docs: [
-      X("WPBSA Official Rules of the Games of Snooker and English Billiards（英文）", "台灣查不到司諾克中文規則；WPBSA 官方規則", "https://wpbsa.com/wp-content/uploads/Rulebook-Website-Updated-May-2022.pdf", "WPBSA"),
+      X("WPBSA 司諾克規則（2025 年版，英文 PDF）", "台灣查不到司諾克中文規則；WPBSA 官方規則", "https://apes2023.co.nz/s/WPBSA-Snooker-and-Billiards-Rules-25.pdf", "WPBSA"),
+      X("WPBSA 規則頁（英文）", "官方規則與更新", "https://wpbsa.com/rules/", "WPBSA"),
     ]},
     trackcycling: { ic: "🚴", name: "場地自由車", docs: [
-      X("UCI Regulations Part 3: Track Races（英文）", "台灣查不到協會公告的中文規則；國際自由車總會規則", "https://www.uci.org/regulations/3MyLDDrwJCJJ0BGGOFzOat", "UCI"),
+      X("UCI 場地賽規則第 3 部（2026/1/1 版，法文 PDF）", "台灣查不到協會公告的中文規則；最新公開版本為法文", "https://www.belgiancycling.be/app/uploads/2026/04/03-F-UCI-0-260101-Epreuves-sur-Piste.pdf", "UCI"),
+      X("UCI 規則總頁（英文）", "各部規則的官方下載頁", "https://www.uci.org/regulations/3MyLDDrwJCJJ0BGGOFzOat", "UCI"),
     ]},
     carom: { ic: "🎱", name: "開侖撞球", docs: [
-      X("UMB 三顆星規則（英文）", "台灣查不到開侖中文規則；世界撞球聯盟規則", "https://www.umb-carom.org/", "UMB"),
+      X("開侖撞球規則（英文 PDF）", "台灣查不到開侖中文規則；UMB 世界規則", "https://www.llb.su/files/Carom_Rules.pdf", "UMB"),
+      X("歐洲開侖聯盟 2025–2026 規則（英文 PDF）", "與世界規則對照用", "https://www.eurobillard.org/medias/sport-rules/sport-rules-2025-2026/b-eng.pdf", "CEB"),
     ]},
     beachsoccer: { ic: "⚽", name: "沙灘足球", docs: [
-      X("FIFA Beach Soccer Laws of the Game（英文）", "足協官網沒有沙灘足球中文規則；國際足球總會官方規則", "https://inside.fifa.com/legal/football-regulatory/laws-of-the-game", "FIFA"),
+      X("沙灘足球規則 2024／25（英文 PDF）", "足協網站沒有沙灘足球中文規則；FIFA 官方規則", "https://www.beachsoccer.cz/wp-content/uploads/2025/02/Beach-Soccer-2024-2025-EN_MAs.pdf", "FIFA"),
     ]},
     powerlifting: { ic: "🏋️", name: "健力", docs: [
-      X("IPF Technical Rules Book（英文）", "台灣查不到協會公告的中文規則；國際健力總會技術規則", "https://www.powerlifting.sport/rules/codes/info/technical-rules", "IPF"),
+      X("IPF 技術規則（2026/3/1 起適用，英文 PDF）", "台灣查不到協會公告的中文規則；國際健力總會技術規則", "https://www.irishpowerliftingfederation.com/wp-content/uploads/2026/03/2026-IPF-Technical-Rulebook-effective-01-March-2026-v3.pdf", "IPF"),
     ]},
     kickboxing: { ic: "🥊", name: "踢拳", docs: [
       X("WAKO 規則總覽（英文，含 2026 修訂公告）", "查到的協會網站沒有中文規則全文；依國際總會規則", "https://www.wako.sport/rules-overview", "WAKO"),
@@ -283,12 +289,20 @@
       X("114 年全國民俗運動匯演 跳繩活動章程（中文 PDF）", "採中華民國民俗體育運動協會規則", "https://cses.chc.edu.tw/storage/074601/posts/2109/files/114%E5%B9%B4%E6%B0%91%E4%BF%97%E9%AB%94%E8%82%B2%E8%B7%B3%E7%B9%A9%E6%AF%94%E8%B3%BD%E7%AB%A0%E7%A8%8B.pdf", "運動部全民運動署"),
       X("IJRU Competition Manual 5.0.0（英文 PDF）", "國際賽項目與時間", "https://archive.ijru.sport/ijru/rule-books/5.0.0/%5B5.0.0%5D%20IJRU%20Rule%20Book%20-%20Competition%20Manual.pdf", "IJRU"),
     ]},
+    kuoshu: { ic: "🥋", name: "國術", docs: [
+      X("中華國術比賽規則（2021 年修訂版，中文 PDF）", "拳術兵器、徒手擂台、器械技擊擂台、掛技擂台", "https://kwfroc.ickf-kuoshu.org/wp-content/uploads/2021/05/2021%E4%B8%AD%E8%8F%AF%E5%9C%8B%E8%A1%93%E6%AF%94%E8%B3%BD%E8%A6%8F%E5%89%87%E4%BF%AE%E6%94%B920210403%E7%89%88.pdf", "中華民國國武術總會"),
+      X("115 學年度全國中正盃國術錦標賽規程（中文 PDF）", "項目分類、服裝與兵器規定", "https://kwfroc.ickf-kuoshu.org/wp-content/uploads/2026/09/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E7%AC%AC41%E5%B1%86%E5%85%A8%E5%9C%8B%E4%B8%AD%E6%AD%A3%E7%9B%83%E5%9C%8B%E8%A1%93%E9%8C%A6%E6%A8%99%E8%B3%BD.pdf", "中華民國國武術總會"),
+    ]},
+    diabolo: { ic: "🪀", name: "扯鈴", docs: [
+      X("114 年全國國小盃扯鈴錦標賽規程（中文 PDF）", "花式賽、指定動作賽、競速賽規則", "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1741664050848.pdf", "中華民國民俗體育運動協會"),
+      X("114 年全國民俗運動匯演 扯鈴活動章程（中文 PDF）", "競速、雙人迴旋互拋、對抗賽", "https://custom.nutn.edu.tw/upload/contest/rule/2025101021421562.pdf", "運動部全民運動署"),
+    ]},
     jianqiu: { ic: "🪶", name: "毽球", docs: [
       X("踢毽比賽規則（2023，含隔網踢毽賽，中文 PDF）", "協會公告規則", "https://custom.nutn.edu.tw/upload/rule/2024091308353052.pdf", "中華民國民俗體育運動協會"),
       X("115 年全國會長盃毽球錦標賽規程（中文 PDF）", "三人制與五人制的賽制", "https://sports.tainan.gov.tw/app_tnsport/views/web/upload_file/MES-1778045940137.pdf", "中華民國毽球協會"),
     ]},
     cupstacking: { ic: "🥤", name: "競技疊杯", docs: [
-      X("WSSA Rules（英文）", "台灣查不到協會公告的中文規則全文；依國際總會規則", "https://www.thewssa.com/rules", "WSSA"),
+      X("WSSA 規則書（英文）", "台灣查不到協會公告的中文規則；依世界競技疊杯協會規則", "https://stackingleague.thewssa.com/rules/rule-book", "WSSA"),
     ]},
     lifesaving: { ic: "🛟", name: "水上救生", docs: [
       X("ILS 2025 年版游泳池競賽規則（中文 PDF）", "國際救生總會公布的中文版", "https://www.ilsf.org/wp-content/uploads/2025/08/ILS2025%E5%B9%B4%E7%89%88%E6%B8%B8%E6%B3%B3%E6%B1%A0%E7%AB%B6%E8%B3%BD%E8%A6%8F%E5%89%87-PDF.pdf", "ILS"),
@@ -323,10 +337,12 @@
       X("法式滾球規則專區（中文）", "協會網站", "https://petanquetpe.blogspot.com/search/label/%E6%B3%95%E5%BC%8F%E6%BB%BE%E7%90%83%E8%A6%8F%E5%89%87", "中華民國滾球協會"),
     ]},
     canoeSlalom: { ic: "🛶", name: "激流輕艇", docs: [
-      X("ICF Canoe Slalom Competition Rules（英文）", "台灣查不到協會公告的中文規則；依國際輕艇總會激流與輕艇越野規則", "https://www.canoeicf.com/rules", "國際輕艇總會 ICF"),
+      X("ICF 輕艇激流規則 2025（英文 PDF）", "台灣查不到協會公告的中文規則；含輕艇越野", "https://cdn.paddleworldwide.com/media/2025_canoe_slalom_competition_rules_final.pdf", "ICF"),
+      X("ICF 2026 規則附件（英文 PDF）", "輕艇越野分組與晉級", "https://cdn.paddleworldwide.com/media/2026_icf_canoe_slalom_rules_appendices.pdf", "ICF"),
     ]},
     beachsprint: { ic: "🚣", name: "海岸划船", docs: [
-      X("World Rowing 規則（含 Coastal／Beach Sprint，英文）", "台灣查不到協會公告的中文規則；依世界划船總會規則", "https://worldrowing.com/technical/rules/", "World Rowing"),
+      X("World Rowing 2025 海岸划船與海灘衝刺規則（英文 PDF）", "台灣查不到協會公告的中文規則；依世界划船總會規則", "https://d2cx26qpfwuhvu.cloudfront.net/worldrowing/wp-content/uploads/2025/03/24183708/2025-World-Rowing-Rules-of-Racing-Coastal-Beach-Sprints-related-byelaws.pdf", "World Rowing"),
+      X("2026 海岸划船規則裁判資料（英文 PDF）", "加時處罰的新版本", "https://rowingcanada.org/uploads/2026/04/2026-Coastal-Rules.-ENG-Umpire-resource_Feb_22_2026.pdf", "加拿大划船協會"),
     ]},
     climbing: { ic: "🧗", name: "運動攀登", docs: [
       X("IFSC 規則（英文）", "台灣查不到協會公告的中文規則；依 IFSC 規則（英文）", "https://www.ifsc-climbing.org/index.php/world-competition/event-regulations", "IFSC"),
@@ -362,10 +378,13 @@
       X("IBU 文件下載（英文）", "台灣查不到協會公告的中文規則；依 IBU 規則（英文）", "https://www.biathlonworld.com/inside-ibu/downloads", "IBU下載"),
     ]},
     snowboard: { ic: "🏂", name: "單板滑雪", docs: [
-      X("FIS 單板滑雪文件（英文）", "台灣查不到協會公告的中文規則；依 FIS 單板滑雪規則（英文）", "https://www.fis-ski.com/inside-fis/document-library/snowboard-documents", "FIS 單板滑雪文件"),
+      X("FIS 自由式與單板規則 ICR（2025 秋，英文 PDF）", "台灣查不到協會公告的中文規則；依 FIS 規則", "https://assets.ski.lv/documents/nolikumi/sbfsfk-new-icr-fall-2025.pdf", "FIS"),
+      X("FIS 單板與自由滑雪裁判手冊（2023，英文 PDF）", "U 型池、坡面障礙、大跳台評分", "https://assets.fis-ski.com/f/252177/298852da13/fis_sb_fk-judgeshandbook_clean-fall-2023.pdf", "FIS"),
     ]},
     freestyleski: { ic: "⛷️", name: "自由式滑雪", docs: [
-      X("FIS 自由式滑雪文件（英文）", "台灣查不到協會公告的中文規則；依 FIS 自由式滑雪規則（英文）", "https://www.fis-ski.com/inside-fis/document-library/freestyle-documents", "FIS 自由式滑雪文件"),
+      X("FIS 自由式與單板規則 ICR（2025 秋，英文 PDF）", "台灣查不到協會公告的中文規則；依 FIS 規則", "https://assets.ski.lv/documents/nolikumi/sbfsfk-new-icr-fall-2025.pdf", "FIS"),
+      X("FIS 單板與自由滑雪裁判手冊（2023，英文 PDF）", "U 型池、坡面障礙、大跳台評分", "https://assets.fis-ski.com/f/252177/298852da13/fis_sb_fk-judgeshandbook_clean-fall-2023.pdf", "FIS"),
+      X("FIS 自由式滑雪評分手冊（英文 PDF）", "雪上技巧與空中技巧評分", "https://assets.fis-ski.com/f/252177/x/40158d23e4/freestyle-skiing-judging-handbook.pdf", "FIS"),
     ]},
     luge: { ic: "🛷", name: "雪橇（無舵雪橇）", docs: [
       X("FIL 文件（英文）", "台灣查不到協會公告的中文規則；依 FIL 規則（英文）", "https://www.fil-luge.org/en/documents", "FIL"),
@@ -492,7 +511,9 @@
       X("World Rowing 規則（英文）", "台灣查不到協會公告的中文規則；依 World Rowing 帕拉划船規則（英文）", "https://worldrowing.com/technical/rules/", "World Rowing"),
     ]},
     paraClimbing: { ic: "🧗", name: "帕拉攀岩", docs: [
-      X("IFSC 規則（含帕拉攀岩，英文）", "中華帕拉林匹克總會尚未提供中文規則；依 IFSC 規則（英文）", "https://www.ifsc-climbing.org/index.php/world-competition/event-regulations", "IFSC"),
+      X("帕拉攀岩競賽規程（2026/1，英文 PDF）", "中華帕拉林匹克總會尚未提供中文規則；World Climbing（原 IFSC）規則", "https://images.ifsc-climbing.org/ifsc/image/private/t_q_good/prd/j4p9tjj4kwngy5qykrsr.pdf", "World Climbing"),
+      X("競賽規則（2026/1，英文 PDF）", "攀爬失敗、「+」與技術事故的定義", "https://images.ifsc-climbing.org/ifsc/image/private/t_q_good/prd/jaq7awz9jmqwpddwnbpr.pdf", "World Climbing"),
+      X("器材規則（2026/1，英文 PDF）", "B1 眼罩與義肢規定", "https://images.ifsc-climbing.org/ifsc/image/private/t_q_good/prd/sxpa5laq1l5pwrosreef.pdf", "World Climbing"),
     ]},
     paraCanoe: { ic: "🛶", name: "帕拉輕艇", docs: [
       X("ICF 規則（英文）", "台灣查不到協會公告的中文規則；依 ICF 帕拉輕艇規則（英文）", "https://www.canoeicf.com/rules", "ICF"),
@@ -514,7 +535,7 @@
     "dodgeball": "dodgeball", "futsal": "futsal", "tchoukball": "tchoukball", "balloon-volleyball": "balloonVolleyball", "air-volleyball": "airVolleyball", "teqball": "teqball", "softtennis": "softtennis", "sepaktakraw": "sepaktakraw", "kabaddi": "kabaddi", "padel": "padel", "beach-volleyball": "beachVolleyball", "sandpaper": "tabletennis", "footvolley": "footvolley",
     "athletics": "athletics", "swimming": "swimming", "taekwondo": "taekwondo", "judo": "judo", "karate": "karate", "tugofwar": "tugofwar", "archery": "archery", "weightlifting": "weightlifting",
     "rugby": "rugby", "gateball": "gateball", "korfball": "korfball", "golf": "golf", "bowling": "bowling", "billiards": "billiards", "hockey": "hockey", "squash": "squash",
-    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe", "canoe-slalom": "canoeSlalom", "kickboxing": "kickboxing", "muaythai": "muaythai", "jiujitsu": "jiujitsu", "sumo": "sumo", "ropeskipping": "ropeskipping", "jianqiu": "jianqiu", "cupstacking": "cupstacking", "lifesaving": "lifesaving", "finswimming": "finswimming", "canoepolo": "canoepolo", "inlinehockey": "inlinehockey", "cheerleading": "cheerleading", "aerobic": "aerobic", "bodybuilding": "bodybuilding", "orienteering": "orienteering", "darts": "darts", "petanque": "petanque", "trackcycling": "trackcycling", "carom": "carom", "beachsoccer": "beachsoccer", "powerlifting": "powerlifting", "poomsae": "poomsae", "wushu-taolu": "wushuTaolu", "shotgun": "shooting", "beach-handball": "beachHandball", "slowpitch": "slowpitch", "snooker": "snooker", "beachsprint": "beachsprint",
+    "wrestling": "wrestling", "fencing": "fencing", "boxing": "boxing", "wushu": "wushu", "shooting": "shooting", "gymnastics": "gymnastics", "rowing": "rowing", "canoe": "canoe", "canoe-slalom": "canoeSlalom", "kickboxing": "kickboxing", "muaythai": "muaythai", "jiujitsu": "jiujitsu", "sumo": "sumo", "ropeskipping": "ropeskipping", "jianqiu": "jianqiu", "kuoshu": "kuoshu", "diabolo": "diabolo", "cupstacking": "cupstacking", "lifesaving": "lifesaving", "finswimming": "finswimming", "canoepolo": "canoepolo", "inlinehockey": "inlinehockey", "cheerleading": "cheerleading", "aerobic": "aerobic", "bodybuilding": "bodybuilding", "orienteering": "orienteering", "darts": "darts", "petanque": "petanque", "trackcycling": "trackcycling", "carom": "carom", "beachsoccer": "beachsoccer", "powerlifting": "powerlifting", "poomsae": "poomsae", "wushu-taolu": "wushuTaolu", "shotgun": "shooting", "beach-handball": "beachHandball", "slowpitch": "slowpitch", "snooker": "snooker", "beachsprint": "beachsprint",
     "waterpolo": "waterpolo", "netball": "netball", "floorball": "floorball", "flagfootball": "flagfootball", "ultimate": "ultimate", "curling": "curling", "cycling": "cycling", "dragonboat": "dragonboat",
     "rollerskating": "rollerskating", "diving": "diving", "triathlon": "triathlon", "equestrian": "equestrian", "sailing": "sailing", "skateboarding": "skateboarding", "climbing": "climbing", "breaking": "breaking", "surfing": "surfing", "speedskating": "speedskating", "shorttrack": "shorttrack", "figureskating": "figureskating", "alpineskiing": "alpineskiing", "crosscountry": "crosscountry", "skijumping": "skijumping", "nordiccombined": "nordiccombined", "biathlon": "biathlon", "snowboard": "snowboard", "freestyleski": "freestyleski", "luge": "luge", "bobsleigh": "bobsleigh", "skeleton": "skeleton", "skimo": "skimo",
     "modernpentathlon": "modernpentathlon", "artisticswimming": "artisticswimming", "openwater": "openwater", "rhythmic": "rhythmic", "trampoline": "trampoline", "bmx": "bmx", "mtb": "mtb", "lacrosse": "lacrosse", "cricket": "cricket", "baseball5": "baseball5",

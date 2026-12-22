@@ -136,7 +136,7 @@
       <span class="kbd">帆船競賽規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.sailing.org/inside-world-sailing/rules-regulations/racing-rules-of-sailing/"><b>World Sailing RRS（英文）</b><span>World Sailing RRS</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://static.cal-sailing.org/files/2025-2028-RRS-with-Changes-and-Corrections.pdf"><b>帆船競賽規則 RRS 2025–2028（英文 PDF）</b><span>World Sailing</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -243,20 +243,22 @@ const RULES={
 
 /* ---------- 風浪板（RRS 附錄 B） ---------- */
 SPORT.cats.push("風浪板（RRS 附錄 B）");AL["B"]="風浪板競賽（RRS 附錄 B）";
-RULES["B"]={"t": "風浪板競賽（RRS 附錄 B）", "s": ["風浪板依帆船競賽規則附錄 B 的修改規定比賽。", "推進：風浪板允許擺帆（Pumping）、搖擺等動作推進，這在一般帆船是受限的。", "「翻覆」：帆或選手落水時，視為翻覆。", "奧運項目為 iQFoil 水翼風浪板。"]};
+RULES["B"]={"t": "風浪板競賽（RRS 附錄 B）", "s": ["風浪板依帆船競賽規則附錄 B 的修改規定比賽。", "推進：允許擺帆（Pumping）與搧帆（Fanning），但不能用划水、游泳或走路推進；一般帆船原則上禁止擺帆。", "奧運項目為 iQFoil 水翼風浪板。"]};
 SCEN.push(
- {"cat": "風浪板（RRS 附錄 B）", "art": ["B"], "q": "【風浪板】風浪板選手用力擺帆（Pumping）加速。判決？", "opts": ["合法，附錄 B 允許選手用身體動作推進", "違反推進規則", "只有在無風時合法", "警告"], "exp": "風浪板依附錄 B，允許選手以擺帆等身體動作推進；一般帆船則受第 42 條限制。"},
+ {"cat": "風浪板（RRS 附錄 B）", "art": ["B"], "q": "【風浪板】風浪板選手用力擺帆（Pumping）加速。判決？", "opts": ["合法，附錄 B 允許擺帆", "違反推進規則", "只有在無風時合法", "警告"], "exp": "風浪板依附錄 B 允許擺帆與搧帆；一般帆船受第 42 條限制。"},
  {"cat": "風浪板（RRS 附錄 B）", "art": ["B"], "q": "【風浪板】風浪板比賽依帆船競賽規則（RRS）的哪個部分修改？", "opts": ["附錄 B", "附錄 F", "第 42 條原文不變", "不適用 RRS"], "exp": "風浪板依 RRS 附錄 B；風箏衝浪則依附錄 F。"},
  {"cat": "風浪板（RRS 附錄 B）", "art": ["B"], "q": "【風浪板】奧運的風浪板項目使用什麼板？", "opts": ["iQFoil 水翼風浪板", "RS:X", "Laser", "470"], "exp": "巴黎奧運起，風浪板改用 iQFoil 水翼板。"}
 );
 
 /* ---------- 風箏衝浪（RRS 附錄 F） ---------- */
 SPORT.cats.push("風箏衝浪（RRS 附錄 F）");AL["F"]="風箏衝浪競賽（RRS 附錄 F）";
-RULES["F"]={"t": "風箏衝浪競賽（RRS 附錄 F）", "s": ["風箏衝浪依帆船競賽規則附錄 F 的修改規定比賽。", "奧運項目為 Formula Kite 水翼風箏板（2024 巴黎起）。"]};
+RULES["F"]={"t": "風箏衝浪競賽（RRS 附錄 F）", "s": ["風箏衝浪依帆船競賽規則附錄 F 的修改規定比賽。", "風箏落水，或風箏線和別人的線纏在一起，就算翻覆。", "犯規可以自罰轉一圈（含一次迎風轉向與一次順風轉向）；造成受傷、損壞或纏線，或因犯規取得明顯優勢，必須退出該場。", "奧運項目為 Formula Kite 水翼風箏板（2024 巴黎起）。"]};
 SCEN.push(
  {"cat": "風箏衝浪（RRS 附錄 F）", "art": ["F"], "q": "【風箏】風箏衝浪比賽依帆船競賽規則（RRS）的哪個附錄？", "opts": ["附錄 F", "附錄 B", "附錄 A", "不適用 RRS"], "exp": "風箏衝浪依 RRS 附錄 F；風浪板依附錄 B。"},
  {"cat": "風箏衝浪（RRS 附錄 F）", "art": ["F"], "q": "【風箏】奧運的風箏衝浪項目使用什麼器材？", "opts": ["Formula Kite 水翼風箏板", "iQFoil 風浪板", "雙體船", "Laser 單人艇"], "exp": "2024 巴黎奧運起，風箏衝浪項目為 Formula Kite 水翼板。"},
- {"cat": "風箏衝浪（RRS 附錄 F）", "art": ["F"], "q": "【風箏】風箏衝浪是從哪一屆奧運開始成為正式項目？", "opts": ["2024 巴黎", "2016 里約", "2020 東京", "2028 洛杉磯"], "exp": "風箏衝浪在 2024 巴黎奧運首次列入。"}
+ {"cat": "風箏衝浪（RRS 附錄 F）", "art": ["F"], "q": "【風箏】風箏衝浪是從哪一屆奧運開始成為正式項目？", "opts": ["2024 巴黎", "2016 里約", "2020 東京", "2028 洛杉磯"], "exp": "風箏衝浪在 2024 巴黎奧運首次列入。"},
+ {"cat": "風箏衝浪（RRS 附錄 F）", "art": ["F"], "q": "【風箏】選手的風箏掉進水裡，人還站在板上。規則上算什麼狀態？", "opts": ["翻覆", "正常航行", "棄賽", "回復中"], "exp": "風箏在水中，或風箏線和別人的線纏在一起，都算翻覆。"},
+ {"cat": "風箏衝浪（RRS 附錄 F）", "art": ["F"], "q": "【風箏】選手犯規後想自罰，要轉幾圈？", "opts": ["1 圈", "2 圈", "3 圈", "不能自罰"], "exp": "附錄 F 為轉一圈，包含一次迎風轉向與一次順風轉向；規程可另訂。"}
 );
 </script>
 <script src="engine-b.js"></script>

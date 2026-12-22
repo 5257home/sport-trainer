@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>競技疊杯裁判判決訓練器</title>
-<meta name="description" content="依世界競技疊杯協會（WSSA）規則">
+<meta name="description" content="依世界競技疊杯協會（WSSA）規則書">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="競技疊杯裁判判決訓練器">
-<meta property="og:description" content="依世界競技疊杯協會（WSSA）規則">
+<meta property="og:description" content="依世界競技疊杯協會（WSSA）規則書">
 <meta property="og:url" content="https://sport-trainer.pages.dev/cupstacking.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e07a10"/><text x="24" y="31" font-size="22" text-anchor="middle">🥤</text></svg></div>
     <div style="flex:1">
       <h1>競技疊杯裁判判決訓練器</h1>
-      <p class="sub">依世界競技疊杯協會（WSSA）規則</p>
+      <p class="sub">依世界競技疊杯協會（WSSA）規則書</p>
     </div>
     <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
   </header>
@@ -52,7 +52,7 @@
         <button class="chip" id="reviewBtn">練習錯題</button>
         <button class="chip" id="clearWrong">清空錯題本</button></div>
     </div>
-    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目依世界競技疊杯協會（WSSA）規則重點整理；國內賽事另依各協會與賽會規程。</p>
+    <p class="note">本工具為自學練習用，題目解說為規則要點的簡化說明，不能取代官方規則。題目已於 2026 年 12 月對照本頁「官方文件」列出的規則重新整理；國內賽事另依各協會與賽會規程。</p>
   </section>
 
   <section id="quiz" class="hidden">
@@ -136,7 +136,7 @@
       <span class="kbd">競技疊杯規則重點</span>
     </div>
     <div class="card">
-<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.thewssa.com/rules"><b>WSSA Rules（英文）</b><span>WSSA</span></a></div>
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://stackingleague.thewssa.com/rules/rule-book"><b>WSSA 規則書（英文）</b><span>WSSA</span></a></div>
       <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
       <div id="ruleList" style="margin-top:12px"></div>
       <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
@@ -183,15 +183,15 @@
 <script src="engine-a.js"></script>
 <script>
 const HAND_N2_ALT=true;
-/* ===================== 競技疊杯內容包（依世界競技疊杯協會（WSSA）規則重點，自行改寫） ===================== */
-const AL={"evt": "項目", "tm": "計時與犯規"};
+/* ===================== 競技疊杯內容包（依世界競技疊杯協會（WSSA）規則書，自行改寫） ===================== */
+const AL={"evt": "項目", "tm": "計時與失誤"};
 const SPORT={
   id:"cupstacking", name:"競技疊杯", storeKey:"refTrainer:cupstacking:",
-  title:"競技疊杯裁判判決訓練器", sub:"依世界競技疊杯協會（WSSA）規則",
+  title:"競技疊杯裁判判決訓練器", sub:"依世界競技疊杯協會（WSSA）規則書",
   uniform:{shirt:"#1f2a44",shirtD:"#141c30",pants:"#1f2a44",shorts:false,socks:"#f2f2f2",collar:"#f2f2f2",badge:"#888",floor:"#ccc",floor2:"#bbb"},
   artLabel:a=>AL[a]||a,
   sigArt:[],
-  cats:["項目", "計時與犯規"],
+  cats:["項目", "計時與失誤"],
   calls:["有效", "Scratch（成績無效）", "重來", "其他"],
   modes:[
    {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，做出正確判決"},
@@ -204,15 +204,19 @@ const SPORT={
 };
 const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
 const SCEN=[
- q("項目",["evt"],"「3-6-3」是指？",["依序疊 3 個、6 個、3 個杯的金字塔再收下", "3 分 6 秒 3", "疊 12 個杯成一座塔", "三人接力"],"3-6-3 是三座金字塔，杯數分別為 3、6、3。"),
- q("項目",["evt"],"Cycle（循環）項目的順序？",["3-6-3 → 6-6 → 1-10-1 → 3-6-3", "3-3-3 → 3-6-3", "6-6 → 3-6-3", "1-10-1 → 6-6"],"Cycle 依序為 3-6-3、6-6、1-10-1，最後收回 3-6-3。"),
- q("項目",["evt"],"比賽時每人通常有幾次機會？",["3 次，取最佳", "1 次", "5 次，取平均", "2 次加總"],"通常 3 次取最佳成績。"),
- q("計時與犯規",["tm"],"疊杯途中有一個杯子掉落，選手撿回放好後才停表。判決？",["有效（已修正）", "Scratch", "重來", "加 2 秒"],"掉杯（Fumble）只要選手自己修正就有效。"),
- q("計時與犯規",["tm"],"選手沒有把所有杯子收好就按下計時墊。判決？",["Scratch（成績無效）", "有效", "加 2 秒", "重來"],"未完成就停表，判 Scratch。"),
- q("計時與犯規",["tm"],"計時要怎麼開始？",["雙手離開計時墊時開始", "裁判吹哨", "碰到第一個杯子時", "聽到口令"],"雙手放在計時墊上，離開時開始計時，完成後雙手再按回停表。"),
+ q("項目",["evt"],"「3-6-3」的杯子怎麼擺？",["左 3 杯、中 6 杯、右 3 杯", "12 杯疊成一座", "三人各疊 3、6、3 次", "3 杯疊 6 次"],"三座杯堆分別是 3、6、3 杯。"),
+ q("項目",["evt"],"Cycle（循環）項目的順序？",["3-6-3 → 6-6 → 1-10-1", "3-3-3 → 3-6-3", "6-6 → 3-6-3 → 1-10-1", "1-10-1 → 6-6 → 3-6-3"],"依序完成後，最後收成 3-6-3 的杯堆。"),
+ q("項目",["evt"],"個人項目計時幾次？",["3 次，取最快", "1 次", "5 次，取平均", "2 次加總"],"計時 3 次，取最快的一次。"),
+ q("項目",["evt"],"正式計時前最多可以練習幾次？",["2 次", "不限", "5 次", "不能練習"],"每個項目最多練習 2 次，要在第一次計時前做完。"),
+ q("項目",["evt"],"選手想從右邊往左邊疊 3-6-3。可以嗎？",["可以，方向自選", "不行，一定要左到右", "只有左撇子可以", "只有練習時可以"],"由左往右或由右往左，由選手自己選。"),
+ q("計時與失誤",["tm"],"往上疊時第一座倒了一個杯子。可以先疊下一座再回來修嗎？",["不行，要先修好", "可以", "可以，但加 2 秒", "直接 Scratch"],"往上疊時要先修好，才能疊下一座。"),
+ q("計時與失誤",["tm"],"收杯時掉了一個杯子，選手修好後才停表。判決？",["成績有效", "Scratch", "重來", "加 2 秒"],"收杯時的失誤，在停表前修好就可以。"),
+ q("計時與失誤",["tm"],"「Scratch」是什麼意思？",["違規，該次沒有成績", "破紀錄", "加罰 2 秒", "重新開始"],"計時項目中違規，該次不記錄成績。"),
+ q("計時與失誤",["tm"],"選手還有一個杯子倒著就停表。符合規定嗎？",["不符合，停表前杯子都要收好立正", "符合", "加 1 秒就好", "只要是最後一座就可以"],"停表前所有杯子都要收好、立正。"),
+ q("計時與失誤",["tm"],"選手什麼時候可以開始疊？",["計時器綠燈亮後，自己決定", "裁判吹哨瞬間", "對手開始後", "倒數 3 秒後必須開始"],"綠燈亮後，隨時可以開始。"),
 ];
 const SIGNALS=[];const FIGS={};const IMGQ=[];const CLIPS=[];
-const RULES={"evt": {"t": "項目", "s": ["3-3-3：三組 3 個杯疊起再收下。", "3-6-3：3、6、3 個杯疊起再收下。", "Cycle：3-6-3 → 6-6 → 1-10-1 → 回到 3-6-3。", "每人通常有 3 次機會，取最佳成績。"]}, "tm": {"t": "計時與犯規", "s": ["雙手放在計時墊上開始與停止。", "疊杯過程中杯子倒塌（Fumble）須自己修正，未修正就停表：Scratch。", "順序錯、少疊、杯子沒有完全收好就停表：Scratch。"]}};
+const RULES={"evt": {"t": "項目", "s": ["3-6-3：左 3 杯、中 6 杯、右 3 杯，疊起再收下；可由左往右或由右往左。", "Cycle：3-6-3 → 6-6 → 1-10-1，最後收成 3-6-3 的杯堆。", "每個項目最多練習 2 次，再計時 3 次，取最快一次。"]}, "tm": {"t": "計時與失誤", "s": ["計時器綠燈亮後，選手可以自己決定何時開始。", "往上疊時杯子倒了，要先修好才能疊下一座。", "收杯時的失誤可以任何順序修正，但要在停表前修好。", "停表前所有杯子都要收好、立正。", "Scratch：違規，該次沒有成績。"]}};
 </script>
 <script src="engine-b.js"></script>
 <script src="rules-docs.js"></script>
