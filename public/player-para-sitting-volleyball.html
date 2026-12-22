@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>坐式排球球員訓練（術語・規則・戰術）</title>
+<meta name="description" content="給坐式排球選手的術語、實戰規則與戰術判斷；規則依World ParaVolley 坐地排球規則 2022–2024 中文版（中華帕拉林匹克總會公告）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="坐式排球球員訓練（術語・規則・戰術）">
+<meta property="og:description" content="給坐式排球選手的術語、實戰規則與戰術判斷；規則依World ParaVolley 坐地排球規則 2022–2024 中文版（中華帕拉林匹克總會公告）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/player-para-sitting-volleyball.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f3f7fc;--panel:#ffffff;--panel2:#e1eef9;--line:#bcd5ee;--ink:#0f2238;--mute:#4a607a;--orange:#2b6cb0;--orange2:#1d4f85;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(43,108,176,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#2b6cb0"/><text x="24" y="31" font-size="20" text-anchor="middle">♿🏐</text></svg></div>
+    <div style="flex:1">
+      <h1>坐式排球球員訓練（術語・規則・戰術）</h1>
+      <p class="sub">給坐式排球選手的術語、實戰規則與戰術判斷；規則依World ParaVolley 坐地排球規則 2022–2024 中文版（中華帕拉林匹克總會公告）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">球員版：術語與戰術說明為一般常見的講法與打法，不同教練、球隊的叫法和細節可能不同；規則題依World ParaVolley 坐地排球規則 2022–2024 中文版（中華帕拉林匹克總會公告）整理，國內賽會可能另有競賽規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">2022–2024 坐地排球規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 坐式排球內容包（依中華帕拉林匹克總會公告之 2022–2024 坐地排球規則中文版，自行改寫） ===================== */
+const SV_RULES="rules/ctpc-sitting-volleyball-2022-2024-zh.pdf";
+const SPORT={
+  id:"para-sitting-volleyball", name:"坐式排球", storeKey:"refTrainer:para-sitting-volleyball:",
+  title:"坐式排球裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的 2022–2024 坐地排球規則（World ParaVolley）中文版",
+  uniform:{shirt:"#f2f2f2",shirtD:"#cfcfcf",pants:"#1f2a44",shorts:true,socks:"#f2f2f2",collar:"#1f2a44",badge:"#2b6cb0",floor:"#4f8fd1",floor2:"#3f7fc1"},
+  artLabel:a=>a==="sig"?"裁判手勢":"規則第 "+a+" 條",
+  sigArt:["sig"],
+  cats:["場地與器材","臀部接觸地面","發球與攔網","網前與中線","比賽進行與計分"],
+  calls:["臀部離地犯規","攔網犯規","發球犯規","觸網犯規","過中線犯規","四次擊球","界內","界外","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷犯規與得失分"},
+   {id:"sit",kind:"cat",cats:["場地與器材","臀部接觸地面","發球與攔網","網前與中線"],ic:"🪑",name:"坐式專屬規則",desc:"和一般排球不同的地方：臀部、網高、攔發球、腳過中線"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖做判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的坐式排球重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${SV_RULES}">2022–2024 坐地排球規則中文版（中華帕拉林匹克總會）</a>。沒有寫到的部分，大多和一般排球規則相同。`,
+  overlays:{},
+};
+/* ---------- 球場（俯視；10 × 6 公尺，攻擊線距中線 2 公尺） ---------- */
+const SCOURT=`<rect width="400" height="240" fill="#1a1613"/><rect x="40" y="48" width="320" height="144" fill="#4f8fd1" stroke="#fff" stroke-width="2"/>
+ <line x1="136" y1="48" x2="136" y2="192" stroke="#fff" stroke-width="1.4"/><line x1="264" y1="48" x2="264" y2="192" stroke="#fff" stroke-width="1.4"/>
+ <line x1="200" y1="36" x2="200" y2="204" stroke="#333" stroke-width="3"/><line x1="200" y1="40" x2="200" y2="50" stroke="#e02424" stroke-width="4"/><line x1="200" y1="190" x2="200" y2="200" stroke="#e02424" stroke-width="4"/>
+ <text x="136" y="40" font-size="8" fill="#ddd" text-anchor="middle">攻擊線</text><text x="264" y="40" font-size="8" fill="#ddd" text-anchor="middle">攻擊線</text>
+ <text x="200" y="28" font-size="8.5" fill="#ddd" text-anchor="middle">球網（男 1.15 公尺／女 1.05 公尺）</text>
+ <text x="96" y="214" font-size="9" fill="#ffd166" text-anchor="middle">A 隊</text><text x="304" y="214" font-size="9" fill="#9cc3ff" text-anchor="middle">B 隊</text>`;
+SPORT.bg={court:{vb:"0 0 400 240",svg:SCOURT,pr:10,br:6,ball:"#ffe14d"}};
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("場地與器材",["1"],"坐式排球的比賽場區多大？",["10 × 6 公尺","18 × 9 公尺","12 × 6 公尺","9 × 9 公尺"],"比賽場區為 10 公尺 × 6 公尺，中線把它分成兩個 5 × 6 公尺的場區（第 1.1、1.3.3 條）。"),
+ q("場地與器材",["1"],"攻擊線離中線多遠？",["2 公尺","3 公尺","1.5 公尺","2.5 公尺"],"攻擊線在中線的軸線向後 2 公尺處（第 1.3.4 條）。一般排球是 3 公尺。"),
+ q("場地與器材",["2"],"男子組網高多少？",["1.15 公尺","2.43 公尺","1.05 公尺","1.25 公尺"],"男子網高 1.15 公尺，女子 1.05 公尺（第 2.1.1 條）。"),
+ q("場地與器材",["2"],"女子組網高多少？",["1.05 公尺","1.15 公尺","2.24 公尺","0.95 公尺"],"女子網高 1.05 公尺（第 2.1.1 條）。"),
+ q("臀部接觸地面",["9"],"比賽中，球員身體的哪個部位必須一直接觸地面？",["臀部到肩膀之間的身體部分","雙腳","至少一隻手","膝蓋"],"比賽中球員必須始終用臀部和肩膀之間的身體部分接觸球場（第 9.4.1 條）。"),
+ q("臀部接觸地面",["13"],"A4 在網前扣球，擊球瞬間臀部離開地面。",["攻擊犯規，B 隊得分","合法","重打","只要警告"],"擊球瞬間臀部離地是攻擊球犯規（第 13.3.4 條、第 9.3.5 條）。"),
+ q("臀部接觸地面",["14"],"A3 攔網時臀部抬離地面，而且碰到了球。",["攔網犯規，B 隊得分","合法","重打","算一次擊球"],"攔網球員觸球時臀部抬離地面是攔網犯規（第 14.6.3 條）。"),
+ q("臀部接觸地面",["14"],"A3 攔網時臀部抬起，但沒有碰到球。",["不算犯規","攔網犯規","警告","B 隊得分"],"2022–2024 規則：攔網時抬起臀部但未觸球，不算犯規（第 14.6.3 條）。"),
+ q("臀部接觸地面",["9"],"A1 在後場救球（第一次觸球），球低於網頂，救球時臀部短暫離地。",["允許（防守動作）","臀部離地犯規","重打","警告"],"防守動作中，若觸球時球沒有完全高於網頂，允許短暫離地（第 9.4.1 條）。"),
+ q("臀部接觸地面",["9"],"A5 起身用膝蓋走到球的位置再坐下擊球。",["犯規：禁止站立、行走或舉起身體","合法","只算一次警告","重打"],"禁止站立、行走或舉起身體（第 9.4.2 條）。"),
+ q("臀部接觸地面",["7"],"判斷球員站位（輪轉位置）是看什麼？",["臀部接觸地面的位置","腳的位置","手的位置","頭的位置"],"球員位置按其臀部接觸地面的位置判定（第 7.4.3 條）。"),
+ q("臀部接觸地面",["13"],"後排球員 A6 在攻擊線前，把高於網頂的球扣過去，擊球時臀部壓在攻擊線上。",["後排攻擊犯規，B 隊得分","合法","重打","警告"],"後排球員擊球時臀部不得觸及或超越攻擊線，否則不能把高於網頂的球攻擊過去（第 13.2.2、13.3.3 條）。"),
+ q("發球與攔網",["14"],"B4 在網前直接把 A 隊的發球攔回去。",["合法：坐式排球允許攔發球","攔網犯規","重發","警告"],"坐式排球允許攔截對方的發球（第 14.5 條）。一般排球不行。"),
+ q("發球與攔網",["12"],"A2 發球時，腳伸進場內踩到端線，但臀部在發球區。",["合法：只限制臀部","發球犯規","重發","警告"],"發球時臀部不得觸及球場（包括端線）或發球區外地面；腳、腿、手可以觸及（第 12.4.3 條）。"),
+ q("發球與攔網",["12"],"A2 發球擊球瞬間，臀部壓在端線上。",["發球犯規，B 隊得分並換發","合法","重發","警告"],"發球時臀部不得接觸球場，包括端線（第 12.4.3 條）。"),
+ q("發球與攔網",["12"],"第一裁判鳴笛後，A2 過了 9 秒才擊球發球。",["發球犯規（超過 8 秒）","合法","重發","警告"],"發球員須在第一裁判鳴笛後 8 秒內擊球（第 12.4.4 條）。"),
+ q("發球與攔網",["12"],"A2 在第一裁判鳴笛前就發球。",["無效，重新發球","發球犯規","合法","B 隊得分"],"鳴笛以前的發球無效，應重新發球（第 12.4.5 條）。"),
+ q("發球與攔網",["14"],"A 隊攔網碰到球後，還可以擊球幾次？",["3 次","2 次","1 次","不能再擊"],"攔網觸球不計入球隊擊球次數，之後仍有 3 次（第 14.4.1 條）。"),
+ q("網前與中線",["11"],"A3 的腳越過中線碰到 B 隊場區，但沒有妨礙 B 隊。",["合法","過中線犯規","重打","警告"],"不妨礙對方時，身體任何部分越過中線觸及對方場區都允許（第 11.2.2 條）。"),
+ q("網前與中線",["11"],"A3 的腿伸到 B 隊場區，絆到正要救球的 B5。",["犯規：侵入並妨礙對方，B 隊得分","合法","重打","雙方犯規"],"侵入對方場區並妨礙對方比賽動作是犯規（第 11.4.3 條）。"),
+ q("網前與中線",["11"],"A4 扣球時手碰到標誌桿內的球網。",["觸網犯規，B 隊得分","合法","重打","警告"],"擊球動作中觸及標誌桿內的球網或標誌桿屬干擾犯規（第 11.4.4 條）。"),
+ q("網前與中線",["11"],"B 隊把球打進網，球網因此碰到 A2 的手。",["不算犯規","A 隊觸網犯規","重打","B 隊犯規"],"球被擊入網而導致球網觸及對方球員，不構成犯規（第 11.3.3 條）。"),
+ q("比賽進行與計分",["6"],"每局打到幾分？",["25 分且領先 2 分（決勝局 15 分）","21 分","15 分","30 分"],"一局由先得 25 分且至少領先 2 分的隊伍獲勝；第五局（決勝局）15 分且領先 2 分（第 6.2、6.3 條）。"),
+ q("比賽進行與計分",["9"],"A 隊第四次觸球才把球打過網。",["四次擊球犯規，B 隊得分","合法","重打","警告"],"每隊最多三次擊球（攔網除外）（第 9.1 條）。"),
+ q("比賽進行與計分",["8"],"球落地時壓到邊線。",["界內","界外","重打","由副審決定"],"界線屬於場區，球觸及界線為界內（第 8.3 條）。"),
+];
+const SIGNALS=[];
+const FIGS={};
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"sv:block",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"2",p:H(30,150)},{k:"B",lab:"4",p:H(214,90)},{k:"ball",p:H(206,92)}],m:[{t:0,k:"arrow",x:36,y:146,x2:196,y2:96},{t:0,k:"txt",x:290,y:70,s:"B4 在網前攔回發球",sz:10}]},1),q:"A2 發球，B4 坐在網前把發球直接攔回去。判決？",opts:["合法，比賽繼續","攔網犯規，A 隊得分","重發","警告 B4"],exp:"坐式排球允許攔截發球（第 14.5 條）。",art:["14"]},
+ {key:"sv:attack",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"6",p:H(136,120)},{k:"ball",p:H(150,112)}],m:[{t:0,k:"star",x:136,y:132,r:6},{t:0,k:"txt",x:110,y:170,s:"後排 A6 的臀部壓在攻擊線上",sz:9}]},1),q:"後排球員 A6 臀部壓在攻擊線上（星號），把高於網頂的球直接扣過去。判決？",opts:["後排攻擊犯規，B 隊得分","合法","重打","警告"],exp:"後排球員擊球時臀部不得觸及或超越攻擊線（第 13.2.2、13.3.3 條）。",art:["13"]},
+];
+const CLIPS=[];
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "1":{t:"第 1 條 比賽場區",s:["場區 10 × 6 公尺；中線分成兩個 5 × 6 公尺場區。","攻擊線離中線 2 公尺。"]},
+ "2":{t:"第 2 條 球網",s:["網高：男子 1.15 公尺、女子 1.05 公尺。"]},
+ "6":{t:"第 6 條 得分與勝局",s:["每局 25 分且領先 2 分；決勝局（第五局）15 分且領先 2 分。"]},
+ "7":{t:"第 7 條 站位",s:["球員位置看臀部接觸地面的位置。"]},
+ "8":{t:"第 8 條 界內與界外",s:["球觸及界線為界內。"]},
+ "9":{t:"第 9 條 擊球與保持接觸地面",s:["每隊最多三次擊球（攔網除外）。","比賽中臀部到肩膀之間的身體要一直接觸地面。","防守時（球沒有完全高於網頂）允許短暫離地。","禁止站立、行走或把身體撐起來。"]},
+ "11":{t:"第 11 條 網前",s:["不妨礙對方時，身體任何部分（包括腳、腿）越過中線觸及對方場區都允許。","侵入並妨礙對方、擊球動作中碰標誌桿內球網：犯規。","球被打進網使網碰到對方球員：不算犯規。"]},
+ "12":{t:"第 12 條 發球",s:["發球時臀部不得觸及場區（含端線）或發球區外地面；腳、腿、手可以。","鳴笛後 8 秒內要發球；鳴笛前發球無效，重發。"]},
+ "13":{t:"第 13 條 攻擊球",s:["擊球瞬間臀部離地：攻擊犯規。","後排球員擊球時臀部不得觸及或超越攻擊線。"]},
+ "14":{t:"第 14 條 攔網",s:["允許攔截對方發球。","攔網觸球不計擊球次數。","觸球時臀部抬離地面：攔網犯規；抬起但沒碰到球：不算犯規。"]},
+};
+
+/* ===================== 坐式排球球員版（覆蓋在裁判版內容包之上，2026-12-22） ===================== */
+Object.assign(SPORT,{id:"player-para-sitting-volleyball",storeKey:"refTrainer:player-para-sitting-volleyball:",title:"坐式排球球員訓練（術語・規則・戰術）",sub:"給坐式排球選手的術語、實戰規則與戰術判斷；規則依World ParaVolley 坐地排球規則 2022–2024 中文版（中華帕拉林匹克總會公告）",
+  cats:["這樣可以嗎？","戰術情境"],calls:["好的選擇","錯過機會","犯規","其他"],
+  modes:[
+   {id:"learn",kind:"learn",tab:"gl",ic:"📚",name:"術語學習",desc:"位置、規則、技術術語，先學再考"},
+   {id:"gloss",kind:"gloss",ic:"🔤",name:"術語測驗",desc:"術語↔意思，雙向出題"},
+   {id:"canI",kind:"cat",cats:["這樣可以嗎？"],ic:"🙋",name:"這樣可以嗎？",desc:"從選手角度問規則：會不會被吹？"},
+   {id:"tsit",kind:"cat",cats:["戰術情境"],ic:"🎯",name:"戰術情境",desc:"比賽中該怎麼選？"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"術語與規則混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，標記好球與失誤"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的規則重點"},
+  ],
+  note:"球員版：術語與戰術說明為一般常見的講法與打法，不同教練、球隊的叫法和細節可能不同；規則題依World ParaVolley 坐地排球規則 2022–2024 中文版（中華帕拉林匹克總會公告）整理，國內賽會可能另有競賽規程。",
+});
+const GLOSSARY=[
+ {"cat": "位置", "t": "舉球員", "en": "Setter", "d": "負責第二次觸球，把球舉給攻擊手；坐式排球場地小，傳球速度更快。"},
+ {"cat": "位置", "t": "攻擊手", "en": "Attacker", "d": "在網前扣球得分；因為網低，網前攻擊非常密集。"},
+ {"cat": "位置", "t": "自由球員", "en": "Libero", "d": "穿不同顏色球衣的防守專家，只能在後排。"},
+ {"cat": "規則", "t": "臀部接觸地面", "en": "Contact with the floor", "d": "比賽中臀部到肩膀之間的身體要一直接觸地面；擊球、攔網時臀部離地就是犯規。"},
+ {"cat": "規則", "t": "攔發球", "en": "Blocking the serve", "d": "坐式排球允許在網前直接攔對方的發球，一般排球不行。"},
+ {"cat": "規則", "t": "攻擊線", "en": "Attack line", "d": "離中線 2 公尺；後排球員擊球時臀部不能壓到或超過這條線。"},
+ {"cat": "規則", "t": "網高", "en": "Net height", "d": "男子 1.15 公尺、女子 1.05 公尺。"},
+ {"cat": "技術", "t": "滑動移位", "en": "Sliding", "d": "用手撐地、臀部滑動來移動位置，是坐式排球的基本步法。"},
+ {"cat": "技術", "t": "扣球", "en": "Spike", "d": "把高於網的球用力打進對方場區；擊球瞬間臀部要貼地。"},
+ {"cat": "技術", "t": "一傳（接發球）", "en": "Reception", "d": "接對方發球的第一次觸球；場地小、球速快，反應要更快。"},
+ {"cat": "技術", "t": "攔網", "en": "Block", "d": "網前把對方攻擊擋回去；觸球時臀部要貼地。"},
+];
+SCEN.length=0;
+const pq=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+SCEN.push(
+ pq("這樣可以嗎？",["13"],"我在網前扣球，擊球那一瞬間臀部離開地面。會被吹嗎？",["會，攻擊犯規", "不會", "只警告", "只有後排才算"],"擊球瞬間臀部離地，判攻擊犯規。"),
+ pq("這樣可以嗎？",["14"],"我攔網時臀部抬起來，而且碰到球。會被吹嗎？",["會，攔網犯規", "不會", "只有沒碰到球才算", "只警告"],"觸球時臀部抬離地面，判攔網犯規。"),
+ pq("這樣可以嗎？",["14"],"我攔網時臀部抬起，但沒有碰到球。會被吹嗎？",["不會", "會", "看對方有沒有得分", "只警告"],"抬起但沒碰到球，不算犯規。"),
+ pq("這樣可以嗎？",["9"],"我在後場救一顆低於網頂的球，救球時臀部短暫離地。可以嗎？",["可以，防守動作允許短暫離地", "不可以", "只有自由球員可以", "只能第三次觸球"],"防守時（球沒有完全高於網頂）允許短暫離地。"),
+ pq("這樣可以嗎？",["9"],"我用膝蓋走到球的位置再坐下來擊球。可以嗎？",["不可以，禁止站立、行走或撐起身體", "可以", "只要坐下來擊球就可以", "只在發球時不行"],"比賽中禁止站立、行走或把身體撐起來。"),
+ pq("這樣可以嗎？",["14"],"對方發球過來，我在網前直接把球攔回去。可以嗎？",["可以，坐式排球允許攔發球", "不可以", "只能用手接", "要先接一傳"],"坐式排球允許攔截對方發球。"),
+ pq("這樣可以嗎？",["12"],"我發球時腳伸進場內踩到端線，但臀部在發球區。可以嗎？",["可以，只限制臀部", "不可以，踩線犯規", "只有手可以", "只能在中間發"],"發球時只限制臀部的位置，腳、腿、手可以。"),
+ pq("這樣可以嗎？",["12"],"我發球擊球瞬間，臀部壓在端線上。會被吹嗎？",["會，發球犯規", "不會", "只看腳", "重發"],"發球時臀部不能觸及場區（含端線）。"),
+ pq("這樣可以嗎？",["11"],"我的腳越過中線碰到對方場區，但沒有妨礙對方。可以嗎？",["可以", "不可以", "只能碰一次", "只在攔網時可以"],"不妨礙對方時，腳、腿越過中線是允許的。"),
+ pq("這樣可以嗎？",["11"],"我的腿伸到對方場區，絆到正要救球的對手。會被吹嗎？",["會，侵入並妨礙對方", "不會", "只警告", "重打"],"侵入對方場區並妨礙對方，判犯規。"),
+ pq("這樣可以嗎？",["13"],"我是後排球員，扣球時臀部壓在攻擊線上。會被吹嗎？",["會，後排攻擊犯規", "不會", "只看手", "只有前排才會"],"後排球員擊球時臀部不得觸及或超越攻擊線。"),
+ pq("這樣可以嗎？",["7"],"判斷我的站位（輪轉位置）是看哪裡？",["臀部接觸地面的位置", "腳的位置", "手的位置", "頭的位置"],"坐式排球以臀部的位置判斷站位。"),
+ pq("戰術情境",[],"對方攔發球很強，我的發球常被直接攔回。比較好的選擇是？",["發高一點、深一點的球，避開網前攔網手", "發得更低、更平", "直接發向網", "只發給攔網手"],"發得深、弧度高一點，可以避開網前的攔發球。"),
+ pq("戰術情境",[],"我在網前，球來得很快，來不及移動。比較好的做法是？",["用手撐地滑動到位，擊球瞬間臀部貼地", "站起來衝過去", "用膝蓋走過去", "放棄這球"],"滑動移位是坐式排球的基本步法，擊球時臀部要貼地。"),
+ pq("戰術情境",[],"對方攻擊手常扣斜線。攔網比較好的做法是？",["攔網手封住斜線，後排守直線", "全部守直線", "不攔網", "全隊往前擠"],"先封住對方慣用路線，再安排後排補位。"),
+ pq("戰術情境",[],"我方一傳不到位，球離網很遠。舉球員比較好的選擇是？",["舉高一點給邊線攻擊手", "硬打快攻", "直接二次球", "不處理"],"一傳不好時先求穩，舉高球給攻擊手調整。"),
+ pq("戰術情境",[],"對方吊球很多，常落在網前。防守怎麼調整？",["安排前排有人負責補吊球", "全部往後退", "只靠自由球員", "不調整"],"場地小，網前吊球要有專人負責。"),
+ pq("戰術情境",[],"關鍵分輪到我發球。比較好的做法是？",["以穩定進場為優先", "一定要發最強的球", "故意發短", "慢慢拖時間"],"關鍵分發球失誤等於送分。"),
+ pq("戰術情境",[],"隊友扣球時，我在旁邊。應該做什麼？",["靠近補位，準備接被攔回的球", "坐著看", "往後滑開", "站起來"],"補位可以救起被攔回的球。"),
+ pq("戰術情境",[],"對方攔網手很強，一直攔住我們的扣球。攻擊比較好的選擇是？",["打攔網手的手出界或吊空檔", "一直往正中間扣", "放棄攻擊", "站起來扣"],"面對強攔網，打手出界或吊球比硬扣有效。"),
+);
+IMGQ.length=0;
+CLIPS.length=0;
+
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

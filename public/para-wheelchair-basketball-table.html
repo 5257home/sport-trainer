@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輪椅籃球紀錄台練習</title>
+<meta name="description" content="記錄員、計時員、進攻計時員；依 IWBF 2024 國際輪椅籃球規則中文版與 FIBA 紀錄台手冊 7.0 版">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="輪椅籃球紀錄台練習">
+<meta property="og:description" content="記錄員、計時員、進攻計時員；依 IWBF 2024 國際輪椅籃球規則中文版與 FIBA 紀錄台手冊 7.0 版">
+<meta property="og:url" content="https://sport-trainer.pages.dev/para-wheelchair-basketball-table.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f7f3ee;--panel:#ffffff;--panel2:#f5e8d6;--line:#e8d5bc;--ink:#2b1d10;--mute:#6d5a47;--orange:#e0661a;--orange2:#b04d10;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,102,26,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="4" fill="#111"/><text x="24" y="24" font-size="11" font-weight="900" fill="#ff3b30" text-anchor="middle" font-family="Arial">24</text><text x="24" y="36" font-size="9" fill="#ffd166" text-anchor="middle" font-family="Arial">10:00</text></svg></div>
+    <div style="flex:1">
+      <h1>輪椅籃球紀錄台練習</h1>
+      <p class="sub">記錄員、計時員、進攻計時員；依 IWBF 2024 國際輪椅籃球規則中文版與 FIBA 紀錄台手冊 7.0 版</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用。輪椅籃球的紀錄台程序大多和一般籃球相同，本頁以 FIBA 紀錄台手冊為基礎，加上 IWBF 規則中和紀錄台有關的輪椅籃球規定（分級點數、抬起、輪椅檢查等），不能取代官方文件。國內賽事請以中華帕拉林匹克總會與賽會規程為準。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">FIBA 2026 紀錄台重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://kki.is/library/Skrar/Fraedsla/FIBA_Table_Officials_Manual_v7_0_2026_en.pdf"><b>FIBA Table Officials Manual 7.0</b><span>FIBA 紀錄台手冊 2026 年 10 月版（冰島籃球協會轉載，英文 PDF）</span></a><a class="doc" href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-1.pdf"><b>FIBA Official Basketball Rules 2026</b><span>FIBA 2026 年版籃球規則（英文 PDF）</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+/* ===================== 籃球紀錄台內容包（依 FIBA Official Basketball Rules 2026 與 FIBA Table Officials Manual 7.0，自行改寫） ===================== */
+const TO_MANUAL="https://kki.is/library/Skrar/Fraedsla/FIBA_Table_Officials_Manual_v7_0_2026_en.pdf";
+const TO_RULES="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-1.pdf";
+const SPORT={
+  id:"basketball-table", name:"籃球紀錄台", storeKey:"refTrainer:basketball-table:",
+  title:"籃球紀錄台練習", sub:"記錄員、計時員、進攻計時員；依 FIBA 2026 規則與 FIBA 紀錄台手冊 7.0 版",
+  uniform:{shirt:"#8e959c",shirtD:"#5f666d",pants:"#1d1d1f"},
+  artLabel:a=>a==="sig"?"裁判手勢（紀錄台要看懂）":a.startsWith("M")?"紀錄台手冊 "+a.slice(1):"規則第 "+a+" 條",
+  sigArt:["sig"],
+  cats:["比賽計時（計時員）","進攻計時（24／14 秒）","記錄表：得分","記錄表：犯規","暫停與換人","球隊犯規與球權箭頭"],
+  calls:["停錶","開錶","進攻計時重設 24","進攻計時重設 14","進攻計時延續","進攻計時關閉","暫停訊號","換人訊號","第 5 犯通知","球隊犯規標誌","球權箭頭轉向","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍💼",name:"情境練習",desc:"讀情境，選出紀錄台正確的動作"},
+   {id:"clock",kind:"cat",cats:["比賽計時（計時員）","進攻計時（24／14 秒）"],ic:"⏱️",name:"計時員專練",desc:"何時開錶、停錶，進攻計時設 24、14 還是延續"},
+   {id:"sheet",kind:"cat",cats:["記錄表：得分","記錄表：犯規","暫停與換人","球隊犯規與球權箭頭"],ic:"📝",name:"記錄員專練",desc:"記錄表寫法、犯規代號、暫停與球權箭頭"},
+   {id:"img",kind:"img",ic:"🖼️",name:"記錄表判讀",desc:"看記錄表片段與裁判手勢作答"},
+   {id:"clip",kind:"clip",ic:"🎬",name:"計時動畫",desc:"看完比賽片段，判斷進攻計時器怎麼設"},
+   {id:"sig",kind:"sig",ic:"✋",name:"看懂裁判手勢",desc:"紀錄台要看懂的裁判手勢"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"rules",kind:"rules",ic:"📖",name:"重點速查",desc:"紀錄台各職位的規則與手冊重點"},
+  ],
+  docsInline:`詳細內容請見 <a href="${TO_MANUAL}">FIBA Table Officials Manual 7.0（PDF）</a> 與 <a href="${TO_RULES}">FIBA Official Basketball Rules 2026（PDF）</a>。`,
+  overlays:{},
+};
+
+/* ---------- 全場（俯視，A 隊往右進攻） ---------- */
+const FCOURT=`<rect width="400" height="220" fill="#1a1613"/><rect x="20" y="20" width="360" height="180" fill="#c98a4b" opacity=".6" stroke="#fff" stroke-width="2"/>
+ <line x1="200" y1="20" x2="200" y2="200" stroke="#fff" stroke-width="2"/><circle cx="200" cy="110" r="23" fill="none" stroke="#fff" stroke-width="1.6"/>
+ <rect x="20" y="78.5" width="74.6" height="63" fill="#b5532a" opacity=".5" stroke="#fff" stroke-width="1.6"/><rect x="305.4" y="78.5" width="74.6" height="63" fill="#b5532a" opacity=".5" stroke="#fff" stroke-width="1.6"/>
+ <path d="M20,31.6 L57,31.6 A86.8,86.8 0 0 1 57,188.4 L20,188.4" fill="none" stroke="#fff" stroke-width="1.6"/>
+ <path d="M380,31.6 L343,31.6 A86.8,86.8 0 0 0 343,188.4 L380,188.4" fill="none" stroke="#fff" stroke-width="1.6"/>
+ <circle cx="36" cy="110" r="4" fill="none" stroke="#ff6a00" stroke-width="2"/><circle cx="364" cy="110" r="4" fill="none" stroke="#ff6a00" stroke-width="2"/>
+ <line x1="286" y1="200" x2="286" y2="206" stroke="#fff" stroke-width="2"/><text x="286" y="214" font-size="8" fill="#ddd" text-anchor="middle">前場擲界外線</text>
+ <text x="110" y="214" font-size="9" fill="#ddd" text-anchor="middle">A 隊後場</text><text x="230" y="214" font-size="9" fill="#ddd" text-anchor="middle">A 隊前場 →</text>
+ <rect x="170" y="2" width="60" height="14" rx="3" fill="#333"/><text x="200" y="12" font-size="8.5" fill="#ddd" text-anchor="middle">紀錄台</text>`;
+SPORT.bg={
+  court:{vb:"0 0 400 220",svg:FCOURT,pr:7.5,br:4,ball:"#e0782a"},
+};
+
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("比賽計時（計時員）",["M6"],"第一節開始跳球，球被跳球員合法拍到。計時員應該？",["此時開錶","裁判鳴哨後才開錶","球落地才開錶","有隊伍控球才開錶"],"跳球時，球被跳球員合法拍到的那一刻開錶（手冊 6.4）。"),
+ q("比賽計時（計時員）",["M6"],"A 隊擲界外，球在空中還沒有被任何人碰到。計時員？",["還不能開錶，等場上球員觸球","球離手就開錶","裁判舉手就開錶","鳴哨就開錶"],"擲界外時，要等球被場上球員合法觸及才開錶（手冊 6.4）。"),
+ q("比賽計時（計時員）",["M6"],"最後一次罰球沒進，球彈框後被 B4 搶到。計時員？",["B4 觸球時開錶","罰球出手時開錶","不開錶，等擲界外","球碰框時開錶"],"最後（或唯一）一罰不中、球仍是活球時，場上球員觸球才開錶（手冊 6.4）。"),
+ q("比賽計時（計時員）",["50","M6"],"第四節剩 1:45，A 隊投籃命中。計時員？",["停錶","繼續走錶","等對方擲界外才停","鳴笛通知裁判"],"第四節與每個延長賽最後 2:00 內，投籃得分後停錶（第 50 條、手冊 6.4）。"),
+ q("比賽計時（計時員）",["50","M6"],"第三節剩 1:30，A 隊投籃命中。計時員？",["繼續走錶","停錶","停錶 5 秒","由裁判決定"],"投籃得分停錶只適用第四節與延長賽最後 2:00，第三節不停。"),
+ q("比賽計時（計時員）",["18","M6"],"B 隊教練已請求暫停，接著 A 隊投籃命中（第二節中段）。計時員？",["停錶，並給暫停訊號","繼續走錶","等 B 隊擲界外才停","取消暫停"],"對已請求暫停的球隊投籃得分時，停錶並鳴笛給暫停（第 18 條、手冊 6.4）。"),
+ q("比賽計時（計時員）",["M6"],"暫停開始計時後，計時員什麼時候發出訊號？",["50 秒時鳴笛，60 秒時再鳴笛","30 秒和 60 秒","只有 60 秒","45 秒和 60 秒"],"暫停 1 分鐘：50 秒時鳴笛並示意剩 10 秒，60 秒結束時再鳴笛（手冊 6.4.3）。"),
+ q("比賽計時（計時員）",["M6"],"一節結束時比賽計時鐘的訊號沒響。計時員？",["立刻吹哨通知裁判","比個手勢就好","等裁判自己發現","重新開錶 1 秒"],"計時鐘訊號故障時，計時員須吹哨讓裁判知道（手冊 6.4）。"),
+ q("比賽計時（計時員）",["M6"],"比賽進行中，計時員什麼時候可以鳴笛通知暫停或換人？",["球成死球、比賽計時鐘停止時","任何時候立即鳴笛","只能在罰球時","進球後立刻"],"計時員只在死球且停錶、球再度成為活球前鳴笛（手冊 6.1）。"),
+
+ q("進攻計時（24／14 秒）",["29"],"A 隊在後場搶到球，開始控球。進攻計時器？",["從 24 秒開始","從 14 秒開始","等過半場才開始","延續上一次"],"球隊取得活球控制時，進攻計時從 24 秒開始（第 29 條）。"),
+ q("進攻計時（24／14 秒）",["29"],"A 隊投籃碰框沒進，A 隊自己搶到籃板。進攻計時器？",["重設 14 秒","重設 24 秒","延續","關閉"],"球碰框後由進攻方取得控球，重設 14 秒；防守方取得則重設 24 秒（第 29 條）。"),
+ q("進攻計時（24／14 秒）",["29"],"A 隊投籃碰框沒進，B 隊搶到籃板。進攻計時器？",["重設 24 秒","重設 14 秒","延續","關閉"],"球碰框後由防守方取得控球，新的進攻，重設 24 秒。"),
+ q("進攻計時（24／14 秒）",["29"],"A 隊在前場進攻，進攻計時剩 10 秒，B 隊防守犯規（未達罰球）。A 隊前場擲界外，進攻計時器？",["重設 14 秒","重設 24 秒","延續 10 秒","關閉"],"防守方犯規、在前場擲界外：剩 14 秒以上延續，不足 14 秒重設為 14 秒（第 29 條）。"),
+ q("進攻計時（24／14 秒）",["29"],"A 隊在前場進攻，進攻計時剩 19 秒，B 隊踢球違例。A 隊前場擲界外，進攻計時器？",["延續 19 秒","重設 14 秒","重設 24 秒","關閉"],"前場擲界外時，剩 14 秒以上就延續（第 29 條）。"),
+ q("進攻計時（24／14 秒）",["29"],"A 隊在後場運球，進攻計時剩 16 秒，B 隊犯規（未達罰球）。A 隊後場擲界外，進攻計時器？",["重設 24 秒","延續 16 秒","重設 14 秒","關閉"],"防守方犯規、在後場擲界外，重設 24 秒（第 29 條）。"),
+ q("進攻計時（24／14 秒）",["29"],"A 隊在前場進攻，進攻計時剩 8 秒，球被 B 隊碰出界，A 隊擲界外。進攻計時器？",["延續 8 秒","重設 14 秒","重設 24 秒","關閉"],"球出界、由原控球隊擲界外，延續剩餘時間，不重設（第 29 條）。"),
+ q("進攻計時（24／14 秒）",["29"],"A 隊控球中，A3 受傷，裁判停止比賽，之後由 A 隊擲界外。進攻計時器？",["延續剩餘時間","重設 24 秒","重設 14 秒","關閉"],"因控球隊球員受傷而停止比賽，延續剩餘時間（第 29 條）。"),
+ q("進攻計時（24／14 秒）",["29"],"第四節比賽計時剩 18 秒，A 隊取得新的控球（應設 24 秒）。進攻計時器？",["關閉","設 24 秒","設 18 秒","設 14 秒"],"第四節或延長賽中，比賽計時剩餘時間少於進攻計時器時，進攻計時器關閉（第 29 條）。"),
+ q("進攻計時（24／14 秒）",["29","37"],"B 隊被判擾亂犯規，罰球後 A 隊在前場擲界外線擲界外。進攻計時器？",["14 秒","24 秒","延續","關閉"],"擾亂犯規、惡意犯規的罰則是在前場擲界外線擲界外，進攻計時 14 秒（第 29、37 條）。"),
+ q("進攻計時（24／14 秒）",["29","18"],"第四節最後 2 分鐘，A 隊在後場獲得球權後請暫停，選擇在前場擲界外線擲界外，此時進攻計時剩 20 秒。進攻計時器？",["設為 14 秒","延續 20 秒","重設 24 秒","關閉"],"最後 2 分鐘暫停後選擇前場擲界外：剩 14 秒以上設為 14 秒，13 秒以下延續（第 29 條）。"),
+ q("進攻計時（24／14 秒）",["29"],"上一題同樣情況，但進攻計時只剩 9 秒。進攻計時器？",["延續 9 秒","設為 14 秒","重設 24 秒","關閉"],"剩 13 秒以下延續。"),
+
+ q("記錄表：得分",["M4"],"A 隊 7 號投進一個 2 分球。累積分數欄怎麼記？",["在新的累積分數上畫斜線，旁邊寫 7","把分數塗成實心圓","圈起分數","寫 2P"],"2 分：在新的累積分數上畫斜線（左撇子可畫反斜線），並在旁邊寫球員號碼（手冊 4.5.1）。"),
+ q("記錄表：得分",["M4"],"A 隊 7 號投進 3 分球，怎麼記？",["斜線劃掉累積分數，並把號碼 7 圈起來","畫三條斜線","塗實心圓並寫 3","在號碼旁寫 3P"],"3 分：同樣畫斜線，並把球員號碼圈起來（手冊 4.5.1）。"),
+ q("記錄表：得分",["M4"],"A 隊 7 號罰球命中 1 球，怎麼記？",["在累積分數上畫實心圓點，旁邊寫 7","畫斜線","圈分數","寫 FT"],"1 分（罰球）：畫實心圓點，旁邊寫號碼（手冊 4.5.1）。"),
+ q("記錄表：得分",["M4"],"第一節要用什麼顏色的筆？",["紅色","藍色或黑色","綠色","任何顏色"],"第一節與第三節用紅色；第二節、第四節與所有延長賽用藍色或黑色（手冊 4.5.1）。"),
+ q("記錄表：得分",["M4"],"一節結束時，累積分數欄要怎麼處理？",["把兩隊最後的分數粗圈起來，下方畫一條粗線","畫兩條線","什麼都不做","寫上節數"],"每節結束：粗圈兩隊最後分數，在分數與號碼下畫一條粗線，並把該節得分填到表尾（手冊 4.6.1）。"),
+ q("記錄表：得分",["M4"],"比賽結束時，累積分數欄要怎麼處理？",["最後分數下畫兩條粗線，剩下的空格畫一條斜線劃掉","畫一條線","把分數圈起來就好","剩下空格留白"],"比賽結束：最後分數下畫兩條粗線，並以斜線劃掉剩餘的累積分數空格（手冊 4.6.1）。"),
+
+ q("記錄表：犯規",["M4"],"B5 一般個人犯規，沒有罰球。記錄表上寫？",["P","P0","F","D"],"個人犯規記 P；有罰球時在旁邊寫罰球次數，例如 P2（手冊 4.5.5）。"),
+ q("記錄表：犯規",["M4"],"B5 投籃犯規，A 隊罰 2 球。記錄表上寫？",["P2","P","T2","DI2"],"個人犯規判罰球時，在 P 旁寫上罰球次數：P1、P2、P3（手冊 4.5.5）。"),
+ q("記錄表：犯規",["M4","37"],"2026 年版：B5 被判擾亂犯規（Disruptive foul），A 隊罰 2 球。記錄表上的代號？",["DI2","U2","P2","FL2"],"擾亂犯規的代號是 DI，旁邊寫罰球次數（手冊 4.5.5）。"),
+ q("記錄表：犯規",["M4","38"],"2026 年版：B5 被判惡意犯規（Flagrant foul）。記錄表上的代號？",["FL（圈起來）","U","D","F"],"惡意犯規記 FL 並圈起來；同一球員第二次惡意犯規要加記 GD（取消比賽資格）（手冊 4.5.5）。"),
+ q("記錄表：犯規",["M4","36"],"球員 A4 第 1 類技術犯規。記錄表上寫？",["T（圈起來）","T2","P","C"],"球員的第 1 類技術犯規記 T 並圈起來；第二次第 1 類技術犯規要加記 GD（手冊 4.5.5）。"),
+ q("記錄表：犯規",["M4","36"],"A 隊總教練本人對裁判不敬，被判技術犯規。記錄在哪裡、怎麼寫？",["總教練欄，C（圈起來）","總教練欄，B","A 隊隊長欄，T","不用記錄"],"總教練本人行為的技術犯規記 C 並圈起來（手冊 4.5.5）。"),
+ q("記錄表：犯規",["M4","36"],"A 隊板凳上的替補球員抗議，被判技術犯規。記錄在哪裡？",["總教練欄，B（圈起來）","該替補球員欄，T","總教練欄，C","不用記錄"],"板凳區其他人員引起的第 1 類技術犯規，記在總教練名下，代號 B 並圈起來（手冊 4.5.5）。"),
+ q("記錄表：犯規",["M4"],"雙方各一次犯規互相抵銷罰則。記錄表上怎麼表示？",["在犯規代號旁加小寫 c","兩個都劃掉","不用記錄","記 X"],"罰則互相抵銷的犯規，在代號旁加小寫 c，例如 Pc（手冊 4.5.5）。"),
+ q("記錄表：犯規",["M4","40"],"球員因打架離開板凳區，被取消比賽資格。記錄代號？",["F","D","FL","GD"],"因打架（第 40 條）的取消比賽資格犯規記 F（手冊 4.5.5）。"),
+
+ q("暫停與換人",["M4","18"],"第一節剩 3:44，A 隊請暫停。暫停欄要寫？",["7","3","4","6"],"暫停欄記錄比賽進行到的分鐘數：10 − 3:44 → 第 7 分鐘，寫 7（手冊 4.5.8）。"),
+ q("暫停與換人",["M4","18"],"上半場結束，A 隊還有 1 次暫停沒用。記錄表上？",["在沒用的暫停格畫兩條橫線","留白","寫 0","畫 X"],"每個半場結束時，未用的暫停格畫兩條橫線（手冊 4.5.8）。"),
+ q("暫停與換人",["M4","18"],"第四節剩 2:00 時，A 隊下半場一次暫停都還沒用。記錄員？",["在下半場第一個暫停格畫兩條橫線","不用處理","通知裁判 A 隊失去全部暫停","在第三格畫線"],"最後 2 分鐘內最多只能用 2 次，所以下半場第一格要畫兩條橫線作廢（手冊 4.5.8）。"),
+ q("暫停與換人",["18"],"誰可以請求暫停？",["總教練或第一助理教練","任何球員","隊長","任何板凳人員"],"只有總教練或第一助理教練可請求暫停（第 18 條）。"),
+ q("暫停與換人",["19","M6"],"誰可以請求換人？",["替補球員本人，到紀錄台或坐在換人椅上","總教練舉手","隊長","任何板凳人員"],"換人由替補球員本人請求：到紀錄台、做換人手勢或坐在換人椅上（手冊 6.4.3.2）。"),
+ q("暫停與換人",["M4"],"比賽開始時，先發五人的「上場」欄怎麼處理？",["教練先畫小 x，記錄員在開賽時用紅筆把 x 圈起來","記錄員直接寫 O","不用處理","寫上 S"],"總教練在先發球員旁畫小 x，開賽時記錄員以紅筆圈起來（手冊 4.4.3、4.5.7）。"),
+ q("暫停與換人",["M4"],"替補球員第一次上場，「上場」欄怎麼記？",["用該節顏色畫一個小 x（不圈）","畫圈","寫上場時間","不用記錄"],"替補第一次上場時，用該節的筆色畫小 x，不圈（手冊 4.5.7）。"),
+ q("暫停與換人",["19"],"A5 犯滿 5 次，要在多久內被替換？",["約 30 秒內","1 分鐘內","不限","下一次死球前"],"犯滿或被取消比賽資格的球員須立即被替換，不超過 30 秒（第 19 條）。"),
+
+ q("球隊犯規與球權箭頭",["M4","42"],"B 隊本節第 4 次球隊犯規。記錄員要做什麼？",["球成活球後，把球隊犯規標誌放在靠近 B 隊那一端的紀錄台上","立刻放標誌","第 5 次才放","通知裁判暫停"],"第 4 次球隊犯規後，球成為活球時，把球隊犯規標誌放在記錄台靠近該隊的一端（手冊 4.5.6）。"),
+ q("球隊犯規與球權箭頭",["M4"],"球隊犯規欄怎麼記？",["每一格依序畫一個大 X","寫犯規球員號碼","寫 P","畫圈"],"每節 4 格，依序在格中畫大 X；一節結束時未用的格子畫兩條線（手冊 4.5.6）。"),
+ q("球隊犯規與球權箭頭",["42"],"第四節結束 80 比 80 進入延長賽。B 隊第四節已有 4 次球隊犯規，延長賽第一次犯規？",["已在罰則狀態（延長賽視為第四節的延續）","重新計算，第 1 次","罰 1 球","交替擁有"],"延長賽的球隊犯規視為第四節的延續（第 42 條）。"),
+ q("球隊犯規與球權箭頭",["M4","M6"],"A7 第 5 次犯規。紀錄台要做什麼？",["計時員鳴笛並舉起 5 犯標誌，記錄員立即通知裁判","只記在表上","等下一節再說","由教練自己發現"],"球員第 5 次犯規：計時員鳴笛並出示 5 犯標誌，並立即通知裁判（手冊 4.1、6.4.2）。"),
+ q("球隊犯規與球權箭頭",["12"],"第一節開場跳球由 A 隊取得球權。球權箭頭一開始指向？",["B 隊的進攻方向","A 隊的進攻方向","不設定","由裁判決定"],"跳球後沒有取得球權的隊伍，獲得第一次交替擁有（第 12 條）。"),
+ q("球隊犯規與球權箭頭",["12"],"爭球情況，依箭頭判 B 隊擲界外。箭頭什麼時候轉向？",["B 隊交替擁有的擲界外結束時（球被場上球員觸及等）","裁判鳴哨時","B 隊得分後","下一節開始"],"交替擁有的擲界外結束後，箭頭立即轉向對方（第 12 條）。"),
+ q("球隊犯規與球權箭頭",["12","M4"],"上半場結束，下半場兩隊交換球籃。球權箭頭？",["立即把箭頭方向反過來（代表的球隊不變）","維持原方向","重新跳球決定","交給下半場先攻的隊伍"],"中場兩隊交換進攻方向，記錄員要在上半場結束後立即把箭頭反轉，並讓裁判確認（手冊 4.9.2）。"),
+];
+
+const lt=(x,y,s,sz=10)=>`<text x="${x}" y="${y}" font-size="${sz}" fill="#333" text-anchor="middle" font-weight="700">${s}</text>`;
+/* ---------- 記錄表片段 ---------- */
+const cell=(x,y,w,h,s,extra="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#333" stroke-width=".8"/>${s?`<text x="${x+w/2}" y="${y+h/2+4}" font-size="11" text-anchor="middle" ${/fill=/.test(extra)?"":'fill="#222"'} ${extra}>${s}</text>`:""}`;
+const SHEET=(body,lab)=>`<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#f4f1e8"/><rect width="300" height="32" fill="#1a1613"/>${txt(150,21,lab,11,"#ffd166")}${body}</svg>`;
+const runScore=(mark)=>{
+  let s="";for(let i=0;i<6;i++){const n=20+i;s+=cell(110,52+i*24,40,24,n)+cell(150,52+i*24,40,24,"")}
+  const y=52+3*24;
+  if(mark==="3")s+=`<line x1="116" y1="${y+20}" x2="144" y2="${y+4}" stroke="#c22" stroke-width="2.4"/><circle cx="170" cy="${y+12}" r="9" fill="none" stroke="#c22" stroke-width="1.8"/><text x="170" y="${y+16}" font-size="11" text-anchor="middle" fill="#c22">7</text>`;
+  if(mark==="2")s+=`<line x1="116" y1="${y+20}" x2="144" y2="${y+4}" stroke="#c22" stroke-width="2.4"/><text x="170" y="${y+16}" font-size="11" text-anchor="middle" fill="#c22">7</text>`;
+  if(mark==="1")s+=`<circle cx="138" cy="${y+12}" r="4" fill="#c22"/><text x="170" y="${y+16}" font-size="11" text-anchor="middle" fill="#c22">7</text>`;
+  return SHEET(`${lt(130,48,"A 隊分數",9)}${lt(170,48,"號碼",9)}${s}`,"記錄表：A 隊累積分數欄（第一節，紅筆）");
+};
+const foulRow=(marks,lab)=>{
+  let s=lt(60,74,"球員",9)+cell(30,80,60,28,"7  王小明");
+  ["1","2","3","4","5"].forEach((n,i)=>{s+=lt(110+i*36,74,n,9)+cell(92+i*36,80,36,28,marks[i]||"",`fill="#1f3a8a" font-weight="700"`)});
+  return SHEET(s+`<text x="150" y="150" font-size="10.5" text-anchor="middle" fill="#333">${lab}</text>`,"記錄表：球員犯規欄");
+};
+const teamFoul=(n)=>{let s=lt(150,60,"B 隊　第一節球隊犯規",10);for(let i=0;i<4;i++){s+=cell(90+i*30,70,30,30,"")+(i<n?`<path d="M${94+i*30},74 L${116+i*30},96 M${116+i*30},74 L${94+i*30},96" stroke="#c22" stroke-width="2"/>`:"")}return SHEET(s,"記錄表：球隊犯規欄");};
+const toBox=()=>SHEET(lt(150,60,"A 隊暫停欄",10)+cell(100,70,30,30,"7",`fill="#c22" font-weight="700"`)+cell(130,70,30,30,"")+lt(115,122,"上半場",9)+cell(180,70,30,30,"")+cell(210,70,30,30,"")+cell(240,70,30,30,"")+lt(225,122,"下半場",9),"記錄表：暫停欄");
+const TABLE={s3:runScore("3"),s2:runScore("2"),s1:runScore("1"),
+  f:foulRow(["P","P2","Ⓣ","",""],"本場犯規：P、P2、T（圈起來表示第 1 類技術犯規）"),
+  tf:teamFoul(4),to:toBox()};
+
+/* ---------- 裁判手勢（紀錄台要看懂） ---------- */
+const SIGNALS=[
+ ["一手高舉、手掌張開","停錶（違例等）"],
+ ["一手高舉、握拳","停錶（犯規）"],
+ ["雙手前臂在胸前交叉","換人"],
+ ["雙手在胸前做 T 字","暫停"],
+ ["一手舉起伸出三根手指","3 分試投"],
+ ["雙手舉起各伸出三根手指","3 分命中"],
+ ["一手伸出食指在頭上方轉圈","進攻計時重設"],
+];
+const FIGS={
+  "停錶（違例等）":ref([LD,{s:R0,e:[156,48],w:[160,2],p:"open",ang:4}]),
+  "停錶（犯規）":ref([LD,{s:R0,e:[156,48],w:[160,2],p:"fist",ang:4}]),
+  "換人":ref([{s:L0,e:[72,132],w:[150,106],p:"flat",ang:60},{s:R0,e:[168,132],w:[90,106],p:"flat",ang:-60}]),
+  "暫停":ref([{s:L0,e:[74,118],w:[96,106],p:"flat",ang:90},{s:R0,e:[156,150],w:[124,148],p:"flat",ang:0}]),
+  "3 分試投":ref([LD,{s:R0,e:[160,52],w:[168,8],p:"n3",ang:8}]),
+  "3 分命中":ref([{s:L0,e:[80,52],w:[72,8],p:"n3",ang:-8},{s:R0,e:[160,52],w:[168,8],p:"n3",ang:8}]),
+};
+
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"bt:s3",svg:TABLE.s3,q:"A 隊累積分數欄如圖（23 被斜線劃掉，號碼 7 被圈起來）。代表什麼？",opts:["7 號投進 3 分，A 隊累積 23 分","7 號投進 2 分","7 號罰進 1 分","7 號犯規"],exp:"斜線＝投籃得分；號碼圈起來＝3 分球。",art:["M4"]},
+ {key:"bt:s2",svg:TABLE.s2,q:"A 隊累積分數欄如圖（23 被斜線劃掉，旁邊寫 7、沒有圈）。代表什麼？",opts:["7 號投進 2 分，A 隊累積 23 分","7 號投進 3 分","7 號罰進 1 分","記錄錯誤"],exp:"斜線＋未圈的號碼＝2 分球。",art:["M4"]},
+ {key:"bt:s1",svg:TABLE.s1,q:"A 隊累積分數欄如圖（23 上畫了實心圓點，旁邊寫 7）。代表什麼？",opts:["7 號罰球命中 1 分","7 號投進 2 分","7 號投進 3 分","7 號犯規"],exp:"實心圓點＝1 分（罰球）。",art:["M4"]},
+ {key:"bt:f",svg:TABLE.f,q:"7 號的犯規欄如圖。他現在有幾次犯規？還能上場嗎？",opts:["3 次，可以繼續上場","2 次，可以","3 次，已被取消比賽資格","5 次，犯滿"],exp:"P、P2、T 共 3 次犯規（技術犯規也算球員犯規），未滿 5 次；只有一次第 1 類技術犯規，不會被取消比賽資格。",art:["M4","41"]},
+ {key:"bt:tf",svg:TABLE.tf,q:"B 隊第一節球隊犯規欄如圖（4 格都已畫 X）。B 隊下一次犯規（非控球方犯規）？",opts:["對方罰 2 球","對方擲界外","對方罰 1 球","交替擁有"],exp:"一節球隊犯規達 4 次後，之後的球員犯規罰 2 球（控球隊的犯規除外）。",art:["42"]},
+ {key:"bt:to",svg:TABLE.to,q:"A 隊暫停欄第一格寫了紅色的 7。代表？",opts:["A 隊在第一節第 7 分鐘請了暫停","A 隊請了 7 次暫停","第 7 號請暫停","比賽剩 7 分鐘"],exp:"暫停欄記錄比賽進行的分鐘數；紅筆代表第一節（或第三節）。",art:["M4"]},
+];
+
+/* ---------- 計時動畫 ---------- */
+const CLIPS=[
+ {key:"btc:kick",q:"A 隊前場進攻，注意右上角的進攻計時。B 隊防守時踢球違例，A 隊在前場擲界外。進攻計時器應設為？",opts:["14 秒","24 秒","延續剩下的秒數","關閉"],exp:"防守方違例、前場擲界外：剩不足 14 秒重設為 14 秒（第 29 條）。",art:["29"],
+  c:{bg:"court",dur:3.0,sc:{x:332,y:24,lab:"進攻計時",k:[[0,12,true],[2.0,10,false]]},e:[{k:"A",lab:"7",p:[[0,250,110],[2.0,296,120],[3.0,296,120]]},{k:"B",lab:"5",p:[[0,320,116],[2.0,304,124],[3.0,304,124]]},
+   {k:"ball",p:[[0,256,112],[2.0,300,128],[2.4,316,150],[3.0,320,156]]}],
+   m:[{t:2.0,k:"star",x:304,y:132,r:7},{t:2.0,k:"txt",x:250,y:176,s:"B5 用腳擋球（違例）",sz:10,c:"#ffd166"}],caps:[[0,1.9,"A7 前場運球"],[2.0,3.0,"B5 踢球違例，裁判鳴哨"]]}},
+ {key:"btc:rim",q:"A 隊投籃，注意球碰框後是誰搶到籃板。進攻計時器應設為？",opts:["14 秒（進攻方搶到）","24 秒","延續","關閉"],exp:"球碰框後由進攻方取得控球，重設 14 秒（第 29 條）。",art:["29"],
+  c:{bg:"court",dur:3.2,sc:{x:332,y:24,lab:"進攻計時",k:[[0,9,true],[1.2,7.8,false]]},e:[{k:"A",lab:"4",p:H(290,80)},{k:"A",lab:"9",p:[[0,330,150],[1.6,352,128],[3.2,352,128]]},{k:"B",lab:"2",p:H(340,90)},
+   {k:"ball",p:[[0,294,84],[1.0,362,108],[1.2,364,110],[1.6,350,126],[3.2,350,126]]}],
+   m:[{t:1.2,k:"star",x:364,y:110,r:7}],caps:[[0,1.1,"A4 出手"],[1.2,1.5,"球碰框沒進"],[1.6,3.2,"A9 搶到籃板"]]}},
+ {key:"btc:oob",q:"A 隊前場進攻，球被 B 隊碰出邊線，A 隊擲界外。進攻計時器應設為？",opts:["延續剩下的秒數","14 秒","24 秒","關閉"],exp:"球出界、由原控球隊擲界外，延續剩餘時間，不重設（第 29 條）。",art:["29"],
+  c:{bg:"court",dur:2.8,sc:{x:332,y:24,lab:"進攻計時",k:[[0,10,true],[1.6,8.4,false]]},e:[{k:"A",lab:"7",p:[[0,250,140],[1.2,280,170],[2.8,280,170]]},{k:"B",lab:"5",p:[[0,290,150],[1.2,286,178],[2.8,286,178]]},
+   {k:"ball",p:[[0,256,142],[1.2,284,176],[1.6,292,204],[2.8,292,206]]}],
+   m:[{t:1.6,k:"txt",x:250,y:110,s:"球出界（最後碰球：B5）",sz:10,c:"#ffd166"}],caps:[[0,1.2,"A7 運球"],[1.2,2.8,"B5 把球碰出邊線"]]}},
+];
+
+/* ---------- 重點速查 ---------- */
+const RULES={
+ "12":{t:"跳球與交替擁有",s:["只有第一節開始跳球；之後爭球情況都用交替擁有。","跳球後沒有取得球權的隊伍，先獲得第一次交替擁有。","交替擁有的擲界外結束後，箭頭立即轉向。"]},
+ "18":{t:"暫停",s:["每次 1 分鐘；只有總教練或第一助理教練可請求。","上半場 2 次；下半場 3 次（第四節最後 2:00 內最多 2 次）；每個延長賽 1 次。","未用的暫停不能留到下個半場或延長賽。"]},
+ "19":{t:"換人",s:["替補本人到紀錄台、做手勢或坐換人椅請求。","犯滿或取消比賽資格的球員須在 30 秒內被替換。"]},
+ "29":{t:"進攻計時（24／14 秒）",s:["取得控球從 24 秒開始。","碰框後：進攻方控球 14 秒；防守方控球 24 秒。","防守方犯規或違例（非出界）：後場擲界外 24 秒；前場擲界外剩 14 秒以上延續、不足重設 14 秒。","球出界由原控球隊擲界外：延續。控球隊球員受傷：延續。","第四節或延長賽中比賽時間少於進攻計時：關閉。","擾亂犯規、惡意犯規後前場擲界外線擲界外：14 秒。","最後 2:00 暫停後選前場擲界外：剩 14 秒以上設 14 秒，13 秒以下延續。"]},
+ "36":{t:"技術犯規（2026）",s:["第 1 類（行為）與第 2 類（行政）；球員技術犯規計入球員犯規與球隊犯規。","板凳人員第 1 類技術犯規記在總教練名下（B），不計球隊犯規。"]},
+ "37":{t:"擾亂犯規（2026 新增）",s:["記錄代號 DI；計入球隊犯規，罰球後前場擲界外。"]},
+ "38":{t:"惡意犯規（2026 新增）",s:["記錄代號 FL（圈起來）；列入取消比賽資格計算。"]},
+ "40":{t:"打架",s:["因打架取消比賽資格記 F。"]},
+ "41":{t:"犯規上限",s:["球員 5 犯離場。","2 次第 1 類技術、2 次惡意，或各 1 次：取消比賽資格（加記 GD）。"]},
+ "42":{t:"球隊犯規罰則",s:["一節球隊犯規達 4 次後，之後的球員犯規罰 2 球（控球隊犯規除外）。","延長賽視為第四節的延續。"]},
+ "50":{t:"計時員（比賽計時）",s:["第四節與延長賽最後 2:00 投籃得分後停錶。"]},
+ "M4":{t:"記錄員與記錄表",s:["筆色：第一、三節紅色；第二、四節與延長賽藍或黑色。","得分：1 分實心圓點；2 分斜線；3 分斜線並把號碼圈起來。","每節結束粗圈最後分數並畫一條粗線；比賽結束畫兩條粗線並斜線劃掉剩餘空格。","犯規代號：P（P1～P3）、T、FL、DI、D、F、C、B、BD、GD；抵銷加小寫 c。","球隊犯規每格畫大 X；第 4 次後球成活球時放球隊犯規標誌。","暫停欄記比賽進行的分鐘數；半場結束未用的格子畫兩條橫線。","先發由教練畫小 x，開賽時記錄員用紅筆圈起來；替補第一次上場畫小 x。","上半場結束立即反轉球權箭頭方向。"]},
+ "M6":{t:"計時員",s:["開錶：跳球被合法拍到；擲界外被場上球員觸及；最後一罰不中後被場上球員觸及。","停錶：裁判鳴哨；一節結束；對已請求暫停的球隊投籃得分；第四節與延長賽最後 2:00 投籃得分。","只在死球且停錶時鳴笛通知暫停或換人。","暫停 50 秒鳴笛示意剩 10 秒，60 秒再鳴笛。","第 5 犯鳴笛並出示 5 犯標誌；計時鐘訊號故障時吹哨。"]},
+ "sig":{t:"紀錄台要看懂的裁判手勢",s:["停錶：手掌張開高舉（違例）；握拳高舉（犯規）。","換人：前臂交叉。暫停：T 字。","3 分試投：一手三指；命中：雙手三指。","進攻計時重設：食指在頭上方轉圈。"]},
+};
+
+/* ===================== 共用：訓練器邏輯 =====================
+ */
+
+/* ===================== 輪椅籃球紀錄台（覆蓋在籃球紀錄台之上，2026-12-22） ===================== */
+Object.assign(SPORT,{id:"para-wheelchair-basketball-table",storeKey:"refTrainer:para-wheelchair-basketball-table:",title:"輪椅籃球紀錄台練習",sub:"記錄員、計時員、進攻計時員；依 IWBF 2024 國際輪椅籃球規則中文版與 FIBA 紀錄台手冊 7.0 版"});
+SPORT.cats.unshift("輪椅籃球特有");
+SPORT.modes.splice(1,0,{id:"wb",kind:"cat",cats:["輪椅籃球特有"],ic:"♿",name:"輪椅籃球特有",desc:"分級點數、抬起、輪椅檢查與更換，紀錄台要注意的地方"});
+RULES["IWBF"]={t:"IWBF 輪椅籃球：紀錄台注意事項",s:["場上 5 人總點數不得超過 14 點，記錄員與臨場委員負責核對；超過時判主教練技術犯規並更正陣容。","抬起、用腳操作輪椅：球員技術犯規，計入球隊犯規。","教練要求檢查對方輪椅而輪椅合規：該教練技術犯規（C）。","輪椅故障：50 秒內換不好要替補。","其他紀錄台程序大多和 FIBA 相同。"]};
+SCEN.push(
+ q("輪椅籃球特有",["IWBF"],"紀錄台要負責核對場上 5 人的分級點數總和嗎？",["要，記錄員與臨場委員負責確認不超過 14 點", "不用，由裁判負責", "由對方教練負責", "不需要核對"],"輪椅籃球的記錄台要核對每隊場上 5 人的點數總和（IWBF 第 48.4、51 條）。"),
+ q("輪椅籃球特有",["IWBF"],"A 隊換人後，記錄員發現場上 5 人總點數是 14.5。比較正確的做法是？",["在適當時機（死球、計時鐘停止）通知裁判，裁判判 A 隊教練技術犯規並更正陣容", "馬上吹哨停止比賽", "不用理會", "直接判 B 隊得 2 分"],"總點數超過限制，判主教練技術犯規並更正陣容；紀錄台不能自己吹停活球，要在死球時通知裁判。"),
+ q("輪椅籃球特有",["IWBF"],"A5 投籃時抬起臀部，被判技術犯規。記錄表怎麼登記？",["在 A5 的犯規欄登記技術犯規（T），並算一次 A 隊球隊犯規", "登記在教練欄", "不用登記", "登記為侵人犯規 P"],"抬起是球員技術犯規；球員的技術犯規要計入球隊犯規。"),
+ q("輪椅籃球特有",["IWBF"],"B 隊教練要求檢查 A8 的輪椅，結果輪椅合規。記錄表怎麼登記？",["在 B 隊教練欄登記技術犯規（C）", "登記在 A8", "登記在 B 隊球員", "不用登記"],"提出請求的教練被判技術犯規，登記為教練技術犯規 C，不計入球隊犯規。"),
+ q("輪椅籃球特有",["IWBF"],"A5 的輪椅壞了，裁判停止比賽讓他更換。紀錄台可以協助什麼？",["協助計時 50 秒，時間到還沒換好就要替補", "比賽計時鐘繼續走", "給 A 隊一次暫停", "不用處理"],"輪椅 50 秒內換不好就要替補；停止比賽時比賽計時鐘也要停。"),
+ q("輪椅籃球特有",["IWBF"],"A4 持球推 3 次被判帶球走。計時員與進攻計時員該怎麼做？",["停比賽計時鐘；B 隊獲得新的 24 秒", "兩個錶都繼續走", "進攻計時重設 14 秒", "只停進攻計時"],"違例時比賽計時鐘停止，球權交給對方，進攻計時為新的 24 秒。"),
+ q("輪椅籃球特有",["IWBF"],"B4 防守時抬起封阻 A7 的 2 分投籃，球沒進。記錄表怎麼登記？",["B4 登記技術犯規，計入 B 隊球隊犯規；A7 罰球 2 次", "B4 登記侵人犯規", "不用登記", "登記在 B 隊教練"],"對投籃中的球員抬起犯規，判技術犯規；2 分未中罰 2 次。"),
+ q("輪椅籃球特有",["IWBF"],"A6 已經有 1 次技術犯規，又因為用腳操作輪椅被判第 2 次技術犯規。記錄員該做什麼？",["立刻通知裁判，A6 被取消比賽資格", "不用通知", "只登記不處理", "通知對方教練"],"球員 2 次技術犯規即取消比賽資格，記錄員要立刻通知裁判。"),
+ q("輪椅籃球特有",["IWBF"],"輪椅籃球的記錄表、計時與進攻計時程序，和一般籃球比較起來？",["大多相同，另外要注意分級點數與輪椅相關的判罰", "完全不同", "沒有進攻計時", "不用記錄表"],"IWBF 規則多數程序和一般籃球相同，紀錄台要特別注意點數總和、抬起等輪椅籃球的判罰。"),
+ q("輪椅籃球特有",["IWBF"],"A 隊球員第 5 次犯規。記錄員該做什麼？",["立刻通知裁判，該球員要離場", "等下一節再說", "不用通知", "通知觀眾"],"球員第 5 次犯規，記錄員要立刻通知裁判。"),
+);
+
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

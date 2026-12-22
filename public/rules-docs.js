@@ -570,6 +570,14 @@
     "para-badminton": "paraBadminton", "para-bowling": "paraBowling", "para-archery": "paraArchery", "para-shooting": "paraShooting", "para-powerlifting": "paraPowerlifting", "para-athletics": "paraAthletics", "para-swimming": "paraSwimming", "para-judo": "paraJudo", "para-taekwondo": "paraTaekwondo", "para-wheelchair-fencing": "paraWheelchairFencing", "para-curling": "paraCurling", "para-triathlon": "paraTriathlon", "para-dance": "paraDance", "para-wheelchair-rugby": "paraWheelchairRugby",
     "para-icehockey": "paraIcehockey", "para-alpineskiing": "paraAlpineskiing", "para-crosscountry": "paraCrosscountry", "para-biathlon": "paraBiathlon", "para-snowboard": "paraSnowboard",
     "para-rowing": "paraRowing", "para-climbing": "paraClimbing", "para-canoe": "paraCanoe", "para-cycling": "paraCycling", "para-equestrian": "paraEquestrian",
+    "player-para-wheelchair-basketball": "paraWheelchairBasketball", "coach-para-wheelchair-basketball": "paraWheelchairBasketball",
+    "player-para-sitting-volleyball": "paraSittingVolleyball", "coach-para-sitting-volleyball": "paraSittingVolleyball",
+    "player-para-wheelchair-rugby": "paraWheelchairRugby", "coach-para-wheelchair-rugby": "paraWheelchairRugby",
+    "player-para-goalball": "paraGoalball", "coach-para-goalball": "paraGoalball",
+    "player-para-blind-football": "paraBlindFootball", "coach-para-blind-football": "paraBlindFootball",
+    "player-para-boccia": "paraBoccia", "coach-para-boccia": "paraBoccia",
+    "para-wheelchair-basketball-table": "paraWheelchairBasketball",
+
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const docHTML = d => (d.file

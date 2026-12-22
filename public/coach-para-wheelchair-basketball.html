@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輪椅籃球教練訓練（臨場・規則・練習）</title>
+<meta name="description" content="給輪椅籃球教練的臨場決策、帶隊規則與練習規劃；規則依IWBF 2024 國際輪椅籃球規則中文版（中華帕拉林匹克總會公告）">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="輪椅籃球教練訓練（臨場・規則・練習）">
+<meta property="og:description" content="給輪椅籃球教練的臨場決策、帶隊規則與練習規劃；規則依IWBF 2024 國際輪椅籃球規則中文版（中華帕拉林匹克總會公告）">
+<meta property="og:url" content="https://sport-trainer.pages.dev/coach-para-wheelchair-basketball.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#fbf5ee;--panel:#ffffff;--panel2:#f5e8d6;--line:#e8cfae;--ink:#2a1606;--mute:#6e5136;--orange:#e0661a;--orange2:#a84a10;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(224,102,26,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e0661a"/><text x="24" y="31" font-size="20" text-anchor="middle">♿🏀</text></svg></div>
+    <div style="flex:1">
+      <h1>輪椅籃球教練訓練（臨場・規則・練習）</h1>
+      <p class="sub">給輪椅籃球教練的臨場決策、帶隊規則與練習規劃；規則依IWBF 2024 國際輪椅籃球規則中文版（中華帕拉林匹克總會公告）</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">情境判決的類別（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">教練版：臨場決策與練習規劃是一般常見的教練觀念，實際做法會依選手功能分級、程度與對手不同，答案不是唯一正解；規則題依IWBF 2024 國際輪椅籃球規則中文版（中華帕拉林匹克總會公告）整理，國內賽會依各自規程。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">2024 國際輪椅籃球規則重點</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><a class="doc" href="https://www.ctsod.org.tw/public/web_page.aspx?id=247"><b>中華帕拉林匹克總會 國際規則</b><span>各帕運項目國際規則中文版下載頁</span></a></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+const HAND_N2_ALT=true;
+/* ===================== 輪椅籃球內容包（依中華帕拉林匹克總會公告之 2024 國際輪椅籃球規則中文版，自行改寫） ===================== */
+const WB_RULES="rules/ctpc-wheelchair-basketball-2024-zh.pdf";
+const SPORT={
+  id:"para-wheelchair-basketball", name:"輪椅籃球", storeKey:"refTrainer:para-wheelchair-basketball:",
+  title:"輪椅籃球裁判判決訓練器", sub:"依中華帕拉林匹克總會公告的 2024 國際輪椅籃球規則（IWBF）中文版",
+  uniform:{shirt:"#f2f2f2",shirtD:"#cfcfcf",pants:"#1f2a44",shorts:true,socks:"#f2f2f2",collar:"#1f2a44",badge:"#e0661a",floor:"#d9a066",floor2:"#c98f55"},
+  artLabel:a=>a==="sig"?"裁判手勢":"規則第 "+a+" 條",
+  sigArt:["sig"],
+  cats:["分級與點數","輪椅與坐姿","運球與帶球走","時間與違例","犯規與罰則","比賽進行"],
+  calls:["帶球走","抬起（技術犯規）","3 秒違例","8 秒違例","球回後場","出界","侵人犯規","技術犯規","比賽繼續","其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"🧑‍⚖️",name:"情境判決",desc:"讀情境，判斷違例、犯規與罰則"},
+   {id:"chair",kind:"cat",cats:["分級與點數","輪椅與坐姿","運球與帶球走"],ic:"♿",name:"輪椅專屬規則",desc:"和一般籃球不同的地方：點數、抬起、推進次數"},
+   {id:"img",kind:"img",ic:"🖼️",name:"圖片判讀",desc:"看球場圖做判決"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"文字與圖片題混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，邊看邊記錄判決"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的輪椅籃球重點"},
+  ],
+  docsInline:`完整條文請見 <a href="${WB_RULES}">2024 國際輪椅籃球規則中文版（中華帕拉林匹克總會）</a>。沒有寫到的部分，大多和一般籃球規則相同。`,
+  overlays:{},
+};
+/* ---------- 球場（俯視半場示意） ---------- */
+const WCOURT=`<rect width="400" height="260" fill="#1a1613"/><rect x="20" y="20" width="360" height="220" fill="#d9a066" stroke="#fff" stroke-width="2"/>
+ <line x1="200" y1="20" x2="200" y2="240" stroke="#fff" stroke-width="2"/><circle cx="200" cy="130" r="22" fill="none" stroke="#fff" stroke-width="1.5"/>
+ <rect x="20" y="100" width="70" height="60" fill="#c0703a" stroke="#fff" stroke-width="1.5"/><rect x="310" y="100" width="70" height="60" fill="#c0703a" stroke="#fff" stroke-width="1.5"/>
+ <path d="M20,40 L44,40 A100,100 0 0 1 44,220 L20,220" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M380,40 L356,40 A100,100 0 0 0 356,220 L380,220" fill="none" stroke="#fff" stroke-width="1.5"/>
+ <circle cx="32" cy="130" r="5" fill="none" stroke="#ff7a1a" stroke-width="2"/><circle cx="368" cy="130" r="5" fill="none" stroke="#ff7a1a" stroke-width="2"/>
+ <text x="110" y="254" font-size="9" fill="#ddd" text-anchor="middle">B 隊防守的半場</text><text x="290" y="254" font-size="9" fill="#ddd" text-anchor="middle">A 隊進攻 →</text>`;
+SPORT.bg={court:{vb:"0 0 400 260",svg:WCOURT,pr:10,br:6,ball:"#e0782a"}};
+/* ---------- 情境題 ---------- */
+const q=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+const SCEN=[
+ q("分級與點數",["51"],"輪椅籃球的球員分級點數有哪些？",["1.0 到 4.5，每 0.5 一級","1 到 5 整數","0.5 到 5.0","1 到 10"],"IWBF 球員分級點數有 1.0、1.5、2.0、2.5、3.0、3.5、4.0、4.5 八級；數字越小，功能限制越多（第 51 條）。"),
+ q("分級與點數",["51"],"IWBF 正式比賽中，場上 5 名球員的分級點數總和最多幾點？",["14 點","15 點","12.5 點","沒有限制"],"比賽中任何時候，場上球員總點數不能超過 14 點；其他比賽可另訂（第 51.2 條）。"),
+ q("分級與點數",["51"],"A 隊換人後，場上 5 人的點數是 4.5、4.0、3.0、2.0、1.0。",["總點數 14.5，超過限制，應宣判 A 隊教練技術犯規","合法","只要警告","B 隊得 2 分"],"總點數超過 14 點時，判該隊主教練技術犯規並更正陣容（第 51 條）。"),
+ q("分級與點數",["51"],"誰負責確認場上球員總點數沒有超過限制？",["記錄員與臨場委員（助理記錄員協助）","主審一人","對方教練","球員自己"],"記錄台要核對每隊場上 5 人的點數總和（第 48.4 條、第 51 條）。"),
+ q("輪椅與坐姿",["31"],"A5 投籃時臀部離開座墊，身體往上挺高出手。",["抬起：A5 技術犯規","合法投籃","帶球走","違例，B 隊發球"],"球員不得自輪椅抬起而投籃、搶籃板、傳球或封阻；判違規者技術犯規，對方罰 1 球後由原控球隊發界外球（第 31 條）。"),
+ q("輪椅與坐姿",["31"],"B4 為了封阻 A7 的 2 分投籃，從座墊上抬起臀部，球沒進。",["B4 技術犯規，A7 罰球 2 次","只判 B4 侵人犯規","違例，A 隊發球","比賽繼續"],"對投籃動作中的球員抬起犯規：判技術犯規；投中算分加罰 1 次，2 分未中罰 2 次，3 分未中罰 3 次（第 31.2.2 條）。"),
+ q("輪椅與坐姿",["31"],"A3 身體往前傾去撿地上的球，雙臀暫時離開座墊。",["違例，B 隊得球","技術犯規","合法","帶球走"],"為了撿地上的球向前傾而抬起雙臀，判違例（不是技術犯規）（第 31.3 條）。"),
+ q("輪椅與坐姿",["31"],"A6 搶籃板時一手離開輪子，讓一個大輪抬起離地，靠前輔助輪支撐。",["合法（傾斜）","抬起技術犯規","違例","帶球走"],"單手或雙手離開輪子、以前輔助輪讓一個大輪離地的動作稱為傾斜，是合法的（第 31.4 條）。"),
+ q("輪椅與坐姿",["31"],"A2 雙手離開大輪時，讓整台輪椅跳離地板。",["不允許（抬起違規）","合法","只要警告","算帶球走"],"雙手離開大輪時不得讓整台輪椅離開地板（跳躍）（第 31.1.2 條）。"),
+ q("輪椅與坐姿",["36"],"B5 把腳從腳踏板上放下來，用腳幫忙轉動輪椅。",["技術犯規","合法","違例","侵人犯規"],"將腳離開腳踏板、或用下肢任何部分取得不當利益或操作輪椅，屬技術犯規（第 36.2 條）。"),
+ q("輪椅與坐姿",["3"],"分級 2.0 球員的座椅（含坐墊）最高可以多高？",["63 公分","58 公分","53 公分","沒有限制"],"1.0–3.0 球員座椅最高 63 公分；3.5–4.5 球員最高 58 公分（第 3.1.5 條）。"),
+ q("輪椅與坐姿",["3"],"分級 4.0 球員的座椅（含坐墊）最高可以多高？",["58 公分","63 公分","68 公分","53 公分"],"3.5–4.5 的球員座椅最高 58 公分（第 3.1.5 條）。"),
+ q("輪椅與坐姿",["36"],"B 隊教練要求檢查 A8 的輪椅，結果輪椅符合規定。",["B 隊教練技術犯規（C）","不處理","A8 技術犯規","警告 B 隊"],"教練要求對對方球員做輪椅檢查，若輪椅合乎規定，提出請求的教練被判技術犯規（第 36.2.6 條）。"),
+ q("運球與帶球走",["25"],"A4 把球放在大腿上，連續推了 3 次輪子才開始運球。",["帶球走違例","合法","3 秒違例","技術犯規"],"持球時推進輪椅不得超過 2 次，第 3 次就是帶球走（第 25 條）。"),
+ q("運球與帶球走",["24","25"],"A4 球放在大腿上推 2 次，運一次球，再推 2 次，又運一次。",["合法","帶球走","兩次運球","技術犯規"],"推進 1 或 2 次後運球，可依意願連續重複（第 24.1.3 條）。"),
+ q("運球與帶球走",["25"],"A9 持球時用手握住大輪煞車，沒有往前或往後推。",["不算推進 1 次","算推進 1 次","違例","技術犯規"],"用手握大輪但沒有往前或往後的煞車動作，不視為推進 1 次（第 25.1.2 條）。"),
+ q("運球與帶球走",["25"],"A7 持球原地轉了一圈輪椅。",["旋轉算推進，仍受 2 次的限制","旋轉不限次數","直接判帶球走","合法，不計次"],"任何旋轉的動作都受未運球不得推進超過 2 次的限制（第 25.1.1 條）。"),
+ q("運球與帶球走",["24"],"A3 一邊推動大輪、一邊幾乎同時拍球前進。",["合法運球","帶球走","兩次運球","違例"],"推動大輪且幾乎同時運球，是運球的開始方式之一（第 24.1.2 條）。"),
+ q("運球與帶球走",["15"],"A5 推了 2 次輪椅後開始投籃動作，B4 犯規。這兩次推進會影響投籃動作的認定嗎？",["不會，推進次數和投籃動作無關","會，推過就不算投籃","算帶球走","由裁判決定"],"球員推動輪椅的次數與是否在投籃動作中，兩者無關（第 15.1.4 條）。"),
+ q("時間與違例",["26"],"A6 停在對方禁區內已經 3 秒多，球還在隊友手上。",["3 秒違例","合法","5 秒違例","技術犯規"],"本隊控制活球且比賽計時鐘運轉時，球員不得在對方禁區內連續停留超過 3 秒（第 26 條）。"),
+ q("時間與違例",["28"],"A 隊後場控球 8 秒，球還沒進前場。",["8 秒違例","合法，有 24 秒","10 秒違例","技術犯規"],"控球隊必須在 8 秒內使球進入前場（第 28 條）。"),
+ q("時間與違例",["27"],"A2 持球被 B5 在 1 公尺內緊迫防守，5 秒內沒有傳、投、運。",["5 秒違例","合法","8 秒違例","技術犯規"],"被緊迫防守的球員必須在 5 秒內傳球、投籃或運球（第 27 條）。"),
+ q("時間與違例",["29"],"A 隊投籃擊中籃框後，A 隊再搶到籃板球。投籃計時鐘重設為多少？",["14 秒","24 秒","不重設","8 秒"],"球觸籃框後，若由原控球隊重新取得控制，投籃計時鐘重設 14 秒；對隊取得則為 24 秒（第 29 條）。"),
+ q("時間與違例",["23"],"A8 的輪椅大輪壓到邊線，這時他接到隊友的傳球。",["A8 出界，B 隊發界外球","合法","3 秒違例","帶球走"],"球員身體或輪椅的任何部分觸及界線或界外地板就是出界（第 23.1.1 條）。"),
+ q("犯規與罰則",["32"],"規則說「輪椅視為球員的一部分」，代表什麼？",["撞到輪椅等於撞到球員，接觸原則照樣適用","輪椅不算，撞到不算犯規","只有撞到身體才算","輪椅碰撞一律技術犯規"],"犯規的定義包含與對手或其輪椅的非法接觸；輪椅視為球員的一部分（第 32.1 條）。"),
+ q("犯規與罰則",["33"],"輪椅籃球的圓柱體，前方到哪裡？",["球員的手掌與輪椅前方的腳踏板或水平保護橫桿","只到身體正前方","前輔助輪","沒有限制"],"圓柱體前至手掌與輪椅前方腳踏板或水平橫桿，後至大輪外緣，側面至兩個大輪外側（第 33.1 條）。"),
+ q("犯規與罰則",["36"],"同一名球員被判 2 次技術犯規。",["取消比賽資格","只再罰球","警告","不累計"],"球員被判 2 次技術犯規、2 次違體犯規，或各 1 次，即被取消比賽資格（第 36.2.3 條）。"),
+ q("犯規與罰則",["41"],"一般技術犯規要計入球隊犯規次數嗎？",["球員的技術犯規要計入；教練或板凳人員的不計入","都計入","都不計入","只有第四節計入"],"球員技術犯規登記並累計於球隊犯規；教練與球隊席人員的技術犯規不累計（第 36.3 條、第 41 條）。"),
+ q("比賽進行",["3"],"比賽中 A5 的輪椅壞了，無法安全使用。",["裁判在適當時機停止比賽讓球隊更換；50 秒內沒換好要替補","比賽沒收","A5 繼續比賽","判 A 隊暫停"],"輪椅出問題時，裁判在適當時機停止比賽讓球隊更換；50 秒內無法完成，該球員應被替補（第 3 條註釋 1）。"),
+ q("比賽進行",["3"],"A2 沒有被犯規，自己翻倒跌出輪椅，球在其他地方進行中。",["裁判在適當時機停止比賽，以球員安全為優先","立即判 A 隊違例","判 B 隊犯規","不能停止比賽"],"球員可能未被犯規而跌出輪椅，裁判應注意球員安全並在適當時機停止比賽（第 3 條註釋 2）。"),
+];
+/* ---------- 裁判手勢（規則附錄，和一般籃球不同的部分） ---------- */
+const SIGNALS=[];
+const FIGS={};
+/* ---------- 圖片題 ---------- */
+const IMGQ=[
+ {key:"wb:pts",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"4.5",p:H(250,70)},{k:"A",lab:"4.0",p:H(280,190)},{k:"A",lab:"3.0",p:H(320,130)},{k:"A",lab:"2.0",p:H(230,130)},{k:"A",lab:"1.5",p:H(340,90)}],m:[{t:0,k:"txt",x:110,y:50,s:"A 隊場上 5 人的分級點數",sz:10}]},1),q:"A 隊場上 5 人的分級點數如圖。IWBF 正式比賽，這樣合法嗎？",opts:["不合法：總和 15 點，超過 14 點","合法：剛好 14 點","合法：沒有上限","不合法：不能有 4.5"],exp:"4.5＋4.0＋3.0＋2.0＋1.5＝15 點，超過 14 點限制，判主教練技術犯規並更正（第 51.2 條）。",art:["51"]},
+ {key:"wb:line",svg:sceneSVG({bg:"court",e:[{k:"A",lab:"8",p:H(260,26)},{k:"ball",p:H(270,34)}],m:[{t:0,k:"star",x:260,y:20,r:6},{t:0,k:"txt",x:260,y:56,s:"大輪壓在邊線上",sz:10}]},1),q:"A8 接球時，輪椅的大輪壓在邊線上（星號處）。判決？",opts:["出界，B 隊發界外球","合法","3 秒違例","技術犯規"],exp:"輪椅視為球員的一部分；輪椅觸及界線就是球員出界（第 23.1.1 條）。",art:["23"]},
+];
+const CLIPS=[];
+/* ---------- 規則重點（自行整理） ---------- */
+const RULES={
+ "3":{t:"第 3 條 輪椅",s:["輪椅要符合規格；座椅（含坐墊）最高：1.0–3.0 球員 63 公分、3.5–4.5 球員 58 公分。","輪椅壞了：裁判在適當時機停止比賽；50 秒內換不好就要替補。","球員未被犯規而跌出輪椅，裁判以安全為優先，在適當時機停止比賽。"]},
+ "15":{t:"第 15 條 投籃動作",s:["推動輪椅的次數與是否在投籃動作中無關。"]},
+ "23":{t:"第 23 條 球員出界及球出界",s:["球員身體或輪椅任何部分觸及界線或界外地板，即為出界。"]},
+ "24":{t:"第 24 條 運球",s:["可以一邊推大輪一邊幾乎同時運球。","球放在大腿上（不是夾在膝蓋間）推 1～2 次後再運球，可以重複。"]},
+ "25":{t:"第 25 條 帶球走（3 次推進）",s:["持球時推進輪椅不得超過 2 次。","旋轉也算，受 2 次限制。","握住大輪但沒有前後推（煞車）不算一次推進。"]},
+ "26":{t:"第 26 條 3 秒",s:["本隊控制活球、計時鐘運轉時，不得在對方禁區連續停留超過 3 秒。"]},
+ "27":{t:"第 27 條 被緊迫防守的球員",s:["1 公尺內積極防守，5 秒內要傳、投或運。"]},
+ "28":{t:"第 28 條 8 秒",s:["8 秒內球要進前場。"]},
+ "29":{t:"第 29 條 投籃計時鐘",s:["24 秒內投籃；球觸籃框後原控球隊再取得為 14 秒，對隊取得為 24 秒。"]},
+ "31":{t:"第 31 條 抬起",s:["抬起：雙臀離開座墊以取得利益，不得用來投籃、搶籃板、傳球、封阻或接球。","罰則：技術犯規；對投籃中的球員抬起封阻，依投籃結果罰 1～3 球。","為撿地上的球向前傾而雙臀離開座墊：違例。","傾斜（一個大輪離地、靠前輔助輪）是合法的；雙手離輪時不得讓整台輪椅跳離地板。"]},
+ "32":{t:"第 32 條 犯規",s:["輪椅視為球員的一部分。"]},
+ "33":{t:"第 33 條 接觸：一般原則",s:["圓柱體：前至手掌與腳踏板／水平保護橫桿，後至大輪外緣，側面至兩個大輪外側。"]},
+ "36":{t:"第 36 條 技術犯規",s:["腳離開腳踏板、用下肢操作輪椅取得利益，屬技術犯規。","要求檢查對方輪椅但輪椅合格：提出的教練技術犯規（C）。","2 次技術、2 次違體或各 1 次：取消比賽資格。"]},
+ "37":{t:"第 37 條 違體犯規",s:["和一般籃球相同。"]},
+ "38":{t:"第 38 條 奪權犯規",s:["和一般籃球相同。"]},
+ "41":{t:"第 41 條 球隊犯規",s:["球員的侵人、技術、違體、奪權犯規都算球隊犯規；教練與板凳人員的技術犯規不算。"]},
+ "sig":{t:"輪椅籃球專用手勢（規則附錄）",s:["帶球走（推進超過 2 次）：雙拳模仿推動輪椅。","抬起：雙手模仿往上抬起的動作。","以足或腳踏板觸地：另有專用違例手勢。"]},
+ "51":{t:"第 51 條 球員分級點數制度",s:["點數 1.0～4.5，每 0.5 一級。","IWBF 正式比賽場上 5 人總點數不得超過 14 點（其他比賽可另訂）。","超過時判主教練技術犯規。"]},
+};
+
+/* ===================== 輪椅籃球球員版（覆蓋在裁判版內容包之上，2026-12-22） ===================== */
+Object.assign(SPORT,{id:"player-para-wheelchair-basketball",storeKey:"refTrainer:player-para-wheelchair-basketball:",title:"輪椅籃球球員訓練（術語・規則・戰術）",sub:"給輪椅籃球選手的術語、實戰規則與戰術判斷；規則依IWBF 2024 國際輪椅籃球規則中文版（中華帕拉林匹克總會公告）",
+  cats:["這樣可以嗎？","戰術情境"],calls:["好的選擇","錯過機會","犯規","其他"],
+  modes:[
+   {id:"learn",kind:"learn",tab:"gl",ic:"📚",name:"術語學習",desc:"位置、規則、技術術語，先學再考"},
+   {id:"gloss",kind:"gloss",ic:"🔤",name:"術語測驗",desc:"術語↔意思，雙向出題"},
+   {id:"canI",kind:"cat",cats:["這樣可以嗎？"],ic:"🙋",name:"這樣可以嗎？",desc:"從選手角度問規則：會不會被吹？"},
+   {id:"tsit",kind:"cat",cats:["戰術情境"],ic:"🎯",name:"戰術情境",desc:"比賽中該怎麼選？"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"術語與規則混合，每題 10 秒"},
+   {id:"vid",kind:"vid",ic:"📹",name:"我的比賽影片",desc:"載入自己的影片，標記好球與失誤"},
+   {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的規則重點"},
+  ],
+  note:"球員版：術語與戰術說明為一般常見的講法與打法，不同教練、球隊的叫法和細節可能不同；規則題依IWBF 2024 國際輪椅籃球規則中文版（中華帕拉林匹克總會公告）整理，國內賽會可能另有競賽規程。",
+});
+const GLOSSARY=[
+ {"cat": "位置", "t": "控球後衛（1 號）", "en": "Point guard", "d": "負責推進與組織進攻的球員，通常需要很好的推椅速度與運球能力。"},
+ {"cat": "位置", "t": "低點球員", "en": "Low pointer", "d": "分級點數 1.0～2.0 的球員，功能限制較多，常負責擋人、卡位，替隊友創造空間。"},
+ {"cat": "位置", "t": "高點球員", "en": "High pointer", "d": "分級點數 3.5～4.5 的球員，軀幹控制較好，常負責得分、籃板。"},
+ {"cat": "規則", "t": "分級點數", "en": "Classification points", "d": "1.0～4.5 共八級，數字越小功能限制越多；場上 5 人總和不超過 14 點。"},
+ {"cat": "規則", "t": "抬起", "en": "Lifting", "d": "臀部離開座墊來投籃、搶籃板、傳球或封阻；會被判技術犯規。"},
+ {"cat": "規則", "t": "推進 2 次", "en": "Two pushes", "d": "持球時最多推輪椅 2 次，之後要運、傳或投，第 3 次就是帶球走。"},
+ {"cat": "規則", "t": "傾斜", "en": "Tilting", "d": "單手或雙手離開輪子，讓一個大輪離地靠輔助輪撐住；是合法動作。"},
+ {"cat": "規則", "t": "輪椅圓柱體", "en": "Cylinder", "d": "前到手掌與腳踏板（保護橫桿），後到大輪外緣，兩側到大輪外側。"},
+ {"cat": "技術", "t": "擋人（輪椅擋拆）", "en": "Pick / Screen", "d": "用輪椅停在防守者行進路線上，幫隊友擺脫；擋人時輪椅要停住。"},
+ {"cat": "技術", "t": "卡位", "en": "Box out / Sealing", "d": "搶籃板前用輪椅把對手擋在身後，占好位置。"},
+ {"cat": "技術", "t": "後輪擋（卡後輪）", "en": "Back-pick", "d": "把輪椅停在對手大輪後方或側面，讓他轉不過來，是輪椅籃球特有的擋人方式。"},
+ {"cat": "技術", "t": "推進", "en": "Push", "d": "雙手推動大輪前進；推得快又穩，是輪椅籃球的基本功。"},
+];
+SCEN.length=0;
+const pq=(cat,art,qq,opts,exp)=>({cat,art,q:qq,opts,exp});
+SCEN.push(
+ pq("這樣可以嗎？",["25"],"我把球放在大腿上，推了 3 次輪椅才開始運球。會被吹嗎？",["會，帶球走", "不會", "只有推 4 次才算", "只要沒站起來就沒事"],"持球時最多推 2 次，第 3 次就是帶球走。"),
+ pq("這樣可以嗎？",["24", "25"],"我推 2 次、運一次球，再推 2 次、又運一次。這樣可以嗎？",["可以", "不可以，兩次運球", "只能重複一次", "要先傳球"],"推 1～2 次後運球，可以一直重複。"),
+ pq("這樣可以嗎？",["25"],"我持球時用手握住大輪煞車，沒有往前或往後推。算推進一次嗎？",["不算", "算一次", "算兩次", "直接帶球走"],"單純握住大輪煞車，沒有推動，不算推進。"),
+ pq("這樣可以嗎？",["25"],"我持球原地轉一圈輪椅。這樣有限制嗎？",["有，旋轉也算推進，最多 2 次", "沒有限制", "直接違例", "只要不移動就沒事"],"旋轉的動作同樣受到持球最多推 2 次的限制。"),
+ pq("這樣可以嗎？",["31"],"我投籃時臀部離開座墊，身體往上挺高出手。會被吹嗎？",["會，抬起技術犯規", "不會", "只有球進才算", "只算違例"],"臀部離開座墊來投籃、搶籃板、傳球或封阻，判技術犯規。"),
+ pq("這樣可以嗎？",["31"],"我彎腰去撿地上的球，雙臀暫時離開座墊。會被吹嗎？",["會，但是判違例，不是技術犯規", "不會", "技術犯規", "侵人犯規"],"為了撿地上的球向前傾抬起雙臀，判違例，對方得球。"),
+ pq("這樣可以嗎？",["31"],"我搶籃板時一手離開輪子，讓一個大輪離地，靠輔助輪撐著。可以嗎？",["可以，這是傾斜", "不可以，抬起", "只有防守時可以", "只有高點球員可以"],"一個大輪離地、靠輔助輪支撐的傾斜動作是合法的。"),
+ pq("這樣可以嗎？",["36"],"我把腳從腳踏板放下來，用腳幫忙轉輪椅。可以嗎？",["不可以，技術犯規", "可以", "只要沒碰球就可以", "只在後場可以"],"用腳或下肢取得不當利益、操作輪椅，屬技術犯規。"),
+ pq("這樣可以嗎？",["23"],"我接球時，輪椅的大輪壓到邊線。算出界嗎？",["算，輪椅是身體的一部分", "不算，只看身體", "只有手碰到才算", "看球有沒有出界"],"輪椅視為球員的一部分，大輪壓線就是出界。"),
+ pq("這樣可以嗎？",["26"],"隊友在外面持球，我停在對方禁區超過 3 秒。會被吹嗎？",["會，3 秒違例", "不會", "5 秒才算", "只有持球的人才會"],"本隊控球時，球員不能在對方禁區內連續停留超過 3 秒。"),
+ pq("這樣可以嗎？",["32"],"我的輪椅撞到對手的輪椅。算碰到他本人嗎？",["算，輪椅視為球員的一部分", "不算", "只有撞到身體才算", "輪椅碰撞永遠合法"],"輪椅是球員的一部分，非法接觸的原則照樣適用。"),
+ pq("這樣可以嗎？",["33"],"防守時，我的圓柱體前方到哪裡？",["手掌與輪椅前方的腳踏板（保護橫桿）", "只到身體", "前輔助輪", "沒有限制"],"圓柱體前到手掌與腳踏板，後到大輪外緣，兩側到大輪外側。"),
+ pq("這樣可以嗎？",["3"],"比賽中我的輪椅壞了。會怎樣？",["裁判找時機停止比賽讓我換輪椅，50 秒內換不好要換人", "比賽沒收", "我要自己修好才能停", "球隊要請暫停"],"輪椅壞了由裁判在適當時機停止比賽，50 秒內換不好就要替補。"),
+ pq("戰術情境",[],"對方高點球員在禁區很強。我是低點球員，比較好的做法是？",["用輪椅卡住他的位置，讓隊友補防", "直接放他", "跟他比跳", "站起來封阻"],"低點球員常負責卡位與擋人，替隊友創造空間。"),
+ pq("戰術情境",[],"快攻時我推椅很快，但對方已經回防。比較好的選擇是？",["停下來等隊友，打陣地進攻", "硬切上籃", "推 3 次再運", "直接遠投"],"對方已回防時硬切容易失誤，先穩住球權。"),
+ pq("戰術情境",[],"隊友想切入，對方防守者在他旁邊。我可以怎麼幫忙？",["把輪椅停在防守者的大輪後方或側面擋人", "大聲叫他", "直接搶球", "離開球場"],"後輪擋、側擋是輪椅籃球最常見的擋人方式。"),
+ pq("戰術情境",[],"搶籃板時，對手在我旁邊。比較好的做法是？",["先轉輪椅卡位，把他擋在身後", "直接抬起身體搶", "一直推往籃下", "放棄"],"先卡位再搶籃板，比單純往籃下衝更有效，也不會抬起犯規。"),
+ pq("戰術情境",[],"我已經推 2 次了，前面有防守者。最好的選擇是？",["運球或傳球", "再推一次", "把球抱著停住", "站起來傳"],"推 2 次後要運、傳或投，再推就是帶球走。"),
+ pq("戰術情境",[],"對方用區域防守，禁區塞滿輪椅。進攻比較好的做法是？",["多傳球轉移，找外線空檔投籃", "硬往禁區推", "一直單打", "放慢到 24 秒違例"],"禁區擁擠時，傳導球找外線機會比硬切更有效。"),
+ pq("戰術情境",[],"比賽最後 10 秒，我們領先 1 分，我持球。比較好的做法是？",["穩住球權，被犯規就站上罰球線", "趕快出手投籃", "往對方輪椅撞過去", "把球丟出界"],"領先時以保住球權為優先。"),
+);
+IMGQ.length=0;
+CLIPS.length=0;
+
+/* ===================== 輪椅籃球教練版（覆蓋在球員版之上） ===================== */
+Object.assign(SPORT,{id:"coach-para-wheelchair-basketball",storeKey:"refTrainer:coach-para-wheelchair-basketball:",title:"輪椅籃球教練訓練（臨場・規則・練習）",sub:"給輪椅籃球教練的臨場決策、帶隊規則與練習規劃；規則依IWBF 2024 國際輪椅籃球規則中文版（中華帕拉林匹克總會公告）",calls:["暫停時機","換人","戰術執行好","戰術執行差","犯規","其他"]});
+SPORT.cats=["臨場決策","教練與換人規則","練習規劃","戰術情境","這樣可以嗎？"];
+SPORT.modes.length=0;
+SPORT.modes.push(
+ {id:"live",kind:"cat",cats:["臨場決策"],ic:"⏱️",name:"臨場決策",desc:"暫停、換人、陣容與關鍵時刻的選擇"},
+ {id:"crule",kind:"cat",cats:["教練與換人規則"],ic:"⚖️",name:"教練與換人規則",desc:"暫停、換人、分級點數、教練相關判罰"},
+ {id:"plan",kind:"cat",cats:["練習規劃"],ic:"🏋️",name:"練習規劃",desc:"選手出了什麼問題？該安排哪種練習"},
+ {id:"tsit",kind:"cat",cats:["戰術情境"],ic:"🎯",name:"戰術情境",desc:"攻防選擇"},
+ {id:"canI",kind:"cat",cats:["這樣可以嗎？"],ic:"🙋",name:"選手常見犯規",desc:"教選手之前先確認：這樣會不會被吹？"},
+ {id:"learn",kind:"learn",tab:"gl",ic:"📚",name:"術語學習",desc:"教練術語與選手術語"},
+ {id:"gloss",kind:"gloss",ic:"🔤",name:"術語測驗",desc:"術語↔意思，雙向出題"},
+ {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"各類題目混合，每題 10 秒"},
+ {id:"vid",kind:"vid",ic:"📹",name:"比賽影片檢討",desc:"載入比賽影片，標記暫停時機、戰術執行"},
+ {id:"rules",kind:"rules",ic:"📖",name:"規則速查",desc:"依條文整理的規則重點"},
+);
+SPORT.note="教練版：臨場決策與練習規劃是一般常見的教練觀念，實際做法會依選手功能分級、程度與對手不同，答案不是唯一正解；規則題依IWBF 2024 國際輪椅籃球規則中文版（中華帕拉林匹克總會公告）整理，國內賽會依各自規程。";
+GLOSSARY.push(
+ {"cat": "教練管理", "t": "陣容點數管理", "en": "Line-up points", "d": "安排上場 5 人時，總點數不能超過 14 點，換人前要先算好。"},
+ {"cat": "教練管理", "t": "低點／高點搭配", "en": "Low-high mix", "d": "高點球員負責得分，低點球員負責擋人卡位，配置要互補。"},
+ {"cat": "教練管理", "t": "輪椅調整", "en": "Chair set-up", "d": "座高、輪子角度、綁帶位置都會影響速度與穩定，要依球員功能調整。"},
+);
+SCEN.push(
+ pq("教練與換人規則",["51"],"IWBF 正式比賽，場上 5 人總點數上限是？",["14 點", "15 點", "12.5 點", "沒有限制"],"場上 5 人總點數在任何時候都不能超過 14 點。"),
+ pq("教練與換人規則",["51"],"我換人後，場上 5 人的點數是 4.5、4.0、3.0、2.0、1.0。會怎樣？",["總和 14.5 超過限制，教練被判技術犯規並要更正陣容", "沒問題", "只警告", "對方得 2 分"],"總點數超過限制，判主教練技術犯規並更正陣容。"),
+ pq("教練與換人規則",["36"],"我要求檢查對方球員的輪椅，結果輪椅合乎規定。會怎樣？",["我（教練）被判技術犯規", "沒事", "對方球員技術犯規", "對方得球"],"教練要求檢查對方輪椅，若輪椅合規，提出請求的教練被判技術犯規。"),
+ pq("教練與換人規則",["3"],"球員輪椅壞了，50 秒內換不好。怎麼辦？",["要換人上場", "比賽暫停到修好", "球隊沒收", "請一次暫停"],"50 秒內無法更換輪椅，該球員要被替補。"),
+ pq("教練與換人規則",["3"],"點數 2.0 的球員，座椅（含坐墊）最高可以多高？",["63 公分", "58 公分", "53 公分", "沒有限制"],"1.0～3.0 球員最高 63 公分；3.5～4.5 球員最高 58 公分。"),
+ pq("教練與換人規則",["3"],"點數 4.0 的球員，座椅（含坐墊）最高可以多高？",["58 公分", "63 公分", "68 公分", "沒有限制"],"3.5～4.5 球員座椅最高 58 公分。"),
+ pq("教練與換人規則",["36"],"同一名球員被判 2 次技術犯規。會怎樣？",["取消比賽資格", "再罰一次球", "沒事", "只警告"],"2 次技術、2 次違體或各 1 次，都會被取消比賽資格。"),
+ pq("教練與換人規則",["41"],"教練的技術犯規要算進球隊犯規嗎？",["不算；球員的技術犯規才算", "算", "只有第四節算", "看裁判"],"球員技術犯規計入球隊犯規，教練與板凳人員的不計入。"),
+ pq("臨場決策",[],"我方一名 4.5 點球員犯滿下場，要換人。最優先要注意的是？",["換上來後 5 人總點數不能超過 14 點", "換最會投籃的人", "換最年輕的人", "不用換人"],"換人前一定要先確認總點數。"),
+ pq("臨場決策",[],"對方連續快攻得分，我方回防太慢。比較好的處理是？",["請暫停，調整回防與輪椅分工", "繼續打", "全部換人", "責罵球員"],"暫停可以打斷對方節奏，重新安排回防。"),
+ pq("臨場決策",[],"對方的高點球員一直在禁區得分。可以怎麼調整？",["派低點球員卡位，搭配包夾", "放他打", "全部退到外線", "換成全部高點球員"],"用卡位加包夾限制禁區主力，同時注意點數上限。"),
+ pq("臨場決策",[],"場上有一名球員一直推椅推到 3 次被吹帶球走。臨場可以怎麼處理？",["暫停或換人時提醒推 2 次就要運球或傳球", "不用理他", "叫他不要運球", "叫他多推一點"],"帶球走多半是習慣問題，臨場先提醒，練習時再改。"),
+ pq("臨場決策",[],"球員比賽中跌出輪椅。教練第一件事是？",["確認球員安全，等裁判停止比賽後協助", "趕快叫他自己爬回去", "請對方暫停", "繼續指揮進攻"],"安全優先，裁判會在適當時機停止比賽。"),
+ pq("練習規劃",[],"球員推椅速度慢，常追不上快攻。可以安排什麼練習？",["推椅衝刺與折返練習", "只練投籃", "只練罰球", "多看影片"],"推椅速度靠專門的衝刺與折返練習。"),
+ pq("練習規劃",[],"球員常被吹帶球走。可以安排什麼練習？",["推 1～2 次就運球的節奏練習", "不准運球", "多推幾次", "只練傳球"],"把推進與運球的節奏練到變成習慣。"),
+ pq("練習規劃",[],"低點球員擋人常被繞過。練習時可以加強？",["輪椅停位與卡後輪的擋人練習", "多練遠投", "多練罰球", "只做重量訓練"],"擋人要靠輪椅停位角度與時機。"),
+ pq("練習規劃",[],"球員搶籃板常不小心抬起臀部。可以怎麼改善？",["練習卡位與傾斜，用合法動作搶高度", "叫他跳高一點", "不要搶籃板", "鬆開綁帶"],"用卡位和傾斜取得位置，比抬起更安全也不會犯規。"),
+ pq("練習規劃",[],"練習前熱身，輪椅籃球特別要注意？",["肩膀與手腕的熱身，以及輪椅與綁帶檢查", "只做腿部伸展", "不用熱身", "直接比賽"],"輪椅籃球大量使用上肢，肩膀手腕最容易受傷。"),
+);
+
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
