@@ -177,7 +177,7 @@
     ]},
     wrestling: { ic: "🤼", name: "角力", docs: [
       X("角力比賽規則 2026（中文 PDF）", "角力協會 115 年 1 月裁判委員會通過的最新修正版", "https://tpewrestling.weebly.com/uploads/1/2/0/4/120421298/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E8%A7%92%E5%8A%9B%E5%8D%94%E6%9C%83%E6%9C%80%E6%96%B0%E4%BF%AE%E6%AD%A3%E8%A7%92%E5%8A%9B%E6%AF%94%E8%B3%BD%E8%A6%8F%E5%89%872026.pdf", "中華民國角力協會"),
-      X("UWW International Wrestling Rules（英文）", "國際規則", "https://uww.org/governance/rules", "世界角力聯盟 UWW"),
+      X("UWW 國際角力規則（2026 年 1 月版，英文 PDF）", "本頁題目依這一版核對", "https://cdn.uww.org/2026-01/wrestling_rules.pdf", "世界角力聯盟 UWW"),
     ]},
     fencing: { ic: "🤺", name: "擊劍", docs: [
       X("FIE Rules（英文）", "台灣查不到擊劍協會公告的中文規則；依國際擊劍總會規則", "https://fie.org/fie/documents/rules", "國際擊劍總會 FIE"),
