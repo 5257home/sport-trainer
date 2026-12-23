@@ -85,7 +85,7 @@ async function catalog(){
     return {apps:out,newRules:nr?JSON.parse(nr[1]):[]};
   }catch(e){return {apps:{},newRules:[]}}
 }
-const ROLE={SPORTS:"裁判",PLAYERS:"球員",COACHES:"教練",TABLES:"紀錄台"};
+const ROLE={SPORTS:"裁判",PLAYERS:"運動員",COACHES:"教練",TABLES:"紀錄台"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const J=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 const dayStr=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -112,7 +112,7 @@ function myApps(apps){const out=[];
   /* 我選的身份＋運動（profile.js）排前面，再加上練過的 */
   let mine=[];try{const roles=JSON.parse(localStorage.getItem("refHub:roles")||"[]"),fv=JSON.parse(localStorage.getItem("refHub:favs")||"[]");
     if(localStorage.getItem("refHub:setup")==="1")for(const b of fv)for(const r of roles){const id=b==="exam-common"?b:r==="ref"?b:r==="player"?"player-"+b:r==="coach"?"coach-"+b:b+"-table";
-      if(apps[id]&&!mine.some(m=>m.id===id))mine.push(L.find(x=>x.id===id)||{id,ic:apps[id].ic,name:apps[id].name+(r==="ref"?"":"・"+{player:"球員",coach:"教練",table:"紀錄台"}[r]),daily:J("refTrainer:"+id+":daily"),key:"refTrainer:"+id+":"})}}catch(e){}
+      if(apps[id]&&!mine.some(m=>m.id===id))mine.push(L.find(x=>x.id===id)||{id,ic:apps[id].ic,name:apps[id].name+(r==="ref"?"":"・"+{player:"運動員",coach:"教練",table:"紀錄台"}[r]),daily:J("refTrainer:"+id+":daily"),key:"refTrainer:"+id+":"})}}catch(e){}
   /* 有選身份與運動：只列選的；沒選：列練過的 */
   const D0=mine.length?mine:L,D=D0.length?D0:[{id:"basketball",ic:"🏀",name:"籃球",daily:null}];
   if(mine.length){const note=`<p class="kbd" style="margin:6px 0 0;font-size:.8rem">只列出你選的身份與運動・<a href="me.html#prof">到「我的」修改</a></p>`;

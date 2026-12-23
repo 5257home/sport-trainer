@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>運動訓練中心</title>
-<meta name="description" content="裁判學判決、球員學戰術與術語、教練學臨場與帶隊；每項運動都依最新規則製作，有錯題本、每日 10 題，可離線練習。">
+<meta name="description" content="裁判學判決、運動員學戰術與術語、教練學臨場與帶隊；每項運動都依最新規則製作，有錯題本、每日 10 題，可離線練習。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="運動訓練中心">
-<meta property="og:description" content="裁判學判決、球員學戰術與術語、教練學臨場與帶隊；每項運動都依最新規則製作，有錯題本、每日 10 題，可離線練習。">
+<meta property="og:description" content="裁判學判決、運動員學戰術與術語、教練學臨場與帶隊；每項運動都依最新規則製作，有錯題本、每日 10 題，可離線練習。">
 <meta property="og:url" content="https://sport-trainer.pages.dev/">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -137,7 +137,7 @@ body.searching #newRules,body.searching #featList{display:none}
   <div class="tnav"><button class="prev" id="tourPrev">← 上一步</button><span class="tdots" id="tourDots"></span><button class="next" id="tourNext">下一步 →</button></div></div></div>
 <div class="wrap">
   <div class="hrow"><h1>🏟️ 運動訓練中心</h1><button class="tourbtn" id="tourBtn">👋 新手導覽</button></div>
-  <p class="sub">各項運動的最新規則，用題目練熟。裁判、球員、教練、紀錄台都能用。</p>
+  <p class="sub">各項運動的最新規則，用題目練熟。裁判、運動員、教練、紀錄台都能用。</p>
   <div id="resume"></div>
   <div id="welcome"></div>
   <div class="filt" id="filt"><div class="smode" id="smode"></div><div class="smode s3" id="season"></div><div class="smode s3" id="oly"></div></div>
@@ -159,14 +159,14 @@ body.searching #newRules,body.searching #featList{display:none}
     <div class="nr" id="nrList"></div>
   </div>
   <div class="feat" id="featList">
-    <h2>裁判、球員、教練、紀錄台訓練都有的練習</h2>
+    <h2>裁判、運動員、教練、紀錄台訓練都有的練習</h2>
     <ul>
       <li>情境判決：讀場上情境，選出判決與罰則，附規則依據</li>
       <li>圖片判讀與動畫片段：看場地圖、特寫、裁判手勢圖，或慢動作重播後再判</li>
       <li>錯題本、限時挑戰、規則速查（依條文編號整理）</li>
       <li>📝 模擬考：像考照筆試，最多 50 題、限時作答、交卷才看答案，附各類別弱點分析</li>
       <li>我的比賽影片：載入自己的影片，邊看邊記錄判決時間點</li>
-      <li>球員訓練另有：術語卡與測驗、戰術動畫（可瀏覽、可測驗）、戰術情境題</li>
+      <li>運動員訓練另有：術語卡與測驗、戰術動畫（可瀏覽、可測驗）、戰術情境題</li>
       <li>紀錄台訓練另有：計時員與記錄員專練、記錄表片段判讀、進攻計時動畫</li>
       <li>教練訓練另有：臨場紀錄板（暫停、犯規提醒）、臨場決策、練習規劃、數據判讀、可匯出給球員的戰術板</li>
     </ul>
@@ -179,7 +179,7 @@ const SPORTS=[{"id": "exam-common", "ic": "📚", "name": "考照共同科目", 
 const PLAYERS=[{"id": "player-basketball", "ic": "🏀", "name": "籃球", "desc": "72 個術語、19 個戰術動畫（含牛角、西班牙擋拆、防擋拆四種打法）、讀防守傳球題、自訂戰術板", "live": true, "acc": "#e0661a", "tint": "#f5e8d6", "nq": 38}, {"id": "player-volleyball", "ic": "🏐", "name": "排球", "desc": "術語、這樣可以嗎、戰術情境、看懂裁判手勢", "live": true, "acc": "#2b6cb0", "tint": "#e1eef9", "nq": 25}, {"id": "player-football", "ic": "⚽", "name": "足球", "desc": "術語、越位與手球怎麼判、戰術情境、看懂裁判手勢", "live": true, "acc": "#2f8a3b", "tint": "#e0f0dc", "nq": 23}, {"id": "player-baseball", "ic": "⚾", "name": "棒球", "desc": "術語、不死三振、內野高飛、回壘與跑壘規定、打擊與守備戰術", "live": true, "acc": "#c0392b", "tint": "#efe7d6", "nq": 20}, {"id": "player-softball", "ic": "🥎", "name": "壘球", "desc": "術語、2026 提早離壘新規、再上場、觸擊與拉打戰術", "live": true, "acc": "#c99a00", "tint": "#f2f2c8", "nq": 20}, {"id": "player-badminton", "ic": "🏸", "name": "羽球", "desc": "術語、發球 1.15 公尺、觸網與越網、2027 新制 15 分、單雙打戰術", "live": true, "acc": "#1f8a6b", "tint": "#e0f1e9", "nq": 20}, {"id": "player-tabletennis", "ic": "🏓", "name": "桌球", "desc": "術語、合法發球（16 公分、不遮擋）、擦網與擦邊、戰術情境", "live": true, "acc": "#c0392b", "tint": "#e3e8f7", "nq": 20}, {"id": "player-para-wheelchair-basketball", "ic": "🏀", "name": "輪椅籃球", "desc": "分級點數、抬起、推 2 次、輪椅擋人與卡位", "live": true, "acc": "#e0661a", "tint": "#f5e8d6", "nq": 20}, {"id": "player-para-sitting-volleyball", "ic": "🏐", "name": "坐式排球", "desc": "臀部貼地、攔發球、滑動移位、戰術情境", "live": true, "acc": "#2b6cb0", "tint": "#e1eef9", "nq": 20}, {"id": "player-para-wheelchair-rugby", "ic": "🏉", "name": "輪椅橄欖球", "desc": "8 秒、12 秒、40 秒、禁區、Spinning 與擋人", "live": true, "acc": "#6b4226", "tint": "#f3ece6", "nq": 20}, {"id": "player-para-goalball", "ic": "🔔", "name": "盲人門球", "desc": "高球、長球、10 秒、眼罩、側倒防守", "live": true, "acc": "#1f5fbf", "tint": "#e2eaf7", "nq": 20}, {"id": "player-para-blind-football", "ic": "⚽", "name": "盲人足球", "desc": "喊 Voy、擋板、眼罩、聽聲射門", "live": true, "acc": "#2f8a3b", "tint": "#e0f0dc", "nq": 20}, {"id": "player-para-boccia", "ic": "🎯", "name": "地板滾球", "desc": "撤球與罰球、目標球、推擊、擋球、高拋", "live": true, "acc": "#c0392b", "tint": "#f6e1de", "nq": 20}, {"id": "player-para-badminton", "ic": "🏸", "name": "帕拉羽球", "desc": "輪椅半場、腋下發球、輪椅是身體的一部分、推椅回位戰術", "live": true, "acc": "#1b7f6b", "tint": "#e6f3ef", "nq": 20}, {"id": "player-para-tabletennis", "ic": "🏓", "name": "帕拉桌球", "desc": "輪椅接發球重發、大腿接觸座椅、雙打中線、大角度戰術", "live": true, "acc": "#b0302a", "tint": "#f4e0de", "nq": 20}];
 const TABLES=[{"id": "basketball-table", "ic": "🏀", "name": "籃球", "desc": "記錄員、計時員、進攻計時員；開錶停錶、24／14 秒、記錄表寫法、犯規代號與球權箭頭", "live": true, "acc": "#e0661a", "tint": "#f5e8d6", "nq": 51}, {"id": "volleyball-table", "ic": "🏐", "name": "排球", "desc": "記錄員、助理記錄員：先發陣容、發球順序錯誤、暫停與換人通知、自由球員紀錄、判罰卡", "live": true, "acc": "#2b6cb0", "tint": "#e1eef9", "nq": 31}, {"id": "para-wheelchair-basketball-table", "ic": "🏀", "name": "輪椅籃球", "desc": "籃球紀錄台內容＋輪椅籃球特有：點數總和 14 點、抬起技術犯規、輪椅檢查與更換", "live": true, "acc": "#e0661a", "tint": "#f5e8d6", "nq": 61}, {"id": "para-sitting-volleyball-table", "ic": "🏐", "name": "坐式排球", "desc": "登錄 14 名、替補與例外替補、非法替補、自由球員紀錄、決勝局 8 分換場", "live": true, "acc": "#2b6cb0", "tint": "#e1eef9", "nq": 20}];
 const COACHES=[{"id": "exam-common", "ic": "📚", "name": "考照共同科目", "desc": "教練、裁判講習都會考：運動禁藥、性平與兒少保護、法規、運動科學、傷害防護與急救、營養、裁判倫理", "live": true, "acc": "#1e4fa3", "tint": "#e9eff8", "nq": 73}, {"id": "coach-basketball", "ic": "🏀", "name": "籃球", "desc": "臨場紀錄板（暫停、犯規、教練技術犯規提醒）、臨場決策、教練挑戰與板凳規則、練習規劃、數據判讀、戰術板", "live": true, "acc": "#e0661a", "tint": "#f5e8d6", "nq": 88}, {"id": "coach-volleyball", "ic": "🏐", "name": "排球", "desc": "臨場決策、暫停與換人規則、練習規劃、5-1／6-2 配置", "live": true, "acc": "#2b6cb0", "tint": "#e1eef9", "nq": 46}, {"id": "coach-football", "ic": "⚽", "name": "足球", "desc": "臨場決策、換人與技術區規則、練習規劃、陣型術語", "live": true, "acc": "#2f8a3b", "tint": "#e0f0dc", "nq": 41}, {"id": "coach-baseball", "ic": "⚾", "name": "棒球", "desc": "換人與打錯棒次、黑豹旗突破僵局與投球數、臨場決策、練習規劃", "live": true, "acc": "#c0392b", "tint": "#efe7d6", "nq": 41}, {"id": "coach-softball", "ic": "🥎", "name": "壘球", "desc": "再上場、臨時跑者、突破僵局、抗議、DP／FLEX、練習規劃", "live": true, "acc": "#c99a00", "tint": "#f2f2c8", "nq": 40}, {"id": "coach-badminton", "ic": "🏸", "name": "羽球", "desc": "局中休息、雙打發球順序、發球區錯誤、新制換場、練習規劃", "live": true, "acc": "#1f8a6b", "tint": "#e0f1e9", "nq": 40}, {"id": "coach-tabletennis", "ic": "🏓", "name": "桌球", "desc": "暫停與場邊指導、輪換發球法、黃紅牌、練習規劃", "live": true, "acc": "#c0392b", "tint": "#e3e8f7", "nq": 40}, {"id": "coach-para-wheelchair-basketball", "ic": "🏀", "name": "輪椅籃球", "desc": "陣容點數 14 點、輪椅檢查、臨場決策、練習規劃", "live": true, "acc": "#e0661a", "tint": "#f5e8d6", "nq": 38}, {"id": "coach-para-sitting-volleyball", "ic": "🏐", "name": "坐式排球", "desc": "網高與場地、暫停與排陣、移位訓練", "live": true, "acc": "#2b6cb0", "tint": "#e1eef9", "nq": 38}, {"id": "coach-para-wheelchair-rugby", "ic": "🏉", "name": "輪椅橄欖球", "desc": "點數上限 8.0（女性加分）、暫停、高低點陣容", "live": true, "acc": "#6b4226", "tint": "#f3ece6", "nq": 38}, {"id": "coach-para-goalball", "ic": "🔔", "name": "盲人門球", "desc": "暫停與換人、安靜時間、防守練習", "live": true, "acc": "#1f5fbf", "tint": "#e2eaf7", "nq": 38}, {"id": "coach-para-blind-football", "ic": "⚽", "name": "盲人足球", "desc": "分區指揮、暫停與換人時機、雙重罰球", "live": true, "acc": "#2f8a3b", "tint": "#e0f0dc", "nq": 38}, {"id": "coach-para-boccia", "ic": "🎯", "name": "地板滾球", "desc": "各級每局時間、局間提醒、軌道配合", "live": true, "acc": "#c0392b", "tint": "#f6e1de", "nq": 38}, {"id": "coach-para-badminton", "ic": "🏸", "name": "帕拉羽球", "desc": "等級 WH／SL／SU／SH、額外休息、輪椅設定、練習規劃", "live": true, "acc": "#1b7f6b", "tint": "#e6f3ef", "nq": 40}, {"id": "coach-para-tabletennis", "ic": "🏓", "name": "帕拉桌球", "desc": "分級、2026–27 雙打新規、輪椅球檯、練習規劃", "live": true, "acc": "#b0302a", "tint": "#f4e0de", "nq": 40}];
-const TABS=[["ref","🧑‍⚖️ 裁判","判決、罰則、裁判手勢與規則解釋"],["player","🏃 球員","術語、戰術動畫、球員角度的規則與戰術情境"],["coach","🧑‍🏫 教練","臨場決策、教練與板凳規則、練習規劃、數據判讀與戰術設計"],["table","⏱️ 紀錄台","計時員、進攻計時員、記錄員：開錶停錶、24／14 秒、記錄表寫法與犯規代號"]];
+const TABS=[["ref","🧑‍⚖️ 裁判","判決、罰則、裁判手勢與規則解釋"],["player","🏃 運動員","術語、戰術動畫、運動員角度的規則與戰術情境"],["coach","🧑‍🏫 教練","臨場決策、教練與板凳規則、練習規劃、數據判讀與戰術設計"],["table","⏱️ 紀錄台","計時員、進攻計時員、記錄員：開錶停錶、24／14 秒、記錄表寫法與犯規代號"]];
 let tab="ref"; try{tab=localStorage.getItem("refHub:tab")||"ref"}catch(e){}
 /* 首頁分類、我的身份與運動：共用 profile.js（「我的」頁也用同一份） */
 const GROUPS=Prof.GROUPS,groupOf=Prof.groupOf,baseOf=Prof.baseOf;
@@ -303,8 +303,8 @@ const KEY="refHub:tourSeen";
 const role=(k,t)=>`<button data-tab="${k}">${t}</button>`;
 const STEPS=[
  {ic:"👋",t:"歡迎來到運動訓練中心",b:["這裡用情境題練習二十多種運動的規則，<b>不用註冊、不用登入</b>就能開始。","題目都依各運動國際總會或國內協會的最新規則製作。","接下來用 6 個步驟，帶你看這裡能做什麼。"]},
- {ic:"🎭",t:"第 1 步：你的身份",b:["第一次進來時會請你選身份（可複選），首頁只顯示你選的分頁；之後到「<b>我的</b>」修改。","<b>裁判</b>：判決、罰則、裁判手勢。","<b>球員</b>：術語、戰術動畫、讀防守。","<b>教練</b>：臨場決策、暫停與犯規提醒、練習規劃、戰術板。","<b>紀錄台</b>：計時員、進攻計時員、記錄員的工作。"],
-  acts:role("ref","🧑‍⚖️ 裁判")+role("player","🏃 球員")+role("coach","🧑‍🏫 教練")+role("table","⏱️ 紀錄台")},
+ {ic:"🎭",t:"第 1 步：你的身份",b:["第一次進來時會請你選身份（可複選），首頁只顯示你選的分頁；之後到「<b>我的</b>」修改。","<b>裁判</b>：判決、罰則、裁判手勢。","<b>運動員</b>：術語、戰術動畫、讀防守。","<b>教練</b>：臨場決策、暫停與犯規提醒、練習規劃、戰術板。","<b>紀錄台</b>：計時員、進攻計時員、記錄員的工作。"],
+  acts:role("ref","🧑‍⚖️ 裁判")+role("player","🏃 運動員")+role("coach","🧑‍🏫 教練")+role("table","⏱️ 紀錄台")},
  {ic:"🏀",t:"第 2 步：你的運動",b:["也會請你勾選主要練習的運動（可複選），首頁就只顯示它們。想看其他運動，按「<b>看全部運動</b>」。","有籃球、3x3、排球、足球、棒壘球、羽球、桌球、網球、匹克球、手球、冰球、木球、躲避球、五人制足球、巧固球、樂樂棒球、樂樂足球、氣排球、足壘球等。","點運動卡片就進入練習頁，卡片上會顯示你的成績和錯題數。"]},
  {ic:"📝",t:"第 3 步：開始練習",b:["<b>🔥 每日 10 題</b>：每天 3 分鐘，錯題優先出，會記錄連續天數。","<b>情境題測驗</b>：分入門和進階，每題都附規則依據。","<b>📕 錯題本</b>：答錯的題目自動收進去，連續答對 2 次才會移出。","<b>🆕 新規則專區</b>：今年規則改了什麼，整理成題目。","<b>📝 模擬考</b>：準備考裁判、教練證？每個運動都有限時模擬考，交卷後看分數和最弱的類別。","<b>📚 考照共同科目</b>：禁藥、性平、運動科學、急救、裁判倫理等講習共同科目。"],
   acts:`<a href="basketball.html?mode=daily">🔥 試試籃球每日 10 題</a><a href="exam-common.html">📚 考照共同科目</a>`},
