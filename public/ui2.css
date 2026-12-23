@@ -170,3 +170,12 @@ body.ui2-sport .card .chip.on::before{content:"✓ ";color:var(--hot);font-weigh
   .ui2-fbtn{padding:0 12px;font-size:.84rem}
   .filt .smode button{min-width:0}
 }
+/* 手機篩選：字太長時換行，不再被切掉（取代 overflow:hidden） */
+@media (max-width:560px){
+  .filt #smode{overflow:visible}
+  .filt .smode{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .filt .smode button{white-space:normal!important;line-height:1.2;text-align:center;padding:7px 4px!important;font-size:.84rem!important;word-break:keep-all;overflow-wrap:anywhere}
+  .filt .smode button .ui2-fi,.filt .smode button .ui2-lg{margin-right:3px}
+}
+@media (max-width:374px){.filt .smode button .ui2-fi{display:none}.filt .smode button .ui2-lg{height:13px}}
+@media (max-width:374px){#tabs .tab{font-size:.8rem!important;padding:9px 2px!important}#tabs .tab .ui2-fi{width:16px;height:16px;margin-right:2px}}
