@@ -23,7 +23,10 @@ table:'<rect x="4" y="3.5" width="16" height="18" rx="1.5" fill="#fff" stroke="#
 const ic2=k=>`<svg class="ui2-fi" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const deco=()=>{
  document.querySelectorAll("#smode button[data-s]").forEach(b=>{const k=b.dataset.s;if(I[k]&&!b.querySelector(".ui2-fi"))b.insertAdjacentHTML("afterbegin",ic2(k))});
- document.querySelectorAll("#season button[data-v],#oly button[data-v]").forEach(b=>{const k=b.dataset.v;if(I[k]&&!b.querySelector(".ui2-fi"))b.insertAdjacentHTML("afterbegin",ic2(k))});
+ document.querySelectorAll("#season button[data-v]").forEach(b=>{const k=b.dataset.v;if(I[k]&&!b.querySelector(".ui2-fi"))b.insertAdjacentHTML("afterbegin",ic2(k))});
+ /* 奧運五環／帕運標誌（Wikimedia Commons，公有領域圖檔；商標屬國際奧會／國際帕委會） */
+ const ob=document.querySelector('#oly button[data-v="oly"]');if(ob){const para=/帕運/.test(ob.textContent),src=para?"icons/paralympic-agitos.svg":"icons/olympic-rings.svg",im=ob.querySelector("img.ui2-lg");
+  if(!im||im.getAttribute("src")!==src){if(im)im.remove();ob.insertAdjacentHTML("afterbegin",`<img class="ui2-lg${para?" ag":""}" src="${src}" alt="">`)}}
  document.querySelectorAll("#tabs .tab[data-k]").forEach(b=>{const k=b.dataset.k;if(I[k]&&!b.querySelector(".ui2-fi"))b.insertAdjacentHTML("afterbegin",ic2(k))});
 };
 const SEL=".hrow h1,.tourbtn,.smode button,#tabs .tab,.welcome,.favhint,.minebar,.resume,.mode h3,#quickBar button,header .chip,.label,.srch,.parasep";

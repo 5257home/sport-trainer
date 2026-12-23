@@ -101,3 +101,5 @@ html[data-theme=dark] :is(.ui2-hero,body.ui2-sport header,.mode.exam:not(.few)){
 .smode button,#tabs .tab{display:inline-flex!important;align-items:center;justify-content:center}
 #tabs .tab.on .ui2-fi{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
 @media (max-width:560px){#tabs .tab .ui2-fi{width:20px;height:20px;margin-right:3px}#tabs .tab{font-size:.92rem!important}}
+.ui2-lg{height:16px;width:auto;margin-right:6px;flex:none}.ui2-lg.ag{height:18px}
+.smode button.on .ui2-lg{background:#fff;border-radius:4px;padding:2px 3px;height:20px;box-sizing:border-box}
