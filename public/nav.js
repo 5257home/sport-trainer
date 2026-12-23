@@ -59,7 +59,7 @@
     /* 電腦版：左側固定選單，用上左右空白 */
     const side = document.createElement("nav"); side.id = "sideNav"; side.setAttribute("aria-label", "側邊選單");
     const link = (href, k, ic, n) => `<a class="sn${k === cur || k === page ? " on" : ""}" href="${href}" data-t="${k}"><span>${ic}</span>${n}</a>`;
-    side.innerHTML = `<a class="brand" href="index.html"><img src="icons/favicon.png" alt="">運動訓練中心</a>` +
+    side.innerHTML = `<a class="brand" href="index.html"><img src="icons/icon-192.png" alt="">運動訓練中心</a>` +
       TABS.map(([k, ic, n]) => link(k === "index" ? "index.html" : k + ".html", k, ic, n)).join("") +
       `<div class="sep"></div><div class="lbl">更多</div>` +
       link("rules.html", "rules", "📄", "規則資料庫") + link("exam-common.html", "exam-common", "📚", "考照共同科目") +
