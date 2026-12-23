@@ -90,7 +90,7 @@ async function catalog(){
     return {apps:out,newRules:nr?JSON.parse(nr[1]):[]};
   }catch(e){return {apps:{},newRules:[]}}
 }
-const ROLE={SPORTS:"裁判",PLAYERS:"球員",COACHES:"教練",TABLES:"紀錄台"};
+const ROLE={SPORTS:"裁判",PLAYERS:"運動員",COACHES:"教練",TABLES:"紀錄台"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const J=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 const dayStr=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
