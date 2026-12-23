@@ -42,6 +42,6 @@ const nav=()=>{
   d.insertAdjacentHTML("beforeend",`<div class="ui2-stats"><div><b>${n}</b><small>項運動</small></div><div><b>${q.toLocaleString()}</b><small>題練習題</small></div><div><b>4</b><small>種身份</small></div></div>`)}
  const sh=document.querySelector("body.ui2-sport header .logo circle");if(sh)document.body.style.setProperty("--sacc",sh.getAttribute("fill"))};
 const go=()=>{document.body.classList.add(document.querySelector(".wrap>.hrow")&&document.getElementById("tabs")?"ui2-home":document.querySelector('link[href="engine.css"]')?"ui2-sport":"ui2-other");nav();
- let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(nav,30)}).observe(document.body,{childList:true,subtree:true})};
+ let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;try{nav()}finally{busy=false}}).observe(document.body,{childList:true,subtree:true})};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();
 })();
