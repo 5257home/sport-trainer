@@ -1,6 +1,6 @@
 /* UI 試做 v3：活潑運動風（只在 ui-trial 分支） */
-:root,html[data-theme=light]{--bg:#f2f4f8;--panel:#fff;--panel2:#eef1f6;--line:#dfe4ec;--ink:#0f1a2e;--mute:#5b6577;--orange:#1d4ea0;--orange2:#d6202f;--on:#fff;--hero:#0e1a33;--hot:#ff5a1f;--lime:#c8f169}
-html[data-theme=dark]{--bg:#0b111d;--panel:#141c2b;--panel2:#1c2638;--line:#28344a;--ink:#eef2f9;--mute:#9aa6bb;--orange:#6f9cff;--orange2:#ff5a64;--on:#0b111d;--hero:#060b16}
+html:root,html:root[data-theme=light]{--bg:#f2f4f8;--panel:#fff;--panel2:#eef1f6;--line:#dfe4ec;--ink:#0f1a2e;--mute:#5b6577;--orange:#1d4ea0;--orange2:#d6202f;--on:#fff;--hero:#0e1a33;--hot:#ff5a1f;--lime:#c8f169}
+html:root[data-theme=dark]{--bg:#0b111d;--panel:#141c2b;--panel2:#1c2638;--line:#28344a;--ink:#eef2f9;--mute:#9aa6bb;--orange:#3d70e0;--orange2:#ff5a64;--on:#fff;--hero:#060b16}
 html,body{background:var(--bg)!important;background-image:none!important}
 .ui2-ic{width:22px;height:22px;flex:none;display:block}
 .ui2-logo{width:44px;height:44px;flex:none;border-radius:12px;background:#fff;padding:3px;box-sizing:border-box}
@@ -91,3 +91,13 @@ html[data-theme=dark] body :is(#smode,#season,#oly) button.on{color:var(--on)!im
 html[data-theme=dark] body .mode[data-m=daily] .best{color:#fff!important}
 html body #tourBtn.tourbtn{color:#fff!important}
 html[data-theme=dark] :is(.ui2-hero,body.ui2-sport header,.mode.exam:not(.few)){box-shadow:inset 0 0 0 1px var(--line)!important;background-color:#101a30!important}
+.ui2-fi{width:20px;height:20px;flex:none;vertical-align:-4px;margin-right:6px}
+.tab .ui2-fi{width:24px;height:24px;vertical-align:-6px}
+.smode button,.tab{display:inline-flex!important;align-items:center;justify-content:center}
+.tab.on .ui2-fi{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
+@media (max-width:560px){.tab .ui2-fi{width:20px;height:20px;margin-right:3px}.tab{font-size:.92rem!important}}
+.ui2-fi{width:20px;height:20px;flex:none;margin-right:6px}
+.tab .ui2-fi{width:24px;height:24px}
+.smode button,.tab{display:inline-flex!important;align-items:center;justify-content:center}
+.tab.on .ui2-fi{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
+@media (max-width:560px){.tab .ui2-fi{width:20px;height:20px;margin-right:3px}.tab{font-size:.92rem!important}}
