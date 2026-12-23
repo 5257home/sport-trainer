@@ -34,7 +34,7 @@ html[data-theme=dark] .smode button.on{background:var(--orange)!important;color:
 #tabs .tab.on{background:var(--hot)!important;border-color:var(--hot)!important;color:#fff!important;box-shadow:0 4px 0 #c2410c}
 html[data-theme=dark] #tabs .tab.on{color:#fff!important}
 .navbtn{border-radius:16px!important;padding:14px 16px!important;position:relative;overflow:hidden}
-.navbtn::after{content:"→";margin-left:auto;font-size:1.3rem;font-weight:900}
+.navbtn::after{content:none}
 .navbtn .ni{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
 .navbtn.blue{background:linear-gradient(120deg,#1d4ea0,#2f6bff)!important}.navbtn.red{background:linear-gradient(120deg,#d6202f,#ff5a1f)!important}
 .gchip{font-weight:700!important;border-width:2px!important}
