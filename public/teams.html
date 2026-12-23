@@ -6,11 +6,11 @@
 <script src="feedback.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>我的團隊｜運動訓練中心</title>
-<meta name="description" content="建立或加入團隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，運動員看公告和戰術。">
+<meta name="description" content="建立或加入團隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，隊員看公告和戰術。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="運動訓練中心">
 <meta property="og:title" content="我的團隊｜運動訓練中心">
-<meta property="og:description" content="建立或加入團隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，運動員看公告和戰術。">
+<meta property="og:description" content="建立或加入團隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，隊員看公告和戰術。">
 <meta property="og:url" content="https://sport-trainer.pages.dev/teams.html">
 <meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
 <meta property="og:image:width" content="1200">
@@ -55,7 +55,7 @@ th{color:var(--mute);font-weight:500}
 <body>
 <div class="wrap">
   <div class="row" style="justify-content:space-between">
-    <div><h1>👥 我的團隊</h1><p class="sub">建立或加入團隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，運動員看公告和戰術。</p></div>
+    <div><h1>👥 我的團隊</h1><p class="sub">建立或加入團隊。不同身分看到的內容不同：教練管理名單與成績，隊長掌握大家的練習狀況，隊員看公告和戰術。</p></div>
     <a class="btn ghost" href="index.html" style="text-decoration:none;display:inline-block;margin-bottom:14px">← 回首頁</a>
   </div>
 
@@ -84,14 +84,14 @@ th{color:var(--mute);font-weight:500}
 
     <details class="card"><summary style="cursor:pointer;font-weight:700">各身分能做什麼？</summary>
       <div style="overflow-x:auto"><table>
-        <tr><th></th><th>總教練（負責人）</th><th>助理教練</th><th>隊長</th><th>運動員</th></tr>
+        <tr><th></th><th>總教練（負責人）</th><th>助理教練</th><th>隊長</th><th>隊員</th></tr>
         <tr><td>看名單、公告、戰術</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
         <tr><td>看自己的成績</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
         <tr><td>看全隊成績與練習狀況</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
         <tr><td>發布公告</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
-        <tr><td>寫運動員備註（運動員看不到）</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
+        <tr><td>寫隊員備註（隊員看不到）</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
         <tr><td>編背號、位置；發布戰術</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
-        <tr><td>移出運動員</td><td>✅</td><td>✅（運動員、隊長）</td><td>—</td><td>—</td></tr>
+        <tr><td>移出隊員</td><td>✅</td><td>✅（隊員、隊長）</td><td>—</td><td>—</td></tr>
         <tr><td>指派身分、自訂身分、團隊設定、轉移、刪除團隊</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
       </table></div>
       <p class="kbd">總教練可以自訂身分（例如副隊長、球經），每個自訂身分會套用上面其中一欄的權限。</p>
@@ -125,7 +125,7 @@ td select{padding:4px 8px}
 const APP_NAMES={"exam-common":"考照共同科目","basketball":"籃球裁判","volleyball":"排球裁判","football":"足球裁判","baseball-intl":"棒球裁判（國際）","baseball-tw":"棒球裁判（國內）",
  "softball-intl":"壘球裁判（國際）","softball-tw":"壘球裁判（國內）","badminton":"羽球裁判","tabletennis":"桌球裁判","tennis":"網球裁判","softtennis":"軟式網球裁判","pickleball":"匹克球裁判","handball":"手球裁判","icehockey":"冰球裁判","woodball":"木球裁判","lele-baseball":"樂樂棒球裁判","lele-football":"樂樂足球裁判","dodgeball":"躲避球裁判","futsal":"五人制足球裁判","tchoukball":"巧固球裁判","balloon-volleyball":"氣球排球裁判","air-volleyball":"氣排球裁判","kickball":"足壘球裁判","teqball":"台克球裁判","sepaktakraw":"藤球裁判","footvolley":"足排球裁判","padel":"配鬪球裁判","volleyball9":"九人制排球裁判","beach-volleyball":"沙灘排球裁判","sandpaper":"砂板桌球裁判","kabaddi":"卡巴迪裁判","athletics":"田徑裁判","swimming":"游泳裁判","taekwondo":"跆拳道裁判","judo":"柔道裁判","karate":"空手道裁判","tugofwar":"拔河裁判","archery":"射箭裁判","weightlifting":"舉重裁判","rugby":"橄欖球裁判","gateball":"槌球裁判","korfball":"合球裁判","golf":"高爾夫裁判","bowling":"保齡球裁判","billiards":"撞球裁判","hockey":"曲棍球裁判","squash":"壁球裁判","beach-wrestling":"沙灘角力裁判","wrestling":"角力裁判","fencing":"擊劍裁判","boxing":"拳擊裁判","wushu":"武術（散打）裁判","shooting":"射擊裁判","gymnastics":"體操裁判","rowing":"划船裁判","canoe":"輕艇裁判","canoe-slalom":"激流輕艇裁判","kickboxing":"踢拳裁判","muaythai":"泰拳裁判","jiujitsu":"柔術（巴西柔術）裁判","sumo":"相撲裁判","ropeskipping":"跳繩裁判","jianqiu":"毽球裁判","diabolo":"扯鈴裁判","kuoshu":"國術裁判","cupstacking":"競技疊杯裁判","lifesaving":"水上救生裁判","finswimming":"蹼泳裁判","canoepolo":"輕艇水球裁判","inlinehockey":"直排輪曲棍球裁判","cheerleading":"啦啦隊裁判","aerobic":"有氧體操裁判","bodybuilding":"健美裁判","orienteering":"定向越野裁判","darts":"飛鏢裁判","petanque":"法式滾球裁判","trackcycling":"場地自由車裁判","carom":"開侖撞球（三顆星）裁判","beachsoccer":"沙灘足球裁判","powerlifting":"健力裁判","poomsae":"跆拳道品勢裁判","wushu-taolu":"武術套路裁判","shotgun":"射擊飛靶裁判","beach-handball":"沙灘手球裁判","slowpitch":"慢速壘球裁判","snooker":"司諾克裁判","beachsprint":"海岸划船裁判","para-climbing":"帕拉攀岩裁判","waterpolo":"水球裁判","netball":"籃網球裁判","floorball":"地板曲棍球裁判","flagfootball":"腰旗美式足球裁判","americanfootball":"美式足球（11 人制）裁判","beachtennis":"沙灘網球裁判","ultimate":"極限飛盤裁判","curling":"冰壺裁判","cycling":"自由車裁判","dragonboat":"龍舟裁判","artisticskating":"花式溜冰（輪式）裁判","inlinefreestyle":"自由式輪滑裁判","rollerskating":"滑輪溜冰（競速）裁判","diving":"跳水裁判","triathlon":"鐵人三項裁判","equestrian":"馬術裁判","sailing":"帆船裁判","skateboarding":"滑板裁判","climbing":"運動攀登裁判","breaking":"霹靂舞裁判","surfing":"衝浪裁判","speedskating":"競速滑冰裁判","shorttrack":"短道競速滑冰裁判","figureskating":"花式滑冰裁判","alpineskiing":"高山滑雪裁判","crosscountry":"越野滑雪裁判","skijumping":"跳台滑雪裁判","nordiccombined":"北歐兩項裁判","biathlon":"冬季兩項裁判","snowboard":"單板滑雪裁判","freeride":"自由滑野雪（Freeride）裁判","freestyleski":"自由式滑雪裁判","luge":"雪橇（無舵雪橇）裁判","bobsleigh":"有舵雪橇裁判","skeleton":"俯式冰橇裁判","skimo":"滑雪登山裁判","para-icehockey":"帕拉冰球裁判","para-alpineskiing":"帕拉高山滑雪裁判","para-crosscountry":"帕拉越野滑雪裁判","para-biathlon":"帕拉冬季兩項裁判","para-snowboard":"帕拉單板滑雪裁判","modernpentathlon":"現代五項裁判","artisticswimming":"藝術游泳裁判","openwater":"公開水域游泳裁判","rhythmic":"韻律體操裁判","trampoline":"彈翻床裁判","bmx":"BMX 小輪車裁判","mtb":"登山車裁判","lacrosse":"袋棍球（六人制）裁判","cricket":"板球（T20）裁判","baseball5":"Baseball5（五人制棒球）裁判","para-rowing":"帕拉划船裁判","para-canoe":"帕拉輕艇裁判","para-cycling":"帕拉自由車裁判","para-equestrian":"帕拉馬術裁判","player-volleyball":"排球球員","player-football":"足球球員","coach-volleyball":"排球教練","coach-football":"足球教練","para-wheelchair-basketball":"輪椅籃球裁判","para-sitting-volleyball":"坐式排球裁判","para-boccia":"地板滾球裁判","para-wheelchair-tennis":"輪椅網球裁判","para-tabletennis":"帕拉桌球裁判","para-goalball":"盲人門球裁判","para-blind-football":"盲人足球裁判","para-badminton":"帕拉羽球裁判","para-bowling":"帕拉保齡球裁判","para-archery":"帕拉射箭裁判","para-shooting":"帕拉射擊裁判","para-powerlifting":"帕拉健力裁判","para-athletics":"帕拉田徑裁判","para-swimming":"帕拉游泳裁判","para-judo":"視障柔道裁判","para-taekwondo":"帕拉跆拳道裁判","para-wheelchair-fencing":"輪椅擊劍裁判","para-curling":"輪椅冰壺裁判","para-triathlon":"帕拉鐵人三項裁判","para-dance":"輪椅舞蹈裁判","para-wheelchair-rugby":"輪椅橄欖球裁判","basketball3x3":"3x3 籃球裁判","basketball-table":"籃球紀錄台","player-baseball":"棒球球員","coach-baseball":"棒球教練","player-softball":"壘球球員","coach-softball":"壘球教練","volleyball-table":"排球紀錄台","para-sitting-volleyball-table":"坐式排球紀錄台","player-badminton":"羽球球員","coach-badminton":"羽球教練","player-tabletennis":"桌球球員","coach-tabletennis":"桌球教練","player-para-badminton":"帕拉羽球球員","coach-para-badminton":"帕拉羽球教練","player-para-tabletennis":"帕拉桌球球員","coach-para-tabletennis":"帕拉桌球教練","player-para-wheelchair-basketball":"輪椅籃球球員","coach-para-wheelchair-basketball":"輪椅籃球教練","player-para-sitting-volleyball":"坐式排球球員","coach-para-sitting-volleyball":"坐式排球教練","player-para-wheelchair-rugby":"輪椅橄欖球球員","coach-para-wheelchair-rugby":"輪椅橄欖球教練","player-para-goalball":"盲人門球球員","coach-para-goalball":"盲人門球教練","player-para-blind-football":"盲人足球球員","coach-para-blind-football":"盲人足球教練","player-para-boccia":"地板滾球球員","coach-para-boccia":"地板滾球教練","para-wheelchair-basketball-table":"輪椅籃球紀錄台","player-basketball":"籃球球員","coach-basketball":"籃球教練"};
 const SPORT_ICON={"modernpentathlon":"🤺","artisticswimming":"🏊","openwater":"🌊","rhythmic":"🎀","trampoline":"🤸","bmx":"🚲","mtb":"🚵","lacrosse":"🥍","cricket":"🏏","baseball5":"⚾","para-rowing":"🚣","canoe-slalom":"🛶","kickboxing":"🥊","muaythai":"🥊","jiujitsu":"🥋","sumo":"🤼","ropeskipping":"🪢","jianqiu":"🪶","diabolo":"🪀","kuoshu":"🥋","cupstacking":"🥤","lifesaving":"🛟","finswimming":"🤿","canoepolo":"🛶","inlinehockey":"🏒","cheerleading":"📣","aerobic":"🤸","bodybuilding":"💪","orienteering":"🧭","darts":"🎯","petanque":"⚪","trackcycling":"🚴","carom":"🎱","beachsoccer":"⚽","powerlifting":"🏋️","poomsae":"🥋","wushu-taolu":"🥋","shotgun":"🎯","beach-handball":"🤾","slowpitch":"🥎","snooker":"🎱","beachsprint":"🚣","para-climbing":"🧗","para-canoe":"🛶","para-cycling":"🚴","para-equestrian":"🏇","artisticskating":"🛼","inlinefreestyle":"🛼","rollerskating":"🛼","diving":"🤿","triathlon":"🏊","equestrian":"🏇","sailing":"⛵","skateboarding":"🛹","climbing":"🧗","breaking":"🕺","surfing":"🏄","speedskating":"⛸️","shorttrack":"⛸️","figureskating":"⛸️","alpineskiing":"⛷️","crosscountry":"🎿","skijumping":"🎿","nordiccombined":"🎿","biathlon":"🎯","snowboard":"🏂","freeride":"🏔️","freestyleski":"⛷️","luge":"🛷","bobsleigh":"🛷","skeleton":"🛷","skimo":"🏔️","para-icehockey":"🏒","para-alpineskiing":"⛷️","para-crosscountry":"🎿","para-biathlon":"🎯","para-snowboard":"🏂","waterpolo":"🤽","netball":"🥅","floorball":"🏑","flagfootball":"🏈","americanfootball":"🏈","beachtennis":"🎾","ultimate":"🥏","curling":"🥌","cycling":"🚴","dragonboat":"🐉","beach-wrestling":"🏖️","wrestling":"🤼","fencing":"🤺","boxing":"🥊","wushu":"🥋","shooting":"🎯","gymnastics":"🤸","rowing":"🚣","canoe":"🛶","rugby":"🏉","gateball":"🔨","korfball":"🧺","golf":"⛳","bowling":"🎳","billiards":"🎱","hockey":"🏑","squash":"🎾","athletics":"🏃","swimming":"🏊","taekwondo":"🦵","judo":"🥋","karate":"👊","tugofwar":"🪢","archery":"🏹","weightlifting":"🏋️","para-badminton":"🏸","para-bowling":"🎳","para-archery":"🏹","para-shooting":"🎯","para-powerlifting":"🏋️","para-athletics":"🏃","para-swimming":"🏊","para-judo":"🥋","para-taekwondo":"🦶","para-wheelchair-fencing":"🤺","para-curling":"🥌","para-triathlon":"🚴","para-dance":"💃","para-wheelchair-rugby":"🏉","para-wheelchair-basketball":"🏀","para-sitting-volleyball":"🏐","para-boccia":"🎯","para-wheelchair-tennis":"🎾","para-tabletennis":"🏓","para-goalball":"🔔","para-blind-football":"⚽",basketball:"🏀",volleyball:"🏐",football:"⚽",baseball:"⚾",softball:"🥎",badminton:"🏸",tabletennis:"🏓",tennis:"🎾",softtennis:"🎾",pickleball:'<img src="icons/pickleball.svg" alt="" style="width:1em;height:1em;vertical-align:-0.12em">',handball:"🤾",icehockey:"🏒",woodball:'<img src="icons/woodball.svg" alt="" style="width:1em;height:1em;vertical-align:-0.12em">',"lele-baseball":"⚾","lele-football":"⚽","dodgeball":'<img src="icons/dodgeball.svg" alt="" style="width:1em;height:1em;vertical-align:-0.12em">',"futsal":"⚽","tchoukball":'<img src="icons/tchoukball.svg" alt="" style="width:1em;height:1em;vertical-align:-0.12em">',"balloon-volleyball":"🎈","air-volleyball":"🏐","kickball":"⚾","teqball":"⚽","sepaktakraw":'<img src="icons/sepaktakraw.svg" alt="" style="width:1em;height:1em;vertical-align:-0.12em">',"footvolley":"⚽","volleyball9":"🏐","beach-volleyball":"🏖️","sandpaper":"🏓","padel":'<img src="icons/padel.svg" alt="" style="width:1em;height:1em;vertical-align:-0.12em">',"kabaddi":"🤼",basketball3x3:"🏀"};
-const ROLE_NAME={head:"總教練（負責人）",assistant:"助理教練",captain:"隊長",player:"運動員"};
+const ROLE_NAME={head:"總教練（負責人）",assistant:"助理教練",captain:"隊長",player:"隊員"};
 const ROLE_ORDER={head:0,assistant:1,captain:2,player:3};
 const TAC_KEYS={"player-basketball":"refTrainer:player-basketball:myTac","coach-basketball":"refTrainer:coach-basketball:myTac"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -135,8 +135,8 @@ const tsMs=t=>t&&t.toMillis?t.toMillis():(typeof t==="number"?t:0);
 const days=ms=>ms?(Date.now()-ms)/86400000:Infinity;
 const when=ms=>{if(!ms)return "—";const d=days(ms);return d<1?"今天":d<2?"昨天":Math.floor(d)+" 天前"};
 const date=ms=>ms?new Date(ms).toLocaleDateString("zh-TW"):"—";
-const roleTag=(r,title)=>`<span class="role ${esc(r||"player")}">${esc(title||ROLE_NAME[r]||"運動員")}</span>`;
-const LEVEL_NAME={assistant:"助理教練級",captain:"隊長級",player:"運動員級"};
+const roleTag=(r,title)=>`<span class="role ${esc(r||"player")}">${esc(title||ROLE_NAME[r]||"隊員")}</span>`;
+const LEVEL_NAME={assistant:"助理教練級",captain:"隊長級",player:"隊員級"};
 function newCode(){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";const r=crypto.getRandomValues(new Uint32Array(6));for(const x of r)s+=A[x%A.length];return s}
 const openTab={};      /* 每個團隊目前打開的分頁 */
 const cache={};        /* 每個團隊載入的資料 */
@@ -167,7 +167,7 @@ async function loadTeam(tid){
     safe(F.getDoc(F.doc(db,"teams",tid,"stats",u.uid)))]);
   const map=q=>q?Object.fromEntries(q.docs.map(d=>[d.id,d.data()])):{};
   const statMap=map(stats); if(myStat&&myStat.exists())statMap[u.uid]=myStat.data();
-  /* 作業：教練、隊長看全隊完成情況；運動員只看自己的 */
+  /* 作業：教練、隊長看全隊完成情況；隊員只看自己的 */
   const hwQ=await safe(F.getDocs(F.collection(db,"teams",tid,"hw")));
   const hw=hwQ?await Promise.all(hwQ.docs.map(async d=>{const h={id:d.id,...d.data(),done:{}};
     if(seeStats){const ds=await safe(F.getDocs(F.collection(db,"teams",tid,"hw",d.id,"done")));if(ds)ds.docs.forEach(x=>h.done[x.id]=x.data())}
@@ -205,7 +205,7 @@ function teamCard(x){
   return `<div class="card" id="team-${esc(t.id)}">
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">${SPORT_ICON[t.sport]||"🏅"} ${esc(t.name)} ${roleTag(x.role,x.title)}</h2>
       <span class="kbd">${x.members.length} 人${t.open===false?"・🔒 暫停加入":""}</span></div>
-    ${x.staff?`<div class="row" style="margin-top:6px">加入碼：<span class="code">${esc(t.joinCode)}</span><span class="kbd">${t.open===false?"目前暫停加入，到「設定」開放。":"把這組碼給運動員，在本頁「加入團隊」輸入。"}</span></div>`:""}
+    ${x.staff?`<div class="row" style="margin-top:6px">加入碼：<span class="code">${esc(t.joinCode)}</span><span class="kbd">${t.open===false?"目前暫停加入，到「設定」開放。":"把這組碼給隊員，在本頁「加入團隊」輸入。"}</span></div>`:""}
     <div class="tabs">${tabs.map(([k,n])=>`<button class="tab ${k===cur?"on":""}" data-tab="${esc(t.id)}|${k}">${n}</button>`).join("")}</div>
     ${body}
     <div class="msg" id="m-${esc(t.id)}"></div></div>`;
@@ -220,7 +220,7 @@ function viewPosts(x){
       ${x.staff||p.by===me?`<div class="row" style="margin-top:6px">${x.staff?`<button class="btn sm ghost" data-pin="${tid}|${esc(p.id)}|${p.pinned?0:1}">${p.pinned?"取消置頂":"置頂"}</button>`:""}<button class="btn sm ghost" data-delpost="${tid}|${esc(p.id)}">刪除</button></div>`:""}
     </div>`).join(""):`<p class="kbd">還沒有公告。</p>`}`;
 }
-/* ---------- 作業：教練指定練習頁、模式、題數與期限，運動員做完自動交成績 ---------- */
+/* ---------- 作業：教練指定練習頁、模式、題數與期限，隊員做完自動交成績 ---------- */
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 function hwLink(x,h){return `${encodeURIComponent(h.app)}.html?mode=${encodeURIComponent(h.mode)}&n=${h.n}&hw=${encodeURIComponent(x.t.id+"."+h.id)}`}
 function viewHw(x){
@@ -231,8 +231,8 @@ function viewHw(x){
       <select id="hwMode-${tid}" disabled><option value="">先選練習</option></select></div>
     <div class="row" style="margin-top:8px"><span>題數</span><select id="hwN-${tid}"><option>5</option><option selected>10</option><option>20</option></select>
       <span>期限</span><input type="date" id="hwDue-${tid}" min="${todayStr()}"></div>
-    <div class="row" style="margin-top:8px"><input type="text" id="hwT-${tid}" maxlength="80" placeholder="給運動員的說明（可不填），例：週末前完成，80 分以上" style="width:100%"></div>
-    <div class="row" style="margin-top:8px"><button class="btn sm" data-hwadd="${tid}">指派給全隊</button><span class="kbd">運動員登入後做完，成績會自動交回來。</span></div></div>`;
+    <div class="row" style="margin-top:8px"><input type="text" id="hwT-${tid}" maxlength="80" placeholder="給隊員的說明（可不填），例：週末前完成，80 分以上" style="width:100%"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" data-hwadd="${tid}">指派給全隊</button><span class="kbd">隊員登入後做完，成績會自動交回來。</span></div></div>`;
   if(!x.hw.length)return h+`<p class="kbd">${x.staff?"還沒有作業。":"教練還沒有指派作業。"}</p>`;
   return h+x.hw.map(w=>{
     const mine=w.done[me],late=w.due&&w.due<todayStr(),cnt=players.filter(m=>w.done[m.uid]).length;
@@ -241,7 +241,7 @@ function viewHw(x){
       <span class="row"><a class="btn sm" style="text-decoration:none" href="${hwLink(x,w)}">${mine?"再做一次":"▶ 開始作業"}</a>${x.staff?`<button class="btn sm ghost" data-hwdel="${tid}|${esc(w.id)}">刪除</button>`:""}</span></div>
       ${w.title?`<div style="white-space:pre-wrap;margin-top:4px">${esc(w.title)}</div>`:""}
       <div class="meta">${esc(w.byName||"")}・${date(tsMs(w.at))}${mine?`　✅ 我的最佳 ${mine.score}%（做了 ${mine.tries||1} 次）`:""}</div>
-      ${x.seeStats?`<details style="margin-top:6px"><summary class="kbd">完成 ${cnt} / ${players.length} 人</summary><table><tr><th>運動員</th><th>最佳</th><th>次數</th><th>最近</th></tr>
+      ${x.seeStats?`<details style="margin-top:6px"><summary class="kbd">完成 ${cnt} / ${players.length} 人</summary><table><tr><th>隊員</th><th>最佳</th><th>次數</th><th>最近</th></tr>
         ${players.map(m=>{const d=w.done[m.uid];return `<tr><td>${m.number?`<span class="pill">${esc(m.number)}</span> `:""}${esc(m.displayName||"（未命名）")}</td>${d?`<td>${d.score}%</td><td>${d.tries||1}</td><td>${when(tsMs(d.at))}</td>`:`<td class="${late?"stale":"kbd"}" colspan="3">${late?"逾期未完成":"還沒做"}</td>`}</tr>`}).join("")}</table></details>`:""}
     </div>`}).join("");
 }
@@ -269,7 +269,7 @@ function viewRoster(x){
       ${x.isOwner?"":`<button class="btn sm ghost" data-leave="${tid}">退出團隊</button>`}</div>`;
 }
 function statCells(apps,s){return apps.map(a=>{const v=((s&&s.apps)||{})[a];return `<td>${v?`${v.avg!=null?v.avg+"%":"—"}／${v.wrong??0}`:"—"}</td>`}).join("")}
-/* 只顯示團隊運動的練習（例如籃球隊：籃球裁判、運動員、教練、紀錄台）；舊團隊沒設定運動就全部顯示 */
+/* 只顯示團隊運動的練習（例如籃球隊：籃球裁判、隊員、教練、紀錄台）；舊團隊沒設定運動就全部顯示 */
 const appBase=a=>a.replace(/^(player|coach)-/,"").replace(/-table$/,"").replace(/-(intl|tw)$/,"");
 const teamApp=(x,a)=>!x.t.sport||appBase(a)===x.t.sport;
 function viewStats(x){
@@ -283,14 +283,14 @@ function viewStats(x){
   const players=x.members.filter(m=>m.role!=="head"&&m.role!=="assistant");
   const apps=[...new Set(players.flatMap(m=>Object.keys((x.stats[m.uid]||{}).apps||{})))].filter(a=>teamApp(x,a));
   const stale=players.filter(m=>days(tsMs((x.stats[m.uid]||{}).lastAt))>=7).length;
-  return `<p class="kbd">${players.length} 位運動員，${stale?`<b class="stale">${stale} 位超過 7 天沒練習</b>`:"大家這週都有練習 👍"}。格子內是「平均最佳分數／錯題數」。</p>
-    ${players.length?`<div style="overflow-x:auto"><table><tr><th>運動員</th><th>最近練習</th>${apps.map(a=>`<th>${esc(APP_NAMES[a]||a)}</th>`).join("")}${x.staff?"<th>教練備註</th>":""}</tr>
+  return `<p class="kbd">${players.length} 位隊員，${stale?`<b class="stale">${stale} 位超過 7 天沒練習</b>`:"大家這週都有練習 👍"}。格子內是「平均最佳分數／錯題數」。</p>
+    ${players.length?`<div style="overflow-x:auto"><table><tr><th>隊員</th><th>最近練習</th>${apps.map(a=>`<th>${esc(APP_NAMES[a]||a)}</th>`).join("")}${x.staff?"<th>教練備註</th>":""}</tr>
     ${players.sort((a,b)=>tsMs((x.stats[b.uid]||{}).lastAt)-tsMs((x.stats[a.uid]||{}).lastAt)).map(m=>{const s=x.stats[m.uid],l=tsMs((s||{}).lastAt),n=x.notes[m.uid],u=esc(m.uid);return `<tr>
       <td>${m.number?`<span class="pill">${esc(m.number)}</span> `:""}${esc(m.displayName||"（未命名）")} ${m.role==="captain"||m.title?roleTag(m.role,m.title):""}</td>
       <td class="${days(l)>=7?"stale":""}">${when(l)}</td>${statCells(apps,s)}
       ${x.staff?`<td><button class="btn sm ghost" data-note="${tid}|${u}">${n&&n.text?"📝 查看":"＋ 備註"}</button></td>`:""}</tr>
       ${x.staff?`<tr class="hidden" id="note-${tid}-${u}"><td colspan="${apps.length+3}"><div class="note"><textarea maxlength="2000" placeholder="只有教練看得到，例如：防守站位要再加強">${esc(n&&n.text||"")}</textarea>
-        <div class="row" style="margin-top:6px"><button class="btn sm" data-savenote="${tid}|${u}">儲存備註</button><span class="kbd">${n&&n.at?"上次更新："+date(tsMs(n.at)):"運動員和隊長看不到備註。"}</span></div></div></td></tr>`:""}`}).join("")}</table></div>`:`<p class="kbd">還沒有運動員加入。</p>`}`;
+        <div class="row" style="margin-top:6px"><button class="btn sm" data-savenote="${tid}|${u}">儲存備註</button><span class="kbd">${n&&n.at?"上次更新："+date(tsMs(n.at)):"隊員和隊長看不到備註。"}</span></div></div></td></tr>`:""}`}).join("")}</table></div>`:`<p class="kbd">還沒有隊員加入。</p>`}`;
 }
 function viewPlays(x){
   const tid=esc(x.t.id);
@@ -302,25 +302,25 @@ function viewPlays(x){
   return h;
 }
 function roleSelect(x,m){
-  const cur=(m.role||"player")+"|"+(m.title||""), opts=[["assistant|","助理教練"],["captain|","隊長"],["player|","運動員"],...(x.t.titles||[]).map(c=>[c.level+"|"+c.name,c.name+"（"+LEVEL_NAME[c.level]+"）"])];
+  const cur=(m.role||"player")+"|"+(m.title||""), opts=[["assistant|","助理教練"],["captain|","隊長"],["player|","隊員"],...(x.t.titles||[]).map(c=>[c.level+"|"+c.name,c.name+"（"+LEVEL_NAME[c.level]+"）"])];
   if(!opts.some(([v])=>v===cur))opts.push([cur,(m.title||ROLE_NAME[m.role])+"（已刪除的身分）"]);
   return `<select data-role="${esc(x.t.id)}|${esc(m.uid)}">${opts.map(([v,n])=>`<option value="${esc(v)}" ${v===cur?"selected":""}>${esc(n)}</option>`).join("")}</select>`;
 }
 function viewSettings(x){
   const t=x.t,tid=esc(t.id),others=x.members.filter(m=>m.uid!==RH.user.uid);
   return `<div class="row"><span style="width:90px">團隊名稱</span><input type="text" id="rn-${tid}" maxlength="40" value="${esc(t.name)}" style="width:240px"><button class="btn sm" data-rename="${tid}">儲存</button></div>
-    <div class="row" style="margin-top:10px"><span style="width:90px">加入團隊</span><span>${t.open===false?"🔒 暫停中，新運動員無法加入":"✅ 開放中"}</span><button class="btn sm ghost" data-open="${tid}|${t.open===false?1:0}">${t.open===false?"開放加入":"暫停加入"}</button></div>
+    <div class="row" style="margin-top:10px"><span style="width:90px">加入團隊</span><span>${t.open===false?"🔒 暫停中，新隊員無法加入":"✅ 開放中"}</span><button class="btn sm ghost" data-open="${tid}|${t.open===false?1:0}">${t.open===false?"開放加入":"暫停加入"}</button></div>
     <div class="row" style="margin-top:10px"><span style="width:90px">加入碼</span><span class="code">${esc(t.joinCode)}</span><button class="btn sm ghost" data-newcode="${tid}">換一組新的</button><span class="kbd">舊的碼會失效，已加入的人不受影響。</span></div>
     <p class="kbd" style="margin-top:14px">要指派助理教練或隊長，到「名單」分頁改身分欄。</p>
     <h3 style="font-size:.95rem;margin:18px 0 4px">🏷️ 自訂身分</h3>
-    <p class="kbd">例如副隊長、球經、體能教練。每個身分要選一種權限：助理教練級（看成績、寫備註、編名單、發戰術）、隊長級（看成績、發公告）、運動員級（一般隊員）。</p>
+    <p class="kbd">例如副隊長、球經、體能教練。每個身分要選一種權限：助理教練級（看成績、寫備註、編名單、發戰術）、隊長級（看成績、發公告）、隊員級（一般隊員）。</p>
     ${(t.titles||[]).map((c,i)=>`<div class="tac"><span>${roleTag(c.level,c.name)} <span class="kbd">${LEVEL_NAME[c.level]}權限</span></span><button class="btn sm ghost" data-deltitle="${tid}|${i}">刪除</button></div>`).join("")}
     <div class="row" style="margin-top:8px"><input type="text" id="tn-${tid}" maxlength="12" placeholder="身分名稱，例：副隊長" style="width:170px">
-      <select id="tl-${tid}"><option value="captain">隊長級權限</option><option value="player">運動員級權限</option><option value="assistant">助理教練級權限</option></select>
+      <select id="tl-${tid}"><option value="captain">隊長級權限</option><option value="player">隊員級權限</option><option value="assistant">助理教練級權限</option></select>
       <button class="btn sm" data-addtitle="${tid}">新增</button></div>
     <p class="kbd">新增後到「名單」分頁的身分欄就能選。</p>
     <h3 style="font-size:.95rem;margin:18px 0 4px">🔁 轉移總教練</h3>
-    ${others.length?`<div class="row"><select id="tf-${tid}"><option value="">選擇新的總教練…</option>${others.map(m=>`<option value="${esc(m.uid)}">${esc(m.displayName||"（未命名）")}（${esc(m.title||ROLE_NAME[m.role]||"運動員")}）</option>`).join("")}</select>
+    ${others.length?`<div class="row"><select id="tf-${tid}"><option value="">選擇新的總教練…</option>${others.map(m=>`<option value="${esc(m.uid)}">${esc(m.displayName||"（未命名）")}（${esc(m.title||ROLE_NAME[m.role]||"隊員")}）</option>`).join("")}</select>
       <button class="btn sm ghost" data-transfer="${tid}">轉移</button></div>
       <p class="kbd">轉移後對方會成為總教練，擁有全部權限；你會變成助理教練，之後無法自己拿回，要請新的總教練再轉回給你。</p>`
     :`<p class="kbd">要先有其他人加入團隊，才能轉移給他。</p>`}
@@ -385,7 +385,7 @@ function bind(){
       const i=L.findIndex(x=>x.id===t.id);if(i>=0)L[i]=t;else L.push(t);
       localStorage.setItem(key,JSON.stringify(L));localStorage.setItem("__dirty:"+key.replace(/myTac$/,""),"1");await RH.push(key.replace(/myTac$/,""),app)}
     return t};
-  act("data-imp",async([tid,pid],b)=>{await importTac(tid,pid);b.textContent="✅ 已加入（運動員版、教練版戰術板）"});
+  act("data-imp",async([tid,pid],b)=>{await importTac(tid,pid);b.textContent="✅ 已加入（隊員版、教練版戰術板）"});
   act("data-view",async([tid,pid],b)=>{b.textContent="⏳ 開啟中…";const t=await importTac(tid,pid);b.textContent="▶ 觀看";
     openTacVideo((cache[tid].staff?"coach-basketball.html":"player-basketball.html")+"?embed=1&tac="+encodeURIComponent(t.id))});
   act("data-pub",async([tid,id])=>{const t=localTacs().find(x=>x.id===id);if(!t)return;
