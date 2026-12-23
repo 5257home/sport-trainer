@@ -186,3 +186,9 @@ body.ui2-sport .card .chip.on::before{content:"✓ ";color:var(--hot);font-weigh
   .filt .smode button .ui2-lg{height:15px!important;padding:1px 2px!important;flex:none}
   .smode button.on .ui2-lg{height:17px!important}
 }
+/* 手機篩選：深色圓框貼合文字、字置中，剩餘空間平均分在按鈕之間 */
+@media (max-width:560px){
+  .filt .smode{justify-content:space-between!important}
+  .filt .smode button{flex:0 1 auto!important;justify-content:center!important;padding:7px 12px!important}
+}
+@media (max-width:374px){.filt .smode button{padding:7px 8px!important}}
