@@ -179,3 +179,10 @@ body.ui2-sport .card .chip.on::before{content:"✓ ";color:var(--hot);font-weigh
 }
 @media (max-width:374px){.filt .smode button .ui2-fi{display:none}.filt .smode button .ui2-lg{height:13px}}
 @media (max-width:374px){#tabs .tab{font-size:.8rem!important;padding:9px 2px!important}#tabs .tab .ui2-fi{width:16px;height:16px;margin-right:2px}}
+/* 手機篩選：按鈕寬度依文字長短分配（避免「奧運項目」被切掉），五環縮小 */
+@media (max-width:560px){
+  .filt .smode{display:flex!important;gap:2px!important}
+  .filt .smode button{flex:1 1 auto!important;min-width:0!important;overflow:visible!important;text-overflow:clip!important}
+  .filt .smode button .ui2-lg{height:15px!important;padding:1px 2px!important;flex:none}
+  .smode button.on .ui2-lg{height:17px!important}
+}
