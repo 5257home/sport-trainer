@@ -159,3 +159,4 @@ body.ui2-sport .card .chip.on::before{content:"✓ ";color:var(--hot);font-weigh
   .ui2-hero:not(.ui2-sm) .ui2-stats b{font-size:2.3rem}
   .ui2-hero:not(.ui2-sm) .tourbtn{position:absolute;right:22px;top:20px}
 }
+@media (max-width:560px){.navbtn{padding:12px 10px!important;gap:8px!important}.navbtn .ni{width:32px;height:32px;font-size:1.05rem!important}.navbtn b{white-space:nowrap;font-size:.98rem}}
