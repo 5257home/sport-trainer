@@ -197,3 +197,38 @@ body.ui2-sport .card .chip.on::before{content:"✓ ";color:var(--hot);font-weigh
 /* 手機：第一列（一般／帕拉林）不換行，小圖保留 */
 @media (max-width:560px){.filt #smode button{white-space:nowrap!important}}
 @media (max-width:374px){.filt #smode button{font-size:.8rem!important;padding:7px 7px!important}.filt #smode button .ui2-fi{width:14px;height:14px;margin-right:2px}.ui2-fbtn{padding:0 9px!important;font-size:.8rem!important}}
+/* 第二輪調整（2026-12-24）
+   3–4. 標題區紅藍斜線只留在右側一條固定寬度，文字與按鈕都讓開，不再壓到字 */
+.ui2-hero,body.ui2-sport header{--bw:190px}
+.ui2-hero::before,body.ui2-sport header::before{left:auto!important;right:0;width:var(--bw)!important}
+.ui2-hero::before{background:linear-gradient(115deg,transparent 0 30%,var(--orange2) 30% 44%,transparent 44% 50%,#2f6bff 50% 72%,transparent 72%)!important}
+body.ui2-sport header::before{background:linear-gradient(115deg,transparent 0 30%,var(--sacc,#e0661a) 30% 48%,transparent 48% 54%,var(--orange2) 54% 68%,transparent 68%)!important}
+.ui2-hero{padding-right:calc(var(--bw) + 6px)!important}
+body.ui2-sport header{padding-right:calc(var(--bw) - 70px)!important}
+body.ui2-sport header>div[style*="flex:1"]{padding-right:20px}
+/* 標題區裡的按鈕改成實心，就算靠近斜線也看得清楚 */
+.ui2-hero :is(.tourbtn,a.btn,a.chip,.chip),body.ui2-sport header :is(a.chip,.hnav a,.hnav button){background:#26355a!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important;position:relative;z-index:1}
+@media (min-width:900px){
+  .ui2-hero:not(.ui2-sm){padding-right:340px!important}
+  .ui2-hero:not(.ui2-sm)::before{right:300px}
+}
+@media (max-width:560px){
+  .ui2-hero,body.ui2-sport header{--bw:58px}
+  .ui2-hero{padding-right:calc(var(--bw) + 4px)!important}
+  body.ui2-sport header{padding-right:calc(var(--bw) + 4px)!important}
+  body.ui2-sport header>div[style*="flex:1"]{padding-right:0}
+  /* 5. 只有一顆返回按鈕時不要拉滿整排 */
+  body.ui2-sport header>a.chip{flex:0 0 auto!important;width:auto!important;text-align:left}
+}
+/* 2. 手機橫向（畫面矮）：標題區壓扁 */
+@media (max-height:500px) and (min-width:561px){
+  .ui2-hero{padding-top:12px!important;padding-bottom:12px!important;margin-bottom:10px!important}
+  .ui2-hero h1{font-size:1.25rem!important}
+  .ui2-hero .ui2-logo{width:32px;height:32px}
+  .ui2-hero .sub{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 6px!important;font-size:.85rem}
+  .ui2-hero .ui2-stats{gap:16px}.ui2-hero .ui2-stats b{font-size:1.25rem!important}.ui2-hero .ui2-stats span{font-size:.72rem}
+  body.ui2-sport header{padding-top:10px!important;padding-bottom:10px!important}
+  body.ui2-sport header h1{font-size:1.15rem!important}
+  body.ui2-sport header .sub{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:.8rem}
+}
+@media (max-width:560px){body.ui2-sport header>div[style*="flex:1"]{flex:1 1 calc(100% - 72px)!important}body.ui2-sport header>a.chip{order:3}}

@@ -59,12 +59,20 @@ th{color:var(--mute);font-weight:500}
 .it .tt b{display:block}.it .tt small{color:var(--mute);white-space:pre-wrap}
 .tm{display:inline-block;font-size:.72rem;padding:0 8px;border-radius:999px;background:#dbe5f5;color:#163a78;margin-left:6px;font-weight:700;vertical-align:1px}
 .bar{height:10px;border-radius:9px;background:var(--panel2);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#2f8a3b}
+@media (min-width:900px){
+  #days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}
+  #days .day{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:150px;background:var(--panel)}
+  #days .day.td{border-color:var(--hot,#ff5a1f);box-shadow:0 0 0 1px var(--hot,#ff5a1f) inset}
+  #days .day h3{font-size:.9rem;flex-wrap:wrap;gap:4px}
+  #days .it{flex-direction:column;gap:4px}
+  #days .it .tt b{font-size:.88rem}
+}
 .mine{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🏋️ 我的訓練課表</h1>
+  <h1>📅 我的訓練課表</h1>
   <p class="sub">自己排每週要練什麼，練完就勾選。團隊教練發送的訓練科目也會自動出現在這裡（要先登入）。</p>
   <div class="card">
     <div class="row" style="justify-content:space-between"><button class="btn sm ghost" id="prevW">‹ 上週</button><b id="wTitle"></b><button class="btn sm ghost" id="nextW">下週 ›</button></div>

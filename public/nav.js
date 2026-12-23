@@ -1,4 +1,4 @@
-/* 手機版底部選單：首頁、練習、團隊、我的（螢幕寬度 560px 以下才出現）
+/* 手機版底部選單：首頁、練習、團隊、我的（螢幕寬度 1099px 以下才出現，手機橫向和平板也用底部選單）
    - 由 prefs.js 自動載入，每一頁都有，不用另外加 script
    - 手機上原本的浮動按鈕（Aa、💬、登入列）收進「我的」頁
    - 團隊的紅色數字＝還沒做的作業＋沒看過的公告（登入後才算，10 分鐘更新一次） */
@@ -11,7 +11,7 @@
   const css = document.createElement("style");
   css.textContent = `
 #tabBar{display:none}
-@media (max-width:560px){
+@media (max-width:1099px){
   #tabBar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--panel,#fff);
     border-top:1px solid var(--line,#ddd);padding:4px 0 calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,0,0,.06)}
   #tabBar a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mute,#888);font-size:.72rem;font-weight:700;padding:4px 0;position:relative}
@@ -62,7 +62,7 @@
     side.innerHTML = `<a class="brand" href="index.html"><img src="icons/icon-192.png" alt="">運動訓練中心</a>` +
       TABS.map(([k, ic, n]) => link(k === "index" ? "index.html" : k + ".html", k, ic, n)).join("") +
       `<div class="sep"></div><div class="lbl">更多</div>` +
-      link("plan.html", "plan", "🏋️", "訓練課表") + link("rules.html", "rules", "📄", "規則資料庫") + link("exam-common.html", "exam-common", "📚", "考照共同科目") +
+      link("plan.html", "plan", "📅", "訓練課表") + link("rules.html", "rules", "📄", "規則資料庫") + link("exam-common.html", "exam-common", "📚", "考照共同科目") +
       `<a class="sn" href="index.html?tour=1"><span>👋</span>新手導覽</a>`;
     if (cur === "index" && page !== "index") side.querySelector('[data-t="index"]').classList.remove("on");
     document.body.appendChild(side); paint();
