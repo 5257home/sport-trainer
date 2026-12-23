@@ -184,16 +184,18 @@ const EXAM_CFG={
   "futsal":{pass:[70,75,80],src:FB_SRC.replace("足協","足協（五人制裁判也由足協辦理）")},
   "pickleball":{min:[50,50,50],src:"依匹克球總會丙級裁判講習會計畫：學科檢定測驗排一節 50 分鐘，學、術科都要 70 分。題數沒有公告，暫定 50 題。總會的丙／乙／甲級對應這裡的 C／B／A 級。"},
   "coach-basketball":{src:"依籃協 114 年教練資格檢定實施計畫：及格 70／80／85 分，C 級學科占 70%、術科 30%；筆試題數與時間沒有公告，暫用預設 50 題、40 分鐘。"},
+  "athletic-trainer":{one:true,n:[50,50,50],min:[50,50,50],pass:[60,60,60],src:"依 114 年度運動防護員資格檢定簡章：筆試分基礎科學、專業科學兩科，每科 100 分鐘、60 分及格（題數沒有公告）。這裡把兩科混在一起：50 題、50 分鐘，60 分及格。"},
+  "strength-coach":{one:true,src:"台灣沒有政府核發的體能教練證照，所以模擬考不分級：50 題、40 分鐘，70 分及格，基礎與進階題各半。"},
   "exam-common":{src:"共同科目不會單獨考，題目會混在各協會的教練、裁判筆試裡。這裡用預設：50 題、40 分鐘，及格 70／80／85 分。"},
 };
 /* 台灣沒有裁判證照考試的運動（沒有協會或協會不辦資格檢定）：模擬考不分級，只有一種 */
-const NO_LV=/^(teqball|footvolley|air-volleyball|kickball|lele-baseball|lele-football|sandpaper|para-goalball|para-blind-football|coach-para-goalball|coach-para-blind-football|ultimate|cupstacking|freeride|americanfootball|beachtennis)$/.test(S.id)||/^player-/.test(S.id);
+const NO_LV=/^(teqball|footvolley|air-volleyball|kickball|lele-baseball|lele-football|sandpaper|para-goalball|para-blind-football|coach-para-goalball|coach-para-blind-football|ultimate|cupstacking|freeride|americanfootball|beachtennis)$/.test(S.id)||/^player-/.test(S.id)||!!(EXAM_CFG[S.id]||{}).one;
 const EXAM_LV=NO_LV?{exam:{lv:"-",i:0,basic:.5}}:{exam:{lv:"C",i:0,basic:.7},examB:{lv:"B",i:1,basic:.5},examA:{lv:"A",i:2,basic:.3}};
 const isEx=id=>!!EXAM_LV[id];
 const exName=id=>NO_LV?"模擬考":"模擬考・"+EXAM_LV[id].lv+" 級";
 const EN=(typeof EN_TERMS!=="undefined")?EN_TERMS:[];
 /* 這頁、這一級的考試設定 */
-function exCfg(id){const C={...EXAM_DEF,...(EXAM_CFG[S.id]||{}),...(NO_LV?{src:"這項運動在台灣沒有裁判證照考試，所以模擬考不分級：50 題、40 分鐘，70 分及格，基礎與進階題各半。"}:{})},i=EXAM_LV[id].i;
+function exCfg(id){const C={...EXAM_DEF,...(EXAM_CFG[S.id]||{}),...(NO_LV&&!(EXAM_CFG[S.id]||{}).one?{src:"這項運動在台灣沒有裁判證照考試，所以模擬考不分級：50 題、40 分鐘，70 分及格，基礎與進階題各半。"}:{})},i=EXAM_LV[id].i;
   let avail=0;try{avail=allPool().filter(q=>!q.c).length}catch(e){}
   let en=EN.length>=4?(C.en?C.en[i]:(i===2||(typeof EN_ALL!=="undefined"&&EN_ALL)?Math.round(C.n[i]*.08):0)):0;
   const n=Math.min(C.n[i],avail+en);

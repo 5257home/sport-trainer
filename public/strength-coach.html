@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>體能教練：肌力與體能訓練練習</title>
+<meta name="description" content="肌力與體能訓練的核心知識：訓練原則與週期化、肌力與爆發力、速度敏捷與增強式、能量系統、測驗評估、熱身恢復、技術安全、青少年與傷害預防">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="體能教練：肌力與體能訓練練習">
+<meta property="og:description" content="肌力與體能訓練的核心知識：訓練原則與週期化、肌力與爆發力、速度敏捷與增強式、能量系統、測驗評估、熱身恢復、技術安全、青少年與傷害預防">
+<meta property="og:url" content="https://sport-trainer.pages.dev/strength-coach.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f4f7fc;--panel:#ffffff;--panel2:#e9eff8;--line:#d5deec;--ink:#14213d;--mute:#5f6b80;--orange:#1e4fa3;--orange2:#163b7a;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(30,79,163,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" style="font-size:30px;display:flex;align-items:center;justify-content:center">🏋️</div>
+    <div style="flex:1">
+      <h1>體能教練：肌力與體能訓練練習</h1>
+      <p class="sub">肌力與體能訓練的核心知識：訓練原則與週期化、肌力與爆發力、速度敏捷與增強式、能量系統、測驗評估、熱身恢復、技術安全、青少年與傷害預防</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">科目（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用。內容依運動科學與肌力體能訓練常用的原則（例如 NSCA 的訓練建議）整理，題目與解說為本站自行撰寫，不是任何證照機構的官方題庫。台灣沒有政府核發的體能教練證照，所以模擬考不分級。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">共同科目重點整理（本站自行整理）</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><p class="kbd">沒有協會公告的官方規則文件。</p></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+/* ===================== 體能教練內容包（題目與解說為本站自行撰寫，2026-12-24） ===================== */
+const SPORT={
+  id:"strength-coach", name:"體能教練", storeKey:"refTrainer:strength-coach:",
+  title:"體能教練：肌力與體能訓練練習", sub:"肌力與體能訓練的核心知識：訓練原則與週期化、肌力與爆發力、速度敏捷與增強式、能量系統、測驗評估、熱身恢復、技術安全、青少年與傷害預防",
+  uniform:{shirt:"#1e4fa3",shirtD:"#163b7a",pants:"#2a2d33",shorts:true,socks:"#f2f2f2",collar:"#163b7a",badge:"#ffd166",floor:"#c9a36b",floor2:"#b8925c"},
+  artLabel:a=>(RULES[a]||{}).t||a,
+  sigArt:[],
+  cats:["訓練原則與週期化", "肌力與爆發力", "速度、敏捷與增強式", "能量系統與體能", "測驗與評估", "熱身與恢復", "動作技術與安全", "青少年與傷害預防"],
+  calls:["其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"📚",name:"綜合練習",desc:"下方「科目」可以只選你要練的部分"},
+   {id:"plan",kind:"cat",cats:["訓練原則與週期化"],ic:"📅",name:"訓練規劃",desc:"原則、週期化、負荷監控"},
+   {id:"str",kind:"cat",cats:["肌力與爆發力", "動作技術與安全"],ic:"🏋️",name:"肌力與技術",desc:"強度、次數、休息、動作安全"},
+   {id:"spd",kind:"cat",cats:["速度、敏捷與增強式", "能量系統與體能"],ic:"⚡",name:"速度與體能",desc:"增強式、衝刺、能量系統"},
+   {id:"test",kind:"cat",cats:["測驗與評估", "熱身與恢復", "青少年與傷害預防"],ic:"📊",name:"測驗、恢復與預防",desc:"測驗順序、熱身、恢復、青少年"},
+   {id:"blitz",kind:"blitz",ic:"⏱️",name:"限時挑戰",desc:"每題 10 秒"},
+   {id:"rules",kind:"rules",ic:"📖",name:"重點整理",desc:"各科重點條列，快速複習"}
+  ],
+  docsInline:"台灣沒有政府核發的體能教練證照。常見的是國際或民間證照，例如美國 NSCA 的 CSCS（需大學學歷）。本頁模擬考不分級：50 題、40 分鐘、70 分及格。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp,lv)=>({cat,art,q:qq,opts,exp,...(lv?{lv}:{})});
+const SCEN=[
+ q("訓練原則與週期化",["prin"],"「漸進超負荷」原則是指？",["身體適應後，要逐步增加負荷（重量、次數、強度或量）才會繼續進步", "每次都用最大重量", "永遠做一樣的訓練", "負荷越輕越好"],"身體適應目前刺激後就不再進步，必須有計畫地逐步提高刺激，但增加太快會受傷。"),
+ q("訓練原則與週期化",["prin"],"「特殊性原則」（SAID）的意思是？",["身體會針對訓練的特定要求產生適應，訓練要接近專項需求", "任何訓練都能提升所有能力", "只要練有氧就能變強壯", "訓練內容不重要，只看時間"],"SAID＝Specific Adaptation to Imposed Demands：練什麼就適應什麼（動作、速度、能量系統）。"),
+ q("訓練原則與週期化",["prin"],"停止訓練一段時間後，訓練效果會慢慢消失，這是哪一個原則？",["可逆性原則", "個別差異原則", "特殊性原則", "超補償原則"],"可逆性（停訓效應）：有氧能力比肌力消退得快，休賽期也要維持基本訓練。"),
+ q("訓練原則與週期化",["peri"],"週期化訓練中，「小週期」通常是多長？",["大約一週（數天到兩週）", "一整年", "四年", "一天中的一組"],"大週期（通常一年或一個賽季）→ 中週期（數週到數月）→ 小週期（約一週）。"),
+ q("訓練原則與週期化",["peri"],"賽前「減量期」（taper）的做法通常是？",["大幅降低訓練量，但維持訓練強度", "強度與量都加倍", "完全休息兩週", "只做有氧不做專項"],"減量期降低疲勞、保留體能，一般降低訓練量、維持強度與頻率。"),
+ q("訓練原則與週期化",["peri"],"「每日波動週期」（DUP）的特色是？",["在同一週內安排不同的強度與次數，例如週一重、週三中、週五輕", "每四週才換一次強度", "整季強度都不變", "只練一種動作"],"波動式週期在短時間內變化刺激；線性週期則是數週一個階段逐步提高強度。","adv"),
+ q("訓練原則與週期化",["load"],"以 session-RPE 計算一次訓練的負荷，公式是？",["主觀用力程度（RPE）× 訓練時間（分鐘）", "心跳 × 體重", "重量 × 身高", "距離 ÷ 時間"],"session-RPE＝訓練後 30 分鐘左右詢問整體用力程度（0–10）× 訓練分鐘數，是簡單常用的內部負荷指標。"),
+ q("訓練原則與週期化",["load"],"RIR 2 是什麼意思？",["這組做完時，估計還能再做 2 下", "休息 2 分鐘", "做 2 組", "用 2 公斤"],"RIR（Repetitions In Reserve）＝保留次數；RIR 2 約等於 RPE 8。"),
+ q("訓練原則與週期化",["load"],"NSCA 常提的「2 對 2 原則」（2-for-2 rule）是用來決定什麼？",["什麼時候增加重量：連續兩次訓練的最後一組都能比目標多做 2 下以上", "休息幾分鐘", "一週練幾天", "要做幾組"],"連續兩次訓練，最後一組都超過目標次數 2 下以上，下次就可以增加負荷。","adv"),
+ q("訓練原則與週期化",["load"],"「急性：慢性負荷比」（ACWR）常被引用的較安全範圍大約是？",["約 0.8–1.3", "2.0 以上", "0.1–0.3", "剛好等於 3"],"急性（近 1 週）負荷遠高於慢性（近 4 週平均）時受傷風險上升；這個指標有爭議，只能當參考，要搭配其他觀察。","adv"),
+ q("肌力與爆發力",["str"],"「1RM」是指？",["用正確技術只能完成一次的最大重量", "做一分鐘的次數", "一組做到力竭", "體重的一倍"],"1RM＝one-repetition maximum，常用來設定訓練強度（%1RM）。"),
+ q("肌力與爆發力",["str"],"以發展「最大肌力」為目標，NSCA 建議的強度與次數大約是？",["≥85% 1RM，每組 6 下以下", "50% 1RM，每組 20 下", "30% 1RM，做到力竭", "任何重量都一樣"],"NSCA 建議：最大肌力 ≥85% 1RM、≤6 下；肌肥大 67–85%、6–12 下；肌耐力 ≤67%、≥12 下。"),
+ q("肌力與爆發力",["str"],"以「肌肥大」為目標的典型次數範圍是？",["每組約 6–12 下，中等到高的訓練量", "每組 1–2 下", "每組 30 下以上", "不需要做組數"],"肌肥大以 67–85% 1RM、6–12 下、多組數、中短休息為主。"),
+ q("肌力與爆發力",["str"],"最大肌力訓練的組間休息，NSCA 建議大約？",["2–5 分鐘", "15 秒", "不休息", "30 分鐘"],"高強度肌力訓練需要較長休息讓磷化物系統恢復；肌耐力則常用 30 秒以下。"),
+ q("肌力與爆發力",["str"],"肌力訓練開始的前幾週，肌力增加主要是因為？",["神經適應：動員更多運動單位、協調變好", "肌肉立刻變大很多", "骨頭變長", "體重增加"],"初期進步主要來自神經適應；肌肉肥大通常需要數週以上才明顯。"),
+ q("肌力與爆發力",["str"],"肌肉的「力量－速度關係」是指？",["收縮速度越快，能產生的力量越小", "速度越快力量越大", "力量和速度無關", "只有慢縮肌有這個關係"],"向心收縮時速度越快力量越低；因此爆發力訓練要找到力量與速度的最佳組合。"),
+ q("肌力與爆發力",["pow"],"爆發力訓練（例如上膊、跳躍）最重要的執行要求是？",["每一下都用最快速度完成，次數少、休息充分", "做到力竭", "慢慢做", "用最輕重量做 50 下"],"爆發力訓練重品質，疲勞會降低速度與技術，所以低次數、充分休息。"),
+ q("肌力與爆發力",["pow"],"奧林匹克舉重動作（抓舉、上膊）的核心技術是？",["髖、膝、踝快速同時伸展（三關節伸展）", "只用手臂拉", "彎腰拉起", "慢慢舉起"],"奧舉衍生動作訓練快速三關節伸展，可轉移到跳躍與衝刺。"),
+ q("速度、敏捷與增強式",["plyo"],"增強式訓練（跳躍訓練）主要利用哪一種機制？",["伸展－縮短循環（SSC）：肌肉先被拉長再快速收縮", "等長收縮", "純粹有氧代謝", "靜態伸展"],"SSC 利用彈性能與牽張反射，縮短離心轉向心的時間能提高爆發力。"),
+ q("速度、敏捷與增強式",["plyo"],"增強式訓練的訓練量通常怎麼計算？",["著地次數（foot contacts）", "跑的公里數", "舉的總重量", "心跳"],"下肢增強式的量以每次訓練的著地次數計算，初學者較少，依程度增加。"),
+ q("速度、敏捷與增強式",["plyo"],"開始增強式訓練前，最需要先建立的是？",["基本肌力與正確落地技術（膝不內扣、屈髖屈膝緩衝）", "最大攝氧量", "柔軟度到能劈腿", "高跳箱高度"],"落地控制不好會增加膝傷風險；要先學會落地，再逐步增加強度（例如深跳屬高強度）。"),
+ q("速度、敏捷與增強式",["plyo"],"下列哪一項增強式動作強度最高？",["深跳（從箱上落下立即跳起）", "原地小跳", "跳繩", "雙腳跳上低箱"],"深跳利用落下高度增加離心負荷，強度最高，只適合有基礎的選手。","adv"),
+ q("速度、敏捷與增強式",["spd"],"短距離衝刺的加速階段，身體姿勢通常是？",["身體前傾，推蹬方向偏水平", "身體完全直立", "身體後仰", "步幅越大越好、腳跟先著地"],"加速期身體前傾、推地時間較長；進入最大速度期身體漸漸直立。"),
+ q("速度、敏捷與增強式",["spd"],"發展最大速度的衝刺訓練，組間休息應該？",["接近完全恢復，讓每一趟都保持高品質", "越短越好", "完全不休息", "跑到吐為止"],"速度訓練要在不疲勞的狀態下進行；休息不夠就會變成無氧耐力訓練。"),
+ q("速度、敏捷與增強式",["spd"],"「敏捷」除了變向速度外，還包括什麼？",["對外界刺激的感知與反應（例如看對手或球做決定）", "最大肌力", "柔軟度", "有氧耐力"],"敏捷＝變向速度＋感知決策；只練固定路線的變向跑，缺少反應的部分。"),
+ q("能量系統與體能",["ener"],"10 秒內的全力衝刺主要靠哪一個能量系統？",["ATP-PC（磷化物）系統", "有氧系統", "脂肪氧化", "蛋白質分解"],"ATP-PC 提供約 10 秒內的高強度能量；30 秒到 2 分鐘主要醣酵解；更長時間主要有氧系統。"),
+ q("能量系統與體能",["ener"],"最大攝氧量（VO2max）代表什麼？",["身體每分鐘能攝取並利用氧氣的最大量，是有氧能力的指標", "最大肌力", "最高跳躍高度", "乳酸最低值"],"VO2max 常以 ml/kg/min 表示，是有氧耐力的重要指標之一。"),
+ q("能量系統與體能",["ener"],"「同時訓練干擾效應」是指？",["大量耐力訓練可能削弱肌力與爆發力的進步", "肌力訓練會讓有氧能力消失", "兩種訓練同時做效果加倍", "只會發生在小孩"],"耐力與肌力訓練同期進行時，耐力量過大可能干擾肌力、爆發力發展；可以安排間隔與先後順序。","adv"),
+ q("能量系統與體能",["ener"],"高強度間歇訓練（HIIT）的特點是？",["短時間高強度運動與休息交替，可以有效提升有氧與無氧能力", "長時間低強度慢跑", "只做伸展", "只做靜態重訓"],"HIIT 依目標調整工作時間、強度與休息比，對團隊運動的反覆衝刺能力很有幫助。"),
+ q("測驗與評估",["test"],"一組體能測驗的順序，哪一個安排最合理？",["非疲勞性測驗 → 敏捷 → 最大肌力與爆發力 → 衝刺 → 肌耐力 → 無氧 → 有氧耐力最後", "先做有氧耐力測驗再測最大肌力", "先測肌耐力再測爆發力", "隨便排都一樣"],"NSCA 建議：先做不累的測驗，最累的（有氧耐力、無氧能力）放最後，避免疲勞影響其他結果。"),
+ q("測驗與評估",["test"],"測驗「信度」高是什麼意思？",["在相同條件下重複測量，結果一致", "測到想測的能力", "測驗很難", "測驗很貴"],"信度＝一致性、可重複；效度＝是否真的測到想測的能力。"),
+ q("測驗與評估",["test"],"反向跳（CMJ）常用來評估什麼？",["下肢爆發力與神經肌肉疲勞", "有氧耐力", "柔軟度", "上肢最大肌力"],"CMJ 操作簡單、可以常測，常用於監控下肢爆發力與疲勞。"),
+ q("測驗與評估",["test"],"團隊運動常用來評估間歇性有氧能力的場地測驗是？",["Yo-Yo 間歇恢復測驗", "1RM 臥推", "坐姿體前彎", "垂直跳"],"Yo-Yo 間歇恢復測驗模擬團隊運動的反覆跑動與恢復。"),
+ q("熱身與恢復",["warm"],"訓練前的熱身，哪一種做法比較好？",["動態熱身：提高體溫、活化肌肉、動態活動度，再加入專項與爆發動作", "只做 5 分鐘長時間靜態伸展", "不用熱身", "直接用最大重量試舉"],"常見的 RAMP 架構：提高（Raise）、活化與動態活動（Activate/Mobilise）、增強（Potentiate）。"),
+ q("熱身與恢復",["warm"],"在爆發性活動之前做長時間（每個部位超過約 60 秒）的靜態伸展，可能會？",["短暫降低力量與爆發表現", "大幅提升跳躍高度", "預防所有傷害", "增加最大攝氧量"],"長時間靜態伸展可能暫時降低力量表現；短時間或安排在動態熱身中影響較小，柔軟度訓練可放在訓練後。"),
+ q("熱身與恢復",["rec"],"延遲性肌肉痠痛（DOMS）通常在什麼時候最痛？主要由什麼動作引起？",["運動後約 24–72 小時，主要由離心動作引起", "運動當下，因為乳酸堆積", "一週後，因為脫水", "不會痛"],"DOMS 與離心收縮造成的肌肉微損傷與發炎有關，不是乳酸堆積。"),
+ q("熱身與恢復",["rec"],"對恢復最重要、最基本的因素之一是？",["充足的睡眠", "每天按摩兩小時", "每次都冰浴", "只吃補充品"],"睡眠不足會影響恢復、表現與受傷風險；營養與睡眠是恢復的基礎。"),
+ q("熱身與恢復",["rec"],"過度訓練（overtraining）常見的徵兆是？",["表現持續下降、長期疲勞、情緒與睡眠變差", "進步很快", "精神很好", "體重快速增加肌肉"],"出現持續表現下降與疲勞要調整負荷、增加休息，必要時轉介醫師排除其他疾病。"),
+ q("動作技術與安全",["tech"],"深蹲時正確的技術要點是？",["脊椎維持中立，膝蓋方向和腳尖一致", "彎腰低頭", "膝蓋往內夾", "腳跟離地"],"深蹲要維持脊椎中立、重心在腳掌中段、膝蓋跟腳尖同方向。"),
+ q("動作技術與安全",["tech"],"大重量臥推時保護者（spotter）應該？",["站在選手頭部後方，雙手準備隨時接槓，事先溝通開始與結束訊號", "站在遠處看", "幫忙一路抬槓讓他輕鬆", "不需要保護者"],"槓鈴在臉、頸上方的動作（臥推）要有保護者；過頭奧舉動作則不適合由人保護，應學會安全丟槓。"),
+ q("動作技術與安全",["tech"],"大重量時常用的「瓦式呼吸」（閉氣用力）要注意什麼？",["可以穩定軀幹，但會短暫升高血壓，高血壓或心血管疾病者要避免", "對所有人完全沒有風險", "會降低血壓", "只用在跑步"],"瓦式呼吸增加腹內壓、保護脊椎，但血壓會急升，閉氣時間不宜太長。","adv"),
+ q("動作技術與安全",["tech"],"重量訓練室的安全，哪一項正確？",["使用槓片夾、器材歸位、地面清空，大重量有保護者", "槓片不用固定", "多人擠在同一個蹲舉架", "邊滑手機邊做硬舉"],"安全的環境與器材管理是體能教練的責任。"),
+ q("青少年與傷害預防",["youth"],"青少年做肌力訓練，正確的觀念是？",["在合格指導、正確技術與適當負荷下，安全且有益", "一定會傷害生長板、讓孩子長不高", "要等到 18 歲才能開始", "只能做有氧"],"研究顯示有監督、設計良好的青少年肌力訓練是安全的，能提升表現並降低運動傷害。"),
+ q("青少年與傷害預防",["youth"],"兒童與青少年的長期運動發展，建議？",["多元運動、先打好基本動作能力，避免過早單一專項化", "越早只練一項越好", "每天高強度專項訓練", "只參加比賽不練習"],"過早專項化與過度使用傷害、倦怠有關；長期運動員發展模式強調多元與循序漸進。"),
+ q("青少年與傷害預防",["youth"],"青少年身高快速增加期（生長高峰期）要特別注意？",["協調可能暫時下降，且容易出現過度使用傷害（例如脛骨粗隆炎）", "可以大幅增加訓練量", "不需要調整訓練", "只要多吃就好"],"生長高峰期骨骼比肌腱長得快，常見 Osgood-Schlatter 等問題，要調整負荷、重視技術。","adv"),
+ q("青少年與傷害預防",["prev"],"降低 ACL 傷害風險，證據最充分的做法之一是？",["神經肌肉熱身訓練計畫，例如 FIFA 11+（落地、變向、平衡、肌力）", "每天只做靜態伸展", "穿最厚的鞋", "避免任何跳躍"],"結構化的神經肌肉訓練（例如 FIFA 11+）可顯著降低膝傷，尤其女性運動員。"),
+ q("青少年與傷害預防",["prev"],"北歐式腿後肌訓練（Nordic hamstring）主要用來？",["加強腿後肌離心肌力，降低腿後肌拉傷風險", "增加有氧能力", "伸展小腿", "訓練上肢"],"北歐式腿後肌訓練能提升離心肌力，研究顯示可降低腿後肌拉傷。"),
+ q("青少年與傷害預防",["cert"],"台灣的體能教練證照現況，哪一個說法正確？",["沒有政府核發的體能教練證照，常見的是國際或民間機構證照，例如美國 NSCA 的 CSCS", "運動部每年辦體能教練 C、B、A 級考試", "只有大學教授可以當體能教練", "不需要任何專業知識"],"台灣的運動教練證照是各單項運動的教練證；體能教練多取得 NSCA-CSCS 等國際或民間證照，所以本頁模擬考不分級。"),
+ q("能量系統與體能",["ener"],"「乳酸閾值」提高代表什麼？",["能在較高的強度下持續運動，而乳酸不會快速累積", "最大肌力提高", "柔軟度提高", "體重增加"],"乳酸閾值越高，選手能在更快的速度下維持較久；閾值附近的節奏跑與間歇訓練可以提升它。"),
+ q("測驗與評估",["test"],"要比較選手訓練前後的測驗結果，哪一個做法正確？",["每次用相同的熱身、時段、場地與指令", "每次換不同場地", "想測就測，不必固定流程", "讓選手自己決定測法"],"測驗要標準化，結果才可比較；天氣、場地、疲勞狀態也要記錄。")
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+ "prin":{t:"訓練原則",s:["漸進超負荷：適應後逐步增加刺激。", "特殊性（SAID）：練什麼適應什麼。", "可逆性：停訓效果會消退，有氧消退比肌力快。", "個別差異：依年齡、程度、恢復能力調整。"]},
+ "peri":{t:"週期化",s:["大週期（一年或賽季）→ 中週期（數週到數月）→ 小週期（約一週）。", "線性週期：分階段逐步提高強度。波動週期（DUP）：一週內變化強度與次數。", "減量期：降量、維持強度。"]},
+ "load":{t:"負荷監控",s:["session-RPE＝RPE × 分鐘數。", "RIR 2 ≈ RPE 8。", "2 對 2 原則：連續兩次最後一組多做 2 下以上 → 加重。", "ACWR 常引用 0.8–1.3，有爭議，只作參考。"]},
+ "str":{t:"肌力訓練（NSCA 建議）",s:["最大肌力：≥85% 1RM、≤6 下、休息 2–5 分鐘。", "肌肥大：67–85%、6–12 下。肌耐力：≤67%、≥12 下、休息 ≤30 秒。", "初期進步主要是神經適應。", "力量－速度關係：速度越快力量越小。"]},
+ "pow":{t:"爆發力",s:["每下最快速度、低次數、充分休息。", "奧舉核心：髖膝踝三關節快速伸展。"]},
+ "plyo":{t:"增強式訓練",s:["原理：伸展－縮短循環（SSC）。", "量以著地次數計算。", "先學落地（膝不內扣、屈髖屈膝），再逐步加強度；深跳強度最高。"]},
+ "spd":{t:"速度與敏捷",s:["加速期身體前傾，最大速度期漸直立。", "速度訓練要接近完全恢復。", "敏捷＝變向速度＋感知決策。"]},
+ "ener":{t:"能量系統",s:["ATP-PC 約 10 秒內；醣酵解約 30 秒～2 分鐘；更長靠有氧。", "VO2max 是有氧能力指標。", "耐力量過大可能干擾肌力與爆發力（干擾效應）。", "HIIT 提升反覆衝刺能力。"]},
+ "test":{t:"測驗與評估",s:["順序：非疲勞 → 敏捷 → 最大肌力與爆發力 → 衝刺 → 肌耐力 → 無氧 → 有氧最後。", "信度＝一致；效度＝測到想測的。", "CMJ 評估下肢爆發力與疲勞；Yo-Yo 間歇恢復測驗評估團隊運動體能。"]},
+ "warm":{t:"熱身",s:["動態熱身（RAMP：提高、活化與動態活動、增強）。", "爆發活動前避免長時間（>60 秒）靜態伸展。"]},
+ "rec":{t:"恢復",s:["DOMS：24–72 小時，離心動作引起，不是乳酸。", "睡眠與營養是恢復基礎。", "過度訓練：表現持續下降、疲勞、情緒睡眠變差 → 降低負荷。"]},
+ "tech":{t:"動作技術與安全",s:["深蹲：脊椎中立、膝與腳尖同方向。", "臥推要有保護者；過頭奧舉學會安全丟槓。", "瓦式呼吸穩定軀幹但升高血壓。", "槓片夾、器材歸位、地面淨空。"]},
+ "youth":{t:"青少年訓練",s:["有監督、正確技術下青少年肌力訓練安全有益。", "多元運動，避免過早專項化。", "生長高峰期：協調暫降、注意過度使用傷害。"]},
+ "prev":{t:"傷害預防",s:["神經肌肉熱身（例如 FIFA 11+）降低 ACL 等膝傷。", "北歐式腿後肌訓練降低腿後肌拉傷。"]},
+ "cert":{t:"證照",s:["台灣沒有政府核發的體能教練證照；常見 NSCA-CSCS 等國際或民間證照。本頁模擬考不分級。"]}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

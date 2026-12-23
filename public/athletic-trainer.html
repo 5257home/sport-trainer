@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>運動防護員：資格檢定練習</title>
+<meta name="description" content="依運動防護員資格檢定筆試範圍：基礎科學、急救與緊急處置、傷害評估、常見運動傷害、貼紮與護具、復健與傷害處理、防護行政">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="運動防護員：資格檢定練習">
+<meta property="og:description" content="依運動防護員資格檢定筆試範圍：基礎科學、急救與緊急處置、傷害評估、常見運動傷害、貼紮與護具、復健與傷害處理、防護行政">
+<meta property="og:url" content="https://sport-trainer.pages.dev/athletic-trainer.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>:root{--bg:#f4f7fc;--panel:#ffffff;--panel2:#e9eff8;--line:#d5deec;--ink:#14213d;--mute:#5f6b80;--orange:#1e4fa3;--orange2:#163b7a;--on:#fff;}body{background-image:linear-gradient(180deg,rgba(30,79,163,.10),transparent 260px);background-attachment:fixed}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" style="font-size:30px;display:flex;align-items:center;justify-content:center">🩹</div>
+    <div style="flex:1">
+      <h1>運動防護員：資格檢定練習</h1>
+      <p class="sub">依運動防護員資格檢定筆試範圍：基礎科學、急救與緊急處置、傷害評估、常見運動傷害、貼紮與護具、復健與傷害處理、防護行政</p>
+    </div>
+    <a class="chip" href="index.html" style="text-decoration:none">← 所有運動</a>
+  </header>
+
+  <section id="home">
+    <div class="modes" id="modeList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">題數</div>
+      <div class="row" id="countChips"></div>
+      <div class="label">科目（可複選）</div>
+      <div class="row" id="catChips"></div>
+      <div class="label">錯題本</div>
+      <div class="row"><span id="wrongCount" class="kbd"></span>
+        <button class="chip" id="reviewBtn">練習錯題</button>
+        <button class="chip" id="clearWrong">清空錯題本</button></div>
+    </div>
+    <p class="note">本工具為自學練習用。範圍依台灣運動傷害防護學會辦理、運動部備查的「114 年度運動防護員資格檢定考試簡章」整理，題目與解說為本站自行撰寫，不是官方題庫。急救與腦震盪準則會更新，請以最新公告與正式課程為準；本頁不能取代急救與運動防護實作訓練。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="quitBtn">← 離開</button>
+      <div class="prog"><i id="progBar"></i></div>
+      <span id="progTxt" class="kbd"></span>
+      <span id="timer" class="timer hidden"></span>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div id="visual" class="media"></div>
+      <div class="q" id="qText"></div>
+      <div id="clipHint" class="hint hidden">看完片段後，選項就會出現。可以先用慢速多看幾次。</div>
+      <div class="opts" id="opts"></div>
+      <div id="exp" class="exp hidden"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="kbd">鍵盤：1–4 作答，Enter 下一題，空白鍵 播放／暫停</span>
+        <button class="btn hidden" id="nextBtn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="kbd" id="resMode"></div>
+      <p class="score" id="resScore"></p>
+      <p id="resMsg" style="margin-top:0"></p>
+      <table id="resTable"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="againBtn">再練一次</button>
+        <button class="btn ghost" id="homeBtn">回主選單</button>
+      </div>
+      <div class="review" id="resReview"></div>
+    </div>
+  </section>
+
+  <section id="learn" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="learnBack">← 離開</button>
+      <div class="row" id="learnTabs"></div>
+    </div>
+    <div class="card">
+      <input type="text" id="learnSearch" placeholder="搜尋術語或戰術…" style="width:100%">
+      <div id="learnList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="board" class="hidden">
+    <div class="topbar"><button class="chip" id="bdBack">← 離開</button><span class="kbd">自訂戰術板</span></div>
+    <div class="card" id="bdList">
+      <div class="row" style="margin-bottom:12px"><button class="btn sm" id="bdNewBtn">＋ 新增戰術</button><button class="btn sm ghost" id="bdImpBtn">📥 匯入戰術碼</button></div>
+      <div id="bdImp" class="hidden" style="margin-bottom:12px"><textarea id="bdImpTxt" rows="3" placeholder="輸入隊友給的 6 碼戰術碼，或貼上 TAC1: 開頭的長代碼" style="width:100%"></textarea><button class="btn sm" id="bdImpGo" style="margin-top:6px">匯入</button></div>
+      <p class="kbd" id="bdImpMsg"></p>
+      <div id="bdItems"></div>
+      <p class="kbd" style="margin-top:12px">自訂戰術只存在這台裝置的這個瀏覽器裡；換裝置或清除瀏覽資料前，請先用「匯出代碼」備份。</p>
+    </div>
+    <div class="card hidden" id="bdEdit">
+      <div class="bdform">
+        <input type="text" id="bdName" placeholder="戰術名稱（必填），例如：牛角擋拆">
+        <select id="bdBg"></select>
+        <input type="text" id="bdDesc" placeholder="一句話說明這個戰術" class="wide">
+        <input type="text" id="bdKey" placeholder="執行重點（選填）" class="wide">
+      </div>
+      <div class="row" style="margin:10px 0 6px"><button class="chip" id="bdAddA">＋ 進攻球員</button><button class="chip" id="bdAddB">＋ 防守球員</button><button class="chip" id="bdAddDef">＋ 一鍵配對防守</button><button class="chip" id="bdAddBall">＋ 球</button><label class="kbd" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="bdFollow" checked>防守自動跟人</label></div>
+      <p class="kbd" id="bdSelInfo" style="margin:4px 0"></p>
+      <svg id="bdSvg" style="width:100%;max-width:640px;display:block;border-radius:10px;background:#1a1613;touch-action:none;cursor:grab"></svg>
+      <div class="cap" id="bdPlayCap"></div><div id="bdCtl"></div>
+      <div class="row" id="bdFrames" style="flex-wrap:wrap;row-gap:12px;margin-top:10px"></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm ghost" id="bdUndo" title="Ctrl+Z">↶ 復原</button><button class="btn sm ghost" id="bdRedo" title="Ctrl+Y">↷ 重做</button></div>
+      <div class="row" style="margin:8px 0"><button class="btn sm" id="bdNext">＋ 下一步</button><button class="btn sm ghost" id="bdDelF">刪除這一步</button><button class="btn sm ghost" id="bdPlay">▶ 播放動畫</button></div>
+      <label class="kbd" id="bdCapLab" for="bdCap"></label>
+      <input type="text" id="bdCap" style="width:100%" placeholder="例如：5 號上來替 1 號掩護">
+      <div class="row" style="margin-top:12px"><button class="btn" id="bdSaveBtn">💾 儲存</button><button class="btn ghost" id="bdCancel">取消</button><span class="kbd" id="bdMsg" style="color:var(--bad)"></span></div>
+    </div>
+  </section>
+
+  <section id="rules" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="rulesBack">← 離開</button>
+      <span class="kbd">共同科目重點整理（本站自行整理）</span>
+    </div>
+    <div class="card">
+<div class="docs"><div class="rh">📄 官方文件（點擊開啟官方網站）</div><p class="kbd">沒有協會公告的官方規則文件。</p></div>
+      <input type="text" id="ruleSearch" placeholder="搜尋：例如 14 秒、走步、擾亂…" style="width:100%">
+      <div id="ruleList" style="margin-top:12px"></div>
+      <p class="kbd">這裡是依條文編號整理的重點說明，用自己的話改寫，不是官方原文；細節與例外請以官方文件為準。</p>
+    </div>
+  </section>
+
+  <section id="vid" class="hidden">
+    <div class="topbar">
+      <button class="chip" id="vidBack">← 離開</button>
+      <span class="kbd">邊看自己的比賽影片邊判決，記下時間點，之後再回放檢討</span>
+    </div>
+    <div class="card">
+      <input type="file" accept="video/*" id="vidFile">
+      <video id="vidEl" controls playsinline class="hidden"></video>
+      <div id="vidTools" class="hidden">
+        <div class="label">播放速度與逐格</div>
+        <div class="row" id="rateChips"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="chip" data-step="-1">◀ 1 秒</button>
+          <button class="chip" data-step="-0.1">◀ 0.1 秒</button>
+          <button class="chip" data-step="0.1">0.1 秒 ▶</button>
+          <button class="chip" data-step="1">1 秒 ▶</button>
+        </div>
+        <div class="label">記錄判決（影片會先暫停）</div>
+        <div class="row">
+          <select id="callSel"></select>
+          <input type="text" id="callNote" placeholder="備註：球員號碼、位置、理由…" style="flex:1;min-width:160px">
+          <button class="btn sm" id="markBtn">記錄</button>
+        </div>
+        <div class="label">判決紀錄（點時間可跳回該處）</div>
+        <div id="markList"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="chip" id="copyMarks">複製紀錄</button>
+          <button class="chip" id="clearMarks">清空這支影片的紀錄</button>
+          <span class="kbd" id="copyMsg"></span>
+        </div>
+      </div>
+      <p class="kbd">影片只在你的瀏覽器中播放，不會上傳。紀錄會依檔名存在這個瀏覽器裡。</p>
+    </div>
+  </section>
+</div>
+
+
+<script src="engine-a.js"></script>
+<script>
+/* ===================== 運動防護員內容包（題目與解說為本站自行撰寫，2026-12-24） ===================== */
+const SPORT={
+  id:"athletic-trainer", name:"運動防護員", storeKey:"refTrainer:athletic-trainer:",
+  title:"運動防護員：資格檢定練習", sub:"依運動防護員資格檢定筆試範圍：基礎科學、急救與緊急處置、傷害評估、常見運動傷害、貼紮與護具、復健與傷害處理、防護行政",
+  uniform:{shirt:"#1e4fa3",shirtD:"#163b7a",pants:"#2a2d33",shorts:true,socks:"#f2f2f2",collar:"#163b7a",badge:"#ffd166",floor:"#c9a36b",floor2:"#b8925c"},
+  artLabel:a=>(RULES[a]||{}).t||a,
+  sigArt:[],
+  cats:["基礎科學", "急救與緊急處置", "傷害評估", "常見運動傷害", "貼紮與護具", "復健與傷害處理", "防護行政與法規"],
+  calls:["其他"],
+  modes:[
+   {id:"scen",kind:"scen",ic:"📚",name:"綜合練習",desc:"下方「科目」可以只選你要練的部分"},
+   {id:"basic",kind:"cat",cats:["基礎科學"],ic:"🦴",name:"基礎科學",desc:"解剖、肌肉與關節"},
+   {id:"emer",kind:"cat",cats:["急救與緊急處置"],ic:"🚑",name:"急救與緊急處置",desc:"CPR、AED、熱傷害、緊急應變"},
+   {id:"eval",kind:"cat",cats:["傷害評估", "常見運動傷害"],ic:"🩺",name:"傷害評估",desc:"特殊測試、腦震盪、常見傷害"},
+   {id:"rehab",kind:"cat",cats:["貼紮與護具", "復健與傷害處理"],ic:"🩹",name:"貼紮與復健",desc:"貼紮、急性處理、重返運動"},
+   {id:"blitz",kind:"blitz",ic:"⚡",name:"限時挑戰",desc:"每題 10 秒"},
+   {id:"rules",kind:"rules",ic:"📖",name:"重點整理",desc:"各科重點條列，考前快速複習"}
+  ],
+  docsInline:"運動防護員資格檢定：筆試分「運動防護基礎科學」與「運動防護專業科學」兩科，每科 60 分及格；筆試及格才能考術科。報考須成年並持有效救護技術員證書。詳細資格請看當年度簡章。",
+  overlays:{},
+};
+const q=(cat,art,qq,opts,exp,lv)=>({cat,art,q:qq,opts,exp,...(lv?{lv}:{})});
+const SCEN=[
+ q("基礎科學",["ana"],"旋轉肌袖（rotator cuff）由哪四條肌肉組成？",["棘上肌、棘下肌、小圓肌、肩胛下肌", "三角肌、胸大肌、背闊肌、大圓肌", "肱二頭肌、肱三頭肌、喙肱肌、肱肌", "斜方肌、菱形肌、提肩胛肌、前鋸肌"],"旋轉肌袖＝棘上肌（外展起始）、棘下肌與小圓肌（外旋）、肩胛下肌（內旋），負責把肱骨頭穩定在關節盂上。"),
+ q("基礎科學",["ana"],"前十字韌帶（ACL）的主要功能是？",["防止脛骨相對股骨過度向前移動與旋轉", "防止脛骨向後移動", "防止膝關節外翻", "連接髕骨與脛骨"],"ACL 限制脛骨前移與旋轉；防止脛骨後移是後十字韌帶（PCL），限制外翻是內側副韌帶（MCL），連接髕骨與脛骨的是髕腱。"),
+ q("基礎科學",["ana"],"阿基里斯腱連接哪些肌肉到哪塊骨頭？",["腓腸肌與比目魚肌，接到跟骨", "脛前肌，接到第一蹠骨", "股四頭肌，接到脛骨粗隆", "腓骨長肌，接到第五蹠骨"],"阿基里斯腱（跟腱）是小腿三頭肌（腓腸肌＋比目魚肌）的共同肌腱，止於跟骨，負責踝蹠屈。"),
+ q("基礎科學",["ana"],"膝關節伸直主要靠哪一組肌群？",["股四頭肌", "腿後肌群", "內收肌群", "臀中肌"],"股四頭肌經髕骨、髕腱止於脛骨粗隆，負責伸膝；腿後肌群主要屈膝、伸髖。"),
+ q("基礎科學",["ana"],"第一型（慢縮）肌纖維的特性是？",["粒線體多、抗疲勞，適合長時間有氧活動", "收縮最快、力量最大、很快疲勞", "主要靠 ATP-PC 系統", "微血管很少"],"慢縮肌纖維粒線體與微血管多、氧化能力高、抗疲勞；快縮（第二型）收縮快、力量大但易疲勞。"),
+ q("基礎科學",["ana"],"肌肉做「離心收縮」時是什麼情形？",["肌肉一邊用力一邊被拉長，例如下樓梯時的股四頭肌", "肌肉用力但長度不變", "肌肉一邊用力一邊縮短", "肌肉完全放鬆"],"離心收縮＝用力時被拉長（煞車、落地）；等長＝長度不變；向心＝縮短。延遲性肌肉痠痛多由離心動作引起。"),
+ q("基礎科學",["ana"],"手腕「解剖鼻煙壺」處壓痛，最需要懷疑哪一種骨折？",["舟狀骨骨折", "橈骨頭骨折", "第五掌骨骨折", "尺骨鷹嘴骨折"],"跌倒手撐地後鼻煙壺壓痛要懷疑舟狀骨骨折；它血液供應差，容易延遲癒合或缺血性壞死，初期 X 光可能看不出來，要固定並轉介。","adv"),
+ q("急救與緊急處置",["aid"],"選手突然倒地、沒有反應、沒有正常呼吸。依「叫叫 CABD」，第一步之後應該？",["大聲呼救、請人打 119 並拿 AED，然後立刻開始壓胸", "先做兩次人工呼吸再說", "先把選手扶起來坐著", "先找家長聯絡"],"叫（確認意識）→ 叫（求救 119、拿 AED）→ C 壓胸 → A 呼吸道 → B 呼吸 → D AED。沒有正常呼吸就立即壓胸，不要拖延。"),
+ q("急救與緊急處置",["aid"],"成人心肺復甦術（CPR）壓胸的速率與深度是？",["每分鐘 100–120 下，深度 5–6 公分，每下讓胸部完全回彈", "每分鐘 60 下，深度 2 公分", "每分鐘 150 下以上，越深越好", "每分鐘 80 下，深度 10 公分"],"高品質 CPR：每分鐘 100–120 下、深度 5–6 公分、完全回彈、盡量不中斷。"),
+ q("急救與緊急處置",["aid"],"AED 正在分析心律時，施救者應該？",["所有人都不要碰觸患者，依語音指示操作", "繼續壓胸不要停", "把電擊貼片撕下來重貼", "幫患者翻身"],"分析與電擊時都不能碰觸患者，以免干擾分析或觸電；電擊後立即恢復壓胸。"),
+ q("急救與緊急處置",["aid"],"選手胸口被高速的球擊中後倒地、無反應、無呼吸（心臟震盪）。最重要的處置是？",["立即 CPR 並儘快使用 AED", "先冰敷胸口", "讓他休息觀察 10 分鐘", "給他喝水"],"心臟震盪（commotio cordis）會引發心室顫動，存活關鍵是儘早 CPR 與 AED 電擊。"),
+ q("急救與緊急處置",["aid"],"疑似頸椎受傷、意識清醒的選手躺在場上。正確做法？",["不要移動他，徒手把頭頸固定在中立位置，呼叫 119", "扶他坐起來看能不能動", "請他自己走下場", "轉動脖子檢查哪裡痛"],"疑似脊椎傷害要維持頭頸中立固定，避免任何移動，等受過訓練的人員與救護車以脊椎固定方式後送。"),
+ q("急救與緊急處置",["heat"],"運動性熱中暑最重要的現場處置原則是？",["先降溫再送醫：儘快用冷水或冰水浸泡全身降溫", "先送醫再降溫", "給他喝熱飲", "蓋上毛毯保暖"],"運動性熱中暑（核心體溫超過約 40°C 並有中樞神經異常）死亡風險高，原則是「先降溫、再後送」，冰水浸泡是最有效的方法。"),
+ q("急救與緊急處置",["heat"],"熱中暑和熱衰竭最主要的分別是？",["熱中暑有中樞神經異常，例如意識混亂、行為怪異、昏迷", "熱衰竭一定會昏倒", "熱中暑不會流汗以外沒有其他差別", "熱衰竭體溫一定比熱中暑高"],"兩者都可能大量流汗、虛弱；關鍵在中樞神經功能異常（混亂、步態不穩、抽搐、昏迷）＋核心體溫過高 → 熱中暑。"),
+ q("急救與緊急處置",["heat"],"評估熱中暑時，哪一種體溫量法最準確？",["肛溫（直腸溫度）", "耳溫", "額溫", "腋溫"],"運動後耳溫、口溫、額溫、腋溫都會低估核心溫度；運動醫學建議用肛溫判斷運動性熱中暑。","adv"),
+ q("急救與緊急處置",["aid"],"選手流鼻血，正確處理？",["坐著身體稍微前傾，捏住鼻翼柔軟處約 10 分鐘", "頭往後仰", "躺平", "用衛生紙深深塞進鼻腔後繼續比賽"],"前傾避免血液流入喉嚨；捏住鼻翼持續加壓。超過 20 分鐘止不住或疑似鼻骨骨折要就醫。"),
+ q("急救與緊急處置",["aid"],"選手的恆牙整顆被撞掉。正確處置？",["拿牙冠、不碰牙根，泡在牛奶或生理食鹽水中，儘快就醫", "用衛生紙把牙根擦乾淨", "泡在自來水裡", "放進塑膠袋乾燥保存"],"牙根表面的牙周韌帶細胞要保持濕潤、不可刷洗；越早回植（理想在 1 小時內）成功率越高。"),
+ q("急救與緊急處置",["aid"],"有過敏史的選手被蜂螫後，出現呼吸困難、全身蕁麻疹。正確處置？",["協助使用他的腎上腺素自動注射筆，並立即叫救護車", "冰敷螫傷處就好", "給他喝水等它消退", "讓他繼續比賽"],"這是過敏性休克，第一線藥物是腎上腺素肌肉注射，並立即送醫。"),
+ q("急救與緊急處置",["aid"],"有糖尿病的選手訓練中出現冒冷汗、發抖、意識仍清楚。最可能的處置？",["懷疑低血糖，給約 15 公克快速吸收的糖（果汁、糖片），15 分鐘後再評估", "給他打胰島素", "讓他躺著不要吃東西", "加量訓練讓他流汗"],"清醒的低血糖患者先給快速糖，15 分鐘後再測或評估；意識不清不可餵食，要叫救護車。"),
+ q("急救與緊急處置",["eap"],"運動場館的「緊急應變計畫」（EAP）應該包含哪些？",["人員分工、AED 與急救器材位置、救護車進出路線、聯絡電話，並定期演練", "只要有醫師電話就好", "只寫在腦中", "只在出事後才擬定"],"EAP 要事先寫好、場館各自一份、所有工作人員都知道並定期演練。"),
+ q("傷害評估",["eval"],"運動傷害評估常用的順序 HOPS 是指？",["病史 → 觀察 → 觸診 → 特殊測試", "休息 → 冰敷 → 加壓 → 抬高", "熱身 → 訓練 → 緩和 → 伸展", "觀察 → 治療 → 送醫 → 報告"],"H 病史（History）、O 觀察（Observation）、P 觸診（Palpation）、S 特殊測試（Special tests），過程中與健側比較。"),
+ q("傷害評估",["eval"],"評估前十字韌帶（ACL）斷裂最敏感的徒手測試是？",["Lachman 測試", "McMurray 測試", "Thompson 測試", "Neer 測試"],"Lachman 測試在膝屈約 20–30 度下拉脛骨向前，對 ACL 斷裂最敏感；McMurray 測半月板，Thompson 測跟腱，Neer 測肩夾擠。"),
+ q("傷害評估",["eval"],"膝關節「後抽屜測試」陽性，代表哪一條韌帶受傷？",["後十字韌帶（PCL）", "前十字韌帶（ACL）", "內側副韌帶（MCL）", "外側副韌帶（LCL）"],"後抽屜測試把脛骨往後推，鬆動增加代表 PCL 受傷。"),
+ q("傷害評估",["eval"],"McMurray 測試主要評估什麼？",["半月板撕裂", "髕骨脫位", "阿基里斯腱斷裂", "踝關節韌帶"],"McMurray 測試以屈膝、旋轉、伸直，出現卡住、彈響或疼痛提示半月板撕裂。"),
+ q("傷害評估",["eval"],"對膝關節施加外翻（valgus）應力時疼痛、鬆動，最可能是哪一條韌帶受傷？",["內側副韌帶（MCL）", "外側副韌帶（LCL）", "前十字韌帶（ACL）", "髕腱"],"外翻應力會拉緊膝內側結構，測試內側副韌帶；內翻應力測外側副韌帶。"),
+ q("傷害評估",["eval"],"最常見的踝關節扭傷機轉與受傷韌帶是？",["蹠屈加內翻，最常傷到前距腓韌帶", "背屈加外翻，傷到三角韌帶", "單純背屈，傷到阿基里斯腱", "單純蹠屈，傷到脛前肌"],"外側踝扭傷占大多數，機轉是蹠屈＋內翻，前距腓韌帶（ATFL）最先受傷，其次是跟腓韌帶。"),
+ q("傷害評估",["eval"],"踝關節扭傷後，決定要不要照 X 光，常用的篩檢規則是？",["渥太華踝關節規則（Ottawa ankle rules）", "SCAT 腦震盪評估", "Lachman 測試", "RICE 原則"],"渥太華規則：內／外踝後緣遠端 6 公分或踝尖壓痛、第五蹠骨基部或舟狀骨壓痛、或受傷後與急診時無法承重走 4 步 → 建議照 X 光。","adv"),
+ q("傷害評估",["eval"],"捏小腿肚時腳掌沒有往下動（Thompson 測試陽性），最可能是？",["阿基里斯腱斷裂", "踝外側扭傷", "脛前疼痛", "足底筋膜炎"],"正常捏小腿三頭肌時腳會蹠屈；不動代表跟腱連續性中斷，要固定並轉介。"),
+ q("傷害評估",["eval"],"肩關節脫臼最常見的方向是？",["前方（前下方）", "後方", "上方", "下方垂直脫臼"],"超過九成的肩關節脫臼是前脫臼，常見機轉是外展＋外旋時受力。"),
+ q("傷害評估",["eval"],"Phalen 測試（手腕屈曲壓迫）陽性，提示哪一個問題？",["腕隧道症候群（正中神經受壓）", "網球肘", "槌狀指", "肩夾擠"],"雙手背相對屈腕約 1 分鐘出現拇指至無名指麻木，提示腕隧道內正中神經受壓。","adv"),
+ q("傷害評估",["conc"],"比賽中選手疑似腦震盪，正確做法是？",["立即退場評估，當天不得再上場", "休息 15 分鐘沒症狀就可以回場", "只要意識清楚就能繼續", "問他自己想不想打"],"疑似腦震盪「有疑慮就退場」，當天不再回場；症狀可能延遲出現，需持續觀察並轉介醫師。"),
+ q("傷害評估",["conc"],"目前國際腦震盪共識使用的場邊評估工具是？",["SCAT6（2023 年阿姆斯特丹共識發表）", "Ottawa ankle rules", "Lachman 測試", "VAS 疼痛量表"],"第 6 屆國際運動腦震盪共識（阿姆斯特丹）於 2023 年發表 SCAT6 與兒童版 Child SCAT6，取代 SCAT5。","adv"),
+ q("傷害評估",["conc"],"腦震盪後重返運動（return to sport）的原則是？",["症狀穩定後分階段逐步增加活動，每階段至少 24 小時，出現症狀就退回上一階段，最後經醫師同意才完全回到比賽", "隔天沒事就直接比賽", "休息到完全不痛就直接上場", "只要做完一次腦部斷層就可以"],"依共識的階段式回歸：一般活動 → 有氧 → 專項 → 無碰撞訓練 → 完整訓練 → 比賽，每階段至少 24 小時。"),
+ q("常見運動傷害",["inj"],"「網球肘」是哪一個部位的問題？",["肱骨外上髁（伸腕肌群起點）", "肱骨內上髁（屈腕肌群起點）", "尺骨鷹嘴", "肩峰下"],"網球肘＝外上髁肌腱病變，與反覆伸腕有關；高爾夫球肘是內上髁。"),
+ q("常見運動傷害",["inj"],"籃球、排球選手常見的「跳躍膝」是指？",["髕腱肌腱病變", "半月板撕裂", "前十字韌帶斷裂", "髂脛束症候群"],"跳躍膝＝髕骨下緣的髕腱過度使用，反覆跳躍落地造成；治療常用漸進負荷的肌腱訓練。"),
+ q("常見運動傷害",["inj"],"跑者小腿內側沿脛骨的疼痛（俗稱脛前疼痛），常見的醫學名稱是？",["內側脛骨壓力症候群（MTSS）", "阿基里斯腱炎", "髂脛束症候群", "足底筋膜炎"],"MTSS 與訓練量突然增加、硬地、足部力學有關；若有局部單點壓痛要排除疲勞性骨折。"),
+ q("常見運動傷害",["inj"],"疲勞性骨折最常見的原因是？",["訓練量或強度短期內增加太快，恢復不足", "一次嚴重的撞擊", "缺乏伸展", "喝太多水"],"疲勞性骨折是反覆負荷超過骨骼修復速度；能量攝取不足（RED-S）也會提高風險。"),
+ q("常見運動傷害",["inj"],"小腿受撞擊後疼痛越來越劇烈、和傷勢不成比例，被動伸展腳趾時更痛。最需要擔心？",["急性腔室症候群，要緊急送醫", "一般挫傷，冰敷就好", "抽筋，拉一拉就好", "肌肉痠痛"],"急性腔室症候群是急症，壓力升高會壓迫血管神經，可能需要緊急筋膜切開；不可加壓包紮或抬太高。","adv"),
+ q("常見運動傷害",["inj"],"大腿前側嚴重挫傷後，早期應避免哪一種處理，以降低骨化性肌炎風險？",["深層按摩與熱敷", "冰敷", "屈膝姿勢的輕柔擺位", "休息"],"早期按摩、熱敷、過早用力伸展會增加出血與骨化性肌炎風險；可在屈膝位冰敷並保護。","adv"),
+ q("常見運動傷害",["inj"],"腿後肌拉傷最常發生在什麼時候？",["高速衝刺時（尤其腿往前擺到最後、肌肉被拉長用力的階段）", "慢走時", "靜態伸展時", "游泳漂浮時"],"高速跑步擺盪末期腿後肌離心用力最大，最容易拉傷，常見於股二頭肌長頭；北歐式腿後肌訓練可降低風險。"),
+ q("常見運動傷害",["inj"],"運動員長期能量攝取不足，造成月經失調、骨質變差、表現下降，現在稱為？",["運動相對能量不足（RED-S）", "過度訓練症候群", "熱衰竭", "腔室症候群"],"國際奧會共識以 RED-S 涵蓋過去「女性運動員三症候」，男性也可能發生。"),
+ q("貼紮與護具",["tape"],"預防性踝關節貼紮的主要目的？",["限制過度內翻等不正常活動，同時保留運動需要的活動度", "讓踝關節完全不能動", "增加肌肉力量", "取代復健訓練"],"預防性貼紮是限制危險方向的活動，不能取代肌力與平衡訓練。"),
+ q("貼紮與護具",["tape"],"貼紮前的準備，哪一項正確？",["皮膚清潔乾燥，必要時用底膜，摩擦處或骨突處加墊", "直接貼在流汗的皮膚上", "先塗乳液再貼", "貼越緊越有效"],"皮膚要乾淨乾燥；底膜減少皮膚刺激；跟腱、足背等易摩擦處加潤滑墊。"),
+ q("貼紮與護具",["tape"],"貼紮完成後一定要檢查什麼？",["遠端血液循環與感覺：膚色、溫度、微血管回填、麻木刺痛", "貼布顏色是否好看", "選手是否喜歡", "貼布用了幾捲"],"貼太緊會影響循環或壓迫神經；出現麻、冷、發紫要立即拆除重貼。"),
+ q("貼紮與護具",["tape"],"非彈性白貼與肌內效貼的差別？",["白貼用來限制關節活動；肌內效貼有彈性，不提供硬性固定", "兩者完全一樣", "肌內效貼比白貼更能固定關節", "白貼有彈性，肌內效貼沒有"],"非彈性貼布提供支撐與限制；肌內效貼是彈性貼布，常用於本體感覺回饋與舒適，不能當固定用。"),
+ q("貼紮與護具",["tape"],"護齒（牙套）最確定的保護效果是？",["減少牙齒與口腔軟組織受傷", "完全預防腦震盪", "提高肌力", "增加肺活量"],"護齒能有效減少牙齒、嘴唇、舌頭受傷；目前沒有足夠證據說明它能預防腦震盪。"),
+ q("復健與傷害處理",["rehab"],"急性軟組織傷害的處理，現在常見的「PEACE & LOVE」原則中，受傷初期要避免什麼？",["熱敷、酒精、劇烈跑跳與按摩等會加重腫脹或傷害的事", "保護傷處", "抬高", "加壓"],"PEACE：保護、抬高、避免消炎藥、加壓、衛教；之後 LOVE：負荷、樂觀、血流、運動。初期要避免熱、酒精、過早跑跳與按摩。"),
+ q("復健與傷害處理",["rehab"],"冰敷每次大約多久比較合適？",["約 10–20 分鐘，皮膚與冰之間隔一層濕布，避免凍傷", "連續 2 小時", "1 分鐘就好", "越久越好，整晚冰敷"],"冰敷時間過長會凍傷或傷害表淺神經（例如腓骨頭附近的腓神經）。"),
+ q("復健與傷害處理",["rehab"],"熱敷最不適合用在哪個時期？",["急性受傷、紅腫熱痛的初期", "慢性肌肉緊繃", "運動前放鬆", "慢性期關節僵硬"],"急性期熱敷會增加血流與腫脹；熱敷適合慢性期、增加組織延展性。"),
+ q("復健與傷害處理",["rehab"],"「閉鎖鏈運動」的例子是？",["深蹲（腳固定在地面）", "坐姿伸膝機", "啞鈴二頭彎舉", "仰臥腿後勾"],"閉鎖鏈：肢體末端固定（深蹲、弓步、伏地挺身），多關節共同收縮、較接近功能動作；開放鏈則末端自由移動。"),
+ q("復健與傷害處理",["rehab"],"踝關節扭傷後做單腳站、平衡板訓練的主要目的？",["恢復本體感覺與神經肌肉控制，降低再次扭傷", "增加小腿肌肉體積", "提高最大攝氧量", "讓韌帶變長"],"平衡與本體感覺訓練能顯著降低踝扭傷復發。"),
+ q("復健與傷害處理",["rehab"],"受傷選手重返比賽，下列哪一項最不適合當作標準？",["選手自己說想上場就好", "沒有疼痛、關節活動度恢復", "肌力與健側相比恢復約九成以上", "通過該運動的功能與專項測試"],"重返運動要客觀標準：無痛、活動度、肌力對稱（常用九成）、功能測試、心理準備，並與醫師、教練共同決定。"),
+ q("復健與傷害處理",["rehab"],"肌腱病變（例如跟腱、髕腱）復健常用的訓練方式是？",["漸進負荷的肌腱訓練，例如離心或慢速重量訓練", "完全休息直到不痛", "只做熱敷", "只打止痛針"],"肌腱需要適當負荷才能重建，完全休息會讓肌腱更弱；常用離心、等長、慢速重量訓練漸進。"),
+ q("復健與傷害處理",["rehab"],"經皮神經電刺激（TENS）在運動防護上主要用途是？",["減輕疼痛", "增加骨密度", "治療骨折", "代替肌力訓練"],"TENS 透過刺激感覺神經達到止痛效果。"),
+ q("防護行政與法規",["adm"],"運動防護員資格檢定的報考資格，除了相關學歷或課程外，還要持有什麼證書？",["有效的救護技術員（EMT）證書", "駕照", "教練證", "裁判證"],"依 114 年度運動防護員資格檢定簡章，報考者須成年並持有依救護技術員管理辦法發給的有效救護技術員證書。"),
+ q("防護行政與法規",["adm"],"運動防護員筆試有哪兩科？及格標準？",["運動防護基礎科學、運動防護專業科學，每科 60 分以上", "只有一科，70 分及格", "三科，平均 80 分", "兩科，合計 100 分及格"],"依 114 年度簡章：筆試分基礎科學（解剖、生理、運動生理、營養、生物力學、心理等）與專業科學（傷害防護、處方、貼紮、儀器、評估、體能訓練等），每科滿分 100、需 60 分以上；筆試及格才能考術科。"),
+ q("防護行政與法規",["adm"],"運動防護員術科考什麼？",["傷害預防（含貼紮、包紮、護具）、傷害辨別與評估、傷後防護與復健", "只考 CPR", "只考跑步", "只考口試背法條"],"依簡章：術科由 3 位檢定人員評定，內容為傷害預防、傷害辨別與評估、傷後防護（復健、體能調整、功能訓練）。"),
+ q("防護行政與法規",["adm"],"運動防護員遇到超出專業範圍的狀況（例如需要開藥、骨折診斷），應該？",["轉介醫師，不自行診斷或給處方藥", "自己開藥", "告訴選手忍一忍", "上網查完自己處理"],"運動防護員負責預防、評估、急救、復健，但醫療診斷與處方藥屬醫師職責，要建立轉介管道。"),
+ q("防護行政與法規",["adm"],"選手的傷害紀錄與健康資料應該如何處理？",["妥善保存並保密，只在必要範圍內給相關人員", "貼在公布欄", "上傳社群分享", "給媒體報導"],"傷害紀錄屬個人健康資料，依個人資料保護法妥善保存、限制使用範圍。")
+];
+const SIGNALS=[];
+const FIGS={};
+const IMGQ=[];
+const CLIPS=[];
+const RULES={
+ "ana":{t:"基礎科學",s:["旋轉肌袖：棘上肌、棘下肌、小圓肌、肩胛下肌。", "ACL 防脛骨前移與旋轉；PCL 防後移；MCL 限制外翻；LCL 限制內翻。", "阿基里斯腱：腓腸肌＋比目魚肌 → 跟骨。", "慢縮肌纖維抗疲勞、有氧；快縮力量大、易疲勞。", "離心收縮＝用力時被拉長（落地、煞車）。", "鼻煙壺壓痛 → 懷疑舟狀骨骨折。"]},
+ "aid":{t:"急救與緊急處置",s:["叫叫 CABD：確認意識 → 求救 119、拿 AED → 壓胸 → 呼吸道 → 呼吸 → AED。", "壓胸每分鐘 100–120 下、深度 5–6 公分、完全回彈。", "AED 分析、電擊時不碰觸患者。", "疑似頸椎傷：頭頸中立固定、不移動。", "鼻出血：前傾、捏鼻翼約 10 分鐘。", "牙齒脫落：拿牙冠、泡牛奶或生理食鹽水、儘快回植。", "過敏性休克：腎上腺素＋送醫。低血糖（清醒）：15 公克快速糖。"]},
+ "heat":{t:"熱傷害",s:["熱中暑＝核心體溫過高＋中樞神經異常（混亂、昏迷）。", "先降溫再後送：冰水浸泡最有效。", "運動後評估核心體溫用肛溫；耳溫、額溫會低估。"]},
+ "eap":{t:"緊急應變計畫",s:["每個場館各一份：人員分工、AED 位置、救護車路線、聯絡電話。", "賽前確認，定期演練。"]},
+ "eval":{t:"傷害評估",s:["HOPS：病史 → 觀察 → 觸診 → 特殊測試，與健側比較。", "Lachman（ACL）、後抽屜（PCL）、外翻應力（MCL）、McMurray（半月板）。", "踝扭傷：蹠屈＋內翻 → 前距腓韌帶。渥太華規則判斷是否照 X 光。", "Thompson 陽性 → 跟腱斷裂。肩脫臼多為前脫臼。Phalen → 腕隧道症候群。"]},
+ "conc":{t:"腦震盪",s:["有疑慮就退場，當天不回場。", "場邊評估：SCAT6（2023 共識）。", "重返運動分階段，每階段至少 24 小時，出現症狀退回上一階段，醫師同意後才比賽。"]},
+ "inj":{t:"常見運動傷害",s:["網球肘＝外上髁；高爾夫球肘＝內上髁。", "跳躍膝＝髕腱肌腱病變。", "MTSS（脛前疼痛）；局部單點壓痛要排除疲勞性骨折。", "劇痛不成比例＋被動伸展更痛 → 腔室症候群，急送醫。", "大腿挫傷早期避免按摩熱敷（骨化性肌炎）。", "腿後肌拉傷多在高速衝刺。RED-S＝能量攝取不足。"]},
+ "tape":{t:"貼紮與護具",s:["預防性貼紮限制危險方向，不能取代訓練。", "皮膚乾淨乾燥、底膜、摩擦處加墊。", "貼完檢查遠端循環與感覺。", "白貼限制活動；肌內效貼有彈性、不固定。", "護齒減少口腔傷害，預防腦震盪證據不足。"]},
+ "rehab":{t:"復健與傷害處理",s:["PEACE & LOVE：初期保護、抬高、加壓、衛教，避免熱、酒精、跑跳、按摩；之後漸進負荷與運動。", "冰敷約 10–20 分鐘，隔濕布。急性期不熱敷。", "閉鎖鏈：末端固定（深蹲）。平衡訓練降低踝扭傷復發。", "重返運動：無痛、活動度、肌力約九成、功能測試，團隊共同決定。", "肌腱病變：漸進負荷訓練。TENS：止痛。"]},
+ "adm":{t:"防護行政與法規",s:["運動防護員資格檢定由運動部（原教育部體育署）備查，台灣運動傷害防護學會辦理。", "報考須成年並持有效救護技術員（EMT）證書，另需相關學歷或課程。", "筆試：基礎科學、專業科學，每科 60 分；及格後考術科（3 位檢定人員評定）。", "超出專業範圍要轉介醫師；傷害紀錄要保密。"]}
+};
+</script>
+<script src="engine-b.js"></script>
+<script src="rules-docs.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

@@ -86,7 +86,7 @@ const G=window.Prof?Prof.GROUPS:[["all","全部"]],gOf=id=>window.Prof?Prof.grou
 function fromSets(){return sets.map(([k,s])=>({id:k,ic:s.ic,name:s.name,key:k,para:isParaSet(k)}))}
 async function load(){
   try{const t=await (await fetch("index.html")).text(),m=t.match(/const SPORTS=(\[.*?\]);\n/s);
-    const a=JSON.parse(m[1]).filter(x=>x.id!=="exam-common");
+    const a=JSON.parse(m[1]).filter(x=>!/^(exam-common|athletic-trainer|strength-coach)$/.test(x.id));
     SP=a.map(x=>({id:x.id,ic:x.ic||(R[P[x.id]]||{}).ic||"📄",name:x.name,key:P[x.id]||("p-"+x.id),para:/^para-/.test(x.id)}));
     /* 規則組沒有對應首頁運動的，也補上 */
     const used=new Set(SP.map(x=>x.key));fromSets().forEach(x=>{if(!used.has(x.key))SP.push(x)});
