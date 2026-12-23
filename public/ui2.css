@@ -160,3 +160,13 @@ body.ui2-sport .card .chip.on::before{content:"✓ ";color:var(--hot);font-weigh
   .ui2-hero:not(.ui2-sm) .tourbtn{position:absolute;right:22px;top:20px}
 }
 @media (max-width:560px){.navbtn{padding:12px 10px!important;gap:8px!important}.navbtn .ni{width:32px;height:32px;font-size:1.05rem!important}.navbtn b{white-space:nowrap;font-size:.98rem}}
+/* 手機篩選：圖案置中、選中的黑底不超出白框 */
+.ui2-lg{display:block;align-self:center;object-fit:contain}
+.smode button .ui2-fi{display:block;align-self:center}
+@media (max-width:560px){
+  .filt #smode{overflow:hidden;grid-template-columns:1fr 1fr!important}
+  .filt #smode button{padding:7px 6px!important;font-size:.84rem!important;min-width:0}
+  .filt #smode button .ui2-fi{width:17px;height:17px;margin-right:3px}
+  .ui2-fbtn{padding:0 12px;font-size:.84rem}
+  .filt .smode button{min-width:0}
+}
