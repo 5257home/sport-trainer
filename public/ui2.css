@@ -192,3 +192,5 @@ body.ui2-sport .card .chip.on::before{content:"✓ ";color:var(--hot);font-weigh
   .filt .smode button{flex:0 1 auto!important;justify-content:center!important;padding:7px 12px!important}
 }
 @media (max-width:374px){.filt .smode button{padding:7px 8px!important}}
+/* 所有寬度（直向、橫向、電腦）：篩選按鈕內的圖示與字都水平、垂直置中 */
+.smode button{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center}
