@@ -177,7 +177,7 @@ body.ui2-sport .card .chip.on::before{content:"✓ ";color:var(--hot);font-weigh
   .filt .smode button{white-space:normal!important;line-height:1.2;text-align:center;padding:7px 4px!important;font-size:.84rem!important;word-break:keep-all;overflow-wrap:anywhere}
   .filt .smode button .ui2-fi,.filt .smode button .ui2-lg{margin-right:3px}
 }
-@media (max-width:374px){.filt .smode button .ui2-fi{display:none}.filt .smode button .ui2-lg{height:13px}}
+@media (max-width:374px){.filt .smode button .ui2-fi{width:15px;height:15px;margin-right:2px}}
 @media (max-width:374px){#tabs .tab{font-size:.8rem!important;padding:9px 2px!important}#tabs .tab .ui2-fi{width:16px;height:16px;margin-right:2px}}
 /* 手機篩選：按鈕寬度依文字長短分配（避免「奧運項目」被切掉），五環縮小 */
 @media (max-width:560px){
@@ -194,3 +194,6 @@ body.ui2-sport .card .chip.on::before{content:"✓ ";color:var(--hot);font-weigh
 @media (max-width:374px){.filt .smode button{padding:7px 8px!important}}
 /* 所有寬度（直向、橫向、電腦）：篩選按鈕內的圖示與字都水平、垂直置中 */
 .smode button{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center}
+/* 手機：第一列（一般／帕拉林）不換行，小圖保留 */
+@media (max-width:560px){.filt #smode button{white-space:nowrap!important}}
+@media (max-width:374px){.filt #smode button{font-size:.8rem!important;padding:7px 7px!important}.filt #smode button .ui2-fi{width:14px;height:14px;margin-right:2px}.ui2-fbtn{padding:0 9px!important;font-size:.8rem!important}}

@@ -51,7 +51,7 @@ const filt=()=>{const f=document.getElementById("filt");if(!f||f.querySelector("
  b.onclick=()=>{document.body.classList.toggle("ui2-fopen");lab()};lab()};
 const lab=()=>{const b=document.querySelector(".ui2-fbtn");if(!b)return;
  const n=[...document.querySelectorAll("#season button.on,#oly button.on")].filter(x=>x.dataset.v!=="all").length;
- const t=`篩選${n?`（${n}）`:""} ${document.body.classList.contains("ui2-fopen")?"▴":"▾"}`;if(b.textContent!==t)b.textContent=t;b.classList.toggle("act",n>0)};
+ const t=`篩選${n?` ${n}`:""} ${document.body.classList.contains("ui2-fopen")?"▴":"▾"}`;if(b.textContent!==t)b.textContent=t;b.classList.toggle("act",n>0)};
 const SEL=".hrow h1,.tourbtn,.smode button,#tabs .tab,.welcome,.favhint,.minebar,.resume,.mode h3,#quickBar button,header .chip,.label,.srch,.parasep";
 const nav=()=>{
  document.querySelectorAll("#tabBar a[data-t] .ti").forEach(e=>{const k=e.parentNode.dataset.t.replace(/^index$/,'home');if(P[k]&&!e.querySelector("svg"))e.innerHTML=svg(k)});
