@@ -56,6 +56,7 @@ async function open(c,o){
   <div class="cap"></div>
   <div class="row"><button class="btn sm" data-a="pp">▶ 播放</button><button class="btn sm ghost" data-a="pv">⏮ 上一步</button><button class="btn sm ghost" data-a="nx">下一步 ⏭</button><input type="range" data-a="sc" min="0" max="${c.dur}" step="0.01" value="0"><span class="kbd" data-a="tl"></span></div>
   <div class="row"><span class="lb">視角</span>${VIEWS.map(([k,n])=>`<button class="chip" data-v="${k}">${n}</button>`).join("")}</div>
+  <div class="row" data-pov-row><span class="lb">球員視角</span></div>
   <div class="row"><span class="lb">速度</span>${[1,0.75,0.5,0.25].map(s=>`<button class="chip" data-s="${s}">${s===1?"正常":s+"×"}</button>`).join("")}<span class="lb" style="margin-left:10px">顯示</span><button class="chip on" data-t="path">跑位路線</button><button class="chip on" data-t="mark">箭頭與掩護</button></div>
   <ol></ol><p class="d"></p></div>`;
   box.querySelector("h3").textContent="🧊 3D｜"+(o.title||"戰術");
@@ -126,7 +127,7 @@ async function open(c,o){
     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(labelTex(e.lab||"",col)),depthTest:false}));sp.scale.set(0.5*M,0.5*M,1);sp.position.y=2.15*M;sp.renderOrder=9;g.add(sp);
     const sh=new THREE.Mesh(shadowG,shadowM);sh.rotation.x=-Math.PI/2;sh.position.y=0.3;
     scene.add(g);scene.add(sh);
-    return {e,g,legs,arms,sh,face:e.k==="B"?Math.PI:0};
+    return {e,g,legs,arms,sh,lab:sp,face:e.k==="B"?Math.PI:0};
   });
   let ball=null,ballSh=null;
   if(ballE){ball=new THREE.Mesh(new THREE.SphereGeometry(0.15*M,20,14),new THREE.MeshLambertMaterial({color:"#e0782a"}));scene.add(ball);ballSh=new THREE.Mesh(new THREE.CircleGeometry(0.16*M,16),shadowM);ballSh.rotation.x=-Math.PI/2;ballSh.position.y=0.35;scene.add(ballSh)}
@@ -174,7 +175,8 @@ async function open(c,o){
   const orb={az:0,el:0.62,dist:SPAN*1.25};
   let view="side";
   const goalNear=()=>goals.slice().sort((a,b)=>Math.hypot(a[0]-CX,a[1]-CZ)-Math.hypot(b[0]-CX,b[1]-CZ))[0];
-  function setView(v){view=v;box.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  function setView(v,pi){view=v;if(v==="pov")povIdx=pi;box.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));box.querySelectorAll("[data-pov]").forEach(b=>b.classList.toggle("on",v==="pov"&&+b.dataset.pov===povIdx));
+    P.forEach((p,i)=>{const hid=v==="pov"&&i===povIdx;p.g.visible=!hid;p.sh.visible=!hid;const k=(v==="pov"||v==="hold")?0.3:0.5;p.lab.scale.set(k*M,k*M,1)});cam.fov=v==="pov"?62:45;cam.updateProjectionMatrix();lookT=null;
     const g=goalNear();tgt.set(CX,1.0*M,CZ);
     if(v==="side"){if(cam.aspect<1.1&&g&&bvb[2]<vw*0.8){const s=Math.sign(g[0]-CX)||1;orb.az=-s*Math.PI/2;orb.el=0.62;orb.dist=SPAN*1.05;tgt.x=CX+s*SPAN*0.12}else{orb.az=0;orb.el=0.6;orb.dist=SPAN*1.05}}
     else if(v==="top"){orb.az=0;orb.el=1.45;orb.dist=SPAN*1.25}
@@ -182,12 +184,18 @@ async function open(c,o){
     else if(v==="free"){}
     place(curT);draw()}
   function orbitCam(){const d=orb.dist;cam.position.set(tgt.x+d*Math.cos(orb.el)*Math.sin(orb.az),tgt.y+d*Math.sin(orb.el),tgt.z+d*Math.cos(orb.el)*Math.cos(orb.az));cam.lookAt(tgt)}
+  let povIdx=-1,lookT=null;
+  function povCam(t){const p=P[povIdx];if(!p||!ball){orbitCam();return}
+    const q=pos(p.e.p,t),bp=ball.position,dx=bp.x-q[0],dz=bp.z-q[1],d=Math.hypot(dx,dz)||1;
+    const far=Math.max(d,4*M),want=new THREE.Vector3(q[0]+dx/d*far,(d<4*M?0.6*M:Math.max(bp.y,0.9*M)),q[1]+dz/d*far);
+    if(!lookT||!playing)lookT=want.clone();else lookT.lerp(want,0.3);
+    cam.position.set(q[0]-dx/d*0.35*M,1.65*M,q[1]-dz/d*0.35*M);cam.lookAt(lookT)}
   function holdCam(t){const h=holderAt(t),g=goalNear();if(!h||!g){orbitCam();return}
     const q=pos(h.e.p,t),dx=g[0]-q[0],dz=g[1]-q[1],d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d;
     cam.position.set(q[0]-ux*4.5*M,3.6*M,q[1]-uz*4.5*M);cam.lookAt(q[0]+ux*4*M,1.0*M,q[1]+uz*4*M)}
   /* 拖曳旋轉、縮放 */
   const pts=new Map();let pinch=0;
-  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(view==="hold")setView("free");else if(view!=="free"){view="free";box.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v==="free"))}cv.style.cursor="grabbing"});
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(view==="hold"||view==="pov")setView("free");else if(view!=="free"){view="free";box.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v==="free"))}cv.style.cursor="grabbing"});
   cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const o2=pts.get(e.pointerId);
     if(pts.size===1){orb.az-=(e.clientX-o2[0])*0.008;orb.el=Math.max(0.08,Math.min(1.5,orb.el+(e.clientY-o2[1])*0.006))}
     pts.set(e.pointerId,[e.clientX,e.clientY]);
@@ -195,7 +203,7 @@ async function open(c,o){
     draw()});
   const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;cv.style.cursor="grab"};
   cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-  cv.addEventListener("wheel",e=>{e.preventDefault();if(view==="hold")setView("free");orb.dist=Math.max(SPAN*0.25,Math.min(SPAN*3,orb.dist*(1+Math.sign(e.deltaY)*0.1)));draw()},{passive:false});
+  cv.addEventListener("wheel",e=>{e.preventDefault();if(view==="hold"||view==="pov")setView("free");orb.dist=Math.max(SPAN*0.25,Math.min(SPAN*3,orb.dist*(1+Math.sign(e.deltaY)*0.1)));draw()},{passive:false});
 
   /* ---------- 擺位 ---------- */
   let curT=0;
@@ -219,7 +227,10 @@ async function open(c,o){
       ball.position.set(bq[0],ballH(t,!!hold,mv),bq[1]);ballSh.position.set(bq[0],0.35,bq[1]);}
     MK.forEach(k=>{k.g.visible=showMark&&t>=k.m.t&&(k.m.te==null||t<=k.m.te)});
     paths.visible=showPath;
-    if(view==="hold")holdCam(t);else orbitCam();
+    if(view==="hold")holdCam(t);else if(view==="pov")povCam(t);else orbitCam();
+    /* 球員視角：離鏡頭很近的人變半透明，不擋住視線 */
+    P.forEach(p=>{const near=(view==="pov"||view==="hold")&&Math.hypot(p.g.position.x-cam.position.x,p.g.position.z-cam.position.z)<2.2*M;
+      if(p.fade!==near){p.fade=near;p.g.traverse(o=>{if(o.material){o.material.transparent=true;o.material.opacity=near?0.22:1;o.material.depthWrite=!near}})}});
   }
   function draw(){if(!alive)return;r.render(scene,cam)}
   let sized=false;function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!sized){sized=true;setView(view)}place(curT);draw()}
@@ -239,6 +250,9 @@ async function open(c,o){
   $('[data-a="nx"]').onclick=()=>{const b=bounds.find(b=>b>curT+0.05);const k=capsList.find(k=>k[0]>=curT-0.05&&k[0]<=curT+0.05);seek(k?k[1]:(b!=null?b:c.dur))};
   box.querySelectorAll("[data-s]").forEach(b=>{b.classList.toggle("on",+b.dataset.s===speed);b.onclick=()=>{speed=+b.dataset.s;try{localStorage.setItem("tacSpeed",speed)}catch(e){}box.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",x===b))}});
   box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+  const prow=box.querySelector("[data-pov-row]");
+  if(!P.length||!ball)prow.remove();else{prow.insertAdjacentHTML("beforeend",P.map((p,i)=>`<button class="chip" data-pov="${i}" style="border-color:${p.e.c||COL[p.e.k]||"#888"}">${p.e.k==="A"?"🟠":p.e.k==="B"?"🔵":"🟡"} ${String(p.e.lab||"?").replace(/[<>&]/g,"")}</button>`).join("")+'<span class="lb" style="margin-left:4px;font-size:.78rem">站在該球員位置、看著球</span>');
+    prow.querySelectorAll("[data-pov]").forEach(b=>b.onclick=()=>setView("pov",+b.dataset.pov))}
   box.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{b.classList.toggle("on");if(b.dataset.t==="path")showPath=b.classList.contains("on");else showMark=b.classList.contains("on");place(curT);draw()});
   lis.forEach((li,i)=>{li.style.cursor="pointer";li.onclick=()=>seek(capsList[i][0]+0.001)});
   $(".ld").remove();
