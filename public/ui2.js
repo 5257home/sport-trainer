@@ -10,13 +10,18 @@ const svg=k=>`<svg class="ui2-ic" viewBox="0 0 24 24" fill="none" stroke="curren
 const LOGO='<img class="ui2-logo" src="icons/icon-192.png" alt="">';
 const EMO=/(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|[\u{1F3FB}-\u{1F3FF}\u200d\ufe0f\u20e3])+\s*/gu;
 const strip=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.replace(EMO,"");if(t!==n.nodeValue)n.nodeValue=t}};
-const SEL=".hrow h1,.tourbtn,.smode button,.tab,.navbtn,.gchip,.ghead,.welcome,.favhint,.minebar,.resume,.mode h3,.exlv,#quickBar button,header .chip,.label,.srch,.parasep";
+const SEL=".hrow h1,.tourbtn,.smode button,.tab,.gchip,.ghead,.welcome,.favhint,.minebar,.resume,.mode h3,#quickBar button,header .chip,.label,.srch,.parasep";
 const nav=()=>{
  document.querySelectorAll("#tabBar a[data-t] .ti").forEach(e=>{const k=e.parentNode.dataset.t.replace(/^index$/,'home');if(P[k]&&!e.querySelector("svg"))e.innerHTML=svg(k)});
  document.querySelectorAll("#sideNav a.sn").forEach(a=>{const k=(a.dataset.t||(/tour/.test(a.href)?"tour":"")).replace(/^index$/,"home");const s=a.querySelector("span");if(P[k]&&s&&!s.querySelector("svg"))s.innerHTML=svg(k)});
  const h=document.querySelector(".hrow h1");if(h&&!h.querySelector(".ui2-logo"))h.insertAdjacentHTML("afterbegin",LOGO);
  const sq=document.querySelector(".srch input");if(sq)sq.placeholder=sq.placeholder.replace(EMO,"");
- document.querySelectorAll(SEL).forEach(strip)};
+ document.querySelectorAll(SEL).forEach(strip);
+ const hr=document.querySelector(".wrap>.hrow");
+ if(hr&&!document.querySelector(".ui2-hero")){const d=document.createElement("div");d.className="ui2-hero";hr.before(d);const sb=hr.nextElementSibling;d.append(hr);if(sb&&sb.classList.contains("sub"))d.append(sb);
+  let n=0,q=0;try{n=SPORTS.length;q=SPORTS.reduce((a,s)=>a+(s.nq||0),0)}catch(e){}
+  d.insertAdjacentHTML("beforeend",`<div class="ui2-stats"><div><b>${n}</b><small>項運動</small></div><div><b>${q.toLocaleString()}</b><small>題練習題</small></div><div><b>4</b><small>種身份</small></div></div>`)}
+ const sh=document.querySelector("body.ui2-sport header .logo circle");if(sh)document.body.style.setProperty("--sacc",sh.getAttribute("fill"))};
 const go=()=>{document.body.classList.add(document.querySelector(".hrow")?"ui2-home":"ui2-sport");nav();
  let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(nav,30)}).observe(document.body,{childList:true,subtree:true})};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();
