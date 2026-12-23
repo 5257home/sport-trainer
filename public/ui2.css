@@ -128,7 +128,7 @@ body.ui2-sport header.ph::before{z-index:-1}
   body.ui2-sport header>a.chip{flex:1 1 100%}
   body.ui2-sport header::before{background:linear-gradient(115deg,transparent 0 80%,var(--sacc,#e0661a) 80% 85%,transparent 85% 87%,var(--orange2) 87% 90%,transparent 90%)!important}
   body.ui2-sport header h1{font-size:1.2rem!important;line-height:1.35}
-  body.ui2-sport header .sub{font-size:.8rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  body.ui2-sport header .sub{font-size:.8rem;}
   .ui2-hero::before{background:linear-gradient(115deg,transparent 0 78%,var(--orange2) 78% 82%,transparent 82% 84%,#2f6bff 84% 90%,transparent 90%)!important}
 }
 /* 3. 手機版首頁：季節、奧運收進「篩選」 */
@@ -225,10 +225,10 @@ body.ui2-sport header>div[style*="flex:1"]{padding-right:20px}
   .ui2-hero{padding-top:12px!important;padding-bottom:12px!important;margin-bottom:10px!important}
   .ui2-hero h1{font-size:1.25rem!important}
   .ui2-hero .ui2-logo{width:32px;height:32px}
-  .ui2-hero .sub{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 6px!important;font-size:.85rem}
+  .ui2-hero .sub{margin:4px 0 6px!important;font-size:.85rem}
   .ui2-hero .ui2-stats{gap:16px}.ui2-hero .ui2-stats b{font-size:1.25rem!important}.ui2-hero .ui2-stats span{font-size:.72rem}
   body.ui2-sport header{padding-top:10px!important;padding-bottom:10px!important}
   body.ui2-sport header h1{font-size:1.15rem!important}
-  body.ui2-sport header .sub{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:.8rem}
+  body.ui2-sport header .sub{font-size:.8rem}
 }
 @media (max-width:560px){body.ui2-sport header>div[style*="flex:1"]{flex:1 1 calc(100% - 72px)!important}body.ui2-sport header>a.chip{order:3}}
