@@ -4,7 +4,7 @@ html[data-theme=dark]{--bg:#111215;--panel:#191b20;--panel2:#22252b;--line:#2f33
 html,body{background:var(--bg)!important;background-image:none!important;letter-spacing:.01em}
 h1,h2,h3,h4{letter-spacing:0}
 .ui2-ic{width:20px;height:20px;flex:none;display:block}
-.ui2-logo{width:30px;height:30px;flex:none}
+.ui2-logo{width:34px;height:34px;flex:none;border-radius:8px}
 /* 左側選單、底部選單 */
 #sideNav{background:var(--bg)!important;border-right:1px solid var(--line)!important}
 #sideNav .brand{gap:10px!important;font-size:1rem!important}
