@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="prefs.js"></script>
+<script src="feedback.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圖片來源｜運動訓練中心</title>
+<meta name="description" content="本站運動照片的作者與授權（Wikimedia Commons）。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="運動訓練中心">
+<meta property="og:title" content="圖片來源｜運動訓練中心">
+<meta property="og:description" content="本站運動照片的作者與授權（Wikimedia Commons）。">
+<meta property="og:url" content="https://sport-trainer.pages.dev/credits.html">
+<meta property="og:image" content="https://sport-trainer.pages.dev/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e4fa3">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="運動訓練中心">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<style>
+:root{--bg:#f4f7fc;--panel:#ffffff;--panel2:#e9eff8;--line:#d5deec;--ink:#14213d;--mute:#5f6b80;--orange:#1e4fa3;--orange2:#c8202f;--good:#2f8a3b;--bad:#c0392b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:28px 18px 90px}
+h1{font-size:1.5rem;font-weight:900;margin:0}
+h2{font-size:1.1rem;margin:0 0 10px}
+.sub{color:var(--mute);margin:4px 0 20px;font-size:.92rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:.9rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+html[data-theme=dark] .btn:not(.ghost){color:var(--bg)}
+.btn.sm{padding:5px 12px;font-size:.82rem}
+input[type=text],select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.code{font-family:ui-monospace,monospace;font-size:1.3rem;font-weight:800;letter-spacing:.15em;background:var(--panel2);padding:4px 12px;border-radius:8px}
+.kbd{color:var(--mute);font-size:.85rem}
+.msg{font-size:.9rem;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--panel2);font-size:.78rem;margin:1px}
+.tac{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.hidden{display:none}
+@media (min-width:1100px){.wrap{max-width:1100px}}
+
+.day{border-top:1px solid var(--line);padding:10px 0}
+.day h3{margin:0 0 6px;font-size:.98rem;display:flex;gap:8px;align-items:center}
+.day.td h3::after{content:"今天";font-size:.72rem;background:var(--hot,#ff5a1f);color:#fff;border-radius:999px;padding:1px 8px}
+.it{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.it .chk{min-width:34px;height:34px;padding:0;border-radius:50%;font-size:1rem}
+.it .tt b{display:block}.it .tt small{color:var(--mute);white-space:pre-wrap}
+.tm{display:inline-block;font-size:.72rem;padding:0 8px;border-radius:999px;background:#dbe5f5;color:#163a78;margin-left:6px;font-weight:700;vertical-align:1px}
+.bar{height:10px;border-radius:9px;background:var(--panel2);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#2f8a3b}
+.mine{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+
+.cr{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cr img{width:96px;height:64px;object-fit:cover;border-radius:8px;background:var(--panel2)}
+.cr small{color:var(--mute);display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📷 圖片來源</h1>
+  <p class="sub">各運動卡片與標題區的照片來自 Wikimedia Commons，皆為公有領域或創用 CC 等自由授權。點選可查看原始圖檔、作者與完整授權條款。奧運五環與帕運標誌為國際奧會與國際帕委會的商標。</p>
+  <div class="card" id="list"></div>
+</div>
+<script src="photos.js"></script>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+fetch("index.html").then(r=>r.text()).then(h=>{const m=h.match(/const SPORTS=(\[.*?\]);\n/);const S=m?JSON.parse(m[1]):[];
+  const name=Object.fromEntries(S.map(s=>[s.id,s.name]));
+  document.getElementById("list").innerHTML=Object.entries(SPORT_PHOTOS).map(([id,p])=>`<div class="cr"><img loading="lazy" src="${esc(p.u)}" alt=""><div><b>${esc(name[id]||id)}</b>
+    <small>作者：${esc(p.by)}・授權：${esc(p.lic)}・<a href="${esc(p.p)}" target="_blank" rel="noopener">Wikimedia Commons 原始檔</a></small></div></div>`).join("")});
+</script>
+</body>
+</html>

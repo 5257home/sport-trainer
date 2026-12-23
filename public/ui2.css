@@ -103,3 +103,11 @@ html[data-theme=dark] :is(.ui2-hero,body.ui2-sport header,.mode.exam:not(.few)){
 @media (max-width:560px){#tabs .tab .ui2-fi{width:20px;height:20px;margin-right:3px}#tabs .tab{font-size:.92rem!important}}
 .ui2-lg{height:16px;width:auto;margin-right:6px;flex:none}.ui2-lg.ag{height:18px}
 .smode button.on .ui2-lg{background:#fff;border-radius:4px;padding:2px 3px;height:20px;box-sizing:border-box}
+/* 真實照片 */
+body.ui2-home .card .ic.ph{height:118px;background-size:cover!important;background-position:center 30%!important;font-size:0!important}
+body.ui2-home .card .ic.ph::after{display:none}
+body.ui2-home .card .ic.ph{box-shadow:inset 0 -4px 0 var(--acc)}
+body.ui2-sport header.ph::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--ph) center 35%/cover;opacity:.7;-webkit-mask-image:linear-gradient(90deg,transparent 25%,#000 75%);mask-image:linear-gradient(90deg,transparent 25%,#000 75%)}
+body.ui2-sport header.ph{background:linear-gradient(90deg,var(--hero) 30%,rgba(14,26,51,.55) 100%)!important}
+body.ui2-sport header.ph::before{z-index:-1}
+.ui2-credit{display:block;text-align:center;font-size:.78rem;color:var(--mute);margin:24px 0 8px}

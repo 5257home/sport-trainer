@@ -29,19 +29,29 @@ const deco=()=>{
   if(!im||im.getAttribute("src")!==src){if(im)im.remove();ob.insertAdjacentHTML("afterbegin",`<img class="ui2-lg${para?" ag":""}" src="${src}" alt="">`)}}
  document.querySelectorAll("#tabs .tab[data-k]").forEach(b=>{const k=b.dataset.k;if(I[k]&&!b.querySelector(".ui2-fi"))b.insertAdjacentHTML("afterbegin",ic2(k))});
 };
+
+/* 真實照片：首頁卡片的色帶、運動頁標題區（照片來自 Wikimedia Commons，見 credits.html） */
+const baseId=id=>id.replace(/^(player|coach)-/,"").replace(/-table$/,"");
+const photo=()=>{const P2=window.SPORT_PHOTOS;if(!P2)return;
+ document.querySelectorAll("body.ui2-home a.card[href$='.html']:not([data-ph]),body.ui2-home div.card:not([data-ph])").forEach(c=>{
+  const id=baseId(((c.getAttribute("href")||"").replace(/\.html.*$/,""))||"");c.dataset.ph=id;const ph=P2[id],ic=c.querySelector(".ic");
+  if(ph&&ic){ic.classList.add("ph");ic.style.backgroundImage=`linear-gradient(180deg,transparent 45%,rgba(0,0,0,.35)),url("${ph.u}")`}});
+ if(document.body.classList.contains("ui2-sport")&&!document.body.dataset.ph){const id=baseId((location.pathname.split("/").pop()||"").replace(/\.html$/,""));document.body.dataset.ph=id;
+  const ph=P2[id],hd=document.querySelector("header");if(ph&&hd){hd.classList.add("ph");hd.style.setProperty("--ph",`url("${ph.u}")`)}}};
 const SEL=".hrow h1,.tourbtn,.smode button,#tabs .tab,.welcome,.favhint,.minebar,.resume,.mode h3,#quickBar button,header .chip,.label,.srch,.parasep";
 const nav=()=>{
  document.querySelectorAll("#tabBar a[data-t] .ti").forEach(e=>{const k=e.parentNode.dataset.t.replace(/^index$/,'home');if(P[k]&&!e.querySelector("svg"))e.innerHTML=svg(k)});
  document.querySelectorAll("#sideNav a.sn").forEach(a=>{const k=(a.dataset.t||(/tour/.test(a.href)?"tour":"")).replace(/^index$/,"home");const s=a.querySelector("span");if(P[k]&&s&&!s.querySelector("svg"))s.innerHTML=svg(k)});
  const h=document.querySelector(".hrow h1");if(h&&!h.querySelector(".ui2-logo"))h.insertAdjacentHTML("afterbegin",LOGO);
  const sq=document.querySelector(".srch input");if(sq)sq.placeholder=sq.placeholder.replace(EMO,"");
- document.querySelectorAll(SEL).forEach(strip);deco();
+ document.querySelectorAll(SEL).forEach(strip);deco();photo();
  const hr=document.querySelector(".wrap>.hrow");
  if(hr&&!document.querySelector(".ui2-hero")){const d=document.createElement("div");d.className="ui2-hero";hr.before(d);const sb=hr.nextElementSibling;d.append(hr);if(sb&&sb.classList.contains("sub"))d.append(sb);
   let n=0,q=0;try{n=SPORTS.length;q=SPORTS.reduce((a,s)=>a+(s.nq||0),0)}catch(e){}
   d.insertAdjacentHTML("beforeend",`<div class="ui2-stats"><div><b>${n}</b><small>項運動</small></div><div><b>${q.toLocaleString()}</b><small>題練習題</small></div><div><b>4</b><small>種身份</small></div></div>`)}
  const sh=document.querySelector("body.ui2-sport header .logo circle");if(sh)document.body.style.setProperty("--sacc",sh.getAttribute("fill"))};
-const go=()=>{document.body.classList.add(document.querySelector(".wrap>.hrow")&&document.getElementById("tabs")?"ui2-home":document.querySelector('link[href="engine.css"]')?"ui2-sport":"ui2-other");nav();
+const go=()=>{if(document.querySelector(".wrap>.hrow")||document.querySelector('link[href="engine.css"]')){const s=document.createElement("script");s.src="photos.js";s.onload=()=>photo();document.head.appendChild(s)}
+ document.body.classList.add(document.querySelector(".wrap>.hrow")&&document.getElementById("tabs")?"ui2-home":document.querySelector('link[href="engine.css"]')?"ui2-sport":"ui2-other");nav();
  let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;try{nav()}finally{busy=false}}).observe(document.body,{childList:true,subtree:true})};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();
 })();
