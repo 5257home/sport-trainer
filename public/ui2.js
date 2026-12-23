@@ -38,13 +38,27 @@ const photo=()=>{const P2=window.SPORT_PHOTOS;if(!P2)return;
   if(ph&&ic){ic.classList.add("ph");ic.style.backgroundImage=`linear-gradient(180deg,transparent 45%,rgba(0,0,0,.35)),url("${ph.u}")`}});
  if(document.body.classList.contains("ui2-sport")&&!document.body.dataset.ph){const id=baseId((location.pathname.split("/").pop()||"").replace(/\.html$/,""));document.body.dataset.ph=id;
   const ph=P2[id],hd=document.querySelector("header");if(ph&&hd){hd.classList.add("ph");hd.style.setProperty("--ph",`url("${ph.u}")`)}}};
+
+/* 其他頁（練習、我的、團隊、規則、課表…）：標題改成同樣的深藍橫幅 */
+const heroOther=()=>{if(!document.body.classList.contains("ui2-other")||document.querySelector(".ui2-hero"))return;
+ const w=document.querySelector(".wrap"),h=w&&w.querySelector("h1");if(!h)return;
+ let blk=h;while(blk.parentElement&&blk.parentElement!==w)blk=blk.parentElement;
+ const d=document.createElement("div");d.className="ui2-hero ui2-sm";blk.before(d);const nx=blk.nextElementSibling;d.append(blk);
+ if(nx&&nx.classList.contains("sub"))d.append(nx);strip(h)};
+/* 手機版首頁：季節、奧運篩選收進「篩選」按鈕 */
+const filt=()=>{const f=document.getElementById("filt");if(!f||f.querySelector(".ui2-fbtn"))return;
+ const b=document.createElement("button");b.type="button";b.className="ui2-fbtn";f.querySelector("#smode").after(b);
+ b.onclick=()=>{document.body.classList.toggle("ui2-fopen");lab()};lab()};
+const lab=()=>{const b=document.querySelector(".ui2-fbtn");if(!b)return;
+ const n=[...document.querySelectorAll("#season button.on,#oly button.on")].filter(x=>x.dataset.v!=="all").length;
+ const t=`篩選${n?`（${n}）`:""} ${document.body.classList.contains("ui2-fopen")?"▴":"▾"}`;if(b.textContent!==t)b.textContent=t;b.classList.toggle("act",n>0)};
 const SEL=".hrow h1,.tourbtn,.smode button,#tabs .tab,.welcome,.favhint,.minebar,.resume,.mode h3,#quickBar button,header .chip,.label,.srch,.parasep";
 const nav=()=>{
  document.querySelectorAll("#tabBar a[data-t] .ti").forEach(e=>{const k=e.parentNode.dataset.t.replace(/^index$/,'home');if(P[k]&&!e.querySelector("svg"))e.innerHTML=svg(k)});
  document.querySelectorAll("#sideNav a.sn").forEach(a=>{const k=(a.dataset.t||(/tour/.test(a.href)?"tour":"")).replace(/^index$/,"home");const s=a.querySelector("span");if(P[k]&&s&&!s.querySelector("svg"))s.innerHTML=svg(k)});
  const h=document.querySelector(".hrow h1");if(h&&!h.querySelector(".ui2-logo"))h.insertAdjacentHTML("afterbegin",LOGO);
  const sq=document.querySelector(".srch input");if(sq)sq.placeholder=sq.placeholder.replace(EMO,"");
- document.querySelectorAll(SEL).forEach(strip);deco();photo();
+ document.querySelectorAll(SEL).forEach(strip);deco();photo();heroOther();filt();lab();
  const hr=document.querySelector(".wrap>.hrow");
  if(hr&&!document.querySelector(".ui2-hero")){const d=document.createElement("div");d.className="ui2-hero";hr.before(d);const sb=hr.nextElementSibling;d.append(hr);if(sb&&sb.classList.contains("sub"))d.append(sb);
   let n=0,q=0;try{n=SPORTS.length;q=SPORTS.reduce((a,s)=>a+(s.nq||0),0)}catch(e){}
@@ -52,6 +66,8 @@ const nav=()=>{
  const sh=document.querySelector("body.ui2-sport header .logo circle");if(sh)document.body.style.setProperty("--sacc",sh.getAttribute("fill"))};
 const go=()=>{if(document.querySelector(".wrap>.hrow")||document.querySelector('link[href="engine.css"]')){const s=document.createElement("script");s.src="photos.js";s.onload=()=>photo();document.head.appendChild(s)}
  document.body.classList.add(document.querySelector(".wrap>.hrow")&&document.getElementById("tabs")?"ui2-home":document.querySelector('link[href="engine.css"]')?"ui2-sport":"ui2-other");nav();
+ const show=()=>requestAnimationFrame(()=>window.__ui2Show&&window.__ui2Show());
+ (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,500))]):Promise.resolve()).then(show);
  let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;try{nav()}finally{busy=false}}).observe(document.body,{childList:true,subtree:true})};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();
 })();

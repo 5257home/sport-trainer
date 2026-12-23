@@ -58,6 +58,13 @@ body{padding-bottom:64px} /* 右下登入列與左下 Aa 不會蓋住頁尾內�
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
   /* 手機版底部選單（首頁、練習、團隊、我的） */
   if (!document.querySelector('script[src="nav.js"]')) { const n = document.createElement("script"); n.src = "nav.js"; n.defer = true; document.head.appendChild(n); }
+  /* 換頁不跳動：樣式、選單、圖示都準備好之前先不顯示，準備好後一起淡入（最多等 1.2 秒） */
+  if (!/[?&]embed=1/.test(location.search) && window === window.top) {
+    document.documentElement.classList.add("ui2-wait");
+    const st = document.createElement("style"); st.textContent = "html.ui2-wait body{opacity:0}html body{transition:opacity .12s ease-out}"; document.head.appendChild(st);
+    window.__ui2Show = () => document.documentElement.classList.remove("ui2-wait");
+    setTimeout(window.__ui2Show, 1200);
+  }
   /* 活潑運動風樣式（ui2.css／ui2.js），每一頁都套用 */
   if (!document.querySelector('link[href="ui2.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "ui2.css"; document.head.appendChild(l); const u = document.createElement("script"); u.src = "ui2.js"; u.defer = true; document.head.appendChild(u); }
   addEventListener("storage", e => { if (e.key === KEY_T || e.key === KEY_F) apply() });

@@ -111,3 +111,51 @@ body.ui2-sport header.ph::after{content:"";position:absolute;inset:0;z-index:-2;
 body.ui2-sport header.ph{background:linear-gradient(90deg,var(--hero) 30%,rgba(14,26,51,.55) 100%)!important}
 body.ui2-sport header.ph::before{z-index:-1}
 .ui2-credit{display:block;text-align:center;font-size:.78rem;color:var(--mute);margin:24px 0 8px}
+/* ===== 檢視後調整 2026-12-23 ===== */
+/* 1. 電腦版：Aa、回饋、登入移進左側選單底部 */
+@media (min-width:1100px){
+  #sideNav{padding-bottom:150px!important}
+  html body #uiBtn{left:14px!important;bottom:14px!important;z-index:47!important}
+  html body #fbBtn{left:62px!important;bottom:14px!important;z-index:47!important}
+  html body #uiPanel{left:14px!important;bottom:62px!important;z-index:48!important}
+  html body #rhBox{left:12px!important;right:auto!important;bottom:62px!important;width:188px;box-sizing:border-box;flex-wrap:wrap;justify-content:center;font-size:.78rem!important;text-align:center;z-index:47!important;box-shadow:none!important}
+}
+/* 2. 手機版運動頁標題：按鈕移到標題下方，條紋縮到右上角 */
+@media (max-width:560px){
+  body.ui2-sport header{flex-wrap:wrap;padding:16px!important}
+  body.ui2-sport header>div[style*="flex:1"]{flex:1 1 0;min-width:0}
+  body.ui2-sport header>a.chip,body.ui2-sport header .hnav{order:3;width:100%;flex:1 1 100%!important;text-align:center}
+  body.ui2-sport header>a.chip{flex:1 1 100%}
+  body.ui2-sport header::before{background:linear-gradient(115deg,transparent 0 80%,var(--sacc,#e0661a) 80% 85%,transparent 85% 87%,var(--orange2) 87% 90%,transparent 90%)!important}
+  body.ui2-sport header h1{font-size:1.2rem!important;line-height:1.35}
+  body.ui2-sport header .sub{font-size:.8rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ui2-hero::before{background:linear-gradient(115deg,transparent 0 78%,var(--orange2) 78% 82%,transparent 82% 84%,#2f6bff 84% 90%,transparent 90%)!important}
+}
+/* 3. 手機版首頁：季節、奧運收進「篩選」 */
+.ui2-fbtn{display:none}
+@media (max-width:560px){
+  .filt{flex-wrap:nowrap!important;gap:8px!important;align-items:stretch}
+  .filt #smode{flex:1;min-width:0}
+  .ui2-fbtn{display:block;all:unset;cursor:pointer;white-space:nowrap;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:.88rem;color:var(--ink)}
+  .ui2-fbtn.act{background:var(--hot);border-color:var(--hot);color:#fff}
+  body:not(.ui2-fopen) .filt #season,body:not(.ui2-fopen) .filt #oly{display:none!important}
+  body.ui2-fopen .filt{flex-wrap:wrap!important}
+  body.ui2-fopen .filt #season,body.ui2-fopen .filt #oly{flex:1 1 100%}
+}
+/* 4. 其他頁的橫幅 */
+.ui2-hero.ui2-sm{padding:18px 20px;margin-bottom:16px;column-span:all}
+.ui2-hero.ui2-sm h1{color:#fff!important;font-size:1.45rem!important;margin:0}
+.ui2-hero.ui2-sm .sub{margin:6px 0 0!important}
+.ui2-hero.ui2-sm .row,.ui2-hero.ui2-sm .top{margin:0!important}
+.ui2-hero.ui2-sm a.btn,.ui2-hero.ui2-sm a.chip,.ui2-hero.ui2-sm .chip{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important;margin:0!important}
+.ui2-hero.ui2-sm::after{width:160px;height:160px;right:-30px;top:-50px}
+/* 5. 小細節 */
+.mode[data-m=study] .best{color:var(--mute)!important;font-weight:700}
+body.ui2-sport .card .chip.on{background:color-mix(in srgb,var(--hot) 12%,var(--panel))!important;border-color:var(--hot)!important;color:var(--ink)!important}
+body.ui2-sport .card .chip.on::before{content:"✓ ";color:var(--hot);font-weight:900}
+@media (min-width:900px){
+  .ui2-hero:not(.ui2-sm){padding-right:340px}
+  .ui2-hero:not(.ui2-sm) .ui2-stats{position:absolute;right:28px;bottom:22px;z-index:1;background:rgba(14,26,51,.72);padding:12px 18px;border-radius:14px;gap:22px;backdrop-filter:blur(2px)}
+  .ui2-hero:not(.ui2-sm) .ui2-stats b{font-size:2.3rem}
+  .ui2-hero:not(.ui2-sm) .tourbtn{position:absolute;right:22px;top:20px}
+}
