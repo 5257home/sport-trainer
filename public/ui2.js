@@ -3,6 +3,7 @@
 const P={home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',practice:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
 teams:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.6a3.2 3.2 0 010 6.4M18 14.4c1.8.9 3 2.9 3 5.6"/>',
 me:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4.1 3.4-7 7.5-7s7.5 2.9 7.5 7"/>',
+plan:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',
 rules:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
 "exam-common":'<path d="M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v13a2 2 0 012-2h6z"/>',
 tour:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17h.01"/>'};
@@ -25,7 +26,7 @@ const deco=()=>{
  document.querySelectorAll("#season button[data-v],#oly button[data-v]").forEach(b=>{const k=b.dataset.v;if(I[k]&&!b.querySelector(".ui2-fi"))b.insertAdjacentHTML("afterbegin",ic2(k))});
  document.querySelectorAll("#tabs .tab[data-k]").forEach(b=>{const k=b.dataset.k;if(I[k]&&!b.querySelector(".ui2-fi"))b.insertAdjacentHTML("afterbegin",ic2(k))});
 };
-const SEL=".hrow h1,.tourbtn,.smode button,.tab,.welcome,.favhint,.minebar,.resume,.mode h3,#quickBar button,header .chip,.label,.srch,.parasep";
+const SEL=".hrow h1,.tourbtn,.smode button,#tabs .tab,.welcome,.favhint,.minebar,.resume,.mode h3,#quickBar button,header .chip,.label,.srch,.parasep";
 const nav=()=>{
  document.querySelectorAll("#tabBar a[data-t] .ti").forEach(e=>{const k=e.parentNode.dataset.t.replace(/^index$/,'home');if(P[k]&&!e.querySelector("svg"))e.innerHTML=svg(k)});
  document.querySelectorAll("#sideNav a.sn").forEach(a=>{const k=(a.dataset.t||(/tour/.test(a.href)?"tour":"")).replace(/^index$/,"home");const s=a.querySelector("span");if(P[k]&&s&&!s.querySelector("svg"))s.innerHTML=svg(k)});

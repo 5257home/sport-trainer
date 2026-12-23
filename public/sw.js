@@ -3,9 +3,9 @@
    - 網頁與程式：先連網路（3 秒內沒回應就用快取），拿到新版會順便更新快取
    - 圖片與字型：先用快取，背景再更新
    - 規則 PDF 很大，不放進快取 */
-const CACHE = "sport-trainer-v139";
+const CACHE = "sport-trainer-v140";
 const CORE = ["/", "/index.html", "/rules.html", "/teams.html", "/exam-common.html", "/me.html", "/practice.html", "/nav.js", "/profile.js", "/kickball.html", "/engine.css", "/engine-a.js", "/engine-b.js",
-  "/rules-docs.js", "/prefs.js", "/ui2.css", "/ui2.js", "/icons/icon-192.png", "/feedback.js", "/auth.js", "/firebase-config.js", "/manifest.webmanifest",
+  "/rules-docs.js", "/prefs.js", "/ui2.css", "/ui2.js", "/plan.html", "/train.js", "/icons/icon-192.png", "/feedback.js", "/auth.js", "/firebase-config.js", "/manifest.webmanifest",
   "/icons/icon-192.png", "/icons/favicon.png", "/icons/pickleball.svg", "/icons/woodball.svg"];
 let PAGES = [];
 try { importScripts("/rules-docs.js"); PAGES = Object.keys(self.RULE_PAGE_SET || {}).map(p => "/" + p + ".html"); } catch (e) { }

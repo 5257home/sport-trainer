@@ -7,7 +7,7 @@
   if (q.get("embed") === "1" || q.get("listmodes") || window !== window.top) return;
   const page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   const TABS = [["index", "🏠", "首頁"], ["practice", "📝", "練習"], ["teams", "👥", "團隊"], ["me", "👤", "我的"]];
-  const cur = TABS.some(t => t[0] === page) ? page : (page === "feedback-admin" ? "me" : "index");
+  const cur = TABS.some(t => t[0] === page) ? page : (page === "feedback-admin" || page === "plan" ? "me" : "index");
   const css = document.createElement("style");
   css.textContent = `
 #tabBar{display:none}
@@ -62,7 +62,7 @@
     side.innerHTML = `<a class="brand" href="index.html"><img src="icons/icon-192.png" alt="">運動訓練中心</a>` +
       TABS.map(([k, ic, n]) => link(k === "index" ? "index.html" : k + ".html", k, ic, n)).join("") +
       `<div class="sep"></div><div class="lbl">更多</div>` +
-      link("rules.html", "rules", "📄", "規則資料庫") + link("exam-common.html", "exam-common", "📚", "考照共同科目") +
+      link("plan.html", "plan", "🏋️", "訓練課表") + link("rules.html", "rules", "📄", "規則資料庫") + link("exam-common.html", "exam-common", "📚", "考照共同科目") +
       `<a class="sn" href="index.html?tour=1"><span>👋</span>新手導覽</a>`;
     if (cur === "index" && page !== "index") side.querySelector('[data-t="index"]').classList.remove("on");
     document.body.appendChild(side); paint();

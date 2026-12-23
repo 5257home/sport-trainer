@@ -159,6 +159,47 @@ service cloud.firestore {
         }
       }
 
+      // 訓練科目：全隊可看；教練（含助理）發送與刪除
+      match /train/{trId} {
+        allow read: if inTeam(teamId);
+        allow create: if isStaff(teamId)
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.keys().hasOnly(['title', 'detail', 'days', 'start', 'end', 'by', 'byName', 'at'])
+          && shortStr(request.resource.data.title, 60) && request.resource.data.title.size() > 0
+          && shortStr(request.resource.data.detail, 500)
+          && request.resource.data.days is list && request.resource.data.days.size() <= 7
+          && shortStr(request.resource.data.start, 10) && shortStr(request.resource.data.end, 10)
+          && shortStr(request.resource.data.byName, 60);
+        allow update: if false;
+        allow delete: if isStaff(teamId);
+
+        // 勾選完成：本人勾；本人、教練、隊長可看
+        match /done/{uid} {
+          allow read: if isMe(uid) || canSeeStats(teamId);
+          allow create, update: if isMe(uid) && isMember(teamId)
+            && exists(/databases/$(database)/documents/teams/$(teamId)/train/$(trId))
+            && request.resource.data.keys().hasOnly(['dates', 'displayName', 'at'])
+            && request.resource.data.dates is list && request.resource.data.dates.size() <= 400
+            && shortStr(request.resource.data.displayName, 60);
+          allow delete: if isMe(uid) || isStaff(teamId);
+        }
+      }
+
+      // 行事曆：全隊可看；教練和隊長新增；新增的人或教練可刪除
+      match /events/{evId} {
+        allow read: if inTeam(teamId);
+        allow create: if (isStaff(teamId) || myRole(teamId) == 'captain')
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.keys().hasOnly(['title', 'date', 'time', 'place', 'kind', 'note', 'by', 'byName', 'at'])
+          && shortStr(request.resource.data.title, 60) && request.resource.data.title.size() > 0
+          && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && shortStr(request.resource.data.time, 5) && shortStr(request.resource.data.place, 60)
+          && request.resource.data.kind in ['比賽', '練習', '集合', '其他']
+          && shortStr(request.resource.data.note, 300) && shortStr(request.resource.data.byName, 60);
+        allow update: if false;
+        allow delete: if isStaff(teamId) || (signedIn() && resource.data.by == request.auth.uid);
+      }
+
       // 戰術：全隊可讀，教練（含助理）能發布
       match /plays/{playId} {
         allow read: if inTeam(teamId);

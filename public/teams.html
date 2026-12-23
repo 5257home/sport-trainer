@@ -120,6 +120,7 @@ td select{padding:4px 8px}
 #tacVideo iframe{border:0;width:100%;height:100%;display:block}
 </style>
 
+<script src="train.js"></script>
 <script src="firebase-config.js"></script>
 <script>
 const APP_NAMES={"exam-common":"考照共同科目","basketball":"籃球裁判","volleyball":"排球裁判","football":"足球裁判","baseball-intl":"棒球裁判（國際）","baseball-tw":"棒球裁判（國內）",
@@ -174,12 +175,21 @@ async function loadTeam(tid){
     else{const ds=await safe(F.getDoc(F.doc(db,"teams",tid,"hw",d.id,"done",u.uid)));if(ds&&ds.exists())h.done[u.uid]=ds.data()}
     return h})):[];
   hw.sort((a,b)=>tsMs(b.at)-tsMs(a.at));
+  /* 訓練科目：教練、隊長看全隊勾選情況；隊員只看自己的 */
+  const trQ=await safe(F.getDocs(F.collection(db,"teams",tid,"train")));
+  const train=trQ?await Promise.all(trQ.docs.map(async d=>{const h={id:d.id,...d.data(),done:{}};
+    if(seeStats){const ds=await safe(F.getDocs(F.collection(db,"teams",tid,"train",d.id,"done")));if(ds)ds.docs.forEach(x=>h.done[x.id]=x.data())}
+    else{const ds=await safe(F.getDoc(F.doc(db,"teams",tid,"train",d.id,"done",u.uid)));if(ds&&ds.exists())h.done[u.uid]=ds.data()}
+    return h})):[];
+  train.sort((a,b)=>String(b.start).localeCompare(String(a.start))||tsMs(b.at)-tsMs(a.at));
+  const evQ=await safe(F.getDocs(F.collection(db,"teams",tid,"events")));
+  const events=evQ?evQ.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)):[];
   /* 舊資料：成績摘要以前存在名單裡 */
   members.forEach(m=>{if(!statMap[m.uid]&&m.apps&&(seeStats||m.uid===u.uid))statMap[m.uid]={apps:m.apps,lastAt:m.lastAt}});
   members.sort((a,b)=>(ROLE_ORDER[a.role]??3)-(ROLE_ORDER[b.role]??3)||(parseInt(a.number)||999)-(parseInt(b.number)||999)||String(a.displayName).localeCompare(String(b.displayName),"zh-Hant"));
   return {t,isOwner,role,title,staff,seeStats,members,
     posts:posts?posts.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||tsMs(b.at)-tsMs(a.at)):[],
-    plays:plays?plays.docs.map(d=>({id:d.id,...d.data()})):[],stats:statMap,notes:map(notes),hw};
+    plays:plays?plays.docs.map(d=>({id:d.id,...d.data()})):[],stats:statMap,notes:map(notes),hw,train,events};
 }
 async function refresh(){
   const F=RH.fb,db=F.db,u=RH.user;
@@ -196,12 +206,12 @@ async function rerender(tid){const x=await loadTeam(tid);if(!x){refresh();return
 
 /* ---------- 畫面 ---------- */
 function teamCard(x){
-  const {t}=x, tabs=[["posts","📢 公告"],["hw","📝 作業"],["roster","👥 名單"]];
+  const {t}=x, tabs=[["posts","📢 公告"],["cal","📅 行事曆"],["train","🏋️ 訓練"],["hw","📝 作業"],["roster","👥 名單"]];
   tabs.push(["stats",x.seeStats?"📊 成績":"📊 我的成績"]);
   if(x.plays.length||x.staff)tabs.push(["plays","📋 戰術"]);
   if(x.isOwner)tabs.push(["settings","⚙️ 設定"]);
   const cur=tabs.some(([k])=>k===openTab[t.id])?openTab[t.id]:"posts";
-  const body={posts:viewPosts,hw:viewHw,roster:viewRoster,stats:viewStats,plays:viewPlays,settings:viewSettings}[cur](x);
+  const body={posts:viewPosts,cal:viewCal,train:viewTrain,hw:viewHw,roster:viewRoster,stats:viewStats,plays:viewPlays,settings:viewSettings}[cur](x);
   return `<div class="card" id="team-${esc(t.id)}">
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">${SPORT_ICON[t.sport]||"🏅"} ${esc(t.name)} ${roleTag(x.role,x.title)}</h2>
       <span class="kbd">${x.members.length} 人${t.open===false?"・🔒 暫停加入":""}</span></div>
@@ -244,6 +254,62 @@ function viewHw(x){
       ${x.seeStats?`<details style="margin-top:6px"><summary class="kbd">完成 ${cnt} / ${players.length} 人</summary><table><tr><th>隊員</th><th>最佳</th><th>次數</th><th>最近</th></tr>
         ${players.map(m=>{const d=w.done[m.uid];return `<tr><td>${m.number?`<span class="pill">${esc(m.number)}</span> `:""}${esc(m.displayName||"（未命名）")}</td>${d?`<td>${d.score}%</td><td>${d.tries||1}</td><td>${when(tsMs(d.at))}</td>`:`<td class="${late?"stale":"kbd"}" colspan="3">${late?"逾期未完成":"還沒做"}</td>`}</tr>`}).join("")}</table></details>`:""}
     </div>`}).join("");
+}
+/* ---------- 訓練：教練發送訓練科目（可每週重複），隊員每次練完自己勾選 ---------- */
+const trWeek={};   /* 每個團隊在訓練分頁看的那一週（週一） */
+function viewTrain(x){
+  const me=RH.user.uid,tid=esc(x.t.id),td=TR.today(),players=x.members.filter(m=>m.role!=="head"&&m.role!=="assistant");
+  const ws=trWeek[x.t.id]||TR.weekStart(td),we=TR.add(ws,6);
+  let h="";
+  if(x.staff)h+=`<details class="note" style="margin-bottom:12px"${x.train.length?"":" open"}><summary><b>＋ 發送訓練科目給全隊</b></summary><div style="margin-top:8px">${TR.form("tr-"+tid,`<button class="btn sm" data-tradd="${tid}">發送給全隊</button><span class="kbd">隊員每次練完自己勾選，你在這裡看得到誰完成了。</span>`)}</div></details>`;
+  if(!x.train.length)return h+`<p class="kbd">${x.staff?"還沒有訓練科目。":"教練還沒有發送訓練科目。"}</p>`;
+  h+=`<div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="btn sm ghost" data-trweek="${tid}|-7">‹ 上週</button><b>${TR.md(ws)}～${TR.md(we)}</b><button class="btn sm ghost" data-trweek="${tid}|7">下週 ›</button></div>`;
+  return h+x.train.map(w=>{
+    const mine=(w.done[me]&&w.done[me].dates)||[],occ=TR.occList(w,ws,we),past=TR.occList(w,w.start,td<w.end?td:w.end);
+    const myCnt=past.filter(d=>mine.includes(d)).length;
+    return `<div class="post"><div class="row" style="justify-content:space-between"><span><b>${esc(w.title)}</b>　<span class="kbd">${esc(TR.sched(w))}</span></span>
+      ${x.staff?`<button class="btn sm ghost" data-trdel="${tid}|${esc(w.id)}">刪除</button>`:""}</div>
+      ${w.detail?`<div style="white-space:pre-wrap;margin-top:4px">${esc(w.detail)}</div>`:""}
+      <div class="row" style="margin-top:8px">${occ.length?occ.map(d=>{const dn=mine.includes(d),fut=d>td;
+        return `<button class="chk${dn?" done":""}${d===td?" today":""}" data-trchk="${tid}|${esc(w.id)}|${d}|${dn?0:1}"${fut?" disabled":""}>週${TR.DOW[TR.pd(d).getDay()]}<br>${dn?"✓ 完成":TR.md(d)}</button>`}).join(""):`<span class="kbd">這週沒有排這項訓練。</span>`}</div>
+      <div class="meta">${esc(w.byName||"")}・到今天要練 ${past.length} 次，我完成 ${myCnt} 次</div>
+      ${x.seeStats?`<details style="margin-top:6px"><summary class="kbd">全隊完成情況</summary><table><tr><th>隊員</th><th>完成</th><th>最近一次</th></tr>
+        ${players.map(m=>{const ds=(w.done[m.uid]&&w.done[m.uid].dates)||[],c=past.filter(d=>ds.includes(d)).length,last=ds.slice().sort().pop();
+          return `<tr><td>${m.number?`<span class="pill">${esc(m.number)}</span> `:""}${esc(m.displayName||"（未命名）")}</td><td class="${past.length&&c<past.length?"stale":""}">${c} / ${past.length}</td><td>${last?TR.md(last):"—"}</td></tr>`}).join("")}</table></details>`:""}
+    </div>`}).join("");
+}
+/* ---------- 行事曆：比賽、練習、集合；訓練與作業期限也會出現在日曆上 ---------- */
+const calMon={},calSel={};
+const EV_KINDS=["比賽","練習","集合","其他"];
+function dayItems(x,d){
+  const r=x.events.filter(e=>e.date===d).map(e=>({k:e.kind||"其他",t:e.title,e}));
+  x.train.forEach(w=>{if(TR.occurs(w,d))r.push({k:"訓練",t:w.title})});
+  x.hw.forEach(w=>{if(w.due===d)r.push({k:"作業",t:(APP_NAMES[w.app]||w.app)+" 期限"})});
+  return r;
+}
+function viewCal(x){
+  const tid=esc(x.t.id),td=TR.today(),canAdd=x.staff||x.role==="captain";
+  const mon=calMon[x.t.id]||td.slice(0,7),sel=calSel[x.t.id]||td;
+  const first=mon+"-01",gs=TR.weekStart(first);
+  const [y,m]=mon.split("-").map(Number);
+  let cells="";
+  for(let i=0;i<42;i++){const d=TR.add(gs,i);if(i>=35&&d.slice(0,7)!==mon)break;const it=dayItems(x,d);
+    cells+=`<button class="${d.slice(0,7)!==mon?"out ":""}${d===td?"td ":""}${d===sel?"sel":""}" data-calday="${tid}|${d}"><b>${+d.slice(8)}</b>${it.slice(0,3).map(o=>`<span class="ev k-${esc(o.k)}">${esc(o.t)}</span>`).join("")}${it.length>3?`<span class="kbd">+${it.length-3}</span>`:""}</button>`}
+  const its=dayItems(x,sel),me=RH.user.uid;
+  let h=`<div class="row" style="justify-content:space-between"><button class="btn sm ghost" data-calnav="${tid}|-1">‹</button><b style="font-size:1.05rem">${y} 年 ${m} 月</b><button class="btn sm ghost" data-calnav="${tid}|1">›</button></div>
+    <div class="cal">${["一","二","三","四","五","六","日"].map(d=>`<div class="h">${d}</div>`).join("")}${cells}</div>
+    <div class="row" style="margin-top:6px;gap:10px">${["比賽","練習","集合","訓練","作業"].map(k=>`<span class="kbd"><span class="ev k-${k}" style="display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px"></span> ${k}</span>`).join("")}</div>
+    <h3 style="font-size:1rem;margin:14px 0 4px">${TR.md(sel)}（週${TR.DOW[TR.pd(sel).getDay()]}）</h3>
+    ${its.length?its.map(o=>o.e?`<div class="post"><span class="pill k-${esc(o.k)}" style="color:#fff">${esc(o.k)}</span> <b>${esc(o.e.title)}</b>${o.e.time?`　${esc(o.e.time)}`:""}${o.e.place?`　📍${esc(o.e.place)}`:""}
+      ${o.e.note?`<div style="white-space:pre-wrap;margin-top:4px">${esc(o.e.note)}</div>`:""}<div class="meta">${esc(o.e.byName||"")}${x.staff||o.e.by===me?`　<button class="btn sm ghost" data-evdel="${tid}|${esc(o.e.id)}">刪除</button>`:""}</div></div>`
+      :`<div class="post"><span class="pill k-${esc(o.k)}" style="color:#fff">${esc(o.k)}</span> ${esc(o.t)}</div>`).join(""):`<p class="kbd">這天沒有安排。</p>`}`;
+  if(canAdd)h+=`<details class="note" style="margin-top:12px"><summary><b>＋ 新增行程</b></summary><div class="trf" style="margin-top:8px">
+    <div class="row"><select id="evK-${tid}">${EV_KINDS.map(k=>`<option>${k}</option>`).join("")}</select><input type="date" id="evD-${tid}" value="${sel}"><input type="time" id="evH-${tid}"></div>
+    <input type="text" id="evT-${tid}" maxlength="60" placeholder="名稱，例：聯賽第 3 場 vs 藍鷹隊">
+    <input type="text" id="evP-${tid}" maxlength="60" placeholder="地點（可不填）">
+    <textarea id="evN-${tid}" maxlength="300" placeholder="備註（可不填），例：7:30 集合，穿白色球衣"></textarea>
+    <div class="row"><button class="btn sm" data-evadd="${tid}">加入行事曆</button><span class="kbd">全隊都看得到。</span></div></div></details>`;
+  return h;
 }
 /* 用隱藏框架打開練習頁，讀出它可指派的模式 */
 const modeCache={};
@@ -360,6 +426,24 @@ function bind(){
   act("data-hwdel",async([tid,hid],b)=>{if(!confirmTwice(b,"確認刪除（成績一起刪）"))return;
     const ds=(await F.getDocs(F.collection(db,"teams",tid,"hw",hid,"done")).catch(()=>({docs:[]}))).docs;for(const d of ds)await F.deleteDoc(d.ref);
     await F.deleteDoc(D(tid,"hw",hid));rerender(tid)});
+  TR.bindForm&&document.querySelectorAll("[id$=W].trdays").forEach(w=>TR.bindForm(w.id.slice(0,-1)));
+  const redraw=tid=>{const el=document.getElementById("team-"+tid);el.outerHTML=teamCard(cache[tid]);bind()};
+  act("data-tradd",async([tid])=>{const f=TR.readForm("tr-"+tid),m=document.getElementById("m-"+tid);if(!f.title){m.textContent="請輸入訓練名稱。";return}
+    await F.addDoc(F.collection(db,"teams",tid,"train"),{...f,by:u.uid,byName:u.displayName||"",at:F.serverTimestamp()});m.textContent="✅ 已發送";rerender(tid)});
+  act("data-trdel",async([tid,id],b)=>{if(!confirmTwice(b,"確認刪除（勾選紀錄一起刪）"))return;
+    for(const d of (await F.getDocs(F.collection(db,"teams",tid,"train",id,"done")).catch(()=>({docs:[]}))).docs)await F.deleteDoc(d.ref);
+    await F.deleteDoc(D(tid,"train",id));rerender(tid)});
+  act("data-trchk",async([tid,id,d,on])=>{const w=cache[tid].train.find(t=>t.id===id);
+    await F.setDoc(D(tid,"train",id,"done",u.uid),{dates:on==="1"?F.arrayUnion(d):F.arrayRemove(d),displayName:u.displayName||"",at:F.serverTimestamp()},{merge:true});
+    const cur=(w.done[u.uid]=w.done[u.uid]||{dates:[]});cur.dates=on==="1"?[...new Set([...(cur.dates||[]),d])]:(cur.dates||[]).filter(x=>x!==d);redraw(tid)});
+  act("data-trweek",([tid,n])=>{trWeek[tid]=TR.add(trWeek[tid]||TR.weekStart(TR.today()),+n);redraw(tid)});
+  act("data-calnav",([tid,n])=>{const cur=calMon[tid]||TR.today().slice(0,7);const d=TR.pd(cur+"-01");d.setMonth(d.getMonth()+(+n));calMon[tid]=TR.ds(d).slice(0,7);redraw(tid)});
+  act("data-calday",([tid,d])=>{calSel[tid]=d;calMon[tid]=d.slice(0,7);redraw(tid)});
+  act("data-evadd",async([tid])=>{const g=k=>document.getElementById(k+"-"+tid),m=document.getElementById("m-"+tid);
+    const title=g("evT").value.trim().slice(0,60),date=g("evD").value;if(!title||!date){m.textContent="請輸入名稱和日期。";return}
+    await F.addDoc(F.collection(db,"teams",tid,"events"),{title,date,time:g("evH").value||"",place:g("evP").value.trim().slice(0,60),kind:g("evK").value,note:g("evN").value.trim().slice(0,300),by:u.uid,byName:u.displayName||"",at:F.serverTimestamp()});
+    calSel[tid]=date;m.textContent="✅ 已加入行事曆";rerender(tid)});
+  act("data-evdel",async([tid,id],b)=>{if(!confirmTwice(b,"確認刪除"))return;await F.deleteDoc(D(tid,"events",id));rerender(tid)});
   act("data-pin",async([tid,pid,v])=>{await F.updateDoc(D(tid,"posts",pid),{pinned:v==="1"});rerender(tid)});
   act("data-delpost",async([tid,pid],b)=>{if(!confirmTwice(b,"確認刪除"))return;await F.deleteDoc(D(tid,"posts",pid));rerender(tid)});
   act("data-saveroster",async([tid],b)=>{
@@ -427,7 +511,10 @@ function bind(){
     for(const h of (await F.getDocs(F.collection(db,"teams",tid,"hw")).catch(()=>({docs:[]}))).docs){
       for(const d of (await F.getDocs(F.collection(db,"teams",tid,"hw",h.id,"done")).catch(()=>({docs:[]}))).docs)await F.deleteDoc(d.ref).catch(()=>{});
       await F.deleteDoc(h.ref).catch(()=>{})}
-    for(const sub of ["posts","plays","notes","stats","members"]){const ds=(await F.getDocs(F.collection(db,"teams",tid,sub)).catch(()=>({docs:[]}))).docs;for(const d of ds)if(!(sub==="members"&&d.id===u.uid))await F.deleteDoc(d.ref)}
+    for(const h of (await F.getDocs(F.collection(db,"teams",tid,"train")).catch(()=>({docs:[]}))).docs){
+      for(const d of (await F.getDocs(F.collection(db,"teams",tid,"train",h.id,"done")).catch(()=>({docs:[]}))).docs)await F.deleteDoc(d.ref).catch(()=>{});
+      await F.deleteDoc(h.ref).catch(()=>{})}
+    for(const sub of ["posts","events","plays","notes","stats","members"]){const ds=(await F.getDocs(F.collection(db,"teams",tid,sub)).catch(()=>({docs:[]}))).docs;for(const d of ds)if(!(sub==="members"&&d.id===u.uid))await F.deleteDoc(d.ref)}
     await F.deleteDoc(D(tid,"members",u.uid)).catch(()=>{});
     await F.deleteDoc(F.doc(db,"joinCodes",cache[tid].t.joinCode)).catch(()=>{});
     await F.deleteDoc(D(tid));await F.setDoc(F.doc(db,"users",u.uid),{teams:F.arrayRemove(tid)},{merge:true});delete cache[tid];refresh()});
